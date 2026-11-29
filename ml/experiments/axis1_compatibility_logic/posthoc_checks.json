@@ -1,0 +1,33 @@
+{
+ "note": "post hoc; not pre-registered",
+ "passing_neighbor_unexplained": {
+  "PASSING": {
+   "textbook_unexplained_fires": 218,
+   "valid_under_extension_support": 218,
+   "share": 1.0
+  },
+  "NEIGHBOR": {
+   "textbook_unexplained_fires": 153,
+   "valid_under_extension_support": 153,
+   "share": 1.0
+  }
+ },
+ "final_D_synthetic": {
+  "fired": 2024,
+  "precision_vs_strict_textbook": 0.8107707509881423,
+  "fp_rate_on_unexplained": 0.017164881459239008,
+  "recall_on_valid": 0.23924770374690188
+ },
+ "final_D_63_songs": {
+  "sung_lift": 0.22111579216136856,
+  "alt_lift": 0.04738215472413599,
+  "ratio": 4.666647041459565,
+  "sung_candidates": 7833,
+  "alt_candidates": 159807
+ },
+ "final_D_hooktheory": {
+  "sung_lift": 0.32268370607028757,
+  "alt_lift": 0.05952223835291012,
+  "ratio": 5.421229358968002
+ }
+}

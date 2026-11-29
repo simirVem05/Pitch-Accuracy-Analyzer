@@ -541,6 +541,54 @@ Some may be crowd-label simplifications.
 - never surface the posterior as confidence
 - get listener-verified labels (workflow and priority passages in `ANNOTATING.md`) before recalibrating γ or the tiers
 
+**Axis 1 experiment 6 — compatibility rules and melodic context:** `ml/experiments/axis1_compatibility_logic/` (2026-11-28; read `summary.md`). It audits the note–chord compatibility logic with **known** chords, independently of recognition. No human compatibility judgements exist, so this is theory-based, not perceptual.
+
+**Table audit.** All 132 `TIERS` cells were checked against a chord-scale-theory model: every scale that contains the chord; scale tones T2 unless a semitone above a chord tone (avoid, T3); non-scale tones T4 unless blues licence (T3).
+
+| class | cells |
+|---|---|
+| chord tones | 36 |
+| strongly defensible | 27 |
+| context-dependent (chord function) | 36 |
+| style-dependent | 27 |
+| **questionable** | **6** |
+
+**Table B** changes only those six:
+- **♭5/♯11 over maj, sus2, sus4 and power: T4 → T3** (the blue fifth, already T3 over minor; lydian ♯11, already T2 over maj7)
+- **11 and ♭13 over dim: T3 → T2**
+
+On 63 songs B moves 0.6% of notes by one tier or more and leaves breadth unchanged.
+
+**Function-dependent tones** (♭7 over V, ♭9 over iii, the dorian 6 over ii, ♯11 over IV) cannot be right in any static table:
+
+| definitive theory scenarios passed (of 48) | |
+|---|---|
+| A | 38 |
+| B | 42 |
+| key-aware reading (D_key) | 47 |
+
+D_key needs a reliable key, so it is not ready to integrate.
+
+**Ambiguity handling:**
+- The power-chord policy (both thirds T2) is defensible as a point value.
+- Expected-tier averaging hides chord-identity conflict: under C 50% / Cm 50%, E scores 0.5 but its identity spread is 1.0. **Report the instantaneous score, a rule-uncertainty band, and the chord-identity spread as separate fields.**
+- Merged-set averaging causes only minor artefacts.
+
+**Melodic context.** Against a textbook non-chord-tone classifier, on generated phrases and on Hooktheory excerpts with chords fixed:
+
+| verdict | rules | evidence |
+|---|---|---|
+| specific | **PASSING, NEIGHBOR** | 12.8× and 3.2× sung-vs-alternative lift on real excerpts; ~1% false positives |
+| too forgiving | **STEP_RESOLUTION** | forgives 16% of unexplained dissonances and 24% of sustained ones |
+| too forgiving | **old ANTICIPATION, old SUSPENSION** | precision 0.29 / 0.66 |
+| too forgiving | **CROSSES_CHANGE** | lifts alternatives more than sung notes (0.38×); redundant with per-beat aggregation |
+| precise but rare | **revised SUSPENSION** (sung preparation) | 0.93 precision |
+| precise but rare | **revised ANTICIPATION** (same next pitch) | 0.98 precision |
+
+PASSING/NEIGHBOR's absolute 0.35 s limit is tempo-blind: it explains every passing or neighbour tone they missed.
+
+**Recommendation:** adopt B; keep context as a separate H_ctx with PASSING + NEIGHBOR (plus, optionally, the revised SUSPENSION and ANTICIPATION); drop the rest; move the duration limit to beats only after a listener check; run the listening pilot on the ranked candidates.
+
 ## Working in this repo
 
 **There are no unit tests.** Not for the DSP, not for the API, not for the frontend. Every constant above is unguarded, and `evaluate.py` would surface a regression as metric drift rather than a failure. The cheapest high-value tests would be pure-function ones needing no audio: `smooth_voicing_mask`, `_to_rank`, `intonation_score_from_cents`, `build_graph_points`, and `segment_notes` on synthetic f0 arrays.

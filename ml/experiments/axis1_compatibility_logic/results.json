@@ -1,0 +1,8540 @@
+{
+ "experiment": "axis1_compatibility_logic",
+ "created_utc": "2026-11-29T02:26:00.846215+00:00",
+ "table_audit": {
+  "rows": [
+   {
+    "quality": "maj",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T3",
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T3"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 4,
+    "name": "3",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "mixolydian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T4",
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [
+     "lydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 10,
+    "name": "b7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T3",
+     "mixolydian": "T2",
+     "phrygian_dominant": "T2",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "maj",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "lydian": "T2",
+     "mixolydian": "T4",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T3",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T4",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 4,
+    "name": "3",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T3",
+     "phrygian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T3"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "aeolian",
+     "harmonic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "min",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T2",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1",
+     "whole_half_dim": "T1"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "locrian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T3",
+     "locrian_nat2": "T4",
+     "whole_half_dim": "T4"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 2,
+    "name": "9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1",
+     "whole_half_dim": "T1"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 4,
+    "name": "3",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4",
+     "whole_half_dim": "T4"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T3",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1",
+     "whole_half_dim": "T1"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 7,
+    "name": "5",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4",
+     "whole_half_dim": "T4"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T3",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2",
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T4"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "whole_half_dim"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)",
+     "altered",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T1",
+     "lydian_aug(MM3)": "T1",
+     "altered": "T1",
+     "whole_tone": "T1"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "altered"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian_aug(HM3)": "T4",
+     "lydian_aug(MM3)": "T4",
+     "altered": "T3",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T2",
+     "lydian_aug(MM3)": "T2",
+     "altered": "T4",
+     "whole_tone": "T2"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "altered"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T4",
+     "lydian_aug(MM3)": "T4",
+     "altered": "T2",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 4,
+    "name": "3",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)",
+     "altered",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T1",
+     "lydian_aug(MM3)": "T1",
+     "altered": "T1",
+     "whole_tone": "T1"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian_aug(HM3)"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian_aug(HM3)": "T3",
+     "lydian_aug(MM3)": "T4",
+     "altered": "T4",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "lydian_aug(MM3)",
+     "altered",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T4",
+     "lydian_aug(MM3)": "T2",
+     "altered": "T2",
+     "whole_tone": "T2"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 7,
+    "name": "5",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T4",
+     "lydian_aug(MM3)": "T4",
+     "altered": "T4",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)",
+     "altered",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T1",
+     "lydian_aug(MM3)": "T1",
+     "altered": "T1",
+     "whole_tone": "T1"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian_aug(HM3)": "T3",
+     "lydian_aug(MM3)": "T3",
+     "altered": "T4",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "altered",
+     "whole_tone"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T4",
+     "lydian_aug(MM3)": "T4",
+     "altered": "T2",
+     "whole_tone": "T2"
+    }
+   },
+   {
+    "quality": "aug",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "ionian_aug(HM3)",
+     "lydian_aug(MM3)"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian_aug(HM3)": "T2",
+     "lydian_aug(MM3)": "T2",
+     "altered": "T4",
+     "whole_tone": "T4"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 2,
+    "name": "9",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "dorian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "lydian": "T3",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T3"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 4,
+    "name": "3",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "lydian": "T4",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [
+     "lydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "melodic_minor": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "aeolian",
+     "harmonic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "mixolydian",
+     "aeolian",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T2",
+     "lydian": "T3",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T2",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "phrygian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "phrygian_dominant": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "phrygian": "T3",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "phrygian": "T4",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T2",
+     "phrygian": "T2",
+     "mixolydian": "T3",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 4,
+    "name": "3",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "mixolydian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T4",
+     "phrygian": "T4",
+     "mixolydian": "T3",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "phrygian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "phrygian_dominant": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "phrygian": "T3",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T3"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "phrygian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "phrygian_dominant": "T1",
+     "melodic_minor": "T1"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "phrygian": "T3",
+     "mixolydian": "T4",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T4"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "mixolydian",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "phrygian": "T4",
+     "mixolydian": "T2",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T2",
+     "phrygian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T2",
+     "melodic_minor": "T3"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T4",
+     "phrygian": "T4",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "phrygian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "phrygian_dominant": "T1",
+     "melodic_minor": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "phrygian": "T3",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "phrygian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T2",
+     "phrygian": "T2",
+     "lydian": "T3",
+     "mixolydian": "T3",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T3"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 4,
+    "name": "3",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T4",
+     "phrygian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T2",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "phrygian": "T2",
+     "lydian": "T4",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T2",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "questionable: harsher than every reading",
+    "in_scale_of": [
+     "lydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "phrygian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "phrygian",
+     "lydian",
+     "mixolydian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "dorian": "T1",
+     "phrygian": "T1",
+     "lydian": "T1",
+     "mixolydian": "T1",
+     "aeolian": "T1",
+     "harmonic_minor": "T1",
+     "phrygian_dominant": "T1",
+     "melodic_minor": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "aeolian",
+     "harmonic_minor",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "dorian": "T4",
+     "phrygian": "T3",
+     "lydian": "T4",
+     "mixolydian": "T4",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "dorian",
+     "lydian",
+     "mixolydian",
+     "melodic_minor",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T2",
+     "phrygian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T2",
+     "aeolian": "T4",
+     "harmonic_minor": "T4",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 10,
+    "name": "b7",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "mixolydian",
+     "aeolian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T2",
+     "phrygian": "T2",
+     "lydian": "T3",
+     "mixolydian": "T2",
+     "aeolian": "T2",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T2",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian",
+     "lydian",
+     "harmonic_minor",
+     "melodic_minor"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "dorian": "T4",
+     "phrygian": "T4",
+     "lydian": "T2",
+     "mixolydian": "T4",
+     "aeolian": "T4",
+     "harmonic_minor": "T2",
+     "phrygian_dominant": "T4",
+     "melodic_minor": "T2",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 1,
+    "name": "b9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "mixolydian": "T4",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "mixolydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T2",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T3"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 4,
+    "name": "3",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "phrygian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "mixolydian": "T4",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "mixolydian",
+     "lydian_dominant"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T2",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 10,
+    "name": "b7",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "mixolydian",
+     "phrygian_dominant",
+     "lydian_dominant"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "mixolydian": "T1",
+     "phrygian_dominant": "T1",
+     "lydian_dominant": "T1"
+    }
+   },
+   {
+    "quality": "dom7",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "mixolydian": "T4",
+     "phrygian_dominant": "T4",
+     "lydian_dominant": "T4"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "lydian": "T4"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "lydian": "T2"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T3"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 4,
+    "name": "3",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "ionian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T4"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T3..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "lydian"
+    ],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T2"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "ionian": "T4",
+     "lydian": "T4"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T2",
+     "lydian": "T2"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 10,
+    "name": "b7",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T4",
+     "lydian": "T4"
+    }
+   },
+   {
+    "quality": "maj7",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "ionian",
+     "lydian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "ionian": "T1",
+     "lydian": "T1"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 1,
+    "name": "b9",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T3",
+     "aeolian": "T4"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T4",
+     "aeolian": "T2"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 4,
+    "name": "3",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T4",
+     "aeolian": "T4"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T2",
+     "aeolian": "T2"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T3..T3",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": true,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T3",
+     "phrygian": "T3",
+     "aeolian": "T3"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 7,
+    "name": "5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T3",
+     "aeolian": "T3"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "context-dependent (chord function / mode)",
+    "in_scale_of": [
+     "dorian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T2",
+     "phrygian": "T4",
+     "aeolian": "T4"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 10,
+    "name": "b7",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "dorian",
+     "phrygian",
+     "aeolian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "dorian": "T1",
+     "phrygian": "T1",
+     "aeolian": "T1"
+    }
+   },
+   {
+    "quality": "min7",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "dorian": "T4",
+     "phrygian": "T4",
+     "aeolian": "T4"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 0,
+    "name": "1",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 1,
+    "name": "b9",
+    "A": "T3",
+    "B": "T3",
+    "cst_range": "T4..T3",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "locrian"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T3",
+     "locrian_nat2": "T4"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 2,
+    "name": "9",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T4..T2",
+    "class": "style-dependent (minor-key, symmetric-scale or blues reading)",
+    "in_scale_of": [
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T2"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 3,
+    "name": "b3/#9",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 4,
+    "name": "3",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 5,
+    "name": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 6,
+    "name": "#11/b5",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 7,
+    "name": "5",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 8,
+    "name": "#5/b13",
+    "A": "T2",
+    "B": "T2",
+    "cst_range": "T2..T2",
+    "class": "strongly defensible",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 9,
+    "name": "6/13",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 10,
+    "name": "b7",
+    "A": "T1",
+    "B": "T1",
+    "cst_range": "T1..T1",
+    "class": "strongly defensible (chord tone)",
+    "in_scale_of": [
+     "locrian",
+     "locrian_nat2"
+    ],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": false,
+    "readings": {
+     "locrian": "T1",
+     "locrian_nat2": "T1"
+    }
+   },
+   {
+    "quality": "hdim7",
+    "interval": 11,
+    "name": "maj7",
+    "A": "T4",
+    "B": "T4",
+    "cst_range": "T4..T4",
+    "class": "strongly defensible",
+    "in_scale_of": [],
+    "blues_licence": false,
+    "avoid_semitone_above_chord_tone": true,
+    "readings": {
+     "locrian": "T4",
+     "locrian_nat2": "T4"
+    }
+   }
+  ],
+  "class_counts": {
+   "strongly defensible (chord tone)": 36,
+   "style-dependent (minor-key, symmetric-scale or blues reading)": 27,
+   "strongly defensible": 27,
+   "context-dependent (chord function / mode)": 36,
+   "questionable: harsher than every reading": 6
+  },
+  "B_changes": [
+   {
+    "quality": "maj",
+    "interval": 6,
+    "name": "#11/b5",
+    "from": "T4",
+    "to": "T3",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "ionian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "phrygian_dominant": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 5,
+    "name": "4/11",
+    "from": "T3",
+    "to": "T2",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "dim",
+    "interval": 8,
+    "name": "#5/b13",
+    "from": "T3",
+    "to": "T2",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "locrian": "T2",
+     "locrian_nat2": "T2",
+     "whole_half_dim": "T2"
+    }
+   },
+   {
+    "quality": "sus2",
+    "interval": 6,
+    "name": "#11/b5",
+    "from": "T4",
+    "to": "T3",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   },
+   {
+    "quality": "sus4",
+    "interval": 6,
+    "name": "#11/b5",
+    "from": "T4",
+    "to": "T3",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "phrygian": "T3",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T3"
+    }
+   },
+   {
+    "quality": "power",
+    "interval": 6,
+    "name": "#11/b5",
+    "from": "T4",
+    "to": "T3",
+    "class": "questionable: harsher than every reading",
+    "readings": {
+     "ionian": "T3",
+     "dorian": "T3",
+     "phrygian": "T3",
+     "lydian": "T2",
+     "mixolydian": "T3",
+     "aeolian": "T3",
+     "harmonic_minor": "T3",
+     "phrygian_dominant": "T3",
+     "melodic_minor": "T3",
+     "lydian_dominant": "T2"
+    }
+   }
+  ],
+  "readings_per_quality": {
+   "maj": [
+    "ionian",
+    "lydian",
+    "mixolydian",
+    "phrygian_dominant",
+    "lydian_dominant"
+   ],
+   "min": [
+    "dorian",
+    "phrygian",
+    "aeolian",
+    "harmonic_minor",
+    "melodic_minor"
+   ],
+   "dim": [
+    "locrian",
+    "locrian_nat2",
+    "whole_half_dim"
+   ],
+   "aug": [
+    "ionian_aug(HM3)",
+    "lydian_aug(MM3)",
+    "altered",
+    "whole_tone"
+   ],
+   "sus2": [
+    "ionian",
+    "dorian",
+    "lydian",
+    "mixolydian",
+    "aeolian",
+    "harmonic_minor",
+    "melodic_minor",
+    "lydian_dominant"
+   ],
+   "sus4": [
+    "ionian",
+    "dorian",
+    "phrygian",
+    "mixolydian",
+    "aeolian",
+    "harmonic_minor",
+    "phrygian_dominant",
+    "melodic_minor"
+   ],
+   "power": [
+    "ionian",
+    "dorian",
+    "phrygian",
+    "lydian",
+    "mixolydian",
+    "aeolian",
+    "harmonic_minor",
+    "phrygian_dominant",
+    "melodic_minor",
+    "lydian_dominant"
+   ],
+   "dom7": [
+    "mixolydian",
+    "phrygian_dominant",
+    "lydian_dominant"
+   ],
+   "maj7": [
+    "ionian",
+    "lydian"
+   ],
+   "min7": [
+    "dorian",
+    "phrygian",
+    "aeolian"
+   ],
+   "hdim7": [
+    "locrian",
+    "locrian_nat2"
+   ]
+  }
+ },
+ "scenarios": {
+  "cases": [
+   {
+    "id": "CT1",
+    "category": "chord_tone",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "major third of the sounding triad",
+    "interval": "3",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "CT2",
+    "category": "chord_tone",
+    "root": 9,
+    "root_name": "A",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 0,
+    "sung_name": "C",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "minor third of vi",
+    "interval": "b3/#9",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "CT3",
+    "category": "chord_tone",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 5,
+    "sung_name": "F",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "seventh of V7",
+    "interval": "b7",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "CT4",
+    "category": "chord_tone",
+    "root": 5,
+    "root_name": "F",
+    "quality": "maj7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "major seventh of IVmaj7",
+    "interval": "maj7",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "CT5",
+    "category": "chord_tone",
+    "root": 11,
+    "root_name": "B",
+    "quality": "hdim7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 9,
+    "sung_name": "A",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "seventh of vii\u00f87",
+    "interval": "b7",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "CT6",
+    "category": "chord_tone",
+    "root": 10,
+    "root_name": "Bb",
+    "quality": "aug",
+    "key": null,
+    "key_name": null,
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T1"
+    ],
+    "ambiguous": false,
+    "why": "raised fifth of B\u266d+ (enharmonic G\u266d)",
+    "interval": "#5/b13",
+    "A": "T1",
+    "B": "T1",
+    "C_band": [
+     "T1",
+     "T1"
+    ],
+    "D_key": "T1",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX1",
+    "category": "extension",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 2,
+    "sung_name": "D",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "add9 colour on I; whole step from both root and third, diatonic",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX2",
+    "category": "extension",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 9,
+    "sung_name": "A",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "6th on I (major pentatonic); consonant with all chord tones",
+    "interval": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX3",
+    "category": "extension",
+    "root": 2,
+    "root_name": "D",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "9th over ii (dorian); m9 colour",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX4",
+    "category": "extension",
+    "root": 2,
+    "root_name": "D",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 7,
+    "sung_name": "G",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "11th over minor (m11, minor pentatonic) \u2014 not an avoid note on minor",
+    "interval": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T2",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX5",
+    "category": "extension",
+    "root": 9,
+    "root_name": "A",
+    "quality": "min7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 2,
+    "sung_name": "D",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "11th over vi7 (minor pentatonic)",
+    "interval": "4/11",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T2",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX6",
+    "category": "extension",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 9,
+    "sung_name": "A",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "9th over V7 \u2014 natural tension",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX7",
+    "category": "extension",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "13th over V7 \u2014 natural tension",
+    "interval": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX8",
+    "category": "extension",
+    "root": 5,
+    "root_name": "F",
+    "quality": "maj7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "#11 over IVmaj7 \u2014 lydian, diatonic",
+    "interval": "#11/b5",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX9",
+    "category": "extension",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 2,
+    "sung_name": "D",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "9th over Imaj7",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T2",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX10",
+    "category": "extension",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "maj7 over a plain I triad: lush colour in pop/R&B, but sustained it rubs against the root; traditions differ",
+    "interval": "maj7",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX11",
+    "category": "extension",
+    "root": 2,
+    "root_name": "D",
+    "quality": "min7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "13th over ii7 (dorian) \u2014 standard",
+    "interval": "6/13",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX12",
+    "category": "extension",
+    "root": 10,
+    "root_name": "Bb",
+    "quality": "aug",
+    "key": null,
+    "key_name": null,
+    "sung": 0,
+    "sung_name": "C",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "9th over augmented (whole-tone)",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX13",
+    "category": "extension",
+    "root": 11,
+    "root_name": "B",
+    "quality": "dim",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 7,
+    "sung_name": "G",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "b13 above vii\u00b0 = root of the implied G7; diatonic, consonant",
+    "interval": "#5/b13",
+    "A": "T3",
+    "B": "T2",
+    "C_band": [
+     "T2",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": false,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "EX14",
+    "category": "extension",
+    "root": 11,
+    "root_name": "B",
+    "quality": "dim",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "11 above vii\u00b0 = 13 of the implied G7; diatonic",
+    "interval": "4/11",
+    "A": "T3",
+    "B": "T2",
+    "C_band": [
+     "T2",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL1",
+    "category": "altered",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "minor"
+    ],
+    "key_name": "C minor",
+    "sung": 8,
+    "sung_name": "Ab",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b9 over V7 in minor \u2014 standard altered tension, resolves",
+    "interval": "b9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL2",
+    "category": "altered",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "minor"
+    ],
+    "key_name": "C minor",
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b13 over V7 in minor \u2014 altered tension",
+    "interval": "#5/b13",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL3",
+    "category": "altered",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": null,
+    "key_name": null,
+    "sung": 10,
+    "sung_name": "A#",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "#9 over a dominant: idiomatic in blues/funk ('Hendrix chord'), a tension elsewhere",
+    "interval": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": false,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL4",
+    "category": "altered",
+    "root": 0,
+    "root_name": "C",
+    "quality": "dom7",
+    "key": null,
+    "key_name": null,
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "#11 over a dominant: lydian-dominant colour (jazz) or blue fifth (blues)",
+    "interval": "#11/b5",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL5",
+    "category": "altered",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "major 7th over a dominant 7th \u2014 contradicts the sounding b7 by a semitone",
+    "interval": "maj7",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T4"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL6",
+    "category": "altered",
+    "root": 4,
+    "root_name": "E",
+    "quality": "maj",
+    "key": [
+     9,
+     "minor"
+    ],
+    "key_name": "A minor",
+    "sung": 5,
+    "sung_name": "F",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b9 over V (major triad) in minor \u2014 the key's b6, Andalusian idiom; tension, not error",
+    "interval": "b9",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AL7",
+    "category": "altered",
+    "root": 7,
+    "root_name": "G",
+    "quality": "dom7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 0,
+    "sung_name": "C",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "11 over V7 \u2014 the sus4 note; avoid when sustained, common as suspension",
+    "interval": "4/11",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL1",
+    "category": "blues",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": null,
+    "key_name": null,
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "blue third over major in blues/R&B: idiomatic; a tension in other styles",
+    "interval": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": false,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL2",
+    "category": "blues",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": null,
+    "key_name": null,
+    "sung": 10,
+    "sung_name": "Bb",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "b7 over a major triad: mixolydian / blues colour; strong over V, blue over I/IV",
+    "interval": "b7",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL3",
+    "category": "blues",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": null,
+    "key_name": null,
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "blue fifth over a major chord: a tension with stylistic licence, not a no-licence clash",
+    "interval": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": false,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL4",
+    "category": "blues",
+    "root": 9,
+    "root_name": "A",
+    "quality": "min",
+    "key": null,
+    "key_name": null,
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "blue fifth over minor",
+    "interval": "#11/b5",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL5",
+    "category": "blues",
+    "root": 0,
+    "root_name": "C",
+    "quality": "dom7",
+    "key": null,
+    "key_name": null,
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "blue third over I7 (#9)",
+    "interval": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": false,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL6",
+    "category": "blues",
+    "root": 4,
+    "root_name": "E",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 7,
+    "sung_name": "G",
+    "acceptable": [
+     "T1",
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "minor third over an open fifth: rock/blues melody; no sounding note contradicts it",
+    "interval": "b3/#9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL7",
+    "category": "blues",
+    "root": 4,
+    "root_name": "E",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 10,
+    "sung_name": "Bb",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "blue fifth over a power chord: rock/blues idiom",
+    "interval": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": false,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "BL8",
+    "category": "blues",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T3",
+     "T4"
+    ],
+    "ambiguous": true,
+    "why": "#11 over I in plain diatonic pop (no blues inflection): non-diatonic, rubs against the 5th",
+    "interval": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": false,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN1",
+    "category": "function",
+    "root": 7,
+    "root_name": "G",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 5,
+    "sung_name": "F",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "b7 over V triad implies V7 \u2014 the most natural added tone",
+    "interval": "b7",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN2",
+    "category": "function",
+    "root": 7,
+    "root_name": "G",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T3",
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "maj7 over V: non-diatonic leading tone of G, contradicts dominant function",
+    "interval": "maj7",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T4",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN3",
+    "category": "function",
+    "root": 5,
+    "root_name": "F",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "#11 over IV: diatonic (lydian) colour",
+    "interval": "#11/b5",
+    "A": "T4",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": false,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN4",
+    "category": "function",
+    "root": 4,
+    "root_name": "E",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 5,
+    "sung_name": "F",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b9 over iii: the key's 4th degree; diatonic avoid tone, not a no-licence clash",
+    "interval": "b9",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN5",
+    "category": "function",
+    "root": 9,
+    "root_name": "A",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T3",
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "natural 6 over vi (aeolian): non-diatonic",
+    "interval": "6/13",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN6",
+    "category": "function",
+    "root": 2,
+    "root_name": "D",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "natural 6 over ii (dorian): diatonic, m6 colour",
+    "interval": "6/13",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "FN7",
+    "category": "function",
+    "root": 0,
+    "root_name": "C",
+    "quality": "min",
+    "key": [
+     0,
+     "minor"
+    ],
+    "key_name": "C minor",
+    "sung": 11,
+    "sung_name": "B",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "leading tone over tonic minor: minor-major 7 / line clich\u00e9 tension",
+    "interval": "maj7",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": false,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD1",
+    "category": "clash",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 1,
+    "sung_name": "C#",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "b9 over I: semitone above the root, no licence in a major key",
+    "interval": "b9",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD2",
+    "category": "clash",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 8,
+    "sung_name": "G#",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "#5 over I: semitone above the fifth",
+    "interval": "#5/b13",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD3",
+    "category": "clash",
+    "root": 9,
+    "root_name": "A",
+    "quality": "min",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 1,
+    "sung_name": "C#",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "major third over a minor chord \u2014 cross-relation with the sounding minor third",
+    "interval": "3",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T4"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD4",
+    "category": "clash",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 10,
+    "sung_name": "Bb",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "b7 over maj7 \u2014 semitone against the sounding major seventh",
+    "interval": "b7",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T4"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD5",
+    "category": "clash",
+    "root": 2,
+    "root_name": "D",
+    "quality": "min7",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 6,
+    "sung_name": "F#",
+    "acceptable": [
+     "T4"
+    ],
+    "ambiguous": false,
+    "why": "major third over min7",
+    "interval": "3",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T4"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD6",
+    "category": "clash",
+    "root": 0,
+    "root_name": "C",
+    "quality": "maj",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 5,
+    "sung_name": "F",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "11 over I: the classic avoid note \u2014 tension, usable as suspension/passing",
+    "interval": "4/11",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD7",
+    "category": "clash",
+    "root": 11,
+    "root_name": "B",
+    "quality": "dim",
+    "key": [
+     0,
+     "major"
+    ],
+    "key_name": "C major",
+    "sung": 0,
+    "sung_name": "C",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b9 above vii\u00b0 = the tonic; diatonic avoid tone",
+    "interval": "b9",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": false,
+    "pass_B": false,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD8",
+    "category": "clash",
+    "root": 11,
+    "root_name": "B",
+    "quality": "hdim7",
+    "key": [
+     9,
+     "minor"
+    ],
+    "key_name": "A minor",
+    "sung": 0,
+    "sung_name": "C",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "b9 over ii\u00f87 in minor: diatonic avoid tone (locrian)",
+    "interval": "b9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD9",
+    "category": "clash",
+    "root": 11,
+    "root_name": "B",
+    "quality": "hdim7",
+    "key": [
+     9,
+     "minor"
+    ],
+    "key_name": "A minor",
+    "sung": 1,
+    "sung_name": "C#",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "natural 9 over half-diminished: locrian \u266e2 (jazz) vs non-diatonic in minor",
+    "interval": "9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": false,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "UD10",
+    "category": "clash",
+    "root": 0,
+    "root_name": "C",
+    "quality": "aug",
+    "key": null,
+    "key_name": null,
+    "sung": 9,
+    "sung_name": "A",
+    "acceptable": [
+     "T3",
+     "T4"
+    ],
+    "ambiguous": true,
+    "why": "6th over augmented: semitone above #5; works only as anticipation of vi in I\u2013I+\u2013vi",
+    "interval": "6/13",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM1",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "sus4",
+    "key": null,
+    "key_name": null,
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T3"
+    ],
+    "ambiguous": false,
+    "why": "3rd over sus4: the resolution tone; rubs while the 4th sounds",
+    "interval": "3",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM2",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "sus2",
+    "key": null,
+    "key_name": null,
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "3rd over sus2 = add9 sonority; consonant",
+    "interval": "3",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM3",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "sus2",
+    "key": null,
+    "key_name": null,
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "minor third over sus2 = m(add9); common in ballads, semitone rub with the 2",
+    "interval": "b3/#9",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T3",
+     "T3"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": false,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM4",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 4,
+    "sung_name": "E",
+    "acceptable": [
+     "T1",
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "major third over an open fifth",
+    "interval": "3",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM5",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 3,
+    "sung_name": "Eb",
+    "acceptable": [
+     "T1",
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "minor third over an open fifth",
+    "interval": "b3/#9",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM6",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 1,
+    "sung_name": "C#",
+    "acceptable": [
+     "T3",
+     "T4"
+    ],
+    "ambiguous": true,
+    "why": "b9 over a power chord: phrygian metal idiom vs clash",
+    "interval": "b9",
+    "A": "T4",
+    "B": "T4",
+    "C_band": [
+     "T4",
+     "T3"
+    ],
+    "D_key": "T4",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM7",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "power",
+    "key": null,
+    "key_name": null,
+    "sung": 9,
+    "sung_name": "A",
+    "acceptable": [
+     "T2",
+     "T3"
+    ],
+    "ambiguous": true,
+    "why": "6th over a power chord: major-pentatonic colour if the implied key is major, foreign if minor",
+    "interval": "6/13",
+    "A": "T3",
+    "B": "T3",
+    "C_band": [
+     "T4",
+     "T2"
+    ],
+    "D_key": "T3",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": true,
+    "C_band_contains_acceptable": true
+   },
+   {
+    "id": "AM8",
+    "category": "ambiguous_third",
+    "root": 0,
+    "root_name": "C",
+    "quality": "sus4",
+    "key": null,
+    "key_name": null,
+    "sung": 10,
+    "sung_name": "Bb",
+    "acceptable": [
+     "T2"
+    ],
+    "ambiguous": false,
+    "why": "b7 over sus4 = 7sus4",
+    "interval": "b7",
+    "A": "T2",
+    "B": "T2",
+    "C_band": [
+     "T3",
+     "T2"
+    ],
+    "D_key": "T2",
+    "pass_A": true,
+    "pass_B": true,
+    "pass_Dkey": true,
+    "C_flags_ambiguity": null,
+    "C_band_contains_acceptable": true
+   }
+  ],
+  "summary": {
+   "definitive": {
+    "n": 48,
+    "A": 38,
+    "B": 42,
+    "Dkey": 47
+   },
+   "ambiguous": {
+    "n": 12,
+    "A": 12,
+    "B": 12,
+    "Dkey": 11,
+    "C_flags": 7
+   }
+  },
+  "by_category": {
+   "altered": {
+    "n": 5,
+    "A": 4,
+    "B": 4,
+    "Dkey": 5
+   },
+   "ambiguous_third": {
+    "n": 5,
+    "A": 5,
+    "B": 5,
+    "Dkey": 5
+   },
+   "blues": {
+    "n": 4,
+    "A": 2,
+    "B": 4,
+    "Dkey": 4
+   },
+   "chord_tone": {
+    "n": 6,
+    "A": 6,
+    "B": 6,
+    "Dkey": 6
+   },
+   "clash": {
+    "n": 8,
+    "A": 7,
+    "B": 7,
+    "Dkey": 8
+   },
+   "extension": {
+    "n": 13,
+    "A": 12,
+    "B": 13,
+    "Dkey": 13
+   },
+   "function": {
+    "n": 7,
+    "A": 2,
+    "B": 3,
+    "Dkey": 6
+   }
+  },
+  "breadth": [
+   {
+    "id": "BR1",
+    "variant": "A",
+    "count_T1_T2": 6,
+    "expected": [
+     5,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "C D E G A strongly compatible; B arguable; F avoid, Bb/Eb blue, C#/F#/G# not stable"
+   },
+   {
+    "id": "BR1",
+    "variant": "B",
+    "count_T1_T2": 6,
+    "expected": [
+     5,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "C D E G A strongly compatible; B arguable; F avoid, Bb/Eb blue, C#/F#/G# not stable"
+   },
+   {
+    "id": "BR1",
+    "variant": "D_key",
+    "count_T1_T2": 6,
+    "expected": [
+     5,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "C D E G A strongly compatible; B arguable; F avoid, Bb/Eb blue, C#/F#/G# not stable"
+   },
+   {
+    "id": "BR2",
+    "variant": "A",
+    "count_T1_T2": 6,
+    "expected": [
+     6,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "G B D F + 9 (A) + 13 (E)"
+   },
+   {
+    "id": "BR2",
+    "variant": "B",
+    "count_T1_T2": 6,
+    "expected": [
+     6,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "G B D F + 9 (A) + 13 (E)"
+   },
+   {
+    "id": "BR2",
+    "variant": "D_key",
+    "count_T1_T2": 6,
+    "expected": [
+     6,
+     6
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "G B D F + 9 (A) + 13 (E)"
+   },
+   {
+    "id": "BR3",
+    "variant": "A",
+    "count_T1_T2": 7,
+    "expected": [
+     6,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "F#",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "A C E G + B D (+F# only in dorian, not vi7)"
+   },
+   {
+    "id": "BR3",
+    "variant": "B",
+    "count_T1_T2": 7,
+    "expected": [
+     6,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "F#",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "A C E G + B D (+F# only in dorian, not vi7)"
+   },
+   {
+    "id": "BR3",
+    "variant": "D_key",
+    "count_T1_T2": 6,
+    "expected": [
+     6,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "A C E G + B D (+F# only in dorian, not vi7)"
+   },
+   {
+    "id": "BR4",
+    "variant": "A",
+    "count_T1_T2": 7,
+    "expected": [
+     6,
+     9
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "D#",
+     "E",
+     "F",
+     "G",
+     "A#"
+    ],
+    "why": "C G + both thirds + 9, 11, b7 (pentatonic union); never all 12"
+   },
+   {
+    "id": "BR4",
+    "variant": "B",
+    "count_T1_T2": 7,
+    "expected": [
+     6,
+     9
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "C",
+     "D",
+     "D#",
+     "E",
+     "F",
+     "G",
+     "A#"
+    ],
+    "why": "C G + both thirds + 9, 11, b7 (pentatonic union); never all 12"
+   },
+   {
+    "id": "BR5",
+    "variant": "A",
+    "count_T1_T2": 5,
+    "expected": [
+     5,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "F",
+     "G#",
+     "A",
+     "B"
+    ],
+    "why": "B D F + E G A (rootless G7 tones)"
+   },
+   {
+    "id": "BR5",
+    "variant": "B",
+    "count_T1_T2": 7,
+    "expected": [
+     5,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "G#",
+     "A",
+     "B"
+    ],
+    "why": "B D F + E G A (rootless G7 tones)"
+   },
+   {
+    "id": "BR5",
+    "variant": "D_key",
+    "count_T1_T2": 6,
+    "expected": [
+     5,
+     7
+    ],
+    "pass": true,
+    "pcs_T1_T2": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "A",
+     "B"
+    ],
+    "why": "B D F + E G A (rootless G7 tones)"
+   }
+  ]
+ },
+ "merged_sets": {
+  "merged": [
+   {
+    "set": "C+/E+/G#+",
+    "pc": "D#",
+    "interpretations": {
+     "C+": "T4 (b3/#9)",
+     "E+": "T3 (maj7)",
+     "G#+": "T4 (5)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C+/E+/G#+",
+    "pc": "G",
+    "interpretations": {
+     "C+": "T4 (5)",
+     "E+": "T4 (b3/#9)",
+     "G#+": "T3 (maj7)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C+/E+/G#+",
+    "pc": "B",
+    "interpretations": {
+     "C+": "T3 (maj7)",
+     "E+": "T4 (5)",
+     "G#+": "T4 (b3/#9)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#+/F+/A+",
+    "pc": "C",
+    "interpretations": {
+     "C#+": "T3 (maj7)",
+     "F+": "T4 (5)",
+     "A+": "T4 (b3/#9)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#+/F+/A+",
+    "pc": "E",
+    "interpretations": {
+     "C#+": "T4 (b3/#9)",
+     "F+": "T3 (maj7)",
+     "A+": "T4 (5)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#+/F+/A+",
+    "pc": "G#",
+    "interpretations": {
+     "C#+": "T4 (5)",
+     "F+": "T4 (b3/#9)",
+     "A+": "T3 (maj7)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D+/F#+/A#+",
+    "pc": "C#",
+    "interpretations": {
+     "D+": "T3 (maj7)",
+     "F#+": "T4 (5)",
+     "A#+": "T4 (b3/#9)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D+/F#+/A#+",
+    "pc": "F",
+    "interpretations": {
+     "D+": "T4 (b3/#9)",
+     "F#+": "T3 (maj7)",
+     "A#+": "T4 (5)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D+/F#+/A#+",
+    "pc": "A",
+    "interpretations": {
+     "D+": "T4 (5)",
+     "F#+": "T4 (b3/#9)",
+     "A#+": "T3 (maj7)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#+/G+/B+",
+    "pc": "D",
+    "interpretations": {
+     "D#+": "T3 (maj7)",
+     "G+": "T4 (5)",
+     "B+": "T4 (b3/#9)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#+/G+/B+",
+    "pc": "F#",
+    "interpretations": {
+     "D#+": "T4 (b3/#9)",
+     "G+": "T3 (maj7)",
+     "B+": "T4 (5)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#+/G+/B+",
+    "pc": "A#",
+    "interpretations": {
+     "D#+": "T4 (5)",
+     "G+": "T4 (b3/#9)",
+     "B+": "T3 (maj7)"
+    },
+    "A_mean": 0.1111111111111111,
+    "B_mean": 0.1111111111111111,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Csus2/Gsus4",
+    "pc": "C#",
+    "interpretations": {
+     "Csus2": "T4 (b9)",
+     "Gsus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Csus2/Gsus4",
+    "pc": "D#",
+    "interpretations": {
+     "Csus2": "T3 (b3/#9)",
+     "Gsus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Csus2/Gsus4",
+    "pc": "F#",
+    "interpretations": {
+     "Csus2": "T4 (#11/b5)",
+     "Gsus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Csus2/Gsus4",
+    "pc": "A#",
+    "interpretations": {
+     "Csus2": "T2 (b7)",
+     "Gsus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#sus2/G#sus4",
+    "pc": "D",
+    "interpretations": {
+     "C#sus2": "T4 (b9)",
+     "G#sus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#sus2/G#sus4",
+    "pc": "E",
+    "interpretations": {
+     "C#sus2": "T3 (b3/#9)",
+     "G#sus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "C#sus2/G#sus4",
+    "pc": "G",
+    "interpretations": {
+     "C#sus2": "T4 (#11/b5)",
+     "G#sus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "C#sus2/G#sus4",
+    "pc": "B",
+    "interpretations": {
+     "C#sus2": "T2 (b7)",
+     "G#sus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Dsus2/Asus4",
+    "pc": "C",
+    "interpretations": {
+     "Dsus2": "T2 (b7)",
+     "Asus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Dsus2/Asus4",
+    "pc": "D#",
+    "interpretations": {
+     "Dsus2": "T4 (b9)",
+     "Asus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Dsus2/Asus4",
+    "pc": "F",
+    "interpretations": {
+     "Dsus2": "T3 (b3/#9)",
+     "Asus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Dsus2/Asus4",
+    "pc": "G#",
+    "interpretations": {
+     "Dsus2": "T4 (#11/b5)",
+     "Asus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "D#sus2/A#sus4",
+    "pc": "C#",
+    "interpretations": {
+     "D#sus2": "T2 (b7)",
+     "A#sus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#sus2/A#sus4",
+    "pc": "E",
+    "interpretations": {
+     "D#sus2": "T4 (b9)",
+     "A#sus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#sus2/A#sus4",
+    "pc": "F#",
+    "interpretations": {
+     "D#sus2": "T3 (b3/#9)",
+     "A#sus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "D#sus2/A#sus4",
+    "pc": "A",
+    "interpretations": {
+     "D#sus2": "T4 (#11/b5)",
+     "A#sus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Esus2/Bsus4",
+    "pc": "D",
+    "interpretations": {
+     "Esus2": "T2 (b7)",
+     "Bsus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Esus2/Bsus4",
+    "pc": "F",
+    "interpretations": {
+     "Esus2": "T4 (b9)",
+     "Bsus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Esus2/Bsus4",
+    "pc": "G",
+    "interpretations": {
+     "Esus2": "T3 (b3/#9)",
+     "Bsus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Esus2/Bsus4",
+    "pc": "A#",
+    "interpretations": {
+     "Esus2": "T4 (#11/b5)",
+     "Bsus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Fsus2/Csus4",
+    "pc": "D#",
+    "interpretations": {
+     "Fsus2": "T2 (b7)",
+     "Csus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Fsus2/Csus4",
+    "pc": "F#",
+    "interpretations": {
+     "Fsus2": "T4 (b9)",
+     "Csus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Fsus2/Csus4",
+    "pc": "G#",
+    "interpretations": {
+     "Fsus2": "T3 (b3/#9)",
+     "Csus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Fsus2/Csus4",
+    "pc": "B",
+    "interpretations": {
+     "Fsus2": "T4 (#11/b5)",
+     "Csus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "F#sus2/C#sus4",
+    "pc": "C",
+    "interpretations": {
+     "F#sus2": "T4 (#11/b5)",
+     "C#sus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "F#sus2/C#sus4",
+    "pc": "E",
+    "interpretations": {
+     "F#sus2": "T2 (b7)",
+     "C#sus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "F#sus2/C#sus4",
+    "pc": "G",
+    "interpretations": {
+     "F#sus2": "T4 (b9)",
+     "C#sus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "F#sus2/C#sus4",
+    "pc": "A",
+    "interpretations": {
+     "F#sus2": "T3 (b3/#9)",
+     "C#sus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Gsus2/Dsus4",
+    "pc": "C#",
+    "interpretations": {
+     "Gsus2": "T4 (#11/b5)",
+     "Dsus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Gsus2/Dsus4",
+    "pc": "F",
+    "interpretations": {
+     "Gsus2": "T2 (b7)",
+     "Dsus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Gsus2/Dsus4",
+    "pc": "G#",
+    "interpretations": {
+     "Gsus2": "T4 (b9)",
+     "Dsus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Gsus2/Dsus4",
+    "pc": "A#",
+    "interpretations": {
+     "Gsus2": "T3 (b3/#9)",
+     "Dsus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "G#sus2/D#sus4",
+    "pc": "D",
+    "interpretations": {
+     "G#sus2": "T4 (#11/b5)",
+     "D#sus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "G#sus2/D#sus4",
+    "pc": "F#",
+    "interpretations": {
+     "G#sus2": "T2 (b7)",
+     "D#sus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "G#sus2/D#sus4",
+    "pc": "A",
+    "interpretations": {
+     "G#sus2": "T4 (b9)",
+     "D#sus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "G#sus2/D#sus4",
+    "pc": "B",
+    "interpretations": {
+     "G#sus2": "T3 (b3/#9)",
+     "D#sus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Asus2/Esus4",
+    "pc": "C",
+    "interpretations": {
+     "Asus2": "T3 (b3/#9)",
+     "Esus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Asus2/Esus4",
+    "pc": "D#",
+    "interpretations": {
+     "Asus2": "T4 (#11/b5)",
+     "Esus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Asus2/Esus4",
+    "pc": "G",
+    "interpretations": {
+     "Asus2": "T2 (b7)",
+     "Esus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Asus2/Esus4",
+    "pc": "A#",
+    "interpretations": {
+     "Asus2": "T4 (b9)",
+     "Esus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "A#sus2/Fsus4",
+    "pc": "C#",
+    "interpretations": {
+     "A#sus2": "T3 (b3/#9)",
+     "Fsus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "A#sus2/Fsus4",
+    "pc": "E",
+    "interpretations": {
+     "A#sus2": "T4 (#11/b5)",
+     "Fsus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "A#sus2/Fsus4",
+    "pc": "G#",
+    "interpretations": {
+     "A#sus2": "T2 (b7)",
+     "Fsus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "A#sus2/Fsus4",
+    "pc": "B",
+    "interpretations": {
+     "A#sus2": "T4 (b9)",
+     "Fsus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Bsus2/F#sus4",
+    "pc": "C",
+    "interpretations": {
+     "Bsus2": "T4 (b9)",
+     "F#sus4": "T4 (#11/b5)"
+    },
+    "A_mean": 0.0,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Bsus2/F#sus4",
+    "pc": "D",
+    "interpretations": {
+     "Bsus2": "T3 (b3/#9)",
+     "F#sus4": "T4 (#5/b13)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.16666666666666666,
+    "B_spread": 0.3333333333333333
+   },
+   {
+    "set": "Bsus2/F#sus4",
+    "pc": "F",
+    "interpretations": {
+     "Bsus2": "T4 (#11/b5)",
+     "F#sus4": "T3 (maj7)"
+    },
+    "A_mean": 0.16666666666666666,
+    "B_mean": 0.3333333333333333,
+    "B_spread": 0.0
+   },
+   {
+    "set": "Bsus2/F#sus4",
+    "pc": "A",
+    "interpretations": {
+     "Bsus2": "T2 (b7)",
+     "F#sus4": "T3 (b3/#9)"
+    },
+    "A_mean": 0.5,
+    "B_mean": 0.5,
+    "B_spread": 0.3333333333333333
+   }
+  ],
+  "equivalent_unmodelled": [
+   {
+    "pair": "C6 = Am7",
+    "pc": "A#",
+    "as_modelled_quality": "T4",
+    "cst_range_as_6_chord": "T3..T3"
+   },
+   {
+    "pair": "Cm6 = Am7b5",
+    "pc": "F#",
+    "as_modelled_quality": "T4",
+    "cst_range_as_6_chord": "T3..T3"
+   }
+  ]
+ },
+ "weighted_hypotheses": [
+  {
+   "case": "agreement: C (0.6) + Cmaj7 (0.4)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.267,
+    "G": 1.0,
+    "G#": 0.0,
+    "A": 0.667,
+    "A#": 0.2,
+    "B": 0.8
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.2
+    ],
+    "D": [
+     0.267,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.333,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.2
+    ],
+    "A": [
+     0.267,
+     0.667
+    ],
+    "A#": [
+     0.2,
+     0.4
+    ],
+    "B": [
+     0.4,
+     0.8
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.667,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "agreement: C (0.6) + Cmaj7 (0.4)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.467,
+    "G": 1.0,
+    "G#": 0.0,
+    "A": 0.667,
+    "A#": 0.2,
+    "B": 0.8
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.2
+    ],
+    "D": [
+     0.267,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.333,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.2
+    ],
+    "A": [
+     0.267,
+     0.667
+    ],
+    "A#": [
+     0.2,
+     0.4
+    ],
+    "B": [
+     0.4,
+     0.8
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.333,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "major/minor conflict: C (0.5) + Cm (0.5)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.5,
+    "F": 0.5,
+    "F#": 0.167,
+    "G": 1.0,
+    "G#": 0.167,
+    "A": 0.5,
+    "A#": 0.5,
+    "B": 0.5
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.667,
+     0.667
+    ],
+    "E": [
+     0.5,
+     0.5
+    ],
+    "F": [
+     0.333,
+     0.5
+    ],
+    "F#": [
+     0.333,
+     0.5
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.167,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.667,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.333,
+    "G": 0.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "major/minor conflict: C (0.5) + Cm (0.5)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.5,
+    "F": 0.5,
+    "F#": 0.333,
+    "G": 1.0,
+    "G#": 0.167,
+    "A": 0.5,
+    "A#": 0.5,
+    "B": 0.5
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.667,
+     0.667
+    ],
+    "E": [
+     0.5,
+     0.5
+    ],
+    "F": [
+     0.333,
+     0.5
+    ],
+    "F#": [
+     0.333,
+     0.5
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.167,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.667,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "power ambiguity: C5 (1.0)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.667,
+    "F": 0.667,
+    "F#": 0.0,
+    "G": 1.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.667,
+    "B": 0.333
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.667
+    ],
+    "E": [
+     0.0,
+     0.667
+    ],
+    "F": [
+     0.0,
+     0.667
+    ],
+    "F#": [
+     0.333,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.333,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "power ambiguity: C5 (1.0)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.667,
+    "F": 0.667,
+    "F#": 0.333,
+    "G": 1.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.667,
+    "B": 0.333
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.667
+    ],
+    "E": [
+     0.0,
+     0.667
+    ],
+    "F": [
+     0.0,
+     0.667
+    ],
+    "F#": [
+     0.333,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.333,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "power vs triads: C5 (0.5) + C (0.25) + Cm (0.25)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.583,
+    "F": 0.583,
+    "F#": 0.083,
+    "G": 1.0,
+    "G#": 0.25,
+    "A": 0.417,
+    "A#": 0.583,
+    "B": 0.417
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.5,
+     0.667
+    ],
+    "E": [
+     0.25,
+     0.583
+    ],
+    "F": [
+     0.167,
+     0.583
+    ],
+    "F#": [
+     0.333,
+     0.583
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.25,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.667,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.333,
+    "G": 0.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "power vs triads: C5 (0.5) + C (0.25) + Cm (0.25)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.667,
+    "E": 0.583,
+    "F": 0.583,
+    "F#": 0.333,
+    "G": 1.0,
+    "G#": 0.25,
+    "A": 0.417,
+    "A#": 0.583,
+    "B": 0.417
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.333
+    ],
+    "D": [
+     0.0,
+     0.667
+    ],
+    "D#": [
+     0.5,
+     0.667
+    ],
+    "E": [
+     0.25,
+     0.583
+    ],
+    "F": [
+     0.167,
+     0.583
+    ],
+    "F#": [
+     0.333,
+     0.583
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.333
+    ],
+    "A": [
+     0.0,
+     0.667
+    ],
+    "A#": [
+     0.25,
+     0.667
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.667,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "same set, two readings: Am7 (1.0) vs C6 reading (not modelled)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.667,
+    "G": 1.0,
+    "G#": 0.0,
+    "A": 1.0,
+    "A#": 0.0,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.0
+    ],
+    "D": [
+     0.667,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.0,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.0
+    ],
+    "A": [
+     1.0,
+     1.0
+    ],
+    "A#": [
+     0.0,
+     0.333
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "same set, two readings: Am7 (1.0) vs C6 reading (not modelled)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.667,
+    "G": 1.0,
+    "G#": 0.0,
+    "A": 1.0,
+    "A#": 0.0,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.0
+    ],
+    "D": [
+     0.667,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.0,
+     0.667
+    ],
+    "G": [
+     1.0,
+     1.0
+    ],
+    "G#": [
+     0.0,
+     0.0
+    ],
+    "A": [
+     1.0,
+     1.0
+    ],
+    "A#": [
+     0.0,
+     0.333
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.0,
+    "G#": 0.0,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "correct chord low weight: F#m (0.8, wrong) + D (0.2, true)",
+   "variant": "A",
+   "H": {
+    "C": 0.333,
+    "C#": 0.933,
+    "D": 0.467,
+    "D#": 0.267,
+    "E": 0.667,
+    "F": 0.333,
+    "F#": 1.0,
+    "G": 0.067,
+    "G#": 0.533,
+    "A": 1.0,
+    "A#": 0.0,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     0.333,
+     0.4
+    ],
+    "C#": [
+     0.8,
+     0.933
+    ],
+    "D": [
+     0.2,
+     0.467
+    ],
+    "D#": [
+     0.0,
+     0.6
+    ],
+    "E": [
+     0.0,
+     0.667
+    ],
+    "F": [
+     0.067,
+     0.6
+    ],
+    "F#": [
+     1.0,
+     1.0
+    ],
+    "G": [
+     0.0,
+     0.333
+    ],
+    "G#": [
+     0.067,
+     0.667
+    ],
+    "A": [
+     1.0,
+     1.0
+    ],
+    "A#": [
+     0.0,
+     0.067
+    ],
+    "B": [
+     0.533,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.333,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.333,
+    "G#": 0.667,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "correct chord low weight: F#m (0.8, wrong) + D (0.2, true)",
+   "variant": "B",
+   "H": {
+    "C": 0.333,
+    "C#": 0.933,
+    "D": 0.467,
+    "D#": 0.267,
+    "E": 0.667,
+    "F": 0.333,
+    "F#": 1.0,
+    "G": 0.067,
+    "G#": 0.6,
+    "A": 1.0,
+    "A#": 0.0,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     0.333,
+     0.4
+    ],
+    "C#": [
+     0.8,
+     0.933
+    ],
+    "D": [
+     0.2,
+     0.467
+    ],
+    "D#": [
+     0.0,
+     0.6
+    ],
+    "E": [
+     0.0,
+     0.667
+    ],
+    "F": [
+     0.067,
+     0.6
+    ],
+    "F#": [
+     1.0,
+     1.0
+    ],
+    "G": [
+     0.0,
+     0.333
+    ],
+    "G#": [
+     0.067,
+     0.667
+    ],
+    "A": [
+     1.0,
+     1.0
+    ],
+    "A#": [
+     0.0,
+     0.067
+    ],
+    "B": [
+     0.533,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.333,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.333,
+    "G#": 0.333,
+    "A": 0.0,
+    "A#": 0.0,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "wrong chord high weight: G#maj7 (0.9) + F#m (0.1, true)",
+   "variant": "A",
+   "H": {
+    "C": 0.933,
+    "C#": 0.4,
+    "D": 0.633,
+    "D#": 0.933,
+    "E": 0.067,
+    "F": 0.633,
+    "F#": 0.1,
+    "G": 0.9,
+    "G#": 0.967,
+    "A": 0.1,
+    "A#": 0.6,
+    "B": 0.367
+   },
+   "rule_band": {
+    "C": [
+     0.933,
+     0.933
+    ],
+    "C#": [
+     0.1,
+     0.4
+    ],
+    "D": [
+     0.3,
+     0.633
+    ],
+    "D#": [
+     0.9,
+     0.967
+    ],
+    "E": [
+     0.0,
+     0.067
+    ],
+    "F": [
+     0.6,
+     0.667
+    ],
+    "F#": [
+     0.1,
+     0.1
+    ],
+    "G": [
+     0.9,
+     0.933
+    ],
+    "G#": [
+     0.9,
+     0.967
+    ],
+    "A": [
+     0.1,
+     0.1
+    ],
+    "A#": [
+     0.6,
+     0.6
+    ],
+    "B": [
+     0.367,
+     0.367
+    ]
+   },
+   "identity_spread": {
+    "C": 0.667,
+    "C#": 0.667,
+    "D": 0.333,
+    "D#": 0.667,
+    "E": 0.667,
+    "F": 0.333,
+    "F#": 1.0,
+    "G": 1.0,
+    "G#": 0.333,
+    "A": 1.0,
+    "A#": 0.667,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "wrong chord high weight: G#maj7 (0.9) + F#m (0.1, true)",
+   "variant": "B",
+   "H": {
+    "C": 0.933,
+    "C#": 0.4,
+    "D": 0.633,
+    "D#": 0.933,
+    "E": 0.067,
+    "F": 0.633,
+    "F#": 0.1,
+    "G": 0.9,
+    "G#": 0.967,
+    "A": 0.1,
+    "A#": 0.6,
+    "B": 0.367
+   },
+   "rule_band": {
+    "C": [
+     0.933,
+     0.933
+    ],
+    "C#": [
+     0.1,
+     0.4
+    ],
+    "D": [
+     0.3,
+     0.633
+    ],
+    "D#": [
+     0.9,
+     0.967
+    ],
+    "E": [
+     0.0,
+     0.067
+    ],
+    "F": [
+     0.6,
+     0.667
+    ],
+    "F#": [
+     0.1,
+     0.1
+    ],
+    "G": [
+     0.9,
+     0.933
+    ],
+    "G#": [
+     0.9,
+     0.967
+    ],
+    "A": [
+     0.1,
+     0.1
+    ],
+    "A#": [
+     0.6,
+     0.6
+    ],
+    "B": [
+     0.367,
+     0.367
+    ]
+   },
+   "identity_spread": {
+    "C": 0.667,
+    "C#": 0.667,
+    "D": 0.333,
+    "D#": 0.667,
+    "E": 0.667,
+    "F": 0.333,
+    "F#": 1.0,
+    "G": 1.0,
+    "G#": 0.333,
+    "A": 1.0,
+    "A#": 0.667,
+    "B": 0.333
+   }
+  },
+  {
+   "case": "relative pair: C (0.5) + Am (0.5)",
+   "variant": "A",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.167,
+    "G": 0.833,
+    "G#": 0.167,
+    "A": 0.833,
+    "A#": 0.167,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.167
+    ],
+    "D": [
+     0.333,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.167,
+     0.667
+    ],
+    "G": [
+     0.5,
+     0.833
+    ],
+    "G#": [
+     0.0,
+     0.5
+    ],
+    "A": [
+     0.5,
+     0.833
+    ],
+    "A#": [
+     0.167,
+     0.5
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.333,
+    "G": 0.333,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.0
+   }
+  },
+  {
+   "case": "relative pair: C (0.5) + Am (0.5)",
+   "variant": "B",
+   "H": {
+    "C": 1.0,
+    "C#": 0.0,
+    "D": 0.667,
+    "D#": 0.333,
+    "E": 1.0,
+    "F": 0.333,
+    "F#": 0.333,
+    "G": 0.833,
+    "G#": 0.167,
+    "A": 0.833,
+    "A#": 0.167,
+    "B": 0.667
+   },
+   "rule_band": {
+    "C": [
+     1.0,
+     1.0
+    ],
+    "C#": [
+     0.0,
+     0.167
+    ],
+    "D": [
+     0.333,
+     0.667
+    ],
+    "D#": [
+     0.333,
+     0.333
+    ],
+    "E": [
+     1.0,
+     1.0
+    ],
+    "F": [
+     0.0,
+     0.333
+    ],
+    "F#": [
+     0.167,
+     0.667
+    ],
+    "G": [
+     0.5,
+     0.833
+    ],
+    "G#": [
+     0.0,
+     0.5
+    ],
+    "A": [
+     0.5,
+     0.833
+    ],
+    "A#": [
+     0.167,
+     0.5
+    ],
+    "B": [
+     0.0,
+     0.667
+    ]
+   },
+   "identity_spread": {
+    "C": 0.0,
+    "C#": 0.0,
+    "D": 0.0,
+    "D#": 0.0,
+    "E": 0.0,
+    "F": 0.0,
+    "F#": 0.0,
+    "G": 0.333,
+    "G#": 0.333,
+    "A": 0.333,
+    "A#": 0.333,
+    "B": 0.0
+   }
+  }
+ ],
+ "phrases": {
+  "phrases": 300,
+  "candidates": 29172,
+  "generator_vs_textbook": {
+   "ANT->ANT": 116,
+   "APP->APP": 280,
+   "CT->CT": 3574,
+   "ESC->ESC": 244,
+   "NT->NT": 409,
+   "PT->PT": 171,
+   "PT->UNEXPLAINED": 1,
+   "SUS->SUS": 67
+  },
+  "textbook_class_counts": {
+   "APP": 2164,
+   "ESC": 1549,
+   "NT": 1424,
+   "PT": 1270,
+   "RET": 60,
+   "SUS": 91,
+   "ANT": 301,
+   "UNEXPLAINED": 22313
+  },
+  "rules": {
+   "old:PASSING": {
+    "fired": 778,
+    "precision_vs_textbook": 0.7197943444730077,
+    "fp_rate_on_unexplained": 0.009770089185676512,
+    "fires_on_unexplained": 218,
+    "by_textbook_class": {
+     "PT": 560,
+     "UNEXPLAINED": 218
+    }
+   },
+   "old:NEIGHBOR": {
+    "fired": 940,
+    "precision_vs_textbook": 0.8372340425531914,
+    "fp_rate_on_unexplained": 0.006856989199121588,
+    "fires_on_unexplained": 153,
+    "by_textbook_class": {
+     "NT": 787,
+     "UNEXPLAINED": 153
+    }
+   },
+   "old:SUSPENSION": {
+    "fired": 360,
+    "precision_vs_textbook": 0.6583333333333333,
+    "fp_rate_on_unexplained": 0.005512481513019316,
+    "fires_on_unexplained": 123,
+    "by_textbook_class": {
+     "APP": 107,
+     "NT": 11,
+     "PT": 28,
+     "SUS": 91,
+     "UNEXPLAINED": 123
+    }
+   },
+   "old:STEP_RESOLUTION": {
+    "fired": 7042,
+    "precision_vs_textbook": 0.4863675092303323,
+    "fp_rate_on_unexplained": 0.16210281002106394,
+    "fires_on_unexplained": 3617,
+    "by_textbook_class": {
+     "APP": 2057,
+     "NT": 626,
+     "PT": 682,
+     "RET": 60,
+     "UNEXPLAINED": 3617
+    }
+   },
+   "old:ANTICIPATION": {
+    "fired": 1154,
+    "precision_vs_textbook": 0.28942807625649913,
+    "fp_rate_on_unexplained": 0.036749876753462106,
+    "fires_on_unexplained": 820,
+    "by_textbook_class": {
+     "ANT": 203,
+     "ESC": 131,
+     "UNEXPLAINED": 820
+    }
+   },
+   "old:ANY": {
+    "fired": 10274,
+    "precision_vs_textbook": 0.5200506131983648,
+    "fp_rate_on_unexplained": 0.2209922466723435,
+    "recall_on_valid": 0.7789765271905525
+   },
+   "new:PASSING": {
+    "fired": 778,
+    "precision_vs_textbook": 0.7197943444730077,
+    "fp_rate_on_unexplained": 0.009770089185676512,
+    "fires_on_unexplained": 218,
+    "by_textbook_class": {
+     "PT": 560,
+     "UNEXPLAINED": 218
+    }
+   },
+   "new:NEIGHBOR": {
+    "fired": 940,
+    "precision_vs_textbook": 0.8372340425531914,
+    "fp_rate_on_unexplained": 0.006856989199121588,
+    "fires_on_unexplained": 153,
+    "by_textbook_class": {
+     "NT": 787,
+     "UNEXPLAINED": 153
+    }
+   },
+   "new:SUSPENSION": {
+    "fired": 98,
+    "precision_vs_textbook": 0.9285714285714286,
+    "fp_rate_on_unexplained": 0.0003137184600905302,
+    "fires_on_unexplained": 7,
+    "by_textbook_class": {
+     "SUS": 91,
+     "UNEXPLAINED": 7
+    }
+   },
+   "new:APPOGGIATURA": {
+    "fired": 3293,
+    "precision_vs_textbook": 0.657151533556028,
+    "fp_rate_on_unexplained": 0.050598305920315514,
+    "fires_on_unexplained": 1129,
+    "by_textbook_class": {
+     "APP": 2164,
+     "UNEXPLAINED": 1129
+    }
+   },
+   "new:ANTICIPATION": {
+    "fired": 208,
+    "precision_vs_textbook": 0.9759615384615384,
+    "fp_rate_on_unexplained": 0.0002240846143503787,
+    "fires_on_unexplained": 5,
+    "by_textbook_class": {
+     "ANT": 203,
+     "UNEXPLAINED": 5
+    }
+   },
+   "new:ANY": {
+    "fired": 5317,
+    "precision_vs_textbook": 0.7156291141621215,
+    "fp_rate_on_unexplained": 0.06776318737955452,
+    "recall_on_valid": 0.5547455897361131
+   },
+   "old:CROSSES_CHANGE": {
+    "fired": 0,
+    "precision_vs_textbook": null,
+    "fp_rate_on_unexplained": 0.0,
+    "fires_on_unexplained": 0
+   }
+  },
+  "recall_by_type": {
+   "PT": {
+    "n": 1270,
+    "old_any": 1.0,
+    "new_any": 0.4409448818897638
+   },
+   "NT": {
+    "n": 1424,
+    "old_any": 1.0,
+    "new_any": 0.5526685393258427
+   },
+   "SUS": {
+    "n": 91,
+    "old_any": 1.0,
+    "new_any": 1.0
+   },
+   "RET": {
+    "n": 60,
+    "old_any": 1.0,
+    "new_any": 0.0
+   },
+   "APP": {
+    "n": 2164,
+    "old_any": 1.0,
+    "new_any": 1.0
+   },
+   "ESC": {
+    "n": 1549,
+    "old_any": 0.08457069076823757,
+    "new_any": 0.0
+   },
+   "ANT": {
+    "n": 301,
+    "old_any": 0.6744186046511628,
+    "new_any": 0.6744186046511628
+   }
+  },
+  "duration": {
+   "unexplained_short(<=0.5 beat)": {
+    "n": 11687,
+    "old_lift_rate": 0.20338838025156156,
+    "new_lift_rate": 0.07880551039616668
+   },
+   "unexplained_long(>=1 beat)": {
+    "n": 10626,
+    "old_lift_rate": 0.24035384904950122,
+    "new_lift_rate": 0.05561829474872953
+   }
+  },
+  "sung_vs_alt": {
+   "old": {
+    "sung_lift": 0.9012096774193549,
+    "alt_lift": 0.34269075184823544
+   },
+   "new": {
+    "sung_lift": 0.7076612903225806,
+    "alt_lift": 0.1731761751987725
+   }
+  }
+ },
+ "hooktheory": {
+  "songs": 15,
+  "notes": 1361,
+  "seconds": 448.7199999999998,
+  "sung_tier_share_A": {
+   "T1": 0.5911035835264756,
+   "T2": 0.279550722053842,
+   "T3": 0.08348190408272405,
+   "T4": 0.04586379033695846
+  },
+  "sung_tier_share_B": {
+   "T1": 0.5935995721162419,
+   "T2": 0.277990729185238,
+   "T3": 0.09778926724906381,
+   "T4": 0.030620431449456274
+  },
+  "notes_changed_A_to_B": 35,
+  "time_share_changed": 0.019566767694776187,
+  "mean_band_width_sung": 0.1820733497244876,
+  "uncertain_share(band>=1/3)": 0.297691210554466,
+  "sung_dissonant_notes": {
+   "n": 313,
+   "seconds": 57.61999999999994,
+   "textbook": {
+    "ANT": 1,
+    "APP": 12,
+    "ESC": 6,
+    "NT": 33,
+    "PT": 32,
+    "UNEXPLAINED": 229
+   },
+   "old_lifted": 216,
+   "new_lifted": 146,
+   "old_codes": {
+    "ANTICIPATION": 8,
+    "CROSSES_CHANGE": 3,
+    "NEIGHBOR": 43,
+    "PASSING": 57,
+    "STEP_RESOLUTION": 104,
+    "SUSPENSION": 1
+   },
+   "new_codes": {
+    "ANTICIPATION": 1,
+    "APPOGGIATURA": 45,
+    "NEIGHBOR": 43,
+    "PASSING": 57
+   },
+   "old_crosses": 4
+  },
+  "lift_sung_vs_alt": {
+   "old": {
+    "ANTICIPATION": {
+     "sung": 0.025559105431309903,
+     "alt": 0.016365316088161542,
+     "ratio": 1.5617850149438317,
+     "fires_on_unexplained_share": 0.8712121212121212
+    },
+    "CROSSES_CHANGE": {
+     "sung": 0.012779552715654952,
+     "alt": 0.03391843737627029,
+     "ratio": 0.376773038624582,
+     "fires_on_unexplained_share": 0.9616858237547893
+    },
+    "NEIGHBOR": {
+     "sung": 0.13738019169329074,
+     "alt": 0.04302494390919889,
+     "ratio": 3.193035927791607,
+     "fires_on_unexplained_share": 0.34417344173441733
+    },
+    "PASSING": {
+     "sung": 0.18210862619808307,
+     "alt": 0.014253662399366504,
+     "ratio": 12.77626908058218,
+     "fires_on_unexplained_share": 0.5696969696969697
+    },
+    "STEP_RESOLUTION": {
+     "sung": 0.33226837060702874,
+     "alt": 0.1661607496370595,
+     "ratio": 1.999680257418155,
+     "fires_on_unexplained_share": 0.6977256052824652
+    },
+    "SUSPENSION": {
+     "sung": 0.003194888178913738,
+     "alt": 0.001847696977695658,
+     "ratio": 1.7291191236878136,
+     "fires_on_unexplained_share": 0.6666666666666666
+    }
+   },
+   "new": {
+    "ANTICIPATION": {
+     "sung": 0.003194888178913738,
+     "alt": 0.0019796753332453477,
+     "ratio": 1.6138445154419594,
+     "fires_on_unexplained_share": 0.125
+    },
+    "APPOGGIATURA": {
+     "sung": 0.14376996805111822,
+     "alt": 0.09568430777352514,
+     "ratio": 1.5025448936873418,
+     "fires_on_unexplained_share": 0.548051948051948
+    },
+    "NEIGHBOR": {
+     "sung": 0.13738019169329074,
+     "alt": 0.04302494390919889,
+     "ratio": 3.193035927791607,
+     "fires_on_unexplained_share": 0.34417344173441733
+    },
+    "PASSING": {
+     "sung": 0.18210862619808307,
+     "alt": 0.014253662399366504,
+     "ratio": 12.77626908058218,
+     "fires_on_unexplained_share": 0.5696969696969697
+    },
+    "SUSPENSION": {
+     "sung": 0.0,
+     "alt": 0.0002639567110993797,
+     "ratio": 0.0,
+     "fires_on_unexplained_share": 0.5
+    }
+   }
+  },
+  "listening_candidates_n": 302
+ },
+ "all_songs": {
+  "songs": 63,
+  "notes": 31075,
+  "sung_H": {
+   "A": {
+    "mean": 0.745367340061331,
+    "p5": 0.000178799621245073,
+    "p25": 0.48070415817478435,
+    "p50": 0.6668900583884134,
+    "p75": 0.9999774787816851,
+    "p95": 1.0
+   },
+   "B": {
+    "mean": 0.7511341730670014,
+    "p5": 0.014910372524970883,
+    "p25": 0.4964515781474923,
+    "p50": 0.6670417872782946,
+    "p75": 0.9999776434194056,
+    "p95": 1.0
+   }
+  },
+  "sung_change": {
+   "share_notes_changed": 0.1990345937248592,
+   "share_ge_0.1": 0.03317779565567176,
+   "share_ge_1/3": 0.005663716814159292,
+   "mean_abs_dH": 0.008517648813959436,
+   "mean_abs_dH_all_12": 0.016019647611927486
+  },
+  "by_A_tier_of_top_chord": {
+   "T1": {
+    "notes": 12655,
+    "mean_H_A": 0.9728208786475865,
+    "mean_H_B": 0.9732189055118566,
+    "changed": 0.11228763334650335
+   },
+   "T2": {
+    "notes": 10282,
+    "mean_H_A": 0.6656927315980936,
+    "mean_H_B": 0.6672053261438828,
+    "changed": 0.18089865784866757
+   },
+   "T3": {
+    "notes": 4674,
+    "mean_H_A": 0.35155043291233634,
+    "mean_H_B": 0.35753701735722637,
+    "changed": 0.25181857081728715
+   },
+   "T4": {
+    "notes": 3298,
+    "mean_H_A": 0.05853871554557895,
+    "mean_H_B": 0.12361240415553897,
+    "changed": 0.507883565797453
+   }
+  },
+  "by_top_quality": {
+   "power_top_chord": {
+    "notes": 6697,
+    "mean_H_A": 0.6594325161286753,
+    "mean_H_B": 0.672231030319283,
+    "share_changed": 0.22338360459907422,
+    "mean_band_width": 0.3530076254463457
+   },
+   "sus_top_chord": {
+    "notes": 4355,
+    "mean_H_A": 0.6668083546924167,
+    "mean_H_B": 0.6793024144296859,
+    "share_changed": 0.2365097588978186,
+    "mean_band_width": 0.324991942780192
+   },
+   "dim_top_chord": {
+    "notes": 378,
+    "mean_H_A": 0.5350644416452097,
+    "mean_H_B": 0.5862898789765807,
+    "share_changed": 0.5767195767195767,
+    "mean_band_width": 0.24279593063176602
+   },
+   "other": {
+    "notes": 19645,
+    "mean_H_A": 0.691671263655178,
+    "mean_H_B": 0.6970262874216439,
+    "share_changed": 0.1751590735556121,
+    "mean_band_width": 0.1828688745641845
+   }
+  },
+  "by_duration": {
+   "[0,0.1)": {
+    "notes": 7770,
+    "mean_H_B": 0.5922109757530227,
+    "share_H_B_le_1/3": 0.2976833976833977,
+    "old_ctx_lift_sung": 0.23281853281853282,
+    "new_ctx_lift_sung": 0.16525096525096525,
+    "oldPN_lift_sung": 0.11634491634491634
+   },
+   "[0.1,0.2)": {
+    "notes": 8888,
+    "mean_H_B": 0.6726567582048328,
+    "share_H_B_le_1/3": 0.19903240324032404,
+    "old_ctx_lift_sung": 0.13906390639063906,
+    "new_ctx_lift_sung": 0.08483348334833483,
+    "oldPN_lift_sung": 0.05783078307830783
+   },
+   "[0.2,0.4)": {
+    "notes": 7031,
+    "mean_H_B": 0.7188926280869502,
+    "share_H_B_le_1/3": 0.14094723367941972,
+    "old_ctx_lift_sung": 0.1186175508462523,
+    "new_ctx_lift_sung": 0.05902432086474186,
+    "oldPN_lift_sung": 0.04380600199118191
+   },
+   "[0.4,0.8)": {
+    "notes": 4823,
+    "mean_H_B": 0.7598362991044156,
+    "share_H_B_le_1/3": 0.09081484553182666,
+    "old_ctx_lift_sung": 0.10408459465063238,
+    "new_ctx_lift_sung": 0.009122952519178934,
+    "oldPN_lift_sung": 0.0
+   },
+   "[0.8,inf)": {
+    "notes": 2563,
+    "mean_H_B": 0.8098771472319073,
+    "share_H_B_le_1/3": 0.03745610612563402,
+    "old_ctx_lift_sung": 0.11314865392118612,
+    "new_ctx_lift_sung": 0.0027311744049941474,
+    "oldPN_lift_sung": 0.0
+   }
+  },
+  "breadth": {
+   "A": {
+    "pcs_ge_0.5": 6.523411102172164,
+    "pcs_ge_0.75": 3.250748189863234,
+    "share_notes_ge10_pcs_ge_0.5": 0.0,
+    "share_notes_no_pc_le_1/3": 0.0002574416733708769
+   },
+   "B": {
+    "pcs_ge_0.5": 6.605309734513274,
+    "pcs_ge_0.75": 3.2583105390185034,
+    "share_notes_ge10_pcs_ge_0.5": 0.0,
+    "share_notes_no_pc_le_1/3": 0.0004827031375703942
+   }
+  },
+  "C_band_sung": {
+   "mean_width": 0.24018239359659294,
+   "share_width_ge_1/3": 0.36785197103781175,
+   "share_width_ge_2/3": 0.0830249396621078
+  },
+  "context_lift_sung_vs_alt": {
+   "old": {
+    "sung": 0.5252138388867611,
+    "alt": 0.2229814713998761,
+    "ratio": 2.3554147149064555
+   },
+   "new": {
+    "sung": 0.3196731775820248,
+    "alt": 0.1182551452689807,
+    "ratio": 2.7032496290533725
+   },
+   "oldPN": {
+    "sung": 0.22034980211923913,
+    "alt": 0.04599297903095609,
+    "ratio": 4.790944330240714
+   }
+  },
+  "sustained_low_tier_sung": {
+   "share_notes": 0.017184231697506033,
+   "by_status": {
+    "CHORD": 0.018537393298509366,
+    "LOW_EVIDENCE": 0.015186378278877128
+   }
+  },
+  "examples_sustained_low_tier": [
+   {
+    "song": "sam_smith_lay_me_down_lyric_video",
+    "start": 153.62,
+    "dur": 0.4,
+    "sung": "G",
+    "top_chord_quality": "maj7",
+    "status": "CHORD",
+    "H_B": 0.333,
+    "band": [
+     0.333,
+     0.333
+    ]
+   },
+   {
+    "song": "at_last",
+    "start": 53.38,
+    "dur": 0.68,
+    "sung": "F",
+    "top_chord_quality": "dom7",
+    "status": "LOW_EVIDENCE",
+    "H_B": 0.32,
+    "band": [
+     0.013,
+     0.344
+    ]
+   },
+   {
+    "song": "giveon_heartbreak_anniversary_audio",
+    "start": 49.74,
+    "dur": 0.42,
+    "sung": "C",
+    "top_chord_quality": "maj7",
+    "status": "CHORD",
+    "H_B": 0.063,
+    "band": [
+     0.0,
+     0.063
+    ]
+   },
+   {
+    "song": "jennifer_hudson_spotlight",
+    "start": 31.12,
+    "dur": 0.42,
+    "sung": "F",
+    "top_chord_quality": "min",
+    "status": "LOW_EVIDENCE",
+    "H_B": 0.171,
+    "band": [
+     0.161,
+     0.333
+    ]
+   },
+   {
+    "song": "luther_vandross_here_and_now",
+    "start": 31.7,
+    "dur": 0.4,
+    "sung": "G#",
+    "top_chord_quality": "maj7",
+    "status": "CHORD",
+    "H_B": 0.0,
+    "band": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "song": "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+    "start": 188.32,
+    "dur": 0.62,
+    "sung": "C#",
+    "top_chord_quality": "maj7",
+    "status": "CHORD",
+    "H_B": 0.333,
+    "band": [
+     0.0,
+     0.333
+    ]
+   },
+   {
+    "song": "marc_anthony_ahora_quien_cover_audio_video",
+    "start": 234.68,
+    "dur": 0.6,
+    "sung": "C",
+    "top_chord_quality": "maj",
+    "status": "CHORD",
+    "H_B": 0.089,
+    "band": [
+     0.0,
+     0.333
+    ]
+   },
+   {
+    "song": "luther_vandross_here_and_now",
+    "start": 238.68,
+    "dur": 0.6,
+    "sung": "D#",
+    "top_chord_quality": "min",
+    "status": "CHORD",
+    "H_B": 0.202,
+    "band": [
+     0.0,
+     0.405
+    ]
+   },
+   {
+    "song": "wild_thoughts",
+    "start": 24.24,
+    "dur": 0.62,
+    "sung": "D#",
+    "top_chord_quality": "maj",
+    "status": "CHORD",
+    "H_B": 0.066,
+    "band": [
+     0.0,
+     0.333
+    ]
+   },
+   {
+    "song": "luther_vandross_here_and_now",
+    "start": 261.52,
+    "dur": 0.6,
+    "sung": "G#",
+    "top_chord_quality": "maj",
+    "status": "CHORD",
+    "H_B": 0.0,
+    "band": [
+     0.0,
+     0.18
+    ]
+   },
+   {
+    "song": "usher_burn",
+    "start": 119.88,
+    "dur": 0.48,
+    "sung": "F#",
+    "top_chord_quality": "min7",
+    "status": "LOW_EVIDENCE",
+    "H_B": 0.333,
+    "band": [
+     0.0,
+     0.333
+    ]
+   },
+   {
+    "song": "jennifer_hudson_spotlight",
+    "start": 5.62,
+    "dur": 0.46,
+    "sung": "A#",
+    "top_chord_quality": "min",
+    "status": "CHORD",
+    "H_B": 0.312,
+    "band": [
+     0.0,
+     0.624
+    ]
+   }
+  ]
+ },
+ "listening_candidates_top": [
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "start": 52.78,
+   "end": 53.72,
+   "dur": 0.9399999999999977,
+   "sung": "G#",
+   "chords": "D",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "APPOGGIATURA",
+   "textbook": "APP",
+   "reasons": [
+    "A->B tier change",
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "start": 244.12,
+   "end": 245.06,
+   "dur": 0.9399999999999977,
+   "sung": "D#",
+   "chords": "A",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "APPOGGIATURA",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "A->B tier change",
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "start": 160.72,
+   "end": 161.62,
+   "dur": 0.9000000000000057,
+   "sung": "A",
+   "chords": "Cm",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.0,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "",
+   "textbook": "NT",
+   "reasons": [
+    "style/function-dependent cell",
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "kacey_musgraves_rainbow_official_audio",
+   "start": 32.46,
+   "end": 33.32,
+   "dur": 0.8599999999999994,
+   "sung": "D#",
+   "chords": "G7",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.0,
+   "band_hi": 0.3333333333333333,
+   "old_code": "SUSPENSION",
+   "new_code": "",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "start": 68.44,
+   "end": 69.18,
+   "dur": 0.7400000000000091,
+   "sung": "F",
+   "chords": "G",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "start": 71.38,
+   "end": 72.1,
+   "dur": 0.7199999999999989,
+   "sung": "G",
+   "chords": "D",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.0,
+   "band_hi": 0.3333333333333333,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "",
+   "textbook": "NT",
+   "reasons": [
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "start": 94.4,
+   "end": 94.9,
+   "dur": 0.5,
+   "sung": "F",
+   "chords": "C",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.0,
+   "band_hi": 0.3333333333333333,
+   "old_code": "ANTICIPATION",
+   "new_code": "",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "sustained low-tier note",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "start": 36.18,
+   "end": 36.58,
+   "dur": 0.3999999999999986,
+   "sung": "F#",
+   "chords": "Am",
+   "H_A": 0.3333333333333333,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.0,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "style/function-dependent cell",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "start": 48.86,
+   "end": 49.18,
+   "dur": 0.3200000000000003,
+   "sung": "G#",
+   "chords": "D",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 34.0,
+   "end": 34.32,
+   "dur": 0.3200000000000003,
+   "sung": "D#",
+   "chords": "A",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 79.14,
+   "end": 79.42,
+   "dur": 0.28000000000000114,
+   "sung": "F",
+   "chords": "B",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 71.5,
+   "end": 71.74,
+   "dur": 0.23999999999999488,
+   "sung": "F",
+   "chords": "B",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "start": 63.6,
+   "end": 63.82,
+   "dur": 0.21999999999999886,
+   "sung": "C#",
+   "chords": "G/C",
+   "H_A": 0.0,
+   "H_B": 0.26060606060605745,
+   "band_lo": 0.26060606060605745,
+   "band_hi": 0.5939393939393908,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 39.78,
+   "end": 40.0,
+   "dur": 0.21999999999999886,
+   "sung": "D#",
+   "chords": "A",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "start": 48.92,
+   "end": 49.12,
+   "dur": 0.19999999999999574,
+   "sung": "E",
+   "chords": "A#",
+   "H_A": 0.0,
+   "H_B": 0.33333333333333326,
+   "band_lo": 0.33333333333333326,
+   "band_hi": 0.6666666666666665,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "NT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "start": 37.84,
+   "end": 38.02,
+   "dur": 0.17999999999999972,
+   "sung": "G#",
+   "chords": "D",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "NT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "start": 20.46,
+   "end": 20.64,
+   "dur": 0.17999999999999972,
+   "sung": "F#",
+   "chords": "C/Dm",
+   "H_A": 0.0,
+   "H_B": 0.24814814814814917,
+   "band_lo": 0.24814814814814917,
+   "band_hi": 0.49629629629629834,
+   "old_code": "CROSSES_CHANGE",
+   "new_code": "",
+   "textbook": "ESC",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 63.82,
+   "end": 64.0,
+   "dur": 0.17999999999999972,
+   "sung": "F",
+   "chords": "B",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "start": 8.72,
+   "end": 8.86,
+   "dur": 0.1399999999999988,
+   "sung": "A",
+   "chords": "D#",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "start": 25.72,
+   "end": 25.84,
+   "dur": 0.120000000000001,
+   "sung": "D",
+   "chords": "G#",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "PASSING",
+   "new_code": "PASSING",
+   "textbook": "PT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "start": 63.38,
+   "end": 63.5,
+   "dur": 0.11999999999999744,
+   "sung": "C#",
+   "chords": "G",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "NT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "start": 60.22,
+   "end": 60.32,
+   "dur": 0.10000000000000142,
+   "sung": "C#",
+   "chords": "G",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "NT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "start": 22.6,
+   "end": 22.68,
+   "dur": 0.0799999999999983,
+   "sung": "G",
+   "chords": "C#",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "start": 36.74,
+   "end": 36.82,
+   "dur": 0.0799999999999983,
+   "sung": "F",
+   "chords": "B",
+   "H_A": 0.0,
+   "H_B": 0.3333333333333333,
+   "band_lo": 0.3333333333333333,
+   "band_hi": 0.6666666666666666,
+   "old_code": "STEP_RESOLUTION",
+   "new_code": "APPOGGIATURA",
+   "textbook": "UNEXPLAINED",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "start": 78.92,
+   "end": 79.0,
+   "dur": 0.0799999999999983,
+   "sung": "F",
+   "chords": "D#m/B",
+   "H_A": 0.25000000000001477,
+   "H_B": 0.4583333333333407,
+   "band_lo": 0.20833333333332593,
+   "band_hi": 0.6666666666666666,
+   "old_code": "NEIGHBOR",
+   "new_code": "NEIGHBOR",
+   "textbook": "NT",
+   "reasons": [
+    "A->B tier change",
+    "context rules disagree"
+   ]
+  }
+ ],
+ "provenance": {
+  "git_commit": "c7df57cab82782253e08332fef93a2c6a042cb62",
+  "python": "3.11.15",
+  "numpy": "2.2.6",
+  "code_sha256": {
+   "ml/experiments/axis1_compatibility_logic/axis1_compatibility_logic.py": "c6a0bd9214a20fb3350b25dd4fa7687c85647155e633b9b44232870a9f4f5cdb",
+   "ml/experiments/axis1_compatibility_logic/compat_rules.py": "0095b3ee4a0527ccf43323f1289eafbf48c3c11688fe846d55714c18837c7a05",
+   "ml/experiments/axis1_compatibility_logic/scenarios.py": "faec3779988201d32ccff2229ca960402db679fa94aacab71ae194cf8c703723",
+   "ml/experiments/axis1_compatibility_logic/melodic_context.py": "0e13a77cc1428b3f47c650e082ccb1b3e4050bdf397706e922f085e2078423ad",
+   "ml/experiments/axis1_chord_compatibility/chord_model.py": "872874fded8636d7795501408b4c17614aa08331126d10f128cd23a4e99de705"
+  },
+  "hooktheory_csv_sha256": "e394444a12dc8d140fbfe849153896012a0fcf0a0d976f5bea2d2030c74b9860",
+  "archive_sha256": {
+   "data/experiment_archives/axis1_compatibility_logic/phrase_candidates.csv.gz": "e05f05762fa38a828cec9ebf2a44b8f4c3524f7706496f34a82df8c5d4186ba1",
+   "data/experiment_archives/axis1_compatibility_logic/hooktheory_notes.csv.gz": "33e39e40c68c4ca6cffbb3b0420f7f17f3d92d737fc045e4a8ac3fc0f3cc32ae",
+   "data/experiment_archives/axis1_compatibility_logic/listening_candidates.csv.gz": "201c02caa83c235e357fdc1e82320d35b42986ed2ead42eee5dc5961834d3a55"
+  },
+  "license_note": "hooktheory-derived rows are CC BY-NC-SA 3.0; archived outside Git"
+ },
+ "verification": {
+  "source_files_unchanged": true,
+  "source_files": 126,
+  "table_A_reproduces_exp2_vocab_tiers": true
+ }
+}
