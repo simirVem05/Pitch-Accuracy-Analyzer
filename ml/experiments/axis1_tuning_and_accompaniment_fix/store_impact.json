@@ -1,0 +1,467 @@
+{
+ "summary": {
+  "songs": 63,
+  "stored_chroma_residual_abs_cents": {
+   "median": 1.3,
+   "max": 28.0,
+   "songs_ge_10": 4,
+   "songs_ge_20": 1
+  },
+  "songs_residual_ge_10": [
+   "at_last",
+   "billiejean_mj_full_song",
+   "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "love_of_my_life"
+  ],
+  "chord_evidence_share": {
+   "min": 0.081,
+   "median": 0.506,
+   "max": 0.835,
+   "songs_below_quiet_criterion": 29
+  },
+  "note": "Guard decisions for these songs depend on the band-limited level, which needs stems (not stored). A real song in the quiet zone (level 0.002-0.10) with a chord share below 0.5 would be left unscored."
+ },
+ "songs": [
+  {
+   "song": "adele_hello",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.701,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "amy_winehouse_love_is_a_losing_game_audio",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.597,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.1,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "at_last",
+   "tuning_offset_cents": 15.000000000000002,
+   "stored_chroma_residual_cents": 10.0,
+   "chord_evidence_share": 0.21,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "billiejean_mj_full_song",
+   "tuning_offset_cents": 42.00000000000001,
+   "stored_chroma_residual_cents": 28.0,
+   "chord_evidence_share": 0.156,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "black_beatles",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.25,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.835,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.667,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "chris_stapleton_tennessee_whiskey_official_audio",
+   "tuning_offset_cents": 5.000000000000004,
+   "stored_chroma_residual_cents": 3.3,
+   "chord_evidence_share": 0.641,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.417,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "ckay_love_nwantinti_official_audio",
+   "tuning_offset_cents": -2.0000000000000018,
+   "stored_chroma_residual_cents": -1.3,
+   "chord_evidence_share": 0.36,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "dangerously_in_love",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.534,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.61,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "don_t",
+   "tuning_offset_cents": 14.000000000000002,
+   "stored_chroma_residual_cents": 9.3,
+   "chord_evidence_share": 0.633,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "ella_langley_choosin_texas_lyrics",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.657,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "florence_the_machine_never_let_me_go",
+   "tuning_offset_cents": -1.0000000000000009,
+   "stored_chroma_residual_cents": -0.7,
+   "chord_evidence_share": 0.462,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "floyymenor_gata_only_ft_cris_mj_letralyrics",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.449,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "frank_ocean_pink_white",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.536,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "giveon_heartbreak_anniversary_audio",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.738,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "tuning_offset_cents": -23.0,
+   "stored_chroma_residual_cents": -15.3,
+   "chord_evidence_share": 0.081,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "i_have_nothing",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.502,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "if_i_ain_t_got_you_alicia_keys_hq_audio",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.618,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "jazmine_sullivan_bust_your_windows_audio",
+   "tuning_offset_cents": 3.0000000000000027,
+   "stored_chroma_residual_cents": 2.0,
+   "chord_evidence_share": 0.205,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "jeff_buckley_hallelujah",
+   "tuning_offset_cents": 13.0,
+   "stored_chroma_residual_cents": 8.7,
+   "chord_evidence_share": 0.661,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "jennifer_hudson_spotlight",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.676,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "jessie_j_who_you_are_audio",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.374,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "jingle_bells_with_lyrics_christmas_songs_hd_christmas_songs_and_carols",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.642,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "john_legend_ordinary_people_hq",
+   "tuning_offset_cents": 6.000000000000005,
+   "stored_chroma_residual_cents": 4.0,
+   "chord_evidence_share": 0.502,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "justin_bieber_baby_ft_ludacris",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.44,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "kacey_musgraves_rainbow_official_audio",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.7,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "kelly_clarkson_because_of_you_audio",
+   "tuning_offset_cents": 3.0000000000000027,
+   "stored_chroma_residual_cents": 2.0,
+   "chord_evidence_share": 0.707,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "lady_gaga_million_reasons_official_audio",
+   "tuning_offset_cents": -1.0000000000000009,
+   "stored_chroma_residual_cents": -0.7,
+   "chord_evidence_share": 0.735,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "lately",
+   "tuning_offset_cents": 8.999999999999996,
+   "stored_chroma_residual_cents": 6.0,
+   "chord_evidence_share": 0.53,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "love_of_my_life",
+   "tuning_offset_cents": -20.0,
+   "stored_chroma_residual_cents": -13.3,
+   "chord_evidence_share": 0.506,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "luis_fonsi_despacito_lyrics_lyric_video_ft_daddy_yankee",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.385,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "luis_miguel_hasta_que_me_olvides_video_con_letra",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.57,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "luther_vandross_here_and_now",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.7,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "marc_anthony_ahora_quien_cover_audio_video",
+   "tuning_offset_cents": 5.000000000000004,
+   "stored_chroma_residual_cents": 3.3,
+   "chord_evidence_share": 0.485,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "tuning_offset_cents": 5.000000000000004,
+   "stored_chroma_residual_cents": 3.3,
+   "chord_evidence_share": 0.606,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "mark_ronson_uptown_funk_official_audio_ft_bruno_mars",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.363,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "michael_jackson_chicago_official_audio",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.277,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "midas_the_jagaban_party_with_a_jagaban_lyrics",
+   "tuning_offset_cents": -1.0000000000000009,
+   "stored_chroma_residual_cents": -0.7,
+   "chord_evidence_share": 0.471,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "miguel_adorn_audio",
+   "tuning_offset_cents": -2.0000000000000018,
+   "stored_chroma_residual_cents": -1.3,
+   "chord_evidence_share": 0.798,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "miley_cyrus_party_in_the_u_s_a_audio",
+   "tuning_offset_cents": 3.0000000000000027,
+   "stored_chroma_residual_cents": 2.0,
+   "chord_evidence_share": 0.453,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "ne_yo_so_sick",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.271,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "no_ordinary_love",
+   "tuning_offset_cents": 5.000000000000004,
+   "stored_chroma_residual_cents": 3.3,
+   "chord_evidence_share": 0.72,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "norah_jones_don_t_know_why",
+   "tuning_offset_cents": 7.9999999999999964,
+   "stored_chroma_residual_cents": 5.3,
+   "chord_evidence_share": 0.331,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "one_dance_drake_full_song",
+   "tuning_offset_cents": 3.0000000000000027,
+   "stored_chroma_residual_cents": 2.0,
+   "chord_evidence_share": 0.194,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.723,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "post_malone_swae_lee_sunflower_spider_man_into_the_spider_verse",
+   "tuning_offset_cents": -1.0000000000000009,
+   "stored_chroma_residual_cents": -0.7,
+   "chord_evidence_share": 0.389,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "prince_royce_corazon_sin_cara_audio",
+   "tuning_offset_cents": 7.9999999999999964,
+   "stored_chroma_residual_cents": 5.3,
+   "chord_evidence_share": 0.506,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "romeo_santos_propuesta_indecente_audio",
+   "tuning_offset_cents": 5.000000000000004,
+   "stored_chroma_residual_cents": 3.3,
+   "chord_evidence_share": 0.339,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "sam_smith_lay_me_down_lyric_video",
+   "tuning_offset_cents": -2.9999999999999973,
+   "stored_chroma_residual_cents": -2.0,
+   "chord_evidence_share": 0.73,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "sheila_ki_jawani_audio_song_tees_maar_khan_katrina_kaif_vishal_dadlani_sunidhi_chauhan",
+   "tuning_offset_cents": 6.000000000000005,
+   "stored_chroma_residual_cents": 4.0,
+   "chord_evidence_share": 0.161,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "tuning_offset_cents": 7.9999999999999964,
+   "stored_chroma_residual_cents": 5.3,
+   "chord_evidence_share": 0.494,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "teri_ore_full_audio_singh_is_kinng_akshay_kkatrina_kpritamrahat_fateh_ali_khanshreya_ghoshal",
+   "tuning_offset_cents": 3.0000000000000027,
+   "stored_chroma_residual_cents": 2.0,
+   "chord_evidence_share": 0.642,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "the_weeknd_starboy_audio_ft_daft_punk",
+   "tuning_offset_cents": 2.0000000000000018,
+   "stored_chroma_residual_cents": 1.3,
+   "chord_evidence_share": 0.449,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.516,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "usher_burn",
+   "tuning_offset_cents": 1.0000000000000009,
+   "stored_chroma_residual_cents": 0.7,
+   "chord_evidence_share": 0.251,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "wild_thoughts",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.65,
+   "would_pass_quiet_zone_criterion": true
+  },
+  {
+   "song": "work_rihanna_full_song",
+   "tuning_offset_cents": 4.0000000000000036,
+   "stored_chroma_residual_cents": 2.7,
+   "chord_evidence_share": 0.162,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "you_make_me_feel_like_a_natural_woman",
+   "tuning_offset_cents": -2.0000000000000018,
+   "stored_chroma_residual_cents": -1.3,
+   "chord_evidence_share": 0.263,
+   "would_pass_quiet_zone_criterion": false
+  },
+  {
+   "song": "you_raise_me_up",
+   "tuning_offset_cents": 0.0,
+   "stored_chroma_residual_cents": 0.0,
+   "chord_evidence_share": 0.578,
+   "would_pass_quiet_zone_criterion": true
+  }
+ ]
+}

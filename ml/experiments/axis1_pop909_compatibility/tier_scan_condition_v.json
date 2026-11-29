@@ -1,0 +1,116 @@
+{
+ "note": "pre-registered condition (v) applied per cell (the main run applied it jointly)",
+ "cells": [
+  {
+   "cell": "maj|2",
+   "name": "9",
+   "from": "T2",
+   "to": "T3",
+   "dev_SR": 0.1878103604682259,
+   "dev_threshold": 0.3013287290743938,
+   "holdout_SR": 0.18248809135226512,
+   "holdout_threshold": 0.29063676542805694,
+   "pieces_with_5plus": 586,
+   "n_dev": 12558,
+   "v_new_scenario_failures": [
+    "EX1"
+   ],
+   "v_breadth_failures": [],
+   "passes_i_to_v": false
+  },
+  {
+   "cell": "min|2",
+   "name": "9",
+   "from": "T2",
+   "to": "T3",
+   "dev_SR": 0.11126337646444548,
+   "dev_threshold": 0.3013287290743938,
+   "holdout_SR": 0.1628461114680319,
+   "holdout_threshold": 0.29063676542805694,
+   "pieces_with_5plus": 412,
+   "n_dev": 5983,
+   "v_new_scenario_failures": [
+    "EX3"
+   ],
+   "v_breadth_failures": [],
+   "passes_i_to_v": false
+  },
+  {
+   "cell": "min|10",
+   "name": "b7",
+   "from": "T2",
+   "to": "T3",
+   "dev_SR": 0.29151446257864777,
+   "dev_threshold": 0.3013287290743938,
+   "holdout_SR": 0.2803349600335308,
+   "holdout_threshold": 0.29063676542805694,
+   "pieces_with_5plus": 515,
+   "n_dev": 9757,
+   "v_new_scenario_failures": [],
+   "v_breadth_failures": [],
+   "passes_i_to_v": true
+  },
+  {
+   "cell": "sus2|11",
+   "name": "maj7",
+   "from": "T3",
+   "to": "T2",
+   "dev_SR": 0.6374103644562726,
+   "dev_threshold": 0.3291192197929028,
+   "holdout_SR": 0.9766559218051367,
+   "holdout_threshold": 0.29002079002079006,
+   "pieces_with_5plus": 1,
+   "n_dev": 81,
+   "v_new_scenario_failures": [],
+   "v_breadth_failures": [],
+   "passes_i_to_v": true
+  },
+  {
+   "cell": "maj7|5",
+   "name": "4/11",
+   "from": "T3",
+   "to": "T4",
+   "dev_SR": 0.0,
+   "dev_threshold": 0.1165480230867672,
+   "holdout_SR": 0.0,
+   "holdout_threshold": 0.22428495481127061,
+   "pieces_with_5plus": 3,
+   "n_dev": 56,
+   "v_new_scenario_failures": [],
+   "v_breadth_failures": [],
+   "passes_i_to_v": true
+  },
+  {
+   "cell": "min7|2",
+   "name": "9",
+   "from": "T2",
+   "to": "T3",
+   "dev_SR": 0.2634645282710089,
+   "dev_threshold": 0.3013287290743938,
+   "holdout_SR": 0.26800933559369267,
+   "holdout_threshold": 0.29063676542805694,
+   "pieces_with_5plus": 50,
+   "n_dev": 726,
+   "v_new_scenario_failures": [],
+   "v_breadth_failures": [],
+   "passes_i_to_v": true
+  },
+  {
+   "cell": "min7|9",
+   "name": "6/13",
+   "from": "T2",
+   "to": "T3",
+   "dev_SR": 0.0,
+   "dev_threshold": 0.3013287290743938,
+   "holdout_SR": 0.1215929324750034,
+   "holdout_threshold": 0.29063676542805694,
+   "pieces_with_5plus": 3,
+   "n_dev": 58,
+   "v_new_scenario_failures": [
+    "EX11"
+   ],
+   "v_breadth_failures": [],
+   "passes_i_to_v": false
+  }
+ ]
+}

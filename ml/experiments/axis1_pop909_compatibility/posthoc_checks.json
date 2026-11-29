@@ -1,0 +1,250 @@
+{
+ "note": "post hoc; not pre-registered; not used for selection",
+ "passing_neighbor_extension_support": {
+  "dev": {
+   "PASSING": {
+    "textbook_unexplained_fires": 25774,
+    "valid_with_extension_support": 25774
+   },
+   "NEIGHBOR": {
+    "textbook_unexplained_fires": 24888,
+    "valid_with_extension_support": 24888
+   }
+  },
+  "holdout": {
+   "PASSING": {
+    "textbook_unexplained_fires": 10873,
+    "valid_with_extension_support": 10873
+   },
+   "NEIGHBOR": {
+    "textbook_unexplained_fires": 10366,
+    "valid_with_extension_support": 10366
+   }
+  }
+ },
+ "exp6_corrections": {
+  "maj|6": {
+   "dev": {
+    "A": "T4",
+    "B": "T3",
+    "n": 1369,
+    "pieces": 279,
+    "explained_share": 0.647918188458729,
+    "SR": 0.09571148878987018,
+    "share_dur_ge_1": 0.036523009495982466,
+    "tb_classes": {
+     "CT": 12,
+     "PT": 579,
+     "NT": 212,
+     "SUS": 10,
+     "ANT": 20,
+     "APP": 34,
+     "ESC": 32,
+     "UNEXPLAINED": 470
+    }
+   },
+   "holdout": {
+    "A": "T4",
+    "B": "T3",
+    "n": 580,
+    "pieces": 111,
+    "explained_share": 0.7137931034482758,
+    "SR": 0.06264510806797559,
+    "share_dur_ge_1": 0.01896551724137931,
+    "tb_classes": {
+     "CT": 4,
+     "PT": 259,
+     "NT": 121,
+     "SUS": 4,
+     "RET": 1,
+     "ANT": 5,
+     "APP": 17,
+     "ESC": 7,
+     "UNEXPLAINED": 162
+    }
+   }
+  },
+  "sus2|6": {
+   "dev": {
+    "A": "T4",
+    "B": "T3",
+    "n": 32,
+    "pieces": 13,
+    "explained_share": 0.25,
+    "SR": 0.12411115269461079,
+    "share_dur_ge_1": 0.0625,
+    "tb_classes": {
+     "CT": 1,
+     "NT": 8,
+     "UNEXPLAINED": 23
+    }
+   },
+   "holdout": {
+    "A": "T4",
+    "B": "T3",
+    "n": 18,
+    "pieces": 5,
+    "explained_share": 0.3888888888888889,
+    "SR": 0.18830947511929105,
+    "share_dur_ge_1": 0.05555555555555555,
+    "tb_classes": {
+     "PT": 2,
+     "NT": 3,
+     "ANT": 2,
+     "UNEXPLAINED": 11
+    }
+   }
+  },
+  "sus4|6": {
+   "dev": "no occurrences",
+   "holdout": "no occurrences"
+  },
+  "power|6": {
+   "dev": "no occurrences",
+   "holdout": "no occurrences"
+  },
+  "dim|5": {
+   "dev": {
+    "A": "T3",
+    "B": "T2",
+    "n": 84,
+    "pieces": 24,
+    "explained_share": 0.44047619047619047,
+    "SR": 0.5499999999999999,
+    "share_dur_ge_1": 0.08333333333333333,
+    "tb_classes": {
+     "PT": 12,
+     "NT": 5,
+     "SUS": 3,
+     "ANT": 2,
+     "APP": 13,
+     "ESC": 2,
+     "UNEXPLAINED": 47
+    }
+   },
+   "holdout": {
+    "A": "T3",
+    "B": "T2",
+    "n": 31,
+    "pieces": 10,
+    "explained_share": 0.6129032258064516,
+    "SR": 0.18604651162790695,
+    "share_dur_ge_1": 0.12903225806451613,
+    "tb_classes": {
+     "PT": 11,
+     "NT": 4,
+     "SUS": 1,
+     "ANT": 2,
+     "APP": 1,
+     "UNEXPLAINED": 12
+    }
+   }
+  },
+  "dim|8": {
+   "dev": {
+    "A": "T3",
+    "B": "T2",
+    "n": 101,
+    "pieces": 28,
+    "explained_share": 0.18811881188118812,
+    "SR": 0.5881188118811881,
+    "share_dur_ge_1": 0.09900990099009901,
+    "tb_classes": {
+     "CT": 1,
+     "PT": 9,
+     "NT": 7,
+     "APP": 1,
+     "ESC": 2,
+     "UNEXPLAINED": 81
+    }
+   },
+   "holdout": {
+    "A": "T3",
+    "B": "T2",
+    "n": 27,
+    "pieces": 11,
+    "explained_share": 0.25925925925925924,
+    "SR": 1.0680447889750213,
+    "share_dur_ge_1": 0.2222222222222222,
+    "tb_classes": {
+     "NT": 5,
+     "ANT": 1,
+     "APP": 1,
+     "UNEXPLAINED": 20
+    }
+   }
+  }
+ },
+ "SR_by_tier": {
+  "dev": {
+   "T2": {
+    "cells": 24,
+    "median": 0.3291192197929028,
+    "iqr": [
+     0.27270385091148064,
+     0.4182778822176025
+    ]
+   },
+   "T3": {
+    "cells": 15,
+    "median": 0.3013287290743938,
+    "iqr": [
+     0.2388939722586269,
+     0.5115599906425028
+    ]
+   },
+   "T4": {
+    "cells": 6,
+    "median": 0.1165480230867672,
+    "iqr": [
+     0.06906071115251586,
+     0.22962984578440077
+    ]
+   }
+  },
+  "holdout": {
+   "T2": {
+    "cells": 19,
+    "median": 0.29002079002079006,
+    "iqr": [
+     0.2509066582116392,
+     0.4875376870522502
+    ]
+   },
+   "T3": {
+    "cells": 11,
+    "median": 0.29063676542805694,
+    "iqr": [
+     0.23441415169945168,
+     0.5742766765193299
+    ]
+   },
+   "T4": {
+    "cells": 3,
+    "median": 0.22428495481127061,
+    "iqr": [
+     0.11214247740563531,
+     0.23600894108549614
+    ]
+   }
+  }
+ },
+ "tempo_robustness_dev": {
+  "seconds rule @70 BPM": {
+   "recall": 0.5089700996677741,
+   "forgiveness": 0.0329447455772096
+  },
+  "seconds rule @100 BPM": {
+   "recall": 0.6970099667774087,
+   "forgiveness": 0.04937567655012363
+  },
+  "seconds rule @130 BPM": {
+   "recall": 0.7244186046511628,
+   "forgiveness": 0.0525222587487168
+  },
+  "1/2-beat rule (any tempo)": {
+   "recall": 0.6900332225913621,
+   "forgiveness": 0.04829319635232134
+  }
+ }
+}

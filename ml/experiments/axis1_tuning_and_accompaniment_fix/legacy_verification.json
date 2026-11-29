@@ -1,0 +1,52 @@
+{
+ "head_sha256": "1cb47c052e6de1920e8211a42e0e2a92201d82468950228158a81a7d8a2a99c1",
+ "working_tree_v1_historical_sha256": "84797e5d9c946777d6cd3abca8ef0faf93e0553f7da04ed73972f425b038dd14",
+ "run_backend_byte_identical_v1_historical": true,
+ "bytes": 7049,
+ "cases": [
+  "acc=False",
+  "acc=True",
+  "api"
+ ],
+ "v2_default_vs_head": {
+  "acc=True": {
+   "added_keys": [
+    "harmonic_reference"
+   ],
+   "removed_keys": [],
+   "changed_values": {},
+   "graph_identical": true
+  },
+  "acc=False": {
+   "added_keys": [
+    "harmonic_reference"
+   ],
+   "removed_keys": [],
+   "changed_values": {
+    "intonation_accuracy": [
+     0.7499999999999958,
+     1.0
+    ],
+    "median_cents_deviation": [
+     37.00000000000058,
+     0.0
+    ],
+    "tuning_offset_cents": [
+     -37.0,
+     0.0
+    ]
+   },
+   "graph_identical": false
+  },
+  "api": {
+   "status": [
+    200,
+    200
+   ],
+   "added_metric_keys": [
+    "harmonic_reference"
+   ],
+   "legacy_metric_values_identical": true
+  }
+ }
+}

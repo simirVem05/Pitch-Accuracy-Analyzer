@@ -1,0 +1,335 @@
+{
+ "songs": 63,
+ "coverage": {
+  "tracked_span_share": {
+   "median": 0.9095709017767348,
+   "min": 0.09869879518072291,
+   "songs_lt_0.9": 29,
+   "songs_lt_0.75": 12,
+   "songs_lt_0.5": 3
+  },
+  "untracked_lead_s": {
+   "median": 9.798820861678005,
+   "p90": 54.36255782312925,
+   "max": 196.4408163265306,
+   "songs_gt_10s": 30
+  },
+  "untracked_tail_s": {
+   "median": 12.6548752834467,
+   "p90": 29.531138321995478,
+   "max": 61.23102040816329,
+   "songs_gt_10s": 37
+  },
+  "lead_share_of_untracked_time": 0.5973294946887721,
+  "songs_with_internal_gaps": 0,
+  "ibi_cv": {
+   "median": 0.0290759729194466,
+   "max": 0.08231498290111276
+  },
+  "extrapolated_note_time_share": {
+   "mean": 0.11987322009646481,
+   "median": 0.05847585513078435,
+   "max": 0.8965475469412485,
+   "songs_gt_0.2": 14
+  },
+  "worst_songs": [
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "tracked_span_share": 0.099,
+    "first_beat_s": 162.7,
+    "duration_s": 240.9
+   },
+   {
+    "song": "you_raise_me_up",
+    "tracked_span_share": 0.166,
+    "first_beat_s": 196.4,
+    "duration_s": 290.3
+   },
+   {
+    "song": "sam_smith_lay_me_down_lyric_video",
+    "tracked_span_share": 0.454,
+    "first_beat_s": 105.3,
+    "duration_s": 254.3
+   },
+   {
+    "song": "lady_gaga_million_reasons_official_audio",
+    "tracked_span_share": 0.53,
+    "first_beat_s": 74.4,
+    "duration_s": 201.5
+   },
+   {
+    "song": "luis_fonsi_despacito_lyrics_lyric_video_ft_daddy_yankee",
+    "tracked_span_share": 0.677,
+    "first_beat_s": 53.5,
+    "duration_s": 240.1
+   },
+   {
+    "song": "kelly_clarkson_because_of_you_audio",
+    "tracked_span_share": 0.69,
+    "first_beat_s": 43.7,
+    "duration_s": 221.1
+   },
+   {
+    "song": "adele_hello",
+    "tracked_span_share": 0.712,
+    "first_beat_s": 67.4,
+    "duration_s": 295.6
+   },
+   {
+    "song": "love_of_my_life",
+    "tracked_span_share": 0.722,
+    "first_beat_s": 17.0,
+    "duration_s": 217.4
+   }
+  ]
+ },
+ "tempo": {
+  "songs_ibi_integer_frames": 63,
+  "songs_tempo_equals_60_over_median_ibi": 63,
+  "distinct_tempi": [
+   49.69,
+   58.73,
+   60.09,
+   64.6,
+   66.26,
+   68.0,
+   69.84,
+   76.0,
+   78.3,
+   83.35,
+   86.13,
+   89.1,
+   95.7,
+   99.38,
+   103.36,
+   107.67,
+   112.35,
+   117.45,
+   123.05,
+   129.2,
+   136.0,
+   143.55,
+   152.0,
+   161.5,
+   172.27,
+   184.57
+  ],
+  "median_minus_mean_ibi_ms": {
+   "median_abs": 3.419202113079167,
+   "max_abs": 27.19744687997716
+  },
+  "songs_flagged_outside_70_170": [
+   "at_last",
+   "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "dangerously_in_love",
+   "don_t",
+   "jeff_buckley_hallelujah",
+   "jessie_j_who_you_are_audio",
+   "kelly_clarkson_because_of_you_audio",
+   "love_of_my_life",
+   "luis_miguel_hasta_que_me_olvides_video_con_letra",
+   "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+   "usher_burn",
+   "you_raise_me_up"
+  ]
+ },
+ "extrapolation_self_consistency": {
+  "lead_16": {
+   "songs": 63,
+   "beats": 1008,
+   "median_ibi_step": {
+    "median_err_ibi": 0.060606060606057235,
+    "share_within_0.1_ibi": 0.6359126984126984,
+    "share_within_0.25_ibi": 0.8878968253968254,
+    "far_half_within_0.1": 0.44642857142857145
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.03117751112636452,
+    "share_within_0.1_ibi": 0.7876984126984127,
+    "share_within_0.25_ibi": 0.9186507936507936,
+    "far_half_within_0.1": 0.7023809523809523
+   },
+   "songs_mean_better": 33,
+   "songs_median_better": 9
+  },
+  "lead_32": {
+   "songs": 61,
+   "beats": 1952,
+   "median_ibi_step": {
+    "median_err_ibi": 0.10344827586219299,
+    "share_within_0.1_ibi": 0.48155737704918034,
+    "share_within_0.25_ibi": 0.7930327868852459,
+    "far_half_within_0.1": 0.3133187772925764
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.03267874976516286,
+    "share_within_0.1_ibi": 0.7003073770491803,
+    "share_within_0.25_ibi": 0.8698770491803278,
+    "far_half_within_0.1": 0.5982532751091703
+   },
+   "songs_mean_better": 33,
+   "songs_median_better": 15
+  },
+  "lead_64": {
+   "songs": 61,
+   "beats": 3904,
+   "median_ibi_step": {
+    "median_err_ibi": 0.16666666666609434,
+    "share_within_0.1_ibi": 0.36526639344262296,
+    "share_within_0.25_ibi": 0.6572745901639344,
+    "far_half_within_0.1": 0.22245002562788313
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.04126863866420626,
+    "share_within_0.1_ibi": 0.6511270491803278,
+    "share_within_0.25_ibi": 0.8670594262295082,
+    "far_half_within_0.1": 0.5535622757560226
+   },
+   "songs_mean_better": 45,
+   "songs_median_better": 13
+  },
+  "tail_16": {
+   "songs": 63,
+   "beats": 1008,
+   "median_ibi_step": {
+    "median_err_ibi": 0.05882352941161647,
+    "share_within_0.1_ibi": 0.6577380952380952,
+    "share_within_0.25_ibi": 0.9027777777777778,
+    "far_half_within_0.1": 0.4880952380952381
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.028616721867320685,
+    "share_within_0.1_ibi": 0.8035714285714286,
+    "share_within_0.25_ibi": 0.9384920634920635,
+    "far_half_within_0.1": 0.7361111111111112
+   },
+   "songs_mean_better": 30,
+   "songs_median_better": 9
+  },
+  "tail_32": {
+   "songs": 61,
+   "beats": 1952,
+   "median_ibi_step": {
+    "median_err_ibi": 0.10526315789453679,
+    "share_within_0.1_ibi": 0.47540983606557374,
+    "share_within_0.25_ibi": 0.7694672131147541,
+    "far_half_within_0.1": 0.29846153846153844
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.03369141428266659,
+    "share_within_0.1_ibi": 0.7161885245901639,
+    "share_within_0.25_ibi": 0.8611680327868853,
+    "far_half_within_0.1": 0.6461538461538462
+   },
+   "songs_mean_better": 37,
+   "songs_median_better": 12
+  },
+  "tail_64": {
+   "songs": 61,
+   "beats": 3904,
+   "median_ibi_step": {
+    "median_err_ibi": 0.16666666666706476,
+    "share_within_0.1_ibi": 0.34503073770491804,
+    "share_within_0.25_ibi": 0.6552254098360656,
+    "far_half_within_0.1": 0.2262210796915167
+   },
+   "mean_ibi_step": {
+    "median_err_ibi": 0.0444814577999088,
+    "share_within_0.1_ibi": 0.6531762295081968,
+    "share_within_0.25_ibi": 0.8247950819672131,
+    "far_half_within_0.1": 0.5912596401028277
+   },
+   "songs_mean_better": 44,
+   "songs_median_better": 9
+  }
+ },
+ "chord_v1_by_beat_region": {
+  "tracked": {
+   "notes": 28313,
+   "note_time_s": 8653.8,
+   "mean_H": 0.7482791050564086,
+   "insufficient_time_share": 0.01678800064711455,
+   "low_evidence_time_share": 0.4760521389447413
+  },
+  "extrapolated": {
+   "notes": 3490,
+   "note_time_s": 1297.9799999999996,
+   "mean_H": 0.7699148293349678,
+   "insufficient_time_share": 0.003466925530439673,
+   "low_evidence_time_share": 0.4549993066148942
+  }
+ },
+ "mean_ibi_candidate_effect": {
+  "note_time_share_dH_gt_0.1": 0.006696289508007627,
+  "extrapolated_note_time_share_dH_gt_0.1": 0.051341314966332416,
+  "tracked_note_time_share_dH_gt_0.1": 0.0,
+  "song_index_abs_change": {
+   "mean": 0.0005040743184335625,
+   "max": 0.006202678713164489
+  },
+  "note": "change only; no ground truth says which grid gives better chords"
+ },
+ "tuning": {
+  "offset_cents": {
+   "median": 2.0000000000000018,
+   "min": -23.0,
+   "max": 42.00000000000001,
+   "songs_abs_ge_40": [
+    "billiejean_mj_full_song"
+   ],
+   "songs_abs_ge_30": 1
+  },
+  "vocal_core_cents_median": {
+   "median": -1.3011224934646908,
+   "min": -8.39213434740407,
+   "max": 6.635383250070793
+  },
+  "vocal_time_share_abs_core_gt_40": {
+   "median": 0.03696983442957621,
+   "max": 0.13437499999999952
+  },
+  "grid_consistency": {
+   "songs_unshifted_best": 63,
+   "min_margin_over_shift": 0.1435899621684199,
+   "median_margin_over_shift": 0.31435329141249013
+  },
+  "near_quarter_tone_songs_detail": [
+   {
+    "song": "billiejean_mj_full_song",
+    "tuning_cents": 42.0,
+    "vocal_core_cents_median": -5.4199,
+    "vocal_time_share_abs_core_gt_40": 0.1344,
+    "index_shift_minus1": 0.4204,
+    "index_unshifted": 0.7419,
+    "index_shift_plus1": 0.4459
+   }
+  ],
+  "corr_tuning_vs_vocal_core_median": -0.4528346993973848
+ },
+ "insufficient": {
+  "median": 0.0,
+  "max": 0.4121494620089254,
+  "worst": [
+   {
+    "song": "mark_ronson_uptown_funk_official_audio_ft_bruno_mars",
+    "insufficient_time_share": 0.412
+   },
+   {
+    "song": "sheila_ki_jawani_audio_song_tees_maar_khan_katrina_kaif_vishal_dadlani_sunidhi_chauhan",
+    "insufficient_time_share": 0.221
+   },
+   {
+    "song": "michael_jackson_chicago_official_audio",
+    "insufficient_time_share": 0.158
+   },
+   {
+    "song": "work_rihanna_full_song",
+    "insufficient_time_share": 0.156
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "insufficient_time_share": 0.122
+   }
+  ]
+ }
+}

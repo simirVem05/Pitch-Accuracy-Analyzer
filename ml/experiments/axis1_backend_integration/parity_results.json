@@ -1,0 +1,143 @@
+{
+ "songs": 63,
+ "static": {
+  "vocab_names_equal": true,
+  "vocab_members_equal": true,
+  "binary_templates_max_abs_diff": 0.0,
+  "table_B_max_abs_diff": 0.0,
+  "table_B_index_equal": true,
+  "band_index_equal": true,
+  "band_lo_max_abs_diff": 0.0,
+  "band_hi_max_abs_diff": 0.0,
+  "table_A_differs_from_B_cells": 6,
+  "permutations_equal": true,
+  "constants": {
+   "gamma": [
+    0.1,
+    0.1
+   ],
+   "kappa": [
+    0.013909029140657012,
+    0.013909029140657012
+   ],
+   "tau": [
+    0.02,
+    0.02
+   ],
+   "ctx": [
+    0.35,
+    0.35,
+    0.3,
+    0.3,
+    1.0,
+    1.0,
+    0.6,
+    0.6,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "max_abs_diff_over_songs": {
+  "edges": 0.0,
+  "segment_chroma": 0.0,
+  "pearson_r": 0.0,
+  "excess_fit": 0.0,
+  "informativeness": 0.0,
+  "fit_margin": 0.0,
+  "status_mismatch_segments": 0.0,
+  "eligibility_mismatch_cells": 0.0,
+  "weights": 0.0,
+  "segment_H": 0.0,
+  "segment_lo": 0.0,
+  "segment_hi": 0.0,
+  "segment_spread": 0.0,
+  "diffuse_mismatch": 0.0,
+  "note_H_sung": 0.0,
+  "note_H_all12": 0.0,
+  "note_band_lo": 0.0,
+  "note_band_hi": 0.0,
+  "note_identity_spread": 0.0,
+  "context_rule_mismatch_notes": 0.0,
+  "note_context_adjusted": 0.0,
+  "dominant_segment_mismatch": 0.0,
+  "song_index": 0.0,
+  "legacy_rank_rebuild_vs_saved": 2.7093020382729094e-08
+ },
+ "aggregates": {
+  "experimental_M1_B_v2": {
+   "mean": 0.7497662596331041,
+   "median": 0.7541209183993771,
+   "min": 0.6436462749465276,
+   "max": 0.8854785178029897
+  },
+  "backend_v2": {
+   "mean": 0.7497662596331041,
+   "median": 0.7541209183993771,
+   "min": 0.6436462749465276,
+   "max": 0.8854785178029897
+  },
+  "backend_v2_context": {
+   "mean": 0.7585593462291937,
+   "median": 0.7622541689835965,
+   "min": 0.6448199127719364,
+   "max": 0.8871530757321904
+  },
+  "backend_v1": {
+   "mean": 0.7460079606356884,
+   "median": 0.7480389959755469,
+   "min": 0.6397400286653442,
+   "max": 0.8902123214953477
+  },
+  "backend_v1_context": {
+   "mean": 0.7525509108676626,
+   "median": 0.7572590907409271,
+   "min": 0.6461524670120258,
+   "max": 0.8910841397723122
+  },
+  "legacy_key_compliance_v2": {
+   "mean": 0.7309780842541254,
+   "median": 0.7355996725993907,
+   "min": 0.5509524991765963,
+   "max": 0.9300062050008262
+  },
+  "legacy_key_compliance_v1": {
+   "mean": 0.7186942429418246,
+   "median": 0.7302176788971125,
+   "min": 0.5469671662027844,
+   "max": 0.9337962087543862
+  },
+  "scored_share_v2": {
+   "mean": 0.9829984548357589,
+   "median": 1.0,
+   "min": 0.6672369546621053,
+   "max": 1.0
+  },
+  "scored_share_v1": {
+   "mean": 0.9871838489842809,
+   "median": 1.0,
+   "min": 0.7715120396600569,
+   "max": 1.0
+  },
+  "spread_v2": {
+   "mean": 0.06813041405863587,
+   "median": 0.06755168710535352,
+   "min": 0.037095239514810904,
+   "max": 0.107145779675496
+  }
+ },
+ "v1_vs_v2_backend": {
+  "mean_abs_diff": 0.012284463574126844,
+  "max_abs_diff": 0.06556362976263264,
+  "mean_signed_v2_minus_v1": 0.0037582989974155358,
+  "spearman": 0.9118183563748081,
+  "songs_abs_diff_ge_0.02": 14
+ },
+ "legacy_vs_backend_v2": {
+  "spearman_song_level": 0.7639208909370201,
+  "legacy_v1_vs_v2_mean_abs_diff": 0.022165167692145687
+ },
+ "runtime_s": 13.391818040981889
+}

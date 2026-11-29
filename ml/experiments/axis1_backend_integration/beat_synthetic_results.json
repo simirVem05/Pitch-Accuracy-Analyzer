@@ -1,0 +1,123 @@
+[
+ {
+  "case": "drums throughout, 120 BPM",
+  "n_beats": 47,
+  "first_beat_s": 0.5108390022675737,
+  "last_beat_s": 23.521814058956917,
+  "tempo_bpm": 117.45,
+  "drums_span_s": [
+   0.0,
+   24.0
+  ],
+  "true_bpm": 120.0,
+  "tempo_ratio": 0.9788,
+  "mean_ibi_bpm": 119.94
+ },
+ {
+  "case": "drums enter at 12 s",
+  "n_beats": 23,
+  "first_beat_s": 12.515555555555556,
+  "last_beat_s": 23.521814058956917,
+  "tempo_bpm": 117.45,
+  "drums_span_s": [
+   12.0,
+   24.0
+  ],
+  "true_bpm": 120.0,
+  "tempo_ratio": 0.9788,
+  "mean_ibi_bpm": 119.93
+ },
+ {
+  "case": "drums stop at 12 s",
+  "n_beats": 23,
+  "first_beat_s": 0.5108390022675737,
+  "last_beat_s": 11.517097505668934,
+  "tempo_bpm": 117.45,
+  "drums_span_s": [
+   0.0,
+   12.0
+  ],
+  "true_bpm": 120.0,
+  "tempo_ratio": 0.9788,
+  "mean_ibi_bpm": 119.93
+ },
+ {
+  "case": "silent drums stem",
+  "n_beats": 0,
+  "first_beat_s": null,
+  "last_beat_s": null,
+  "tempo_bpm": 0.0,
+  "drums_span_s": [
+   null,
+   null
+  ]
+ },
+ {
+  "case": "drums stem = faint noise (separation residue)",
+  "n_beats": 43,
+  "first_beat_s": 0.06965986394557823,
+  "last_beat_s": 22.732335600907028,
+  "tempo_bpm": 112.35,
+  "drums_span_s": [
+   null,
+   null
+  ],
+  "mean_ibi_bpm": 111.2
+ },
+ {
+  "case": "clicks 60 BPM",
+  "n_beats": 23,
+  "first_beat_s": 1.0216780045351475,
+  "last_beat_s": 23.010975056689343,
+  "tempo_bpm": 60.09,
+  "drums_span_s": [
+   0.0,
+   24.0
+  ],
+  "true_bpm": 60.0,
+  "tempo_ratio": 1.0015,
+  "mean_ibi_bpm": 60.03
+ },
+ {
+  "case": "clicks 90 BPM",
+  "n_beats": 33,
+  "first_beat_s": 1.3467573696145125,
+  "last_beat_s": 22.68589569160998,
+  "tempo_bpm": 89.1,
+  "drums_span_s": [
+   0.0,
+   24.0
+  ],
+  "true_bpm": 90.0,
+  "tempo_ratio": 0.99,
+  "mean_ibi_bpm": 89.98
+ },
+ {
+  "case": "clicks 120 BPM",
+  "n_beats": 47,
+  "first_beat_s": 0.5108390022675737,
+  "last_beat_s": 23.521814058956917,
+  "tempo_bpm": 117.45,
+  "drums_span_s": [
+   0.0,
+   24.0
+  ],
+  "true_bpm": 120.0,
+  "tempo_ratio": 0.9788,
+  "mean_ibi_bpm": 119.94
+ },
+ {
+  "case": "clicks 180 BPM",
+  "n_beats": 35,
+  "first_beat_s": 0.6733786848072563,
+  "last_beat_s": 23.359274376417233,
+  "tempo_bpm": 89.1,
+  "drums_span_s": [
+   0.0,
+   24.0
+  ],
+  "true_bpm": 180.0,
+  "tempo_ratio": 0.495,
+  "mean_ibi_bpm": 89.92
+ }
+]

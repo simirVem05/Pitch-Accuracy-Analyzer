@@ -22,7 +22,7 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from harmony import CHROMA_HOP, CHROMA_SR, build_harmonic_context  # noqa: E402
+from harmony import CHROMA_HOP, CHROMA_SR, HARMONIC_PROFILES, PROFILE_HISTORICAL, build_harmonic_context  # noqa: E402
 from note_segmentation import segment_notes_with_frame_indices  # noqa: E402
 from preprocess import PreprocessConfig, PitchTrack, detect_pitch  # noqa: E402
 from separation import Stems, separate  # noqa: E402
@@ -167,6 +167,10 @@ def _metadata(
         "bass_voiced_frame_count": bass_voiced,
         "bass_coverage": bass_track.coverage,
         "other_chromagram_only": True,
+        # The canonical store was extracted with the historical profile (chroma tuning-units bug,
+        # RMS a cappella guard). Recorded so a rebuild with --harmonic-profile v2 is never mixed in silently.
+        "harmonic_profile": context.profile,
+        "chroma_version": context.chroma_version,
         "processing_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
     }
@@ -186,13 +190,15 @@ def _process_song(
     source_sha256: str,
     output_dir: Path,
     git_commit: str | None,
+    harmonic_profile: str = PROFILE_HISTORICAL,
 ) -> Dict[str, Any]:
     config = PreprocessConfig()
     stems = separate(str(path))
 
     # Production intentionally builds chroma from `other` only; bass stays an
     # independent contour and is never mixed into this harmonic representation.
-    context = build_harmonic_context(stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals)
+    context = build_harmonic_context(stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals,
+                                     profile=harmonic_profile)
     vocal_track = detect_pitch(stems.vocals, stems.sample_rate, config=config)
     segments, frame_indices = segment_notes_with_frame_indices(
         vocal_track.time, vocal_track.frequency, context.tuning_semitones
@@ -274,6 +280,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=None, help="Process up to N sorted songs without valid output")
     parser.add_argument("--force", action="store_true", help="Reprocess valid current-schema outputs")
     parser.add_argument("--validate-only", action="store_true", help="Validate existing outputs without processing audio")
+    parser.add_argument("--harmonic-profile", choices=HARMONIC_PROFILES, default=PROFILE_HISTORICAL,
+                        help="chroma/guard profile; default v1_historical matches the existing store (use a new --output-dir for v2)")
     return parser.parse_args()
 
 
@@ -344,7 +352,7 @@ def main() -> int:
                 }
                 print(f"  skipped: valid schema {DATASET_SCHEMA_VERSION} output ({existing_notes} notes)", flush=True)
             else:
-                record = _process_song(path, song_id, source_sha256, output_dir, git_commit)
+                record = _process_song(path, song_id, source_sha256, output_dir, git_commit, args.harmonic_profile)
                 count = int(record["number_of_notes"])
                 processed += 1
                 total_notes += count

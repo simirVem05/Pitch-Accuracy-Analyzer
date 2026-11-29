@@ -5,11 +5,11 @@ import shutil
 import tempfile
 from typing import Any, Dict, List, Optional, Tuple
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from main import run_backend
+from main import AXIS1_LEGACY, AXIS1_METHODS, run_backend
 
 
 MAX_UPLOAD_BYTES = 60 * 1024 * 1024
@@ -41,7 +41,18 @@ def health() -> Dict[str, str]:
 # Deliberately sync: separation and pitch tracking are minutes of blocking CPU
 # work, so this must run on the threadpool rather than the event loop.
 @app.post("/analyze", response_model=AnalyzeResponse)
-def analyze(file: UploadFile = File(...)) -> AnalyzeResponse:
+def analyze(
+    file: UploadFile = File(...),
+    # Optional and experimental. Omitted (as the frontend does) -> legacy, and the
+    # response is exactly the production response. "chord_v1" adds fields to
+    # `metrics` without changing any existing one.
+    axis1_method: str = Form(AXIS1_LEGACY),
+) -> AnalyzeResponse:
+    if axis1_method not in AXIS1_METHODS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported axis1_method. Supported: {', '.join(AXIS1_METHODS)}",
+        )
     if not file.filename:
         raise HTTPException(status_code=400, detail="Missing filename.")
 
@@ -67,7 +78,7 @@ def analyze(file: UploadFile = File(...)) -> AnalyzeResponse:
                 detail=f"File is {size / 1e6:.0f} MB; limit is {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
             )
 
-        graph_points, metrics, report = run_backend(tmp_path)
+        graph_points, metrics, report = run_backend(tmp_path, axis1_method=axis1_method)
         return AnalyzeResponse(metrics=metrics, graph_points=graph_points, report=report)
 
     except HTTPException:

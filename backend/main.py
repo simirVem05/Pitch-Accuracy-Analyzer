@@ -1,19 +1,57 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
-import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 from dotenv import load_dotenv
 
-from harmony import build_harmonic_context, score_key_compliance
+from axis1_chord import METHOD_ID as CHORD_V1, score_chord_v1_from_context
+from harmony import HARMONIC_PROFILES, PROFILE_HISTORICAL, PROFILE_V2, apply_local_reference, build_harmonic_context, score_key_compliance
 from note_segmentation import segment_notes
 from preprocess import detect_pitch
 from scoring import build_graph_points, score_intonation
 from separation import separate
+
+# Axis 1 scoring methods. "legacy" is the production default and the only method
+# whose output the frontend reads. "chord_v1" is EXPERIMENTAL and opt-in: it keeps
+# every legacy field unchanged and adds `axis1_method` plus an `axis1_chord_v1`
+# block alongside (see axis1_chord.py and ml/experiments/axis1_backend_integration/).
+AXIS1_LEGACY = "legacy"
+AXIS1_METHODS = (AXIS1_LEGACY, CHORD_V1)
+
+
+def harmonic_reference_metrics(context, local_mask: Optional[List[bool]] = None) -> Dict[str, Any]:
+    """
+    v2-profile diagnostics on the harmonic reference: whether the accompaniment was trusted
+    (and why), where the tuning offset came from, and which chroma processing was used.
+    Additive to the legacy metrics; numbers only.
+    """
+    acc = context.accompaniment or {}
+    est = context.tuning_estimate_semitones
+    return {
+        "profile": context.profile,
+        "chroma_version": context.chroma_version,
+        "accompaniment_status": acc.get("status"),
+        "accompaniment_trusted": bool(context.has_accompaniment),
+        "accompaniment_reason": acc.get("reason"),
+        "level_ratio_band": acc.get("level_ratio_band"),
+        "chord_evidence_share": acc.get("chord_evidence_share"),
+        "local_low_level_share": acc.get("local_low_level_share"),
+        "tuning_source": context.tuning_source,
+        "tuning_estimate_cents": None if est is None else float(est * 100.0),
+        "tuning_used_cents": float(context.tuning_cents),
+        "notes_without_local_reference": None if local_mask is None else int(sum(1 for x in local_mask if not x)),
+    }
+
+
+def validate_axis1_method(method: str) -> str:
+    if method not in AXIS1_METHODS:
+        raise ValueError(f"Unknown axis1_method '{method}'. Supported: {', '.join(AXIS1_METHODS)}")
+    return method
 
 
 def _to_jsonable(x: Any) -> Any:
@@ -114,6 +152,40 @@ Requirements:
 """.strip()
 
 
+def _chord_v1_prompt_section(chord: Dict[str, Any]) -> str:
+    """Numbers-only description of the experimental index; never interpolates user strings."""
+    summ = chord["summary"]
+    idx = summ.get("harmonic_compatibility_index")
+    if idx is None:
+        return """3. EXPERIMENTAL CHORD-BASED INDEX - NOT MEASURED for this upload (no usable harmonic
+   reference). Do not mention it further."""
+    return f"""3. EXPERIMENTAL CHORD-BASED INDEX ({idx:.2f} on a 0-1 ordinal scale; NOT a percentage) - a provisional
+   second reading of note choice. Each note is placed in a music-theory tier relative to the chord estimated
+   from the instrumental (1 = chord tone, 0.67 = stable extension, 0.33 = tension, 0 = clash) and the tiers are
+   averaged by duration. {summ['notes_scored']} of {summ['notes_total']} notes were scored. It has not been
+   validated against listeners. Mention it at most in one sentence as an experimental cross-check of item 1;
+   do not present it as a grade, do not convert it to a percentage, and never combine it with intonation."""
+
+
+def build_report_prompt(metrics: Dict[str, Any]) -> str:
+    """Legacy prompt unchanged; in chord_v1 mode an experimental section is inserted before the context."""
+    prompt = build_gemini_prompt(metrics)
+    ref = metrics.get("harmonic_reference")
+    if ref is not None and metrics["key_compliance"] is None and ref.get("accompaniment_status") == "RESIDUE_ONLY":
+        prompt = prompt.replace(
+            "No instrumental was found in this upload, so there was\n   no harmonic reference",
+            "Any instrumental in this upload was too faint to separate reliably from the vocal, so there was\n   no trustworthy harmonic reference", 1)
+    if ref is not None and ref.get("tuning_source") != "accompaniment":
+        prompt = prompt.replace(
+            "against a target corrected for this song's tuning offset of",
+            "against standard A440 pitch (no instrumental tuning reference was available; offset", 1).replace(
+            "cents.\n\nContext:", "cents).\n\nContext:", 1)
+    chord = metrics.get("axis1_chord_v1")
+    if chord is not None:
+        prompt = prompt.replace("\n\nContext:\n", "\n" + _chord_v1_prompt_section(chord) + "\n\nContext:\n", 1)
+    return prompt
+
+
 def generate_report(metrics: Dict[str, Any]) -> str:
     load_dotenv()
     api_key = os.getenv("GEMINI_API_KEY")
@@ -125,7 +197,7 @@ def generate_report(metrics: Dict[str, Any]) -> str:
 
         genai.configure(api_key=api_key)
         model = genai.GenerativeModel("gemini-2.5-flash")
-        response = model.generate_content(build_gemini_prompt(metrics))
+        response = model.generate_content(build_report_prompt(metrics))
         return (response.text or "").strip() or "Report generated, but the response was empty."
     except Exception as e:
         return f"Report unavailable ({type(e).__name__}: {e})"
@@ -135,19 +207,34 @@ def run_backend(
     audio_path: str,
     *,
     with_report: bool = True,
+    axis1_method: str = AXIS1_LEGACY,
+    axis1_debug: bool = False,
+    harmonic_profile: str = PROFILE_V2,
 ) -> Tuple[List[Tuple[float, Optional[float]]], Dict[str, Any], str]:
     """
     Full-mix analysis. Returns (graph_points, metrics, report).
+
+    axis1_method="legacy" (default) returns exactly the production metrics.
+    axis1_method="chord_v1" additionally returns the experimental chord-based
+    Axis 1 under metrics["axis1_chord_v1"]; legacy fields are computed identically.
+
+    harmonic_profile="v2" (default) uses the corrected chroma tuning units and the
+    multi-property accompaniment guard, and adds metrics["harmonic_reference"].
+    harmonic_profile="v1_historical" reproduces the pre-fix pipeline exactly (same metrics
+    keys and values as before the fix), e.g. for comparison with the stored feature store.
 
     The two axes are independent measurements sharing two prerequisites: stem
     separation and note segmentation. Both prerequisites are sequential and
     dominate runtime, so the axes are separate functions for testability rather
     than for concurrency.
     """
+    validate_axis1_method(axis1_method)
+    if harmonic_profile not in HARMONIC_PROFILES:
+        raise ValueError(f"Unknown harmonic_profile '{harmonic_profile}'. Supported: {', '.join(HARMONIC_PROFILES)}")
     stems = separate(audio_path)
 
     context = build_harmonic_context(
-        stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals
+        stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals, profile=harmonic_profile
     )
 
     track = detect_pitch(stems.vocals, stems.sample_rate)
@@ -160,6 +247,7 @@ def run_backend(
         )
 
     segments = score_key_compliance(segments, context)
+    local_mask = apply_local_reference(segments, context) if harmonic_profile == PROFILE_V2 else None
     segments = score_intonation(segments)
 
     graph_points = build_graph_points(segments)
@@ -169,21 +257,37 @@ def run_backend(
         tuning_cents=context.tuning_cents,
         tempo_bpm=context.tempo_bpm,
     )
+    if harmonic_profile != PROFILE_HISTORICAL:
+        metrics["harmonic_reference"] = harmonic_reference_metrics(context, local_mask)
+    if axis1_method == CHORD_V1:
+        # Reads the accompaniment context and the segments' pitch class and timing
+        # only; does not mutate segments, so Axis 2 and the graph are untouched.
+        metrics["axis1_method"] = CHORD_V1
+        metrics["axis1_chord_v1"] = score_chord_v1_from_context(segments, context, include_debug=axis1_debug,
+                                                                note_reference_mask=local_mask)
     report = generate_report(metrics) if with_report else ""
 
     return graph_points, metrics, report
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        print("Usage: python main.py <audio_path> [--no-report]")
-        print("Example: python main.py sample_songs/dont.mp3")
-        return 2
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Analyze a full mixed song.",
+        epilog="Example: python main.py sample_songs/dont.mp3",
+    )
+    parser.add_argument("audio_path")
+    parser.add_argument("--no-report", action="store_true", help="skip the Gemini report")
+    parser.add_argument("--axis1-method", choices=AXIS1_METHODS, default=AXIS1_LEGACY,
+                        help="Axis 1 method; chord_v1 is experimental and adds fields without changing legacy ones")
+    parser.add_argument("--axis1-debug", action="store_true", help="chord_v1 only: include per-note chord hypotheses")
+    parser.add_argument("--harmonic-profile", choices=HARMONIC_PROFILES, default=PROFILE_V2,
+                        help="v2 (default): fixed chroma tuning units + accompaniment guard; v1_historical: pre-fix pipeline")
+    args = parser.parse_args(argv)
 
-    audio_path = sys.argv[1]
-    with_report = "--no-report" not in sys.argv[2:]
-
-    graph_points, metrics, report = run_backend(audio_path, with_report=with_report)
+    graph_points, metrics, report = run_backend(
+        args.audio_path, with_report=not args.no_report,
+        axis1_method=args.axis1_method, axis1_debug=args.axis1_debug, harmonic_profile=args.harmonic_profile,
+    )
 
     out_dir = Path("outputs")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -200,6 +304,11 @@ def main() -> int:
     print(f"  Notes               {metrics['total_notes_analyzed']} ({metrics['notes_scored_for_key']} with harmony)")
     print(f"  Tuning offset       {metrics['tuning_offset_cents']:+.1f} cents")
     print(f"  Tempo               {metrics['tempo_bpm']:.0f} BPM")
+    chord = metrics.get("axis1_chord_v1")
+    if chord is not None:
+        idx = chord["summary"]["harmonic_compatibility_index"]
+        print("  [experimental] chord_v1 index " + (f"{idx:.3f} (0-1 ordinal, not a percentage)" if idx is not None else "n/a")
+              + f", {chord['summary']['notes_scored']}/{chord['summary']['notes_total']} notes scored")
     print(f"  -> {out_dir}/")
     return 0
 

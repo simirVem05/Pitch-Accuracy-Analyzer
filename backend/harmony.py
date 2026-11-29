@@ -48,7 +48,39 @@ GLOBAL_WEIGHT = 0.25
 # vocal to its own leakage and return a confident, meaningless number. Measured
 # on the bundled samples: real mixes sit at harmony/vocal RMS ~0.18, a cappellas
 # at ~0.005-0.009, so this threshold has more than an order of magnitude of room.
-MIN_HARMONY_TO_VOCAL_RMS = 0.04
+MIN_HARMONY_TO_VOCAL_RMS = 0.04   # historical (v1) guard only; v2 uses accompaniment.assess_accompaniment
+
+# ---------------------------------------------------------------- harmonic-context profiles
+#
+# "v2" (default) fixes two defects found by synthetic end-to-end validation
+# (ml/experiments/axis1_tuning_and_accompaniment_fix/):
+#   1. Tuning units. librosa.estimate_tuning returns fractions of ITS bin (12 per octave by
+#      default, i.e. semitones), while chroma_cens / chroma_cqt read `tuning` in fractions of
+#      a CQT bin with bins_per_octave=36. Passing the semitone value unconverted applied only
+#      12/36 = 1/3 of the correction to the chroma, while note segmentation (and so Axis 2)
+#      applied all of it. v2 converts: tuning_bins = tuning_semitones * bins_per_octave / 12.
+#   2. Accompaniment guard. The full-band RMS ratio accepted Demucs residue of an a cappella
+#      and rejected a quiet genuine accompaniment. v2 uses accompaniment.assess_accompaniment,
+#      and when the accompaniment is not trusted the residue-based tuning estimate is not used
+#      as a reference (falls back to A440, see TUNING_FALLBACK_SEMITONES).
+# "v1_historical" reproduces the pre-fix behaviour exactly; the 63-song feature store
+# (data/main_data/*/harmony.npz) was extracted with it.
+PROFILE_V2 = "v2"
+PROFILE_HISTORICAL = "v1_historical"
+HARMONIC_PROFILES = (PROFILE_V2, PROFILE_HISTORICAL)
+CHROMA_VERSION = {PROFILE_V2: "cens_v2_tuning_in_cqt_bins", PROFILE_HISTORICAL: "cens_v1_tuning_in_semitones_bug"}
+CHROMA_BINS_PER_OCTAVE = 36          # librosa chroma_cens default, passed explicitly in v2
+
+# Without a trustworthy accompaniment there is no instrument grid to align to; an estimate
+# from separation residue is noise (an a cappella produced -44 c). A440 is the conventional
+# absolute reference, so Axis 2 then measures deviation from standard pitch, and says so via
+# HarmonicContext.tuning_source.
+TUNING_FALLBACK_SEMITONES = 0.0
+
+
+def tuning_semitones_to_cqt_bins(tuning_semitones: float, bins_per_octave: int = CHROMA_BINS_PER_OCTAVE) -> float:
+    """Convert a tuning offset in semitones (12-TET bins) to fractions of a CQT bin with `bins_per_octave`."""
+    return float(tuning_semitones) * float(bins_per_octave) / 12.0
 
 
 @dataclass(frozen=True)
@@ -66,6 +98,15 @@ class HarmonicContext:
     tempo_bpm: float
     slack_s: float              # one beat, or DEFAULT_SLACK_S if untracked
     has_accompaniment: bool
+    # Added with the v2 profile. Defaults keep externally constructed contexts valid
+    # (e.g. contexts rebuilt from stored historical features).
+    profile: Optional[str] = None
+    chroma_version: Optional[str] = None
+    tuning_source: Optional[str] = None             # "accompaniment" | "fallback_a440_no_trusted_accompaniment"
+    tuning_estimate_semitones: Optional[float] = None   # raw estimate from the accompaniment, before any fallback
+    accompaniment: Optional[Dict] = None            # accompaniment.AccompanimentAssessment.as_dict()
+    accompaniment_band_energy: Optional[np.ndarray] = None   # per chroma frame, 60-4000 Hz (v2 only)
+    vocal_band_energy: Optional[np.ndarray] = None
 
     @property
     def tuning_cents(self) -> float:
@@ -118,6 +159,8 @@ def build_harmonic_context(
     percussive: np.ndarray,
     sample_rate: int,
     vocals: Optional[np.ndarray] = None,
+    *,
+    profile: str = PROFILE_V2,
 ) -> HarmonicContext:
     """
     Pitch-class content of the accompaniment, aligned to its own tuning.
@@ -136,6 +179,11 @@ def build_harmonic_context(
     margin over the best wrong key falls from +0.043 to +0.014 and the true key
     stops ranking first on half the songs (see evaluate.py).
     """
+    if profile not in HARMONIC_PROFILES:
+        raise ValueError(f"Unknown harmonic profile '{profile}'. Supported: {', '.join(HARMONIC_PROFILES)}")
+    if profile == PROFILE_V2:
+        return _build_harmonic_context_v2(harmony, percussive, sample_rate, vocals)
+
     y = (
         librosa.resample(harmony, orig_sr=sample_rate, target_sr=CHROMA_SR)
         if sample_rate != CHROMA_SR
@@ -184,7 +232,103 @@ def build_harmonic_context(
         tempo_bpm=tempo,
         slack_s=float(60.0 / tempo) if tempo > 0 else DEFAULT_SLACK_S,
         has_accompaniment=has_accompaniment,
+        profile=PROFILE_HISTORICAL,
+        chroma_version=CHROMA_VERSION[PROFILE_HISTORICAL],
+        tuning_source="accompaniment",
+        tuning_estimate_semitones=tuning,
     )
+
+
+def _resample(y: np.ndarray, sample_rate: int) -> np.ndarray:
+    out = librosa.resample(y, orig_sr=sample_rate, target_sr=CHROMA_SR) if sample_rate != CHROMA_SR else y
+    return np.ascontiguousarray(out, dtype=np.float32)
+
+
+def _cens(y: np.ndarray, tuning_semitones: float) -> np.ndarray:
+    return np.asarray(
+        librosa.feature.chroma_cens(
+            y=y, sr=CHROMA_SR, hop_length=CHROMA_HOP, bins_per_octave=CHROMA_BINS_PER_OCTAVE,
+            tuning=tuning_semitones_to_cqt_bins(tuning_semitones, CHROMA_BINS_PER_OCTAVE),
+        ),
+        dtype=float,
+    )
+
+
+def _build_harmonic_context_v2(
+    harmony: np.ndarray,
+    percussive: np.ndarray,
+    sample_rate: int,
+    vocals: Optional[np.ndarray],
+) -> HarmonicContext:
+    """v2 profile: tuning in CQT-bin units, multi-property accompaniment guard, A440 fallback."""
+    from accompaniment import assess_accompaniment, band_energies
+
+    y = _resample(harmony, sample_rate)
+    tuning_est = estimate_tuning_semitones(y, CHROMA_SR)
+    salience = _cens(y, tuning_est)
+    frame_times = librosa.frames_to_time(np.arange(salience.shape[1]), sr=CHROMA_SR, hop_length=CHROMA_HOP)
+    hop_s = float(CHROMA_HOP) / float(CHROMA_SR)
+
+    v22 = _resample(vocals, sample_rate) if vocals is not None and vocals.size else None
+    assessment = assess_accompaniment(y, v22, CHROMA_SR, salience, frame_times)
+    acc_e, voc_e = band_energies(y, v22, CHROMA_SR) if v22 is not None else (None, None)
+    if assessment.trusted:
+        tuning, tuning_source = tuning_est, "accompaniment"
+    else:
+        tuning, tuning_source = TUNING_FALLBACK_SEMITONES, "fallback_a440_no_trusted_accompaniment"
+        salience = _cens(y, tuning)          # never scored, but keep chroma consistent with the reported tuning
+
+    beat_source = percussive if percussive.size else harmony
+    beat_times, tempo = _track_beats(_resample(beat_source, sample_rate), CHROMA_SR)
+
+    global_profile = salience.mean(axis=1) if salience.shape[1] else np.zeros(12)
+    global_rank = np.argsort(np.argsort(global_profile)).astype(float) / 11.0
+
+    return HarmonicContext(
+        rank=_to_rank(salience),
+        global_profile=global_profile,
+        global_rank=global_rank,
+        salience=salience,
+        frame_times=frame_times,
+        hop_s=hop_s,
+        tuning_semitones=tuning,
+        beat_times=beat_times,
+        tempo_bpm=tempo,
+        slack_s=float(60.0 / tempo) if tempo > 0 else DEFAULT_SLACK_S,
+        has_accompaniment=bool(assessment.trusted),
+        profile=PROFILE_V2,
+        chroma_version=CHROMA_VERSION[PROFILE_V2],
+        tuning_source=tuning_source,
+        tuning_estimate_semitones=tuning_est,
+        accompaniment=assessment.as_dict(),
+        accompaniment_band_energy=acc_e,
+        vocal_band_energy=voc_e,
+    )
+
+
+def apply_local_reference(segments: List[Dict], ctx: HarmonicContext) -> List[bool]:
+    """
+    v2 only. Mark notes with no local harmonic reference (accompaniment band level around the
+    note below accompaniment.LEVEL_ABSENT relative to the vocal) and withdraw their legacy Axis 1
+    score (key_compliance / harmonic_rank -> None: unmeasured, never zero). Returns the per-note
+    mask (True = has a local reference) in segment order. The legacy scoring itself is unchanged.
+    """
+    from accompaniment import LEVEL_ABSENT, note_local_levels
+
+    if ctx.accompaniment_band_energy is None or ctx.vocal_band_energy is None or not ctx.has_accompaniment:
+        return [bool(ctx.has_accompaniment)] * len(segments)
+    lv = note_local_levels(ctx.accompaniment_band_energy, ctx.vocal_band_energy, ctx.frame_times,
+                           [float(s["start"]) for s in segments], [float(s["end"]) for s in segments])
+    mask = []
+    for seg, x in zip(segments, lv):
+        ok = bool(np.isfinite(x) and x >= LEVEL_ABSENT)
+        seg["local_accompaniment_level"] = float(x) if np.isfinite(x) else None
+        seg["local_harmonic_reference"] = ok
+        if not ok:
+            seg["harmonic_rank"] = None
+            seg["key_compliance"] = None
+        mask.append(ok)
+    return mask
 
 
 def _rank_to_compliance(rank: float) -> float:
