@@ -1,0 +1,4 @@
+song_id,start_s,end_s,chord_label,uncertainty,source,annotator,segment_id,key,original_label,notes
+you_raise_me_up,60.00,62.10,Eb,sure,manual,initials,verse1,Eb:major,,example row - replace
+you_raise_me_up,62.10,64.20,Ab/5,unsure,manual,initials,verse1,Eb:major,,bass pedal on Eb; inversion kept
+you_raise_me_up,64.20,66.30,N,sure,manual,initials,verse1,Eb:major,,no chord: drums only

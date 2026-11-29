@@ -1,0 +1,5105 @@
+{
+ "experiment": "axis1_real_chord_validation",
+ "created_utc": "2026-11-29T01:47:04.993604+00:00",
+ "reference_status": "Hooktheory crowd-sourced human annotations: independent of this project, NOT expert-verified (protocol.md)",
+ "provenance": {
+  "git_commit": "f10a3abefbe4cd8a0fdaa1cd2a36e1ef2b8fdf09",
+  "python": "3.11.15",
+  "numpy": "2.2.6",
+  "code_sha256": {
+   "ml/experiments/axis1_real_chord_validation/real_chord_validation.py": "d426e04f77cdbd307789c001cb50da77c1575b8ec2ed0be839dc71989f9f6e68",
+   "ml/experiments/axis1_real_chord_validation/validate_annotations.py": "9ffe9a4ef327a90054df2453eeaad8230703d889630bb4ec5a4aeeacec8b6735",
+   "ml/experiments/axis1_real_chord_validation/prepare_hooktheory.py": "ed6568513bd8ece3038601635ee7bae0709b3ce2f257df39b3c32bde9427d4f3",
+   "ml/experiments/axis1_global_context/global_context_model.py": "36567362682dd4c145a6770c396bffff759567c36f265a5058761d0cd3944de0",
+   "ml/experiments/axis1_chord_compatibility/chord_model.py": "872874fded8636d7795501408b4c17614aa08331126d10f128cd23a4e99de705",
+   "ml/experiments/axis1_hybrid_chroma_chords/hybrid_model.py": "a83b35133130a56cab64d565db438dc541e4cf2ad1472c1d0e54a85235c2ec9c"
+  },
+  "annotation_files": {
+   "data/experiment_archives/axis1_real_chord_validation/hooktheory_aligned.csv": {
+    "sha256": "e394444a12dc8d140fbfe849153896012a0fcf0a0d976f5bea2d2030c74b9860",
+    "rows": 403
+   }
+  },
+  "archive_sha256": {
+   "data/experiment_archives/axis1_real_chord_validation/segments.csv.gz": "f367dd1e3753a7a7be62be4fefff7d3a3ac62a72909d2087ddcde6525268c986",
+   "data/experiment_archives/axis1_real_chord_validation/notes.csv.gz": "665d85d4921c7e57e1f96e7258061a6fe3bb9633009651b6a6f817896d76c6fa"
+  }
+ },
+ "verification": {
+  "source_files_unchanged": true,
+  "source_files": 30,
+  "implementation_checks": {
+   "ariana_grande_into_you_official_video": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "billiejean_mj_full_song": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "bruno_mars_when_i_was_your_man_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 4.440892098500626e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "christina_aguilera_hurt_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 7.771561172376096e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "demi_lovato_stone_cold_audio_only": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 5.551115123125783e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "gotye_somebody_that_i_used_to_know_2015_remaster": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "i_have_nothing": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "justin_bieber_baby_ft_ludacris": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 7.771561172376096e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "kacey_musgraves_rainbow_official_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "mariah_carey_all_i_want_for_christmas_is_you": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 5.551115123125783e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "miley_cyrus_party_in_the_u_s_a_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 6.661338147750939e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "ne_yo_so_sick": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 5.551115123125783e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "one_dance_drake_full_song": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 9.992007221626409e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "paramore_the_only_exception_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 5.551115123125783e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   },
+   "tame_impala_let_it_happen_official_audio": {
+    "A_vs_exp3_Dchord_Bfb_max_abs_dH": 8.881784197001252e-16,
+    "A_vs_exp3_nan_mismatch": 0,
+    "B0_vs_A_max_abs_weight": 0.0,
+    "B0_vs_A_top_mismatch": 0,
+    "B_vs_exp4_chord_weights_max_abs": 0.0
+   }
+  },
+  "max_A_vs_exp3": 9.992007221626409e-16,
+  "max_B0_vs_A": 0.0,
+  "B0_top_mismatches": 0,
+  "max_B_vs_exp4": 0.0
+ },
+ "labels": {
+  "files": {
+   "data/experiment_archives/axis1_real_chord_validation/hooktheory_aligned.csv": {
+    "sha256": "e394444a12dc8d140fbfe849153896012a0fcf0a0d976f5bea2d2030c74b9860",
+    "rows": 403
+   }
+  },
+  "excluded_rows": {
+   "unsure": 0,
+   "X": 0
+  },
+  "rows": 403
+ },
+ "settings": {
+  "methods": {
+   "A": [
+    null,
+    0.0
+   ],
+   "B0": [
+    "rep",
+    0.0
+   ],
+   "B": [
+    "rep",
+    0.04
+   ],
+   "rep_b0.01": [
+    "rep",
+    0.01
+   ],
+   "rep_b0.02": [
+    "rep",
+    0.02
+   ],
+   "rep_b0.08": [
+    "rep",
+    0.08
+   ],
+   "vocab_b0.04": [
+    "vocab",
+    0.04
+   ],
+   "section_b0.04": [
+    "section",
+    0.04
+   ],
+   "key_b0.01": [
+    "key",
+    0.01
+   ]
+  },
+  "gammas": [
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.2
+  ],
+  "gamma": 0.1,
+  "kappa": 0.013909029140657012,
+  "seed": 20261128
+ },
+ "segment_label_status": {
+  "unannotated": {
+   "segments": 6477,
+   "seconds": 3082.5883143194715
+  },
+  "label": {
+   "segments": 1300,
+   "seconds": 633.184943310664
+  },
+  "boundary": {
+   "segments": 7,
+   "seconds": 4.1099319727891235
+  }
+ },
+ "labelled": {
+  "segments": 1300,
+  "seconds": 633.184943310664,
+  "songs": 15,
+  "single_pc_segments": 0,
+  "N_segments": 0,
+  "set_in_vocab_segments": 1271,
+  "quality_in_vocab_segments": 1271,
+  "oov_segments": 29,
+  "label_quality_seconds": {
+   "min": 190.49650793650738,
+   "maj": 303.2990476190463,
+   "min7": 56.9585487528345,
+   "dom7": 16.486167800453543,
+   "maj7": 31.48625850340132,
+   "OOV:min9": 12.631655328798196,
+   "sus2": 3.784852607709748,
+   "hdim7": 10.983038548752859,
+   "OOV:other": 3.204353741496604,
+   "sus4": 3.854512471655326
+  }
+ },
+ "methods": {
+  "A": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.34419076992515146,
+   "exact_set_unweighted": 0.35169158143194335,
+   "exact_set_given_scored": 0.3501032978804806,
+   "exact_name": 0.34419076992515146,
+   "exact_name_n": 1271,
+   "root_any": 0.8041365653305952,
+   "root_strict": 0.7784663904066889,
+   "root_any_unweighted": 0.8115384615384615,
+   "jaccard_mean": 0.7013699491311433,
+   "jaccard_ge_0.5": 0.840734900436393,
+   "top3": 0.6385451536465189,
+   "top5": 0.7564975363899649,
+   "top3_unweighted": 0.6546026750590087,
+   "exact_set_song_mean": 0.33419963160820537,
+   "exact_set_song_bootstrap": [
+    0.33419963160820537,
+    0.23155935931696686,
+    0.43355875195519894
+   ]
+  },
+  "B0": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.34419076992515146,
+   "exact_set_unweighted": 0.35169158143194335,
+   "exact_set_given_scored": 0.3501032978804806,
+   "exact_name": 0.34419076992515146,
+   "exact_name_n": 1271,
+   "root_any": 0.8041365653305952,
+   "root_strict": 0.7784663904066889,
+   "root_any_unweighted": 0.8115384615384615,
+   "jaccard_mean": 0.7013699491311433,
+   "jaccard_ge_0.5": 0.840734900436393,
+   "top3": 0.6385451536465189,
+   "top5": 0.7564975363899649,
+   "top3_unweighted": 0.6546026750590087
+  },
+  "B": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.35442133373453194,
+   "exact_set_unweighted": 0.36349331235247834,
+   "exact_set_given_scored": 0.36050960287703737,
+   "exact_name": 0.35442133373453194,
+   "exact_name_n": 1271,
+   "root_any": 0.8078404048553303,
+   "root_strict": 0.7828669918222159,
+   "root_any_unweighted": 0.8161538461538461,
+   "jaccard_mean": 0.7076133023894219,
+   "jaccard_ge_0.5": 0.8464556822765776,
+   "top3": 0.6461428517696618,
+   "top5": 0.7584157671042238,
+   "top3_unweighted": 0.6632572777340676,
+   "exact_set_song_mean": 0.34385416053931983,
+   "exact_set_song_bootstrap": [
+    0.34385416053931983,
+    0.23814985330427832,
+    0.44698163420096515
+   ]
+  },
+  "rep_b0.01": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.34565765223605527,
+   "exact_set_unweighted": 0.35326514555468136,
+   "exact_set_given_scored": 0.3515953783763105,
+   "exact_name": 0.34565765223605527,
+   "exact_name_n": 1271,
+   "root_any": 0.8047966555429242,
+   "root_strict": 0.7785030620851516,
+   "root_any_unweighted": 0.8123076923076923,
+   "jaccard_mean": 0.7026552914612617,
+   "jaccard_ge_0.5": 0.8411016172210201,
+   "top3": 0.6421935532403054,
+   "top5": 0.7566103734908037,
+   "top3_unweighted": 0.6585365853658537
+  },
+  "rep_b0.02": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.3505096475721218,
+   "exact_set_unweighted": 0.35798583792289534,
+   "exact_set_given_scored": 0.3565307215548245,
+   "exact_name": 0.3505096475721218,
+   "exact_name_n": 1271,
+   "root_any": 0.8078037331768676,
+   "root_strict": 0.7807767061498406,
+   "root_any_unweighted": 0.8153846153846154,
+   "jaccard_mean": 0.7048488690279736,
+   "jaccard_ge_0.5": 0.8427885144303054,
+   "top3": 0.6454282167976829,
+   "top5": 0.757099334261105,
+   "top3_unweighted": 0.6616837136113297
+  },
+  "rep_b0.08": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.3660435551209239,
+   "exact_set_unweighted": 0.3745082612116444,
+   "exact_set_given_scored": 0.37233147142091993,
+   "exact_name": 0.3660435551209239,
+   "exact_name_n": 1271,
+   "root_any": 0.8159448457955921,
+   "root_strict": 0.7920349114378965,
+   "root_any_unweighted": 0.8246153846153846,
+   "jaccard_mean": 0.7148341305057724,
+   "jaccard_ge_0.5": 0.8539000330045107,
+   "top3": 0.6509948471057282,
+   "top5": 0.7658630157595816,
+   "top3_unweighted": 0.6679779701022817
+  },
+  "vocab_b0.04": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.35840824463083476,
+   "exact_set_unweighted": 0.36585365853658536,
+   "exact_set_given_scored": 0.36456500114775436,
+   "exact_name": 0.35840824463083476,
+   "exact_name_n": 1271,
+   "root_any": 0.803916535259819,
+   "root_strict": 0.779529869082108,
+   "root_any_unweighted": 0.8107692307692308,
+   "jaccard_mean": 0.7065012773967999,
+   "jaccard_ge_0.5": 0.8442920532472772,
+   "top3": 0.6485500432542218,
+   "top5": 0.7594313010117725,
+   "top3_unweighted": 0.6656176239181747
+  },
+  "section_b0.04": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.3498702373340355,
+   "exact_set_unweighted": 0.35641227380015733,
+   "exact_set_given_scored": 0.3558803274925397,
+   "exact_name": 0.3498702373340355,
+   "exact_name_n": 1271,
+   "root_any": 0.8047599838644616,
+   "root_strict": 0.7797498991528844,
+   "root_any_unweighted": 0.8115384615384615,
+   "jaccard_mean": 0.7044348283154254,
+   "jaccard_ge_0.5": 0.8442553815688144,
+   "top3": 0.6424944521758753,
+   "top5": 0.7590551773423101,
+   "top3_unweighted": 0.6585365853658537
+  },
+  "key_b0.01": {
+   "segments": 1300,
+   "seconds": 633.1849433106565,
+   "segments_set_eval": 1271,
+   "coverage": 0.9835344163702372,
+   "exact_set": 0.34343852258622637,
+   "exact_set_unweighted": 0.35090479937057434,
+   "exact_set_given_scored": 0.3493381283954397,
+   "exact_name": 0.34343852258622637,
+   "exact_name_n": 1271,
+   "root_any": 0.8066302394660604,
+   "root_strict": 0.780960064542154,
+   "root_any_unweighted": 0.8138461538461539,
+   "jaccard_mean": 0.7025006592170772,
+   "jaccard_ge_0.5": 0.8432285745718582,
+   "top3": 0.6411404069658102,
+   "top5": 0.7557452890510399,
+   "top3_unweighted": 0.6561762391817466
+  }
+ },
+ "per_song": {
+  "ariana_grande_into_you_official_video": {
+   "A": {
+    "segments": 96,
+    "seconds": 53.405895691609885,
+    "segments_set_eval": 96,
+    "coverage": 1.0,
+    "exact_set": 0.0,
+    "exact_set_unweighted": 0.0,
+    "exact_set_given_scored": 0.0,
+    "exact_name": 0.0,
+    "exact_name_n": 96,
+    "root_any": 0.7495652173913043,
+    "root_strict": 0.7495652173913043,
+    "root_any_unweighted": 0.75,
+    "jaccard_mean": 0.534159420289855,
+    "jaccard_ge_0.5": 0.7499999999999999,
+    "top3": 0.1560869565217391,
+    "top5": 0.47782608695652207,
+    "top3_unweighted": 0.15625
+   },
+   "B": {
+    "segments": 96,
+    "seconds": 53.405895691609885,
+    "segments_set_eval": 96,
+    "coverage": 1.0,
+    "exact_set": 0.0,
+    "exact_set_unweighted": 0.0,
+    "exact_set_given_scored": 0.0,
+    "exact_name": 0.0,
+    "exact_name_n": 96,
+    "root_any": 0.76,
+    "root_strict": 0.76,
+    "root_any_unweighted": 0.7604166666666666,
+    "jaccard_mean": 0.5355144927536232,
+    "jaccard_ge_0.5": 0.7604347826086956,
+    "top3": 0.1565217391304348,
+    "top5": 0.4678260869565221,
+    "top3_unweighted": 0.15625
+   }
+  },
+  "billiejean_mj_full_song": {
+   "A": {
+    "segments": 48,
+    "seconds": 24.659591836734695,
+    "segments_set_eval": 48,
+    "coverage": 0.8342749529190208,
+    "exact_set": 0.08380414312617723,
+    "exact_set_unweighted": 0.08333333333333333,
+    "exact_set_given_scored": 0.10045146726862327,
+    "exact_name": 0.08380414312617723,
+    "exact_name_n": 48,
+    "root_any": 0.45951035781544286,
+    "root_strict": 0.45951035781544286,
+    "root_any_unweighted": 0.4583333333333333,
+    "jaccard_mean": 0.5121311989956058,
+    "jaccard_ge_0.5": 0.7297551789077215,
+    "top3": 0.24952919020715644,
+    "top5": 0.4576271186440678,
+    "top3_unweighted": 0.25
+   },
+   "B": {
+    "segments": 48,
+    "seconds": 24.659591836734695,
+    "segments_set_eval": 48,
+    "coverage": 0.8342749529190208,
+    "exact_set": 0.08380414312617723,
+    "exact_set_unweighted": 0.08333333333333333,
+    "exact_set_given_scored": 0.10045146726862327,
+    "exact_name": 0.08380414312617723,
+    "exact_name_n": 48,
+    "root_any": 0.43879472693032046,
+    "root_strict": 0.43879472693032046,
+    "root_any_unweighted": 0.4375,
+    "jaccard_mean": 0.5214532328939109,
+    "jaccard_ge_0.5": 0.7504708097928439,
+    "top3": 0.20809792843691163,
+    "top5": 0.4576271186440678,
+    "top3_unweighted": 0.20833333333333334
+   }
+  },
+  "bruno_mars_when_i_was_your_man_audio": {
+   "A": {
+    "segments": 161,
+    "seconds": 64.64435374149659,
+    "segments_set_eval": 161,
+    "coverage": 1.0,
+    "exact_set": 0.6120689655172418,
+    "exact_set_unweighted": 0.6086956521739131,
+    "exact_set_given_scored": 0.6120689655172418,
+    "exact_name": 0.6120689655172418,
+    "exact_name_n": 161,
+    "root_any": 0.9385775862068967,
+    "root_strict": 0.9195402298850577,
+    "root_any_unweighted": 0.937888198757764,
+    "jaccard_mean": 0.8627334770114944,
+    "jaccard_ge_0.5": 0.9744971264367817,
+    "top3": 0.9382183908045981,
+    "top5": 0.9619252873563219,
+    "top3_unweighted": 0.937888198757764
+   },
+   "B": {
+    "segments": 161,
+    "seconds": 64.64435374149659,
+    "segments_set_eval": 161,
+    "coverage": 1.0,
+    "exact_set": 0.6490660919540234,
+    "exact_set_unweighted": 0.6459627329192547,
+    "exact_set_given_scored": 0.6490660919540234,
+    "exact_name": 0.6490660919540234,
+    "exact_name_n": 161,
+    "root_any": 0.9446839080459771,
+    "root_strict": 0.9321120689655175,
+    "root_any_unweighted": 0.9440993788819876,
+    "jaccard_mean": 0.8751556513409964,
+    "jaccard_ge_0.5": 0.9744971264367817,
+    "top3": 0.9382183908045981,
+    "top5": 0.9619252873563219,
+    "top3_unweighted": 0.937888198757764
+   }
+  },
+  "christina_aguilera_hurt_audio": {
+   "A": {
+    "segments": 125,
+    "seconds": 49.34240362811693,
+    "segments_set_eval": 125,
+    "coverage": 1.0,
+    "exact_set": 0.248,
+    "exact_set_unweighted": 0.248,
+    "exact_set_given_scored": 0.248,
+    "exact_name": 0.248,
+    "exact_name_n": 125,
+    "root_any": 0.864,
+    "root_strict": 0.824,
+    "root_any_unweighted": 0.864,
+    "jaccard_mean": 0.6986666666666669,
+    "jaccard_ge_0.5": 0.896,
+    "top3": 0.744,
+    "top5": 0.88,
+    "top3_unweighted": 0.744
+   },
+   "B": {
+    "segments": 125,
+    "seconds": 49.34240362811693,
+    "segments_set_eval": 125,
+    "coverage": 1.0,
+    "exact_set": 0.28,
+    "exact_set_unweighted": 0.28,
+    "exact_set_given_scored": 0.28,
+    "exact_name": 0.28,
+    "exact_name_n": 125,
+    "root_any": 0.864,
+    "root_strict": 0.832,
+    "root_any_unweighted": 0.864,
+    "jaccard_mean": 0.7100000000000002,
+    "jaccard_ge_0.5": 0.896,
+    "top3": 0.752,
+    "top5": 0.888,
+    "top3_unweighted": 0.752
+   }
+  },
+  "demi_lovato_stone_cold_audio_only": {
+   "A": {
+    "segments": 72,
+    "seconds": 30.1395011337872,
+    "segments_set_eval": 72,
+    "coverage": 1.0,
+    "exact_set": 0.4167950693374422,
+    "exact_set_unweighted": 0.4166666666666667,
+    "exact_set_given_scored": 0.4167950693374422,
+    "exact_name": 0.4167950693374422,
+    "exact_name_n": 72,
+    "root_any": 0.8613251155624037,
+    "root_strict": 0.8613251155624037,
+    "root_any_unweighted": 0.8611111111111112,
+    "jaccard_mean": 0.797804314329738,
+    "jaccard_ge_0.5": 0.9306625577812018,
+    "top3": 0.8613251155624037,
+    "top5": 0.9722650231124808,
+    "top3_unweighted": 0.8611111111111112
+   },
+   "B": {
+    "segments": 72,
+    "seconds": 30.1395011337872,
+    "segments_set_eval": 72,
+    "coverage": 1.0,
+    "exact_set": 0.4306625577812018,
+    "exact_set_unweighted": 0.4305555555555556,
+    "exact_set_given_scored": 0.4306625577812018,
+    "exact_name": 0.4306625577812018,
+    "exact_name_n": 72,
+    "root_any": 0.8751926040061633,
+    "root_strict": 0.8751926040061633,
+    "root_any_unweighted": 0.875,
+    "jaccard_mean": 0.8010400616332819,
+    "jaccard_ge_0.5": 0.9167950693374421,
+    "top3": 0.8890600924499229,
+    "top5": 0.9722650231124808,
+    "top3_unweighted": 0.8888888888888888
+   }
+  },
+  "gotye_somebody_that_i_used_to_know_2015_remaster": {
+   "A": {
+    "segments": 156,
+    "seconds": 72.58557823129252,
+    "segments_set_eval": 156,
+    "coverage": 0.9475367882277673,
+    "exact_set": 0.108125399872041,
+    "exact_set_unweighted": 0.10897435897435898,
+    "exact_set_given_scored": 0.11411208642808918,
+    "exact_name": 0.108125399872041,
+    "exact_name_n": 156,
+    "root_any": 0.8579654510556627,
+    "root_strict": 0.8512476007677549,
+    "root_any_unweighted": 0.8589743589743589,
+    "jaccard_mean": 0.5764608658562593,
+    "jaccard_ge_0.5": 0.8390914907229688,
+    "top3": 0.3710812539987205,
+    "top5": 0.512156110044786,
+    "top3_unweighted": 0.3717948717948718
+   },
+   "B": {
+    "segments": 156,
+    "seconds": 72.58557823129252,
+    "segments_set_eval": 156,
+    "coverage": 0.9475367882277673,
+    "exact_set": 0.10812539987204081,
+    "exact_set_unweighted": 0.10897435897435898,
+    "exact_set_given_scored": 0.11411208642808897,
+    "exact_name": 0.10812539987204081,
+    "exact_name_n": 156,
+    "root_any": 0.8643634037108132,
+    "root_strict": 0.8643634037108132,
+    "root_any_unweighted": 0.8653846153846154,
+    "jaccard_mean": 0.5805662188099808,
+    "jaccard_ge_0.5": 0.8646833013435704,
+    "top3": 0.39091490722968664,
+    "top5": 0.512156110044786,
+    "top3_unweighted": 0.391025641025641
+   }
+  },
+  "i_have_nothing": {
+   "A": {
+    "segments": 61,
+    "seconds": 23.777233560090693,
+    "segments_set_eval": 43,
+    "coverage": 1.0,
+    "exact_set": 0.58252427184466,
+    "exact_set_unweighted": 0.5813953488372093,
+    "exact_set_given_scored": 0.58252427184466,
+    "exact_name": 0.58252427184466,
+    "exact_name_n": 43,
+    "root_any": 0.6542968750000007,
+    "root_strict": 0.6376953125000004,
+    "root_any_unweighted": 0.6557377049180327,
+    "jaccard_mean": 0.7611653645833334,
+    "jaccard_ge_0.5": 0.8183593749999997,
+    "top3": 0.6976421636615802,
+    "top5": 0.8127600554785006,
+    "top3_unweighted": 0.6976744186046512
+   },
+   "B": {
+    "segments": 61,
+    "seconds": 23.777233560090693,
+    "segments_set_eval": 43,
+    "coverage": 1.0,
+    "exact_set": 0.58252427184466,
+    "exact_set_unweighted": 0.5813953488372093,
+    "exact_set_given_scored": 0.58252427184466,
+    "exact_name": 0.58252427184466,
+    "exact_name_n": 43,
+    "root_any": 0.6708984375000007,
+    "root_strict": 0.6376953125000004,
+    "root_any_unweighted": 0.6721311475409836,
+    "jaccard_mean": 0.7557942708333334,
+    "jaccard_ge_0.5": 0.7861328124999997,
+    "top3": 0.7212205270457687,
+    "top5": 0.814147018030512,
+    "top3_unweighted": 0.7209302325581395
+   }
+  },
+  "justin_bieber_baby_ft_ludacris": {
+   "A": {
+    "segments": 32,
+    "seconds": 14.767891156462586,
+    "segments_set_eval": 32,
+    "coverage": 1.0,
+    "exact_set": 0.125786163522013,
+    "exact_set_unweighted": 0.125,
+    "exact_set_given_scored": 0.125786163522013,
+    "exact_name": 0.125786163522013,
+    "exact_name_n": 32,
+    "root_any": 0.43867924528301905,
+    "root_strict": 0.40723270440251597,
+    "root_any_unweighted": 0.4375,
+    "jaccard_mean": 0.5137578616352204,
+    "jaccard_ge_0.5": 0.6242138364779878,
+    "top3": 0.4716981132075477,
+    "top5": 0.5959119496855351,
+    "top3_unweighted": 0.46875
+   },
+   "B": {
+    "segments": 32,
+    "seconds": 14.767891156462586,
+    "segments_set_eval": 32,
+    "coverage": 1.0,
+    "exact_set": 0.125786163522013,
+    "exact_set_unweighted": 0.125,
+    "exact_set_given_scored": 0.125786163522013,
+    "exact_name": 0.125786163522013,
+    "exact_name_n": 32,
+    "root_any": 0.47012578616352213,
+    "root_strict": 0.43867924528301905,
+    "root_any_unweighted": 0.46875,
+    "jaccard_mean": 0.538915094339623,
+    "jaccard_ge_0.5": 0.6556603773584908,
+    "top3": 0.5031446540880508,
+    "top5": 0.6257861635220131,
+    "top3_unweighted": 0.5
+   }
+  },
+  "kacey_musgraves_rainbow_official_audio": {
+   "A": {
+    "segments": 48,
+    "seconds": 22.10539682539683,
+    "segments_set_eval": 48,
+    "coverage": 1.0,
+    "exact_set": 0.5010504201680669,
+    "exact_set_unweighted": 0.5,
+    "exact_set_given_scored": 0.5010504201680669,
+    "exact_name": 0.5010504201680669,
+    "exact_name_n": 48,
+    "root_any": 0.8949579831932771,
+    "root_strict": 0.8949579831932771,
+    "root_any_unweighted": 0.8958333333333334,
+    "jaccard_mean": 0.8211659663865544,
+    "jaccard_ge_0.5": 0.9569327731092435,
+    "top3": 0.9600840336134454,
+    "top5": 0.9800420168067225,
+    "top3_unweighted": 0.9583333333333334
+   },
+   "B": {
+    "segments": 48,
+    "seconds": 22.10539682539683,
+    "segments_set_eval": 48,
+    "coverage": 1.0,
+    "exact_set": 0.5441176470588233,
+    "exact_set_unweighted": 0.5416666666666666,
+    "exact_set_given_scored": 0.5441176470588233,
+    "exact_name": 0.5441176470588233,
+    "exact_name_n": 48,
+    "root_any": 0.9159663865546215,
+    "root_strict": 0.9159663865546215,
+    "root_any_unweighted": 0.9166666666666666,
+    "jaccard_mean": 0.8369222689075627,
+    "jaccard_ge_0.5": 0.9569327731092435,
+    "top3": 0.9800420168067225,
+    "top5": 0.9800420168067225,
+    "top3_unweighted": 0.9791666666666666
+   }
+  },
+  "mariah_carey_all_i_want_for_christmas_is_you": {
+   "A": {
+    "segments": 90,
+    "seconds": 71.9354195011338,
+    "segments_set_eval": 79,
+    "coverage": 1.0,
+    "exact_set": 0.3541743287973521,
+    "exact_set_unweighted": 0.35443037974683544,
+    "exact_set_given_scored": 0.3541743287973521,
+    "exact_name": 0.3541743287973521,
+    "exact_name_n": 79,
+    "root_any": 0.7546804389928986,
+    "root_strict": 0.7214331826985152,
+    "root_any_unweighted": 0.7555555555555555,
+    "jaccard_mean": 0.6837983030526606,
+    "jaccard_ge_0.5": 0.7663008392511297,
+    "top3": 0.6458256712026477,
+    "top5": 0.746598013975726,
+    "top3_unweighted": 0.6455696202531646
+   },
+   "B": {
+    "segments": 90,
+    "seconds": 71.9354195011338,
+    "segments_set_eval": 79,
+    "coverage": 1.0,
+    "exact_set": 0.3541743287973521,
+    "exact_set_unweighted": 0.35443037974683544,
+    "exact_set_given_scored": 0.3541743287973521,
+    "exact_name": 0.3541743287973521,
+    "exact_name_n": 79,
+    "root_any": 0.7437056165267915,
+    "root_strict": 0.710458360232408,
+    "root_any_unweighted": 0.7444444444444445,
+    "jaccard_mean": 0.6837983030526606,
+    "jaccard_ge_0.5": 0.7663008392511297,
+    "top3": 0.6329532916513418,
+    "top5": 0.746598013975726,
+    "top3_unweighted": 0.6329113924050633
+   }
+  },
+  "miley_cyrus_party_in_the_u_s_a_audio": {
+   "A": {
+    "segments": 76,
+    "seconds": 47.484807256235825,
+    "segments_set_eval": 76,
+    "coverage": 0.9466992665036676,
+    "exact_set": 0.456234718826406,
+    "exact_set_unweighted": 0.4605263157894737,
+    "exact_set_given_scored": 0.48192148760330583,
+    "exact_name": 0.456234718826406,
+    "exact_name_n": 76,
+    "root_any": 0.8009779951100248,
+    "root_strict": 0.8009779951100248,
+    "root_any_unweighted": 0.8026315789473685,
+    "jaccard_mean": 0.7407823960880197,
+    "jaccard_ge_0.5": 0.8268948655256726,
+    "top3": 0.7344743276283622,
+    "top5": 0.8141809290953549,
+    "top3_unweighted": 0.7368421052631579
+   },
+   "B": {
+    "segments": 76,
+    "seconds": 47.484807256235825,
+    "segments_set_eval": 76,
+    "coverage": 0.9466992665036676,
+    "exact_set": 0.46894865525672386,
+    "exact_set_unweighted": 0.47368421052631576,
+    "exact_set_given_scored": 0.4953512396694216,
+    "exact_name": 0.46894865525672386,
+    "exact_name_n": 76,
+    "root_any": 0.8009779951100248,
+    "root_strict": 0.8009779951100248,
+    "root_any_unweighted": 0.8026315789473685,
+    "jaccard_mean": 0.7450203748981258,
+    "jaccard_ge_0.5": 0.8268948655256726,
+    "top3": 0.7745721271393646,
+    "top5": 0.8141809290953549,
+    "top3_unweighted": 0.7763157894736842
+   }
+  },
+  "ne_yo_so_sick": {
+   "A": {
+    "segments": 32,
+    "seconds": 20.224580498866217,
+    "segments_set_eval": 32,
+    "coverage": 1.0,
+    "exact_set": 0.3754305396096423,
+    "exact_set_unweighted": 0.375,
+    "exact_set_given_scored": 0.3754305396096423,
+    "exact_name": 0.3754305396096423,
+    "exact_name_n": 32,
+    "root_any": 0.7497129735935706,
+    "root_strict": 0.5947187141216987,
+    "root_any_unweighted": 0.75,
+    "jaccard_mean": 0.6048029085342509,
+    "jaccard_ge_0.5": 0.5304247990815152,
+    "top3": 0.5005740528128577,
+    "top5": 0.5005740528128577,
+    "top3_unweighted": 0.5
+   },
+   "B": {
+    "segments": 32,
+    "seconds": 20.224580498866217,
+    "segments_set_eval": 32,
+    "coverage": 1.0,
+    "exact_set": 0.3754305396096423,
+    "exact_set_unweighted": 0.375,
+    "exact_set_given_scored": 0.3754305396096423,
+    "exact_name": 0.3754305396096423,
+    "exact_name_n": 32,
+    "root_any": 0.7497129735935706,
+    "root_strict": 0.5947187141216987,
+    "root_any_unweighted": 0.75,
+    "jaccard_mean": 0.6048029085342509,
+    "jaccard_ge_0.5": 0.5304247990815152,
+    "top3": 0.4684270952927659,
+    "top5": 0.5005740528128577,
+    "top3_unweighted": 0.46875
+   }
+  },
+  "one_dance_drake_full_song": {
+   "A": {
+    "segments": 42,
+    "seconds": 18.483083900226756,
+    "segments_set_eval": 42,
+    "coverage": 1.0,
+    "exact_set": 0.11557788944723615,
+    "exact_set_unweighted": 0.11904761904761904,
+    "exact_set_given_scored": 0.11557788944723615,
+    "exact_name": 0.11557788944723615,
+    "exact_name_n": 42,
+    "root_any": 0.8329145728643216,
+    "root_strict": 0.8329145728643216,
+    "root_any_unweighted": 0.8333333333333334,
+    "jaccard_mean": 0.6034757118927973,
+    "jaccard_ge_0.5": 0.7876884422110552,
+    "top3": 0.20979899497487436,
+    "top5": 0.49497487437185966,
+    "top3_unweighted": 0.21428571428571427
+   },
+   "B": {
+    "segments": 42,
+    "seconds": 18.483083900226756,
+    "segments_set_eval": 42,
+    "coverage": 1.0,
+    "exact_set": 0.11557788944723615,
+    "exact_set_unweighted": 0.11904761904761904,
+    "exact_set_given_scored": 0.11557788944723615,
+    "exact_name": 0.11557788944723615,
+    "exact_name_n": 42,
+    "root_any": 0.858040201005025,
+    "root_strict": 0.858040201005025,
+    "root_any_unweighted": 0.8571428571428571,
+    "jaccard_mean": 0.63071608040201,
+    "jaccard_ge_0.5": 0.8128140703517586,
+    "top3": 0.25628140703517593,
+    "top5": 0.5175879396984927,
+    "top3_unweighted": 0.2619047619047619
+   }
+  },
+  "paramore_the_only_exception_audio": {
+   "A": {
+    "segments": 137,
+    "seconds": 60.11646258503373,
+    "segments_set_eval": 137,
+    "coverage": 1.0,
+    "exact_set": 0.4360757049053675,
+    "exact_set_unweighted": 0.43795620437956206,
+    "exact_set_given_scored": 0.4360757049053675,
+    "exact_name": 0.4360757049053675,
+    "exact_name_n": 137,
+    "root_any": 0.7871765160293543,
+    "root_strict": 0.7724990343762059,
+    "root_any_unweighted": 0.7883211678832117,
+    "jaccard_mean": 0.7686751641560443,
+    "jaccard_ge_0.5": 0.9127076091154883,
+    "top3": 0.8242564696794127,
+    "top5": 0.927385090768637,
+    "top3_unweighted": 0.8248175182481752
+   },
+   "B": {
+    "segments": 137,
+    "seconds": 60.11646258503373,
+    "segments_set_eval": 137,
+    "coverage": 1.0,
+    "exact_set": 0.4430281962147534,
+    "exact_set_unweighted": 0.44525547445255476,
+    "exact_set_given_scored": 0.4430281962147534,
+    "exact_name": 0.4430281962147534,
+    "exact_name_n": 137,
+    "root_any": 0.7798377752027802,
+    "root_strict": 0.7651602935496319,
+    "root_any_unweighted": 0.781021897810219,
+    "jaccard_mean": 0.7739539075576151,
+    "jaccard_ge_0.5": 0.9127076091154883,
+    "top3": 0.8312089609887985,
+    "top5": 0.9347238315952108,
+    "top3_unweighted": 0.8321167883211679
+   }
+  },
+  "tame_impala_let_it_happen_official_audio": {
+   "A": {
+    "segments": 124,
+    "seconds": 59.512743764172335,
+    "segments_set_eval": 124,
+    "coverage": 1.0,
+    "exact_set": 0.5973468591494341,
+    "exact_set_unweighted": 0.5967741935483871,
+    "exact_set_given_scored": 0.5973468591494341,
+    "exact_name": 0.5973468591494341,
+    "exact_name_n": 124,
+    "root_any": 0.9114319157237613,
+    "root_strict": 0.8224736636753806,
+    "root_any_unweighted": 0.9112903225806451,
+    "jaccard_mean": 0.8235011054753544,
+    "jaccard_ge_0.5": 0.9032383925087789,
+    "top3": 0.8466640655481856,
+    "top5": 0.8946547015216544,
+    "top3_unweighted": 0.8467741935483871
+   },
+   "B": {
+    "segments": 124,
+    "seconds": 59.512743764172335,
+    "segments_set_eval": 124,
+    "coverage": 1.0,
+    "exact_set": 0.5965665236051502,
+    "exact_set_unweighted": 0.5967741935483871,
+    "exact_set_given_scored": 0.5965665236051502,
+    "exact_name": 0.5965665236051502,
+    "exact_name_n": 124,
+    "root_any": 0.9192352711666018,
+    "root_strict": 0.8224736636753806,
+    "root_any_unweighted": 0.9193548387096774,
+    "jaccard_mean": 0.8281896215372611,
+    "jaccard_ge_0.5": 0.9192352711666018,
+    "top3": 0.8466640655481856,
+    "top5": 0.8946547015216544,
+    "top3_unweighted": 0.8467741935483871
+   }
+  }
+ },
+ "by_label_quality": {
+  "OOV": {
+   "A": {
+    "segments": 29,
+    "seconds": 15.8360090702948,
+    "segments_set_eval": 0,
+    "coverage": 1.0,
+    "exact_set": null,
+    "exact_set_unweighted": null,
+    "exact_set_given_scored": null,
+    "exact_name": null,
+    "exact_name_n": 0,
+    "root_any": 0.50293255131965,
+    "root_strict": 0.4530791788856316,
+    "root_any_unweighted": 0.4482758620689655,
+    "jaccard_mean": 0.5979332495461526,
+    "jaccard_ge_0.5": 0.8005865102639294,
+    "top3": null,
+    "top5": null,
+    "top3_unweighted": null
+   },
+   "B": {
+    "segments": 29,
+    "seconds": 15.8360090702948,
+    "segments_set_eval": 0,
+    "coverage": 1.0,
+    "exact_set": null,
+    "exact_set_unweighted": null,
+    "exact_set_given_scored": null,
+    "exact_name": null,
+    "exact_name_n": 0,
+    "root_any": 0.5278592375366586,
+    "root_strict": 0.4530791788856316,
+    "root_any_unweighted": 0.4827586206896552,
+    "jaccard_mean": 0.5898687334171202,
+    "jaccard_ge_0.5": 0.7521994134897358,
+    "top3": null,
+    "top5": null,
+    "top3_unweighted": null
+   }
+  },
+  "dom7": {
+   "A": {
+    "segments": 26,
+    "seconds": 16.486167800453543,
+    "segments_set_eval": 26,
+    "coverage": 1.0,
+    "exact_set": 0.18309859154929575,
+    "exact_set_unweighted": 0.2692307692307692,
+    "exact_set_given_scored": 0.18309859154929575,
+    "exact_name": 0.18309859154929575,
+    "exact_name_n": 26,
+    "root_any": 0.7577464788732388,
+    "root_strict": 0.7098591549295779,
+    "root_any_unweighted": 0.8076923076923077,
+    "jaccard_mean": 0.6530516431924883,
+    "jaccard_ge_0.5": 0.7098591549295779,
+    "top3": 0.4014084507042252,
+    "top5": 0.6619718309859152,
+    "top3_unweighted": 0.46153846153846156
+   },
+   "B": {
+    "segments": 26,
+    "seconds": 16.486167800453543,
+    "segments_set_eval": 26,
+    "coverage": 1.0,
+    "exact_set": 0.18309859154929575,
+    "exact_set_unweighted": 0.2692307692307692,
+    "exact_set_given_scored": 0.18309859154929575,
+    "exact_name": 0.18309859154929575,
+    "exact_name_n": 26,
+    "root_any": 0.7577464788732388,
+    "root_strict": 0.7098591549295779,
+    "root_any_unweighted": 0.8076923076923077,
+    "jaccard_mean": 0.6530516431924883,
+    "jaccard_ge_0.5": 0.7098591549295779,
+    "top3": 0.4014084507042252,
+    "top5": 0.6394366197183096,
+    "top3_unweighted": 0.46153846153846156
+   }
+  },
+  "hdim7": {
+   "A": {
+    "segments": 24,
+    "seconds": 10.983038548752859,
+    "segments_set_eval": 24,
+    "coverage": 1.0,
+    "exact_set": 0.0,
+    "exact_set_unweighted": 0.0,
+    "exact_set_given_scored": 0.0,
+    "exact_name": 0.0,
+    "exact_name_n": 24,
+    "root_any": 0.0,
+    "root_strict": 0.0,
+    "root_any_unweighted": 0.0,
+    "jaccard_mean": 0.5387596899224801,
+    "jaccard_ge_0.5": 0.7674418604651143,
+    "top3": 0.2832980972515853,
+    "top5": 0.6490486257928103,
+    "top3_unweighted": 0.2916666666666667
+   },
+   "B": {
+    "segments": 24,
+    "seconds": 10.983038548752859,
+    "segments_set_eval": 24,
+    "coverage": 1.0,
+    "exact_set": 0.0,
+    "exact_set_unweighted": 0.0,
+    "exact_set_given_scored": 0.0,
+    "exact_name": 0.0,
+    "exact_name_n": 24,
+    "root_any": 0.0,
+    "root_strict": 0.0,
+    "root_any_unweighted": 0.0,
+    "jaccard_mean": 0.5387596899224801,
+    "jaccard_ge_0.5": 0.7674418604651143,
+    "top3": 0.24312896405919604,
+    "top5": 0.6490486257928103,
+    "top3_unweighted": 0.25
+   }
+  },
+  "maj": {
+   "A": {
+    "segments": 633,
+    "seconds": 303.29904761904714,
+    "segments_set_eval": 633,
+    "coverage": 0.9889756545705097,
+    "exact_set": 0.3655642321237174,
+    "exact_set_unweighted": 0.3744075829383886,
+    "exact_set_given_scored": 0.3696392630438146,
+    "exact_name": 0.3655642321237174,
+    "exact_name_n": 633,
+    "root_any": 0.8491042719338542,
+    "root_strict": 0.8223089879038433,
+    "root_any_unweighted": 0.8499210110584519,
+    "jaccard_mean": 0.7171489817792067,
+    "jaccard_ge_0.5": 0.8702342673403768,
+    "top3": 0.6618435155412646,
+    "top5": 0.7812739243607412,
+    "top3_unweighted": 0.674565560821485
+   },
+   "B": {
+    "segments": 633,
+    "seconds": 303.29904761904714,
+    "segments_set_eval": 633,
+    "coverage": 0.9889756545705097,
+    "exact_set": 0.38462716276221065,
+    "exact_set_unweighted": 0.39652448657187994,
+    "exact_set_given_scored": 0.38891469267688467,
+    "exact_name": 0.38462716276221065,
+    "exact_name_n": 633,
+    "root_any": 0.8550757923748281,
+    "root_strict": 0.8312662685653042,
+    "root_any_unweighted": 0.8578199052132701,
+    "jaccard_mean": 0.7253049558515795,
+    "jaccard_ge_0.5": 0.8762823457357222,
+    "top3": 0.6717194916551829,
+    "top5": 0.7839534527637421,
+    "top3_unweighted": 0.684044233807267
+   }
+  },
+  "maj7": {
+   "A": {
+    "segments": 68,
+    "seconds": 31.48625850340132,
+    "segments_set_eval": 68,
+    "coverage": 1.0,
+    "exact_set": 0.48967551622418876,
+    "exact_set_unweighted": 0.5,
+    "exact_set_given_scored": 0.48967551622418876,
+    "exact_name": 0.48967551622418876,
+    "exact_name_n": 68,
+    "root_any": 0.7986725663716812,
+    "root_strict": 0.7986725663716812,
+    "root_any_unweighted": 0.8088235294117647,
+    "jaccard_mean": 0.7607177974434608,
+    "jaccard_ge_0.5": 0.7713864306784652,
+    "top3": 0.7750737463126836,
+    "top5": 0.8141592920353978,
+    "top3_unweighted": 0.8088235294117647
+   },
+   "B": {
+    "segments": 68,
+    "seconds": 31.48625850340132,
+    "segments_set_eval": 68,
+    "coverage": 1.0,
+    "exact_set": 0.5036873156342184,
+    "exact_set_unweighted": 0.5147058823529411,
+    "exact_set_given_scored": 0.5036873156342184,
+    "exact_name": 0.5036873156342184,
+    "exact_name_n": 68,
+    "root_any": 0.7846607669616515,
+    "root_strict": 0.7846607669616515,
+    "root_any_unweighted": 0.7941176470588235,
+    "jaccard_mean": 0.7710422812192722,
+    "jaccard_ge_0.5": 0.7713864306784652,
+    "top3": 0.7883480825958696,
+    "top5": 0.8141592920353978,
+    "top3_unweighted": 0.8235294117647058
+   }
+  },
+  "min": {
+   "A": {
+    "segments": 393,
+    "seconds": 190.49650793650738,
+    "segments_set_eval": 393,
+    "coverage": 0.9842759629449049,
+    "exact_set": 0.3576304241833261,
+    "exact_set_unweighted": 0.3460559796437659,
+    "exact_set_given_scored": 0.3633436532507749,
+    "exact_name": 0.3576304241833261,
+    "exact_name_n": 393,
+    "root_any": 0.856045831301804,
+    "root_strict": 0.8447098976109215,
+    "root_any_unweighted": 0.8778625954198473,
+    "jaccard_mean": 0.7147915650902001,
+    "jaccard_ge_0.5": 0.863481228668942,
+    "top3": 0.6665041443198443,
+    "top5": 0.7625548512920527,
+    "top3_unweighted": 0.6793893129770993
+   },
+   "B": {
+    "segments": 393,
+    "seconds": 190.49650793650738,
+    "segments_set_eval": 393,
+    "coverage": 0.9842759629449049,
+    "exact_set": 0.3532423208191134,
+    "exact_set_unweighted": 0.34096692111959287,
+    "exact_set_given_scored": 0.3588854489164095,
+    "exact_name": 0.3532423208191134,
+    "exact_name_n": 393,
+    "root_any": 0.8568990736226231,
+    "root_strict": 0.8476352998537299,
+    "root_any_unweighted": 0.8778625954198473,
+    "jaccard_mean": 0.7164817974971561,
+    "jaccard_ge_0.5": 0.8692101413944417,
+    "top3": 0.6864943929790348,
+    "top5": 0.764383227693808,
+    "top3_unweighted": 0.6997455470737913
+   }
+  },
+  "min7": {
+   "A": {
+    "segments": 111,
+    "seconds": 56.958548752834474,
+    "segments_set_eval": 111,
+    "coverage": 0.9282511210762332,
+    "exact_set": 0.21320831634732976,
+    "exact_set_unweighted": 0.24324324324324326,
+    "exact_set_given_scored": 0.22968818620992526,
+    "exact_name": 0.21320831634732976,
+    "exact_name_n": 111,
+    "root_any": 0.6367713004484304,
+    "root_strict": 0.5935589074602531,
+    "root_any_unweighted": 0.6216216216216216,
+    "jaccard_mean": 0.609586900394075,
+    "jaccard_ge_0.5": 0.7130044843049329,
+    "top3": 0.4427231960864247,
+    "top5": 0.5878516102731346,
+    "top3_unweighted": 0.44144144144144143
+   },
+   "B": {
+    "segments": 111,
+    "seconds": 56.958548752834474,
+    "segments_set_eval": 111,
+    "coverage": 0.9282511210762332,
+    "exact_set": 0.22136159804321232,
+    "exact_set_unweighted": 0.25225225225225223,
+    "exact_set_given_scored": 0.23847167325428187,
+    "exact_name": 0.22136159804321232,
+    "exact_name_n": 111,
+    "root_any": 0.6359559722788423,
+    "root_strict": 0.5927435792906647,
+    "root_any_unweighted": 0.6216216216216216,
+    "jaccard_mean": 0.6206957467047151,
+    "jaccard_ge_0.5": 0.7219730941704037,
+    "top3": 0.4060334284549528,
+    "top5": 0.5947818997146349,
+    "top3_unweighted": 0.4144144144144144
+   }
+  },
+  "sus2": {
+   "A": {
+    "segments": 8,
+    "seconds": 3.784852607709748,
+    "segments_set_eval": 8,
+    "coverage": 1.0,
+    "exact_set": 0.2576687116564415,
+    "exact_set_unweighted": 0.25,
+    "exact_set_given_scored": 0.2576687116564415,
+    "exact_name": 0.2576687116564415,
+    "exact_name_n": 8,
+    "root_any": 1.0,
+    "root_strict": 1.0,
+    "root_any_unweighted": 1.0,
+    "jaccard_mean": 0.7525562372188138,
+    "jaccard_ge_0.5": 1.0,
+    "top3": 1.0,
+    "top5": 1.0,
+    "top3_unweighted": 1.0
+   },
+   "B": {
+    "segments": 8,
+    "seconds": 3.784852607709748,
+    "segments_set_eval": 8,
+    "coverage": 1.0,
+    "exact_set": 0.2576687116564415,
+    "exact_set_unweighted": 0.25,
+    "exact_set_given_scored": 0.2576687116564415,
+    "exact_name": 0.2576687116564415,
+    "exact_name_n": 8,
+    "root_any": 1.0,
+    "root_strict": 1.0,
+    "root_any_unweighted": 1.0,
+    "jaccard_mean": 0.7525562372188138,
+    "jaccard_ge_0.5": 1.0,
+    "top3": 1.0,
+    "top5": 1.0,
+    "top3_unweighted": 1.0
+   }
+  },
+  "sus4": {
+   "A": {
+    "segments": 8,
+    "seconds": 3.854512471655326,
+    "segments_set_eval": 8,
+    "coverage": 1.0,
+    "exact_set": 0.5,
+    "exact_set_unweighted": 0.5,
+    "exact_set_given_scored": 0.5,
+    "exact_name": 0.5,
+    "exact_name_n": 8,
+    "root_any": 0.75301204819277,
+    "root_strict": 0.25301204819277,
+    "root_any_unweighted": 0.75,
+    "jaccard_mean": 0.7126506024096385,
+    "jaccard_ge_0.5": 0.6265060240963859,
+    "top3": 0.8734939759036141,
+    "top5": 1.0,
+    "top3_unweighted": 0.875
+   },
+   "B": {
+    "segments": 8,
+    "seconds": 3.854512471655326,
+    "segments_set_eval": 8,
+    "coverage": 1.0,
+    "exact_set": 0.6204819277108441,
+    "exact_set_unweighted": 0.625,
+    "exact_set_given_scored": 0.6204819277108441,
+    "exact_name": 0.6204819277108441,
+    "exact_name_n": 8,
+    "root_any": 0.8734939759036141,
+    "root_strict": 0.25301204819277,
+    "root_any_unweighted": 0.875,
+    "jaccard_mean": 0.7975903614457834,
+    "jaccard_ge_0.5": 0.8734939759036141,
+    "top3": 0.8734939759036141,
+    "top5": 1.0,
+    "top3_unweighted": 0.875
+   }
+  }
+ },
+ "confusion": {
+  "A": {
+   "share_of_time": {
+    "correct": 0.33558252961238016,
+    "triad_vs_seventh": 0.32007040962264827,
+    "root_fourth_fifth_away": 0.17235688877479924,
+    "shares_ge2": 0.03901866588433765,
+    "shares_le1": 0.02706369870548978,
+    "missing_root_subset": 0.025120099746965448,
+    "oov_label": 0.02501008471157731,
+    "other_subset_superset": 0.024276651142322758,
+    "abstain": 0.016465583629762734,
+    "major_vs_minor_third": 0.008617844438740013,
+    "relative_major_minor": 0.006417543730976559
+   },
+   "per_song_top_error": {
+    "ariana_grande_into_you_official_video": [
+     "triad_vs_seventh",
+     0.5204347826086952
+    ],
+    "billiejean_mj_full_song": [
+     "other_subset_superset",
+     0.25141242937853125
+    ],
+    "bruno_mars_when_i_was_your_man_audio": [
+     "triad_vs_seventh",
+     0.2895114942528735
+    ],
+    "christina_aguilera_hurt_audio": [
+     "triad_vs_seventh",
+     0.52
+    ],
+    "demi_lovato_stone_cold_audio_only": [
+     "triad_vs_seventh",
+     0.4306625577812018
+    ],
+    "gotye_somebody_that_i_used_to_know_2015_remaster": [
+     "triad_vs_seventh",
+     0.3851567498400511
+    ],
+    "i_have_nothing": [
+     "oov_label",
+     0.2958984375
+    ],
+    "justin_bieber_baby_ft_ludacris": [
+     "triad_vs_seventh",
+     0.21855345911949686
+    ],
+    "kacey_musgraves_rainbow_official_audio": [
+     "triad_vs_seventh",
+     0.3539915966386555
+    ],
+    "mariah_carey_all_i_want_for_christmas_is_you": [
+     "triad_vs_seventh",
+     0.26630083925112946
+    ],
+    "miley_cyrus_party_in_the_u_s_a_audio": [
+     "triad_vs_seventh",
+     0.3447432762836187
+    ],
+    "ne_yo_so_sick": [
+     "root_fourth_fifth_away",
+     0.5005740528128602
+    ],
+    "one_dance_drake_full_song": [
+     "triad_vs_seventh",
+     0.4271356783919599
+    ],
+    "paramore_the_only_exception_audio": [
+     "triad_vs_seventh",
+     0.2780996523754349
+    ],
+    "tame_impala_let_it_happen_official_audio": [
+     "triad_vs_seventh",
+     0.20873975809598153
+    ]
+   }
+  },
+  "B": {
+   "share_of_time": {
+    "correct": 0.345557226154241,
+    "triad_vs_seventh": 0.31676995856100315,
+    "root_fourth_fifth_away": 0.17279694891635192,
+    "shares_ge2": 0.03546151307345345,
+    "shares_le1": 0.02633026513623531,
+    "missing_root_subset": 0.02589020499468264,
+    "oov_label": 0.02501008471157731,
+    "other_subset_superset": 0.02141626022223032,
+    "abstain": 0.016465583629762734,
+    "major_vs_minor_third": 0.008617844438740013,
+    "relative_major_minor": 0.00568411016172209
+   },
+   "per_song_top_error": {
+    "ariana_grande_into_you_official_video": [
+     "triad_vs_seventh",
+     0.49956521739130416
+    ],
+    "billiejean_mj_full_song": [
+     "other_subset_superset",
+     0.23069679849340885
+    ],
+    "bruno_mars_when_i_was_your_man_audio": [
+     "triad_vs_seventh",
+     0.26508620689655155
+    ],
+    "christina_aguilera_hurt_audio": [
+     "triad_vs_seventh",
+     0.496
+    ],
+    "demi_lovato_stone_cold_audio_only": [
+     "triad_vs_seventh",
+     0.4306625577812018
+    ],
+    "gotye_somebody_that_i_used_to_know_2015_remaster": [
+     "triad_vs_seventh",
+     0.39187460012795927
+    ],
+    "i_have_nothing": [
+     "oov_label",
+     0.2958984375
+    ],
+    "justin_bieber_baby_ft_ludacris": [
+     "triad_vs_seventh",
+     0.24999999999999994
+    ],
+    "kacey_musgraves_rainbow_official_audio": [
+     "triad_vs_seventh",
+     0.3508403361344537
+    ],
+    "mariah_carey_all_i_want_for_christmas_is_you": [
+     "triad_vs_seventh",
+     0.2553260167850223
+    ],
+    "miley_cyrus_party_in_the_u_s_a_audio": [
+     "triad_vs_seventh",
+     0.3320293398533009
+    ],
+    "ne_yo_so_sick": [
+     "root_fourth_fifth_away",
+     0.5005740528128602
+    ],
+    "one_dance_drake_full_song": [
+     "triad_vs_seventh",
+     0.5000000000000001
+    ],
+    "paramore_the_only_exception_audio": [
+     "triad_vs_seventh",
+     0.28543839320200903
+    ],
+    "tame_impala_let_it_happen_official_audio": [
+     "triad_vs_seventh",
+     0.217323449083106
+    ]
+   }
+  }
+ },
+ "quality_confusion_A_seconds": {
+  "min": {
+   "power": 70.96018140589545,
+   "sus2+sus4": 14.90721088435366,
+   "maj7": 8.126984126984139,
+   "dim": 2.043356009070294,
+   "min": 71.07628117913826,
+   "maj": 6.664126984126952,
+   "min7": 9.98458049886618,
+   "dom7": 1.6486167800453408,
+   "abstain": 2.9953741496598596,
+   "hdim7": 1.2770975056689338,
+   "aug": 0.8126984126984098
+  },
+  "maj": {
+   "power": 70.07782312925147,
+   "maj7": 47.99564625850346,
+   "sus2+sus4": 45.74331065759638,
+   "min": 5.758548752834471,
+   "dim": 1.9504761904761878,
+   "maj": 116.09977324263015,
+   "dom7": 2.507755102040811,
+   "min7": 8.080544217687041,
+   "aug": 0.9520181405895691,
+   "abstain": 3.3436734693877455,
+   "hdim7": 0.789478458049885
+  },
+  "min7": {
+   "power": 11.331337868480741,
+   "abstain": 4.086712018140588,
+   "maj": 5.4334693877551,
+   "maj7": 4.202811791383219,
+   "sus2+sus4": 6.617687074829938,
+   "min": 11.099138321995458,
+   "min7": 12.538775510204072,
+   "dom7": 1.6486167800453586
+  },
+  "dom7": {
+   "dom7": 3.018594104308395,
+   "power": 0.3715192743764142,
+   "maj": 5.108390022675742,
+   "maj7": 2.391655328798194,
+   "sus2+sus4": 3.2043537414965897,
+   "min7": 2.3916553287982083
+  },
+  "maj7": {
+   "min": 2.159455782312932,
+   "maj7": 16.695147392290227,
+   "maj": 6.0604081632652935,
+   "min7": 0.3947392290249354,
+   "sus2+sus4": 3.1811337868480862,
+   "dim": 0.6269387755101974,
+   "power": 2.368435374149648
+  },
+  "OOV": {
+   "min7": 4.342131519274382,
+   "maj7": 2.7399546485260657,
+   "sus2+sus4": 2.3452154195011445,
+   "dom7": 2.368435374149655,
+   "hdim7": 1.6253968253968338,
+   "min": 1.602176870748309,
+   "power": 0.8126984126984098
+  },
+  "sus2": {
+   "power": 2.8096145124716543,
+   "sus2+sus4": 0.9752380952380939
+  },
+  "hdim7": {
+   "min": 4.2956916099773395,
+   "power": 4.945850340136047,
+   "sus2+sus4": 1.741496598639472
+  },
+  "sus4": {
+   "sus2+sus4": 1.927256235827663,
+   "min7": 0.4876190476190416,
+   "min": 0.48761904761904873,
+   "maj7": 0.9520181405895727
+  }
+ },
+ "no_chord": "not measurable: the Hooktheory source has no explicit no-chord labels (gaps are unannotated)",
+ "confidence": {
+  "segments": 1271,
+  "base_accuracy": 0.34419076992515146,
+  "gates": [
+   {
+    "gamma": 0.05,
+    "coverage_time": 0.6568623763493436,
+    "acc_accepted": 0.47692395785616143,
+    "acc_rejected": 0.09010194015126577,
+    "jaccard_ge_0.5_accepted": 0.9296266605588638,
+    "jaccard_ge_0.5_rejected": 0.6735722898169461,
+    "n_accepted": 849,
+    "n_rejected": 422
+   },
+   {
+    "gamma": 0.075,
+    "coverage_time": 0.5891601158460902,
+    "acc_accepted": 0.5005107252298265,
+    "acc_rejected": 0.12002197198571808,
+    "jaccard_ge_0.5_accepted": 0.9485444330949948,
+    "jaccard_ge_0.5_rejected": 0.6886386523848759,
+    "n_accepted": 766,
+    "n_rejected": 505
+   },
+   {
+    "gamma": 0.1,
+    "coverage_time": 0.49418888930680416,
+    "acc_accepted": 0.5407565263718702,
+    "acc_rejected": 0.15214158239143355,
+    "jaccard_ge_0.5_accepted": 0.9566938123144835,
+    "jaccard_ge_0.5_rejected": 0.7294765020820938,
+    "n_accepted": 642,
+    "n_rejected": 629
+   },
+   {
+    "gamma": 0.125,
+    "coverage_time": 0.37988490615714443,
+    "acc_accepted": 0.6172277227722773,
+    "acc_rejected": 0.17692727603566458,
+    "jaccard_ge_0.5_accepted": 0.9686138613861387,
+    "jaccard_ge_0.5_rejected": 0.7640565293867896,
+    "n_accepted": 497,
+    "n_rejected": 774
+   },
+   {
+    "gamma": 0.15,
+    "coverage_time": 0.2844623312145032,
+    "acc_accepted": 0.6699722332407775,
+    "acc_rejected": 0.21467619848612293,
+    "jaccard_ge_0.5_accepted": 0.975803252677509,
+    "jaccard_ge_0.5_rejected": 0.7884777123633306,
+    "n_accepted": 374,
+    "n_rejected": 897
+   },
+   {
+    "gamma": 0.2,
+    "coverage_time": 0.03159438823485172,
+    "acc_accepted": 0.6226190476190474,
+    "acc_rejected": 0.3351070027576028,
+    "jaccard_ge_0.5_accepted": 1.0,
+    "jaccard_ge_0.5_rejected": 0.8366023226006913,
+    "n_accepted": 42,
+    "n_rejected": 1229
+   }
+  ],
+  "auroc": {
+   "c_best": {
+    "exact": 0.7924567233552703,
+    "exact_ci": [
+     0.7161687513510624,
+     0.8438329507721819
+    ],
+    "jaccard_ge_0.5": 0.774644467568505
+   },
+   "margin": {
+    "exact": 0.5985181685888664,
+    "exact_ci": [
+     0.5528193162033997,
+     0.6537887111686065
+    ],
+    "jaccard_ge_0.5": 0.6326346563599425
+   },
+   "post_top": {
+    "exact": 0.6084739688538476,
+    "exact_ci": [
+     0.5602207347514945,
+     0.6622332951726376
+    ],
+    "jaccard_ge_0.5": 0.6516228135374857
+   },
+   "r_best": {
+    "exact": 0.7872005386503333,
+    "exact_ci": [
+     0.7158005745002669,
+     0.8412856848111255
+    ],
+    "jaccard_ge_0.5": 0.7884198008027352
+   },
+   "Ic": {
+    "exact": 0.7186502247996351,
+    "exact_ci": [
+     0.6345572905867822,
+     0.7666427432694345
+    ],
+    "jaccard_ge_0.5": 0.718225063178237
+   }
+  },
+  "reliability_c_best": [
+   {
+    "bin": [
+     -Infinity,
+     0.0
+    ],
+    "n": 276,
+    "seconds": 137.76399092970502,
+    "accuracy": 0.06320579807854385
+   },
+   {
+    "bin": [
+     0.0,
+     0.05
+    ],
+    "n": 146,
+    "seconds": 74.071655328798,
+    "accuracy": 0.1401253918495289
+   },
+   {
+    "bin": [
+     0.05,
+     0.1
+    ],
+    "n": 207,
+    "seconds": 100.4263038548751,
+    "accuracy": 0.28300578034682095
+   },
+   {
+    "bin": [
+     0.1,
+     0.15
+    ],
+    "n": 268,
+    "seconds": 129.4744671201813,
+    "accuracy": 0.36549497847919726
+   },
+   {
+    "bin": [
+     0.15,
+     0.2
+    ],
+    "n": 332,
+    "seconds": 156.10775510204044,
+    "accuracy": 0.6758887401457683
+   },
+   {
+    "bin": [
+     0.2,
+     Infinity
+    ],
+    "n": 42,
+    "seconds": 19.50476190476194,
+    "accuracy": 0.6226190476190474
+   }
+  ],
+  "curve": [
+   {
+    "coverage": 0.1,
+    "accuracy": 0.7207307979120059,
+    "c_best_threshold": 0.1857436248221922
+   },
+   {
+    "coverage": 0.2,
+    "accuracy": 0.7088938714499253,
+    "c_best_threshold": 0.16774429281894343
+   },
+   {
+    "coverage": 0.3,
+    "accuracy": 0.6635373638753288,
+    "c_best_threshold": 0.14585752752355385
+   },
+   {
+    "coverage": 0.4,
+    "accuracy": 0.6069749952998686,
+    "c_best_threshold": 0.12062690773259088
+   },
+   {
+    "coverage": 0.5,
+    "accuracy": 0.5352419597234747,
+    "c_best_threshold": 0.09770009752023412
+   },
+   {
+    "coverage": 0.6,
+    "accuracy": 0.49458325505667233,
+    "c_best_threshold": 0.0719414128043766
+   },
+   {
+    "coverage": 0.7,
+    "accuracy": 0.4539304123711341,
+    "c_best_threshold": 0.02918718768822537
+   },
+   {
+    "coverage": 0.8,
+    "accuracy": 0.4161070673867105,
+    "c_best_threshold": -0.029599105787473712
+   },
+   {
+    "coverage": 0.9,
+    "accuracy": 0.37958552686554614,
+    "c_best_threshold": -0.12954581352170746
+   },
+   {
+    "coverage": 1.0,
+    "accuracy": 0.34419076992515074,
+    "c_best_threshold": -0.42729133328798324
+   }
+  ],
+  "overconfidence": {
+   "share_time_post_ge_0.9": 0.6032271410839881,
+   "accuracy_post_ge_0.9": 0.40734505549320366,
+   "wrong_with_post_ge_0.9_share_of_errors": 0.5451364991970633,
+   "by_status": {
+    "CHORD": {
+     "seconds": 305.0869841269837,
+     "accuracy": 0.5407565263718702,
+     "post_top_median": 0.982199632256892
+    },
+    "LOW_EVIDENCE": {
+     "seconds": 301.8361904761899,
+     "accuracy": 0.15739672282483255,
+     "post_top_median": 0.874519370323585
+    },
+    "INSUFFICIENT": {
+     "seconds": 10.425759637188193,
+     "accuracy": 0.0,
+     "post_top_median": 0.9273316809434236
+    }
+   }
+  },
+  "loso_calibration": {
+   "features": [
+    "c_best",
+    "margin"
+   ],
+   "brier": 0.17491689628223744,
+   "brier_constant_base_rate": 0.22572348382348292,
+   "reliability": [
+    {
+     "bin": [
+      0,
+      0.2
+     ],
+     "n": 391,
+     "mean_pred": 0.07248607887983119,
+     "observed": 0.08893889152060619
+    },
+    {
+     "bin": [
+      0.2,
+      0.4
+     ],
+     "n": 316,
+     "mean_pred": 0.3070676846121352,
+     "observed": 0.25818126979339495
+    },
+    {
+     "bin": [
+      0.4,
+      0.6
+     ],
+     "n": 365,
+     "mean_pred": 0.5082862769040902,
+     "observed": 0.5373574782025489
+    },
+    {
+     "bin": [
+      0.6,
+      0.8
+     ],
+     "n": 199,
+     "mean_pred": 0.6495897909999228,
+     "observed": 0.6610796154794178
+    },
+    {
+     "bin": [
+      0.8,
+      1.01
+     ],
+     "n": 0,
+     "mean_pred": null,
+     "observed": null
+    }
+   ],
+   "note": "calibrated on these development annotations (leave-one-song-out); not independently validated"
+  }
+ },
+ "prior": {
+  "segments": 1271,
+  "by_beta": {
+   "B": {
+    "changed_segments": 70,
+    "changed_share_time": 0.054237033136495284,
+    "fixes": 26,
+    "harms": 11,
+    "changed_neither_right": 33,
+    "fix_seconds": 11.888616780045329,
+    "harm_seconds": 5.572789115646266,
+    "net_accuracy_time": 0.010230563809380474,
+    "net_song_bootstrap": [
+     0.00965452893111448,
+     0.0028515848731356552,
+     0.017550843807311693
+    ]
+   },
+   "rep_b0.01": {
+    "changed_segments": 21,
+    "changed_share_time": 0.015797194117425795,
+    "fixes": 6,
+    "harms": 4,
+    "changed_neither_right": 11,
+    "fix_seconds": 2.64707482993197,
+    "harm_seconds": 1.7414965986394577,
+    "net_accuracy_time": 0.0014668823109037683,
+    "net_song_bootstrap": [
+     0.0028829419297271117,
+     -0.001413794731178849,
+     0.009566768381755452
+    ]
+   },
+   "rep_b0.02": {
+    "changed_segments": 42,
+    "changed_share_time": 0.03321172001354049,
+    "fixes": 14,
+    "harms": 6,
+    "changed_neither_right": 22,
+    "fix_seconds": 6.75700680272109,
+    "harm_seconds": 2.856054421768711,
+    "net_accuracy_time": 0.0063188776469703025,
+    "net_song_bootstrap": [
+     0.006834121493780879,
+     0.0012995437598018944,
+     0.013685683761837637
+    ]
+   },
+   "rep_b0.08": {
+    "changed_segments": 142,
+    "changed_share_time": 0.111520667995637,
+    "fixes": 51,
+    "harms": 22,
+    "changed_neither_right": 69,
+    "fix_seconds": 24.07909297052157,
+    "harm_seconds": 10.588299319727893,
+    "net_accuracy_time": 0.0218527851957724,
+    "net_song_bootstrap": [
+     0.027965936418817176,
+     0.014271851109059163,
+     0.043756859200523766
+    ]
+   },
+   "vocab_b0.04": {
+    "changed_segments": 62,
+    "changed_share_time": 0.04855756572761123,
+    "fixes": 23,
+    "harms": 5,
+    "changed_neither_right": 34,
+    "fix_seconds": 10.983038548752827,
+    "harm_seconds": 2.2058956916099675,
+    "net_accuracy_time": 0.014217474705683283,
+    "net_song_bootstrap": [
+     0.016194962771183315,
+     0.0064447882655710095,
+     0.02729945054331757
+    ]
+   },
+   "section_b0.04": {
+    "changed_segments": 39,
+    "changed_share_time": 0.03057885432730285,
+    "fixes": 17,
+    "harms": 11,
+    "changed_neither_right": 11,
+    "fix_seconds": 8.15020408163264,
+    "harm_seconds": 4.643990929705197,
+    "net_accuracy_time": 0.005679467408884031,
+    "net_song_bootstrap": [
+     0.005547385142344905,
+     -0.0015441822895943776,
+     0.01359055070645806
+    ]
+   },
+   "key_b0.01": {
+    "changed_segments": 8,
+    "changed_share_time": 0.006883063151164085,
+    "fixes": 0,
+    "harms": 1,
+    "changed_neither_right": 7,
+    "fix_seconds": 0.0,
+    "harm_seconds": 0.46439909297052395,
+    "net_accuracy_time": -0.0007522473389250898,
+    "net_song_bootstrap": [
+     -0.0005202236961893641,
+     -0.0015606710885680923,
+     0.0
+    ]
+   },
+   "B0": {
+    "changed_segments": 0,
+    "changed_share_time": 0.0,
+    "fixes": 0,
+    "harms": 0,
+    "changed_neither_right": 0,
+    "fix_seconds": 0.0,
+    "harm_seconds": 0.0,
+    "net_accuracy_time": 0.0,
+    "net_song_bootstrap": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "splits": {
+   "status:CHORD": {
+    "segments": 642,
+    "seconds": 305.0869841269837,
+    "acc_A": 0.5407565263718702,
+    "acc_B": 0.5425070401095974,
+    "changed": 15,
+    "fixes": 8,
+    "harms": 6
+   },
+   "status:LOW_EVIDENCE": {
+    "segments": 609,
+    "seconds": 301.8361904761899,
+    "acc_A": 0.15739672282483255,
+    "acc_B": 0.1765520424648049,
+    "changed": 55,
+    "fixes": 18,
+    "harms": 5
+   },
+   "margin:[0,0.01)": {
+    "segments": 107,
+    "seconds": 53.452335600906935,
+    "acc_A": 0.17332754126846237,
+    "acc_B": 0.1824500434404864,
+    "changed": 35,
+    "fixes": 8,
+    "harms": 7
+   },
+   "margin:[0.01,0.02)": {
+    "segments": 103,
+    "seconds": 50.94458049886624,
+    "acc_A": 0.2174111212397446,
+    "acc_B": 0.26709206927985396,
+    "changed": 23,
+    "fixes": 10,
+    "harms": 4
+   },
+   "margin:[0.02,0.04)": {
+    "segments": 207,
+    "seconds": 101.58730158730137,
+    "acc_A": 0.27040000000000025,
+    "acc_B": 0.30285714285714305,
+    "changed": 12,
+    "fixes": 8,
+    "harms": 0
+   },
+   "margin:[0.04,inf)": {
+    "segments": 854,
+    "seconds": 411.36471655328717,
+    "acc_A": 0.4003160984420864,
+    "acc_B": 0.4003160984420864,
+    "changed": 0,
+    "fixes": 0,
+    "harms": 0
+   },
+   "recurring": {
+    "segments": 1082,
+    "seconds": 519.2214058956909,
+    "acc_A": 0.34931353696167433,
+    "acc_B": 0.3573632664013236,
+    "changed": 65,
+    "fixes": 22,
+    "harms": 11
+   },
+   "intermediate": {
+    "segments": 176,
+    "seconds": 88.37514739229002,
+    "acc_A": 0.3468208092485556,
+    "acc_B": 0.3709931686810307,
+    "changed": 5,
+    "fixes": 4,
+    "harms": 0
+   },
+   "one_off": {
+    "segments": 13,
+    "seconds": 9.752380952380982,
+    "acc_A": 0.04761904761904772,
+    "acc_B": 0.04761904761904772,
+    "changed": 0,
+    "fixes": 0,
+    "harms": 0
+   },
+   "diatonic": {
+    "segments": 1180,
+    "seconds": 566.2650340136042,
+    "acc_A": 0.3473982039611269,
+    "acc_B": 0.35785459466109004,
+    "changed": 68,
+    "fixes": 25,
+    "harms": 11
+   },
+   "borrowed_non_diatonic": {
+    "segments": 91,
+    "seconds": 51.08390022675744,
+    "acc_A": 0.3086363636363637,
+    "acc_B": 0.31636363636363657,
+    "changed": 2,
+    "fixes": 1,
+    "harms": 0
+   },
+   "near_key_change": {
+    "segments": 69,
+    "seconds": 33.111655328798186,
+    "acc_A": 0.6963534361851331,
+    "acc_B": 0.6661991584852733,
+    "changed": 5,
+    "fixes": 1,
+    "harms": 3
+   }
+  }
+ },
+ "compatibility": {
+  "notes": 1336,
+  "notes_set_only_reference": 0,
+  "seconds": 442.25999999999937,
+  "sung_note_reference_tier_share": {
+   "T1 chord tone": 0.4435695538057743,
+   "T2 extension": 0.3088363954505687,
+   "T3 tension": 0.1426071741032371,
+   "T4 clash": 0.10498687664041995
+  },
+  "A": {
+   "notes": 1336,
+   "mean_abs_dH_sung": 0.10326816658496915,
+   "share_ge_1/3": 0.107221996110885,
+   "share_ge_2/3": 0.014561570117125581,
+   "mean_abs_dH_12pcs": 0.11300710130735228,
+   "corr_sung": 0.7771270554723413,
+   "crosstab_time_share": {
+    "chord_right_score_close": 0.29982363315696614,
+    "chord_right_score_off": 0.03414281192058975,
+    "chord_wrong_score_close(<0.1)": 0.36033102699769404,
+    "chord_wrong_score_off(>=0.1)": 0.19970153303486618,
+    "chord_wrong_score_material(>=1/3)": 0.107131551575996
+   },
+   "mean_H_pred": 0.7506601145149193,
+   "mean_H_ref": 0.7958702971866817
+  },
+  "B": {
+   "notes": 1336,
+   "mean_abs_dH_sung": 0.09966419282454006,
+   "share_ge_1/3": 0.10396599285488174,
+   "share_ge_2/3": 0.013566680233346813,
+   "mean_abs_dH_12pcs": 0.10974564672021793,
+   "corr_sung": 0.783892951310403,
+   "crosstab_time_share": {
+    "chord_right_score_close": 0.31669153891376073,
+    "chord_right_score_off": 0.03147469814136492,
+    "chord_wrong_score_close(<0.1)": 0.3579794690905806,
+    "chord_wrong_score_off(>=0.1)": 0.19110930222041317,
+    "chord_wrong_score_material(>=1/3)": 0.10396599285488174
+   },
+   "mean_H_pred": 0.7528684530037185,
+   "mean_H_ref": 0.7958702971866817
+  },
+  "production": {
+   "mean_abs_dH_sung": 0.21214804201406132,
+   "share_ge_1/3": 0.30705919594808473,
+   "corr_sung": 0.6181008251527809,
+   "mean_prod": 0.7163046223393391
+  }
+ },
+ "examples": {
+  "correct_clear": [
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "53.27-53.68",
+    "label": "F:maj7",
+    "label_raw": "F:maj7",
+    "key": "C:major",
+    "A": "Fmaj7",
+    "B": "Fmaj7",
+    "top5_A": [
+     "Fmaj7",
+     "F",
+     "Am",
+     "F7",
+     "Dm7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.251,
+    "margin": 0.0707,
+    "post_top": 0.972,
+    "chroma_top5": [
+     [
+      "A",
+      0.58
+     ],
+     [
+      "F",
+      0.575
+     ],
+     [
+      "C",
+      0.437
+     ],
+     [
+      "E",
+      0.362
+     ],
+     [
+      "G#",
+      0.064
+     ]
+    ]
+   },
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "52.83-53.27",
+    "label": "F:maj7",
+    "label_raw": "F:maj7",
+    "key": "C:major",
+    "A": "Fmaj7",
+    "B": "Fmaj7",
+    "top5_A": [
+     "Fmaj7",
+     "F",
+     "Am",
+     "F7",
+     "A5"
+    ],
+    "status": "CHORD",
+    "c_best": 0.231,
+    "margin": 0.1272,
+    "post_top": 0.998,
+    "chroma_top5": [
+     [
+      "A",
+      0.571
+     ],
+     [
+      "F",
+      0.542
+     ],
+     [
+      "E",
+      0.428
+     ],
+     [
+      "C",
+      0.4
+     ],
+     [
+      "D#",
+      0.1
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "46.76-47.23",
+    "label": "F#:min",
+    "label_raw": "F#:min",
+    "key": "A:lydian",
+    "A": "F#m",
+    "B": "F#m",
+    "top5_A": [
+     "F#m",
+     "F#m7",
+     "Dmaj7",
+     "F#5",
+     "D#m7b5"
+    ],
+    "status": "CHORD",
+    "c_best": 0.224,
+    "margin": 0.1069,
+    "post_top": 0.995,
+    "chroma_top5": [
+     [
+      "C#",
+      0.598
+     ],
+     [
+      "A",
+      0.567
+     ],
+     [
+      "F#",
+      0.461
+     ],
+     [
+      "G#",
+      0.213
+     ],
+     [
+      "E",
+      0.162
+     ]
+    ]
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "33.20-33.65",
+    "label": "G:dom7",
+    "label_raw": "G:7",
+    "key": "Eb:major",
+    "A": "G7",
+    "B": "G7",
+    "top5_A": [
+     "G7",
+     "Bdim",
+     "Gm7",
+     "G",
+     "Fsus2/Csus4"
+    ],
+    "status": "CHORD",
+    "c_best": 0.22,
+    "margin": 0.2199,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "F",
+      0.655
+     ],
+     [
+      "G",
+      0.536
+     ],
+     [
+      "D",
+      0.379
+     ],
+     [
+      "B",
+      0.358
+     ],
+     [
+      "F#",
+      0.069
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "35.25-35.71",
+    "label": "F#:min",
+    "label_raw": "F#:min",
+    "key": "A:lydian",
+    "A": "F#m",
+    "B": "F#m",
+    "top5_A": [
+     "F#m",
+     "F#m7",
+     "Dmaj7",
+     "A",
+     "D#m7b5"
+    ],
+    "status": "CHORD",
+    "c_best": 0.215,
+    "margin": 0.0908,
+    "post_top": 0.989,
+    "chroma_top5": [
+     [
+      "A",
+      0.578
+     ],
+     [
+      "C#",
+      0.575
+     ],
+     [
+      "F#",
+      0.448
+     ],
+     [
+      "G#",
+      0.216
+     ],
+     [
+      "E",
+      0.193
+     ]
+    ]
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "32.23-32.74",
+    "label": "G:dom7",
+    "label_raw": "G:7",
+    "key": "Eb:major",
+    "A": "G7",
+    "B": "G7",
+    "top5_A": [
+     "G7",
+     "G",
+     "Gm7",
+     "G5",
+     "Fsus2/Csus4"
+    ],
+    "status": "CHORD",
+    "c_best": 0.213,
+    "margin": 0.225,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "G",
+      0.642
+     ],
+     [
+      "F",
+      0.524
+     ],
+     [
+      "B",
+      0.351
+     ],
+     [
+      "D",
+      0.346
+     ],
+     [
+      "G#",
+      0.098
+     ]
+    ]
+   }
+  ],
+  "wrong_clear_confident": [
+   {
+    "song": "demi_lovato_stone_cold_audio_only",
+    "t": "2.11-2.53",
+    "label": "F:min",
+    "label_raw": "F:min",
+    "key": "F:minor",
+    "A": "F5",
+    "B": "F5",
+    "top5_A": [
+     "F5",
+     "Fm",
+     "Fsus2/Csus4",
+     "F",
+     "A#sus2/Fsus4"
+    ],
+    "status": "CHORD",
+    "c_best": 0.233,
+    "margin": 0.1044,
+    "post_top": 0.995,
+    "chroma_top5": [
+     [
+      "F",
+      0.773
+     ],
+     [
+      "C",
+      0.603
+     ],
+     [
+      "G#",
+      0.175
+     ],
+     [
+      "E",
+      0.042
+     ],
+     [
+      "G",
+      0.004
+     ]
+    ]
+   },
+   {
+    "song": "demi_lovato_stone_cold_audio_only",
+    "t": "18.00-18.41",
+    "label": "F:min",
+    "label_raw": "F:min",
+    "key": "F:minor",
+    "A": "F5",
+    "B": "F5",
+    "top5_A": [
+     "F5",
+     "Fm",
+     "Fm7",
+     "Fsus2/Csus4",
+     "F"
+    ],
+    "status": "CHORD",
+    "c_best": 0.226,
+    "margin": 0.0733,
+    "post_top": 0.975,
+    "chroma_top5": [
+     [
+      "F",
+      0.81
+     ],
+     [
+      "C",
+      0.538
+     ],
+     [
+      "G#",
+      0.213
+     ],
+     [
+      "D#",
+      0.043
+     ],
+     [
+      "E",
+      0.011
+     ]
+    ]
+   },
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "30.19-30.56",
+    "label": "D:min",
+    "label_raw": "D:min",
+    "key": "C:major",
+    "A": "D5",
+    "B": "D5",
+    "top5_A": [
+     "D5",
+     "Dm",
+     "Dsus2/Asus4",
+     "Dm7",
+     "D"
+    ],
+    "status": "CHORD",
+    "c_best": 0.226,
+    "margin": 0.0617,
+    "post_top": 0.953,
+    "chroma_top5": [
+     [
+      "A",
+      0.687
+     ],
+     [
+      "D",
+      0.655
+     ],
+     [
+      "F",
+      0.248
+     ],
+     [
+      "E",
+      0.18
+     ],
+     [
+      "F#",
+      0.034
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "86.61-87.10",
+    "label": "B:maj",
+    "label_raw": "B:maj",
+    "key": "Eb:minor",
+    "A": "Bmaj7",
+    "B": "Bmaj7",
+    "top5_A": [
+     "Bmaj7",
+     "D#m",
+     "D#m7",
+     "D#5",
+     "B"
+    ],
+    "status": "CHORD",
+    "c_best": 0.217,
+    "margin": 0.0717,
+    "post_top": 0.973,
+    "chroma_top5": [
+     [
+      "D#",
+      0.553
+     ],
+     [
+      "A#",
+      0.525
+     ],
+     [
+      "F#",
+      0.465
+     ],
+     [
+      "B",
+      0.367
+     ],
+     [
+      "C#",
+      0.172
+     ]
+    ]
+   },
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "75.37-76.16",
+    "label": "G:min",
+    "label_raw": "G:min",
+    "key": "G:major",
+    "A": "G",
+    "B": "G",
+    "top5_A": [
+     "G",
+     "Gmaj7",
+     "G7",
+     "Em7",
+     "G5"
+    ],
+    "status": "CHORD",
+    "c_best": 0.217,
+    "margin": 0.0344,
+    "post_top": 0.848,
+    "chroma_top5": [
+     [
+      "G",
+      0.581
+     ],
+     [
+      "B",
+      0.558
+     ],
+     [
+      "D",
+      0.507
+     ],
+     [
+      "F#",
+      0.236
+     ],
+     [
+      "A",
+      0.145
+     ]
+    ]
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "28.49-28.89",
+    "label": "E:min",
+    "label_raw": "E:min",
+    "key": "E:minor",
+    "A": "E5",
+    "B": "E5",
+    "top5_A": [
+     "E5",
+     "Esus2/Bsus4",
+     "Asus2/Esus4",
+     "Em",
+     "Emaj7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.216,
+    "margin": 0.2161,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "E",
+      0.808
+     ],
+     [
+      "B",
+      0.529
+     ],
+     [
+      "D#",
+      0.239
+     ],
+     [
+      "F",
+      0.048
+     ],
+     [
+      "F#",
+      0.042
+     ]
+    ]
+   }
+  ],
+  "ambiguous_voicing_in_top3": [
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "10.63-11.19",
+    "label": "A:maj",
+    "label_raw": "A:maj",
+    "key": "F#:minor",
+    "A": "A5",
+    "B": "Amaj7",
+    "top5_A": [
+     "A5",
+     "Amaj7",
+     "A",
+     "C#+/F+/A+",
+     "Am"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.149,
+    "margin": 0.001,
+    "post_top": 0.513,
+    "chroma_top5": [
+     [
+      "A",
+      0.62
+     ],
+     [
+      "G#",
+      0.393
+     ],
+     [
+      "A#",
+      0.351
+     ],
+     [
+      "E",
+      0.259
+     ],
+     [
+      "F",
+      0.234
+     ]
+    ]
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "35.04-35.55",
+    "label": "C:min7",
+    "label_raw": "C:min7",
+    "key": "Eb:major",
+    "A": "A#sus2/Fsus4",
+    "B": "A#sus2/Fsus4",
+    "top5_A": [
+     "A#sus2/Fsus4",
+     "C7",
+     "Cm7",
+     "A#5",
+     "Edim"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.021,
+    "margin": 0.0013,
+    "post_top": 0.501,
+    "chroma_top5": [
+     [
+      "A#",
+      0.687
+     ],
+     [
+      "C",
+      0.431
+     ],
+     [
+      "G",
+      0.298
+     ],
+     [
+      "F",
+      0.26
+     ],
+     [
+      "E",
+      0.239
+     ]
+    ]
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "74.68-75.07",
+    "label": "E:min",
+    "label_raw": "E:min",
+    "key": "E:minor",
+    "A": "E5",
+    "B": "E5",
+    "top5_A": [
+     "E5",
+     "Em",
+     "Cmaj7",
+     "Esus2/Bsus4",
+     "C#m7b5"
+    ],
+    "status": "CHORD",
+    "c_best": 0.103,
+    "margin": 0.0015,
+    "post_top": 0.512,
+    "chroma_top5": [
+     [
+      "B",
+      0.667
+     ],
+     [
+      "E",
+      0.45
+     ],
+     [
+      "G",
+      0.335
+     ],
+     [
+      "D#",
+      0.245
+     ],
+     [
+      "F#",
+      0.244
+     ]
+    ]
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "83.36-83.75",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "E:minor",
+    "A": "Cmaj7",
+    "B": "Cmaj7",
+    "top5_A": [
+     "Cmaj7",
+     "C",
+     "C+/E+/G#+",
+     "Am",
+     "Fmaj7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.002,
+    "margin": 0.0015,
+    "post_top": 0.519,
+    "chroma_top5": [
+     [
+      "E",
+      0.635
+     ],
+     [
+      "C",
+      0.604
+     ],
+     [
+      "B",
+      0.278
+     ],
+     [
+      "F",
+      0.214
+     ],
+     [
+      "G",
+      0.205
+     ]
+    ]
+   },
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "59.03-59.42",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "C:major",
+    "A": "C5",
+    "B": "C",
+    "top5_A": [
+     "C5",
+     "C",
+     "Am7",
+     "Fsus2/Csus4",
+     "Cmaj7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.128,
+    "margin": 0.0016,
+    "post_top": 0.513,
+    "chroma_top5": [
+     [
+      "G",
+      0.701
+     ],
+     [
+      "C",
+      0.562
+     ],
+     [
+      "E",
+      0.318
+     ],
+     [
+      "A",
+      0.168
+     ],
+     [
+      "F",
+      0.161
+     ]
+    ]
+   },
+   {
+    "song": "paramore_the_only_exception_audio",
+    "t": "32.72-33.16",
+    "label": "B:maj",
+    "label_raw": "B:maj",
+    "key": "B:mixolydian",
+    "A": "B5",
+    "B": "B5",
+    "top5_A": [
+     "B5",
+     "Esus2/Bsus4",
+     "B",
+     "Bsus2/F#sus4",
+     "Bm"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.053,
+    "margin": 0.0023,
+    "post_top": 0.506,
+    "chroma_top5": [
+     [
+      "B",
+      0.628
+     ],
+     [
+      "F#",
+      0.504
+     ],
+     [
+      "E",
+      0.327
+     ],
+     [
+      "D#",
+      0.279
+     ],
+     [
+      "C#",
+      0.247
+     ]
+    ]
+   }
+  ],
+  "prior_fixes": [
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "76.97-77.76",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "G:major",
+    "A": "Cmaj7",
+    "B": "C",
+    "top5_A": [
+     "Cmaj7",
+     "C",
+     "C5",
+     "Em",
+     "C7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.2,
+    "margin": 0.0044,
+    "post_top": 0.554,
+    "chroma_top5": [
+     [
+      "G",
+      0.526
+     ],
+     [
+      "E",
+      0.499
+     ],
+     [
+      "C",
+      0.498
+     ],
+     [
+      "B",
+      0.307
+     ],
+     [
+      "C#",
+      0.188
+     ]
+    ]
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "30.77-31.39",
+    "label": "Eb:min",
+    "label_raw": "Eb:min",
+    "key": "F#:major",
+    "A": "D#m7",
+    "B": "D#m",
+    "top5_A": [
+     "D#m7",
+     "D#m",
+     "D#5",
+     "D#m7b5",
+     "Cm7b5"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.0,
+    "margin": 0.0158,
+    "post_top": 0.686,
+    "chroma_top5": [
+     [
+      "D#",
+      0.613
+     ],
+     [
+      "F#",
+      0.39
+     ],
+     [
+      "D",
+      0.347
+     ],
+     [
+      "C#",
+      0.307
+     ],
+     [
+      "A#",
+      0.306
+     ]
+    ]
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "35.76-36.36",
+    "label": "Eb:min",
+    "label_raw": "Eb:min",
+    "key": "F#:major",
+    "A": "D#5",
+    "B": "D#m",
+    "top5_A": [
+     "D#5",
+     "D#m",
+     "D#m7",
+     "G#sus2/D#sus4",
+     "Bmaj7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.089,
+    "margin": 0.0186,
+    "post_top": 0.712,
+    "chroma_top5": [
+     [
+      "D#",
+      0.605
+     ],
+     [
+      "A#",
+      0.434
+     ],
+     [
+      "F#",
+      0.323
+     ],
+     [
+      "D",
+      0.272
+     ],
+     [
+      "C#",
+      0.244
+     ]
+    ]
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "29.95-30.44",
+    "label": "Bb:maj",
+    "label_raw": "Bb:maj",
+    "key": "Eb:major",
+    "A": "A#5",
+    "B": "A#",
+    "top5_A": [
+     "A#5",
+     "A#",
+     "A#maj7",
+     "Gm7",
+     "D#sus2/A#sus4"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.091,
+    "margin": 0.0024,
+    "post_top": 0.495,
+    "chroma_top5": [
+     [
+      "A#",
+      0.55
+     ],
+     [
+      "F",
+      0.494
+     ],
+     [
+      "D",
+      0.321
+     ],
+     [
+      "A",
+      0.248
+     ],
+     [
+      "D#",
+      0.245
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "81.80-82.29",
+    "label": "C#:maj",
+    "label_raw": "C#:maj",
+    "key": "Eb:minor",
+    "A": "C#maj7",
+    "B": "C#",
+    "top5_A": [
+     "C#maj7",
+     "C#",
+     "Fm",
+     "C#5",
+     "A#m7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.157,
+    "margin": 0.0157,
+    "post_top": 0.687,
+    "chroma_top5": [
+     [
+      "G#",
+      0.616
+     ],
+     [
+      "F",
+      0.515
+     ],
+     [
+      "C#",
+      0.459
+     ],
+     [
+      "C",
+      0.305
+     ],
+     [
+      "D#",
+      0.157
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "82.29-82.78",
+    "label": "C#:maj",
+    "label_raw": "C#:maj",
+    "key": "Eb:minor",
+    "A": "C#maj7",
+    "B": "C#",
+    "top5_A": [
+     "C#maj7",
+     "C#",
+     "Fm",
+     "A#m7",
+     "C#7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.118,
+    "margin": 0.0048,
+    "post_top": 0.559,
+    "chroma_top5": [
+     [
+      "G#",
+      0.619
+     ],
+     [
+      "F",
+      0.573
+     ],
+     [
+      "C#",
+      0.406
+     ],
+     [
+      "C",
+      0.286
+     ],
+     [
+      "F#",
+      0.14
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "107.58-108.04",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "D:minor",
+    "A": "Em7",
+    "B": "C",
+    "top5_A": [
+     "Em7",
+     "E5",
+     "Dsus2/Asus4",
+     "C",
+     "Fmaj7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.33,
+    "margin": 0.0239,
+    "post_top": 0.471,
+    "chroma_top5": [
+     [
+      "E",
+      0.558
+     ],
+     [
+      "D#",
+      0.418
+     ],
+     [
+      "D",
+      0.416
+     ],
+     [
+      "F",
+      0.343
+     ],
+     [
+      "C",
+      0.308
+     ]
+    ]
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "18.39-18.85",
+    "label": "C:min7",
+    "label_raw": "C:min7",
+    "key": "Eb:major",
+    "A": "D#",
+    "B": "Cm7",
+    "top5_A": [
+     "D#",
+     "Cm7",
+     "D#maj7",
+     "Gm",
+     "D#7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.162,
+    "margin": 0.0041,
+    "post_top": 0.509,
+    "chroma_top5": [
+     [
+      "A#",
+      0.596
+     ],
+     [
+      "G",
+      0.566
+     ],
+     [
+      "D#",
+      0.426
+     ],
+     [
+      "C",
+      0.275
+     ],
+     [
+      "D",
+      0.233
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "100.12-100.59",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "D:minor",
+    "A": "Cmaj7",
+    "B": "C",
+    "top5_A": [
+     "Cmaj7",
+     "Am",
+     "C",
+     "E5",
+     "Em7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.2,
+    "margin": 0.0192,
+    "post_top": 0.447,
+    "chroma_top5": [
+     [
+      "E",
+      0.479
+     ],
+     [
+      "C",
+      0.42
+     ],
+     [
+      "D",
+      0.398
+     ],
+     [
+      "D#",
+      0.324
+     ],
+     [
+      "B",
+      0.299
+     ]
+    ]
+   },
+   {
+    "song": "paramore_the_only_exception_audio",
+    "t": "32.28-32.72",
+    "label": "E:maj7",
+    "label_raw": "E:maj7",
+    "key": "B:mixolydian",
+    "A": "E5",
+    "B": "Emaj7",
+    "top5_A": [
+     "E5",
+     "Emaj7",
+     "Esus2/Bsus4",
+     "Em",
+     "Asus2/Esus4"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.052,
+    "margin": 0.0155,
+    "post_top": 0.676,
+    "chroma_top5": [
+     [
+      "E",
+      0.543
+     ],
+     [
+      "B",
+      0.43
+     ],
+     [
+      "D#",
+      0.421
+     ],
+     [
+      "F",
+      0.285
+     ],
+     [
+      "F#",
+      0.265
+     ]
+    ]
+   }
+  ],
+  "prior_harms": [
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "96.94-97.73",
+    "label": "G:maj",
+    "label_raw": "G:maj",
+    "key": "G:major",
+    "A": "G",
+    "B": "Em7",
+    "top5_A": [
+     "G",
+     "Em7",
+     "Gmaj7",
+     "G5",
+     "G7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.194,
+    "margin": 0.0161,
+    "post_top": 0.643,
+    "chroma_top5": [
+     [
+      "G",
+      0.574
+     ],
+     [
+      "D",
+      0.527
+     ],
+     [
+      "B",
+      0.47
+     ],
+     [
+      "E",
+      0.257
+     ],
+     [
+      "F#",
+      0.223
+     ]
+    ]
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "38.89-39.52",
+    "label": "Eb:min",
+    "label_raw": "Eb:min",
+    "key": "F#:major",
+    "A": "D#m",
+    "B": "D#m7",
+    "top5_A": [
+     "D#m",
+     "D#m7",
+     "Cm7b5",
+     "D#5",
+     "Bmaj7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.125,
+    "margin": 0.0064,
+    "post_top": 0.58,
+    "chroma_top5": [
+     [
+      "D#",
+      0.501
+     ],
+     [
+      "F#",
+      0.472
+     ],
+     [
+      "A#",
+      0.374
+     ],
+     [
+      "C#",
+      0.284
+     ],
+     [
+      "F",
+      0.234
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "41.47-41.96",
+    "label": "F#:min",
+    "label_raw": "F#:min",
+    "key": "A:lydian",
+    "A": "F#m",
+    "B": "F#m7",
+    "top5_A": [
+     "F#m",
+     "F#m7",
+     "A",
+     "F#5",
+     "Dmaj7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.2,
+    "margin": 0.0027,
+    "post_top": 0.533,
+    "chroma_top5": [
+     [
+      "C#",
+      0.542
+     ],
+     [
+      "A",
+      0.536
+     ],
+     [
+      "F#",
+      0.495
+     ],
+     [
+      "E",
+      0.287
+     ],
+     [
+      "G#",
+      0.195
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "46.28-46.76",
+    "label": "F#:min",
+    "label_raw": "F#:min",
+    "key": "A:lydian",
+    "A": "F#m",
+    "B": "F#m7",
+    "top5_A": [
+     "F#m",
+     "F#m7",
+     "A",
+     "Amaj7",
+     "Dmaj7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.137,
+    "margin": 0.0125,
+    "post_top": 0.651,
+    "chroma_top5": [
+     [
+      "C#",
+      0.57
+     ],
+     [
+      "A",
+      0.562
+     ],
+     [
+      "F#",
+      0.416
+     ],
+     [
+      "E",
+      0.275
+     ],
+     [
+      "G#",
+      0.215
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "50.60-51.06",
+    "label": "D:min",
+    "label_raw": "D:min",
+    "key": "D:minor",
+    "A": "Dm",
+    "B": "D5",
+    "top5_A": [
+     "Dm",
+     "D5",
+     "Dsus2/Asus4",
+     "Dmaj7",
+     "Ddim"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.004,
+    "margin": 0.0136,
+    "post_top": 0.651,
+    "chroma_top5": [
+     [
+      "D",
+      0.628
+     ],
+     [
+      "C#",
+      0.339
+     ],
+     [
+      "F",
+      0.33
+     ],
+     [
+      "A",
+      0.318
+     ],
+     [
+      "E",
+      0.271
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "108.04-108.51",
+    "label": "D:min",
+    "label_raw": "D:min",
+    "key": "D:minor",
+    "A": "Dm",
+    "B": "Dsus2/Asus4",
+    "top5_A": [
+     "Dm",
+     "Dsus2/Asus4",
+     "D5",
+     "Bdim",
+     "Ddim"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.128,
+    "margin": 0.005,
+    "post_top": 0.523,
+    "chroma_top5": [
+     [
+      "D",
+      0.768
+     ],
+     [
+      "F",
+      0.334
+     ],
+     [
+      "E",
+      0.329
+     ],
+     [
+      "D#",
+      0.277
+     ],
+     [
+      "C#",
+      0.231
+     ]
+    ]
+   },
+   {
+    "song": "paramore_the_only_exception_audio",
+    "t": "67.11-67.57",
+    "label": "B:maj",
+    "label_raw": "B:maj",
+    "key": "B:mixolydian",
+    "A": "B",
+    "B": "B5",
+    "top5_A": [
+     "B",
+     "B5",
+     "Bmaj7",
+     "Esus2/Bsus4",
+     "G#m7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.165,
+    "margin": 0.0063,
+    "post_top": 0.577,
+    "chroma_top5": [
+     [
+      "B",
+      0.739
+     ],
+     [
+      "F#",
+      0.551
+     ],
+     [
+      "D#",
+      0.329
+     ],
+     [
+      "A#",
+      0.108
+     ],
+     [
+      "E",
+      0.091
+     ]
+    ]
+   },
+   {
+    "song": "demi_lovato_stone_cold_audio_only",
+    "t": "24.26-24.68",
+    "label": "C#:maj",
+    "label_raw": "C#:maj",
+    "key": "F:minor",
+    "A": "C#",
+    "B": "C#maj7",
+    "top5_A": [
+     "C#",
+     "C#maj7",
+     "C#5",
+     "C#7",
+     "A#m7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.157,
+    "margin": 0.0028,
+    "post_top": 0.535,
+    "chroma_top5": [
+     [
+      "C#",
+      0.623
+     ],
+     [
+      "G#",
+      0.569
+     ],
+     [
+      "F",
+      0.456
+     ],
+     [
+      "C",
+      0.265
+     ],
+     [
+      "D#",
+      0.036
+     ]
+    ]
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "46.65-47.04",
+    "label": "E:min",
+    "label_raw": "E:min",
+    "key": "E:minor",
+    "A": "Em",
+    "B": "E5",
+    "top5_A": [
+     "Em",
+     "E5",
+     "Cmaj7",
+     "Em7",
+     "Asus2/Esus4"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.094,
+    "margin": 0.0028,
+    "post_top": 0.499,
+    "chroma_top5": [
+     [
+      "E",
+      0.569
+     ],
+     [
+      "B",
+      0.49
+     ],
+     [
+      "G",
+      0.339
+     ],
+     [
+      "C",
+      0.267
+     ],
+     [
+      "A",
+      0.256
+     ]
+    ]
+   }
+  ],
+  "posterior_ge_0.9_wrong": [
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "101.52-102.01",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "D:minor",
+    "A": "Csus2/Gsus4",
+    "B": "Csus2/Gsus4",
+    "top5_A": [
+     "Csus2/Gsus4",
+     "C5",
+     "G5",
+     "C",
+     "Dm7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.079,
+    "margin": 0.2536,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "C",
+      0.554
+     ],
+     [
+      "D",
+      0.495
+     ],
+     [
+      "G",
+      0.304
+     ],
+     [
+      "C#",
+      0.288
+     ],
+     [
+      "B",
+      0.239
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "76.05-76.53",
+    "label": "F#:maj",
+    "label_raw": "F#:maj",
+    "key": "Eb:minor",
+    "A": "F#sus2/C#sus4",
+    "B": "F#sus2/C#sus4",
+    "top5_A": [
+     "F#sus2/C#sus4",
+     "F#5",
+     "C#5",
+     "G#7",
+     "G#m7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.177,
+    "margin": 0.2521,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "F#",
+      0.669
+     ],
+     [
+      "G#",
+      0.586
+     ],
+     [
+      "C#",
+      0.379
+     ],
+     [
+      "G",
+      0.187
+     ],
+     [
+      "F",
+      0.11
+     ]
+    ]
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "76.53-77.02",
+    "label": "F#:maj",
+    "label_raw": "F#:maj",
+    "key": "Eb:minor",
+    "A": "F#sus2/C#sus4",
+    "B": "F#sus2/C#sus4",
+    "top5_A": [
+     "F#sus2/C#sus4",
+     "F#5",
+     "C#5",
+     "C#sus2/G#sus4",
+     "G#7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.131,
+    "margin": 0.2389,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "F#",
+      0.591
+     ],
+     [
+      "G#",
+      0.543
+     ],
+     [
+      "C#",
+      0.391
+     ],
+     [
+      "D#",
+      0.27
+     ],
+     [
+      "G",
+      0.237
+     ]
+    ]
+   },
+   {
+    "song": "i_have_nothing",
+    "t": "78.72-79.11",
+    "label": "A:min7",
+    "label_raw": "A:min7",
+    "key": "G:major",
+    "A": "Dsus2/Asus4",
+    "B": "Dsus2/Asus4",
+    "top5_A": [
+     "Dsus2/Asus4",
+     "D5",
+     "A5",
+     "Am",
+     "Em7"
+    ],
+    "status": "CHORD",
+    "c_best": 0.128,
+    "margin": 0.2403,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "D",
+      0.564
+     ],
+     [
+      "E",
+      0.54
+     ],
+     [
+      "A",
+      0.407
+     ],
+     [
+      "C",
+      0.282
+     ],
+     [
+      "G",
+      0.22
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "105.26-105.72",
+    "label": "C:maj",
+    "label_raw": "C:maj",
+    "key": "D:minor",
+    "A": "Csus2/Gsus4",
+    "B": "Csus2/Gsus4",
+    "top5_A": [
+     "Csus2/Gsus4",
+     "Dm7b5",
+     "Dm7",
+     "G5",
+     "C5"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.014,
+    "margin": 0.226,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "D",
+      0.51
+     ],
+     [
+      "C",
+      0.497
+     ],
+     [
+      "G",
+      0.299
+     ],
+     [
+      "F",
+      0.291
+     ],
+     [
+      "C#",
+      0.287
+     ]
+    ]
+   },
+   {
+    "song": "ne_yo_so_sick",
+    "t": "70.38-71.01",
+    "label": "C#:maj",
+    "label_raw": "C#:maj",
+    "key": "Eb:minor",
+    "A": "F#sus2/C#sus4",
+    "B": "F#sus2/C#sus4",
+    "top5_A": [
+     "F#sus2/C#sus4",
+     "G#7",
+     "C#5",
+     "G#m7",
+     "C#sus2/G#sus4"
+    ],
+    "status": "CHORD",
+    "c_best": 0.147,
+    "margin": 0.2238,
+    "post_top": 1.0,
+    "chroma_top5": [
+     [
+      "G#",
+      0.628
+     ],
+     [
+      "F#",
+      0.581
+     ],
+     [
+      "C#",
+      0.33
+     ],
+     [
+      "D#",
+      0.27
+     ],
+     [
+      "F",
+      0.137
+     ]
+    ]
+   }
+  ],
+  "low_evidence_correct": [
+   {
+    "song": "paramore_the_only_exception_audio",
+    "t": "30.02-30.49",
+    "label": "E:maj7",
+    "label_raw": "E:maj7",
+    "key": "B:mixolydian",
+    "A": "Emaj7",
+    "B": "Emaj7",
+    "top5_A": [
+     "Emaj7",
+     "G#5",
+     "Fm7b5",
+     "Esus2/Bsus4",
+     "G#m7"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.195,
+    "margin": 0.1159,
+    "post_top": 0.996,
+    "chroma_top5": [
+     [
+      "E",
+      0.517
+     ],
+     [
+      "D#",
+      0.439
+     ],
+     [
+      "F",
+      0.367
+     ],
+     [
+      "F#",
+      0.348
+     ],
+     [
+      "G#",
+      0.328
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "22.69-23.15",
+    "label": "D:min",
+    "label_raw": "D:min",
+    "key": "D:minor",
+    "A": "Dm",
+    "B": "Dm",
+    "top5_A": [
+     "Dm",
+     "Ddim",
+     "D",
+     "Gm7",
+     "A#"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.172,
+    "margin": 0.0313,
+    "post_top": 0.811,
+    "chroma_top5": [
+     [
+      "F",
+      0.406
+     ],
+     [
+      "F#",
+      0.369
+     ],
+     [
+      "D",
+      0.364
+     ],
+     [
+      "E",
+      0.326
+     ],
+     [
+      "G",
+      0.294
+     ]
+    ]
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "50.78-51.39",
+    "label": "Eb:min",
+    "label_raw": "Eb:min",
+    "key": "F#:major",
+    "A": "D#m",
+    "B": "D#m",
+    "top5_A": [
+     "D#m",
+     "D#5",
+     "D#sus2/A#sus4",
+     "Cdim",
+     "Cm7b5"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.159,
+    "margin": 0.0307,
+    "post_top": 0.776,
+    "chroma_top5": [
+     [
+      "D#",
+      0.549
+     ],
+     [
+      "E",
+      0.387
+     ],
+     [
+      "F#",
+      0.325
+     ],
+     [
+      "D",
+      0.295
+     ],
+     [
+      "F",
+      0.285
+     ]
+    ]
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "108.04-108.51",
+    "label": "D:min",
+    "label_raw": "D:min",
+    "key": "D:minor",
+    "A": "Dm",
+    "B": "Dsus2/Asus4",
+    "top5_A": [
+     "Dm",
+     "Dsus2/Asus4",
+     "D5",
+     "Bdim",
+     "Ddim"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.128,
+    "margin": 0.005,
+    "post_top": 0.523,
+    "chroma_top5": [
+     [
+      "D",
+      0.768
+     ],
+     [
+      "F",
+      0.334
+     ],
+     [
+      "E",
+      0.329
+     ],
+     [
+      "D#",
+      0.277
+     ],
+     [
+      "C#",
+      0.231
+     ]
+    ]
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "93.23-93.62",
+    "label": "E:min",
+    "label_raw": "E:min",
+    "key": "E:minor",
+    "A": "Em",
+    "B": "Em",
+    "top5_A": [
+     "Em",
+     "Am7",
+     "Esus2/Bsus4",
+     "A5",
+     "F#m7b5"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.088,
+    "margin": 0.0327,
+    "post_top": 0.787,
+    "chroma_top5": [
+     [
+      "E",
+      0.489
+     ],
+     [
+      "G",
+      0.459
+     ],
+     [
+      "F#",
+      0.412
+     ],
+     [
+      "A",
+      0.358
+     ],
+     [
+      "B",
+      0.261
+     ]
+    ]
+   },
+   {
+    "song": "one_dance_drake_full_song",
+    "t": "21.66-22.08",
+    "label": "Bb:min",
+    "label_raw": "Bb:min",
+    "key": "Bb:minor",
+    "A": "A#m",
+    "B": "A#m",
+    "top5_A": [
+     "A#m",
+     "A#maj7",
+     "A#5",
+     "A#m7",
+     "A#dim"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": -0.075,
+    "margin": 0.0987,
+    "post_top": 0.986,
+    "chroma_top5": [
+     [
+      "A#",
+      0.668
+     ],
+     [
+      "C#",
+      0.399
+     ],
+     [
+      "A",
+      0.39
+     ],
+     [
+      "F",
+      0.254
+     ],
+     [
+      "D",
+      0.204
+     ]
+    ]
+   }
+  ],
+  "oov_labels": [
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "144.08-144.89",
+    "label": "A:(0,2,3,7,10)",
+    "label_raw": "A:(2,b3,5,b7)",
+    "key": "G:major",
+    "A": "Am",
+    "B": "Am",
+    "top5_A": [
+     "Am",
+     "F#m7b5",
+     "Am7",
+     "Cmaj7",
+     "Asus2/Esus4"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.058,
+    "margin": 0.051,
+    "post_top": 0.868,
+    "chroma_top5": [
+     [
+      "C",
+      0.509
+     ],
+     [
+      "A",
+      0.458
+     ],
+     [
+      "E",
+      0.456
+     ],
+     [
+      "B",
+      0.401
+     ],
+     [
+      "F#",
+      0.236
+     ]
+    ]
+   },
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "93.74-94.55",
+    "label": "D:(0,1,4,7,10)",
+    "label_raw": "D:(b2,3,5,b7)",
+    "key": "G:major",
+    "A": "Am7b5",
+    "B": "Am7b5",
+    "top5_A": [
+     "Am7b5",
+     "Adim",
+     "Am7",
+     "Am",
+     "Gsus2/Dsus4"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.039,
+    "margin": 0.0608,
+    "post_top": 0.925,
+    "chroma_top5": [
+     [
+      "A",
+      0.536
+     ],
+     [
+      "C",
+      0.444
+     ],
+     [
+      "G",
+      0.338
+     ],
+     [
+      "D",
+      0.336
+     ],
+     [
+      "D#",
+      0.318
+     ]
+    ]
+   },
+   {
+    "song": "i_have_nothing",
+    "t": "64.20-64.60",
+    "label": "A:(0,2,3,7,10)",
+    "label_raw": "A:(2,b3,5,b7)",
+    "key": "G:major",
+    "A": "Am7",
+    "B": "Am7",
+    "top5_A": [
+     "Am7",
+     "Cmaj7",
+     "Asus2/Esus4",
+     "Em7",
+     "Em"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.055,
+    "margin": 0.0712,
+    "post_top": 0.92,
+    "chroma_top5": [
+     [
+      "E",
+      0.472
+     ],
+     [
+      "A",
+      0.471
+     ],
+     [
+      "G",
+      0.45
+     ],
+     [
+      "B",
+      0.395
+     ],
+     [
+      "C",
+      0.301
+     ]
+    ]
+   },
+   {
+    "song": "i_have_nothing",
+    "t": "64.97-65.36",
+    "label": "A:(0,2,3,7,10)",
+    "label_raw": "A:(2,b3,5,b7)",
+    "key": "G:major",
+    "A": "Cmaj7",
+    "B": "Cmaj7",
+    "top5_A": [
+     "Cmaj7",
+     "Am7",
+     "C5",
+     "C",
+     "Em"
+    ],
+    "status": "LOW_EVIDENCE",
+    "c_best": 0.08,
+    "margin": 0.076,
+    "post_top": 0.976,
+    "chroma_top5": [
+     [
+      "G",
+      0.538
+     ],
+     [
+      "C",
+      0.481
+     ],
+     [
+      "B",
+      0.435
+     ],
+     [
+      "A",
+      0.355
+     ],
+     [
+      "E",
+      0.287
+     ]
+    ]
+   }
+  ],
+  "long_notes_across_chord_changes": [
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "46.20-48.90",
+    "dur": 2.7,
+    "sung_pc": "F",
+    "label(dominant)": "Bb:maj",
+    "A(dominant)": "A#",
+    "B(dominant)": "A#",
+    "H_ref": 0.963,
+    "H_A": 0.963,
+    "H_B": 0.963,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "i_have_nothing",
+    "t": "78.00-80.62",
+    "dur": 2.62,
+    "sung_pc": "A",
+    "label(dominant)": "A:min7",
+    "A(dominant)": "Dsus2/Asus4",
+    "B(dominant)": "Dsus2/Asus4",
+    "H_ref": 1.0,
+    "H_A": 1.0,
+    "H_B": 1.0,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "87.06-89.34",
+    "dur": 2.28,
+    "sung_pc": "D#",
+    "label(dominant)": "B:maj",
+    "A(dominant)": "Bmaj7",
+    "B(dominant)": "Bmaj7",
+    "H_ref": 0.883,
+    "H_A": 0.851,
+    "H_B": 0.867,
+    "prod": 0.823,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "22.42-24.64",
+    "dur": 2.22,
+    "sung_pc": "D",
+    "label(dominant)": "C:maj",
+    "A(dominant)": "C5",
+    "B(dominant)": "C5",
+    "H_ref": 0.857,
+    "H_A": 0.866,
+    "H_B": 0.86,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "64.06-66.28",
+    "dur": 2.22,
+    "sung_pc": "D#",
+    "label(dominant)": "B:maj",
+    "A(dominant)": "Bmaj7",
+    "B(dominant)": "Bmaj7",
+    "H_ref": 0.883,
+    "H_A": 0.873,
+    "H_B": 0.878,
+    "prod": 0.559,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "35.84-38.04",
+    "dur": 2.2,
+    "sung_pc": "C",
+    "label(dominant)": "F:maj",
+    "A(dominant)": "F5",
+    "B(dominant)": "F5",
+    "H_ref": 1.0,
+    "H_A": 0.993,
+    "H_B": 0.999,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "36.06-38.22",
+    "dur": 2.16,
+    "sung_pc": "F#",
+    "label(dominant)": "Eb:min",
+    "A(dominant)": "C#sus2/G#sus4",
+    "B(dominant)": "C#sus2/G#sus4",
+    "H_ref": 1.0,
+    "H_A": 0.867,
+    "H_B": 0.888,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "29.68-31.76",
+    "dur": 2.08,
+    "sung_pc": "A",
+    "label(dominant)": "C:maj",
+    "A(dominant)": "C5",
+    "B(dominant)": "C5",
+    "H_ref": 0.847,
+    "H_A": 0.652,
+    "H_B": 0.645,
+    "prod": 0.0,
+    "label_sets_in_note": 2
+   }
+  ],
+  "notes_largest_score_change_from_misidentification": [
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "88.44-88.54",
+    "dur": 0.1,
+    "sung_pc": "E",
+    "label(dominant)": "A:hdim7",
+    "A(dominant)": "Em",
+    "B(dominant)": "Em",
+    "H_ref": 0.0,
+    "H_A": 1.0,
+    "H_B": 1.0,
+    "prod": 1.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "25.12-25.30",
+    "dur": 0.18,
+    "sung_pc": "A",
+    "label(dominant)": "F#:min",
+    "A(dominant)": "G#maj7",
+    "B(dominant)": "G#maj7",
+    "H_ref": 1.0,
+    "H_A": 0.01,
+    "H_B": 0.01,
+    "prod": 1.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "30.82-30.90",
+    "dur": 0.08,
+    "sung_pc": "D#",
+    "label(dominant)": "B:min",
+    "A(dominant)": "D#maj7",
+    "B(dominant)": "D#maj7",
+    "H_ref": 0.0,
+    "H_A": 0.989,
+    "H_B": 0.989,
+    "prod": 1.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "7.42-7.50",
+    "dur": 0.08,
+    "sung_pc": "A",
+    "label(dominant)": "F#:min",
+    "A(dominant)": "G#maj7",
+    "B(dominant)": "G#maj7",
+    "H_ref": 1.0,
+    "H_A": 0.066,
+    "H_B": 0.066,
+    "prod": 1.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "one_dance_drake_full_song",
+    "t": "17.52-17.60",
+    "dur": 0.08,
+    "sung_pc": "F#",
+    "label(dominant)": "Eb:min",
+    "A(dominant)": "D#sus2/A#sus4",
+    "B(dominant)": "D#sus2/A#sus4",
+    "H_ref": 1.0,
+    "H_A": 0.183,
+    "H_B": 0.211,
+    "prod": 0.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "25.32-25.48",
+    "dur": 0.16,
+    "sung_pc": "F#",
+    "label(dominant)": "F#:min",
+    "A(dominant)": "G#maj7",
+    "B(dominant)": "G#maj7",
+    "H_ref": 1.0,
+    "H_A": 0.21,
+    "H_B": 0.21,
+    "prod": 1.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "20.46-20.64",
+    "dur": 0.18,
+    "sung_pc": "F#",
+    "label(dominant)": "D:min",
+    "A(dominant)": "D5",
+    "B(dominant)": "D5",
+    "H_ref": 0.0,
+    "H_A": 0.788,
+    "H_B": 0.695,
+    "prod": 0.0,
+    "label_sets_in_note": 1
+   },
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "149.50-149.98",
+    "dur": 0.48,
+    "sung_pc": "G",
+    "label(dominant)": "E:min",
+    "A(dominant)": "B",
+    "B(dominant)": "B",
+    "H_ref": 0.756,
+    "H_A": 0.059,
+    "H_B": 0.009,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "mariah_carey_all_i_want_for_christmas_is_you",
+    "t": "155.68-156.56",
+    "dur": 0.88,
+    "sung_pc": "G",
+    "label(dominant)": "E:min",
+    "A(dominant)": "B",
+    "B(dominant)": "B",
+    "H_ref": 0.694,
+    "H_A": 0.0,
+    "H_B": 0.0,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "ariana_grande_into_you_official_video",
+    "t": "21.98-22.04",
+    "dur": 0.06,
+    "sung_pc": "G#",
+    "label(dominant)": "E:maj",
+    "A(dominant)": "Fsus2/Csus4",
+    "B(dominant)": "Fsus2/Csus4",
+    "H_ref": 1.0,
+    "H_A": 0.307,
+    "H_B": 0.308,
+    "prod": 0.587,
+    "label_sets_in_note": 1
+   }
+  ],
+  "wrong_chord_same_score": [
+   {
+    "song": "i_have_nothing",
+    "t": "78.00-80.62",
+    "dur": 2.62,
+    "sung_pc": "A",
+    "label(dominant)": "A:min7",
+    "A(dominant)": "Dsus2/Asus4",
+    "B(dominant)": "Dsus2/Asus4",
+    "H_ref": 1.0,
+    "H_A": 1.0,
+    "H_B": 1.0,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "87.06-89.34",
+    "dur": 2.28,
+    "sung_pc": "D#",
+    "label(dominant)": "B:maj",
+    "A(dominant)": "Bmaj7",
+    "B(dominant)": "Bmaj7",
+    "H_ref": 0.883,
+    "H_A": 0.851,
+    "H_B": 0.867,
+    "prod": 0.823,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+    "t": "22.42-24.64",
+    "dur": 2.22,
+    "sung_pc": "D",
+    "label(dominant)": "C:maj",
+    "A(dominant)": "C5",
+    "B(dominant)": "C5",
+    "H_ref": 0.857,
+    "H_A": 0.866,
+    "H_B": 0.86,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "tame_impala_let_it_happen_official_audio",
+    "t": "64.06-66.28",
+    "dur": 2.22,
+    "sung_pc": "D#",
+    "label(dominant)": "B:maj",
+    "A(dominant)": "Bmaj7",
+    "B(dominant)": "Bmaj7",
+    "H_ref": 0.883,
+    "H_A": 0.873,
+    "H_B": 0.878,
+    "prod": 0.559,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "kacey_musgraves_rainbow_official_audio",
+    "t": "35.84-38.04",
+    "dur": 2.2,
+    "sung_pc": "C",
+    "label(dominant)": "F:maj",
+    "A(dominant)": "F5",
+    "B(dominant)": "F5",
+    "H_ref": 1.0,
+    "H_A": 0.993,
+    "H_B": 0.999,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "christina_aguilera_hurt_audio",
+    "t": "75.96-77.86",
+    "dur": 1.9,
+    "sung_pc": "B",
+    "label(dominant)": "E:min",
+    "A(dominant)": "E5",
+    "B(dominant)": "E5",
+    "H_ref": 1.0,
+    "H_A": 0.998,
+    "H_B": 1.0,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "bruno_mars_when_i_was_your_man_audio",
+    "t": "75.46-77.14",
+    "dur": 1.68,
+    "sung_pc": "C",
+    "label(dominant)": "C:maj",
+    "A(dominant)": "Fsus2/Csus4",
+    "B(dominant)": "C",
+    "H_ref": 1.0,
+    "H_A": 1.0,
+    "H_B": 1.0,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   },
+   {
+    "song": "miley_cyrus_party_in_the_u_s_a_audio",
+    "t": "26.96-28.38",
+    "dur": 1.42,
+    "sung_pc": "F#",
+    "label(dominant)": "F#:maj",
+    "A(dominant)": "F#5",
+    "B(dominant)": "F#5",
+    "H_ref": 0.941,
+    "H_A": 0.941,
+    "H_B": 0.941,
+    "prod": 1.0,
+    "label_sets_in_note": 2
+   }
+  ]
+ },
+ "inter_annotation": {
+  "segments_with_2plus_tabs": 0,
+  "exact_set_agreement": null,
+  "root_agreement": null,
+  "mean_jaccard": null,
+  "disputed_segments": 0
+ },
+ "edge_audit": {
+  "ariana_grande_into_you_official_video": {
+   "label_boundaries": 38,
+   "median_dist_to_segment_edge_s": 0.13351247165532953,
+   "share_within_0.1s": 0.2894736842105263,
+   "beats_saved": 389,
+   "beat_span_s": [
+    22.894875283446712,
+    238.44571428571427
+   ],
+   "median_segment_s": 0.5572789115646231
+  },
+  "billiejean_mj_full_song": {
+   "label_boundaries": 19,
+   "median_dist_to_segment_edge_s": 0.08850340136054413,
+   "share_within_0.1s": 0.5789473684210527,
+   "beats_saved": 550,
+   "beat_span_s": [
+    0.2089795918367347,
+    281.58839002267575
+   ],
+   "median_segment_s": 0.5108390022675735
+  },
+  "bruno_mars_when_i_was_your_man_audio": {
+   "label_boundaries": 35,
+   "median_dist_to_segment_edge_s": 0.042959183673467294,
+   "share_within_0.1s": 0.6571428571428571,
+   "beats_saved": 517,
+   "beat_span_s": [
+    0.16253968253968254,
+    205.9609977324263
+   ],
+   "median_segment_s": 0.3947392290249434
+  },
+  "christina_aguilera_hurt_audio": {
+   "label_boundaries": 19,
+   "median_dist_to_segment_edge_s": 0.0927664399067254,
+   "share_within_0.1s": 0.5789473684210527,
+   "beats_saved": 61,
+   "beat_span_s": [
+    162.70222222222222,
+    186.47945578231293
+   ],
+   "median_segment_s": 0.3947392290249354
+  },
+  "demi_lovato_stone_cold_audio_only": {
+   "label_boundaries": 24,
+   "median_dist_to_segment_edge_s": 0.09623469387758288,
+   "share_within_0.1s": 0.5,
+   "beats_saved": 334,
+   "beat_span_s": [
+    29.698321995464852,
+    170.94530612244898
+   ],
+   "median_segment_s": 0.4179591836734744
+  },
+  "gotye_somebody_that_i_used_to_know_2015_remaster": {
+   "label_boundaries": 81,
+   "median_dist_to_segment_edge_s": 0.19288888888888778,
+   "share_within_0.1s": 0.4074074074074074,
+   "beats_saved": 511,
+   "beat_span_s": [
+    5.015510204081632,
+    241.53396825396825
+   ],
+   "median_segment_s": 0.46439909297052395
+  },
+  "i_have_nothing": {
+   "label_boundaries": 19,
+   "median_dist_to_segment_edge_s": 0.03886621315193395,
+   "share_within_0.1s": 0.7368421052631579,
+   "beats_saved": 620,
+   "beat_span_s": [
+    16.741587301587302,
+    259.4597732426304
+   ],
+   "median_segment_s": 0.3947392290249354
+  },
+  "justin_bieber_baby_ft_ludacris": {
+   "label_boundaries": 9,
+   "median_dist_to_segment_edge_s": 0.013344671201814151,
+   "share_within_0.1s": 1.0,
+   "beats_saved": 408,
+   "beat_span_s": [
+    15.418049886621315,
+    203.24426303854875
+   ],
+   "median_segment_s": 0.46439909297052395
+  },
+  "kacey_musgraves_rainbow_official_audio": {
+   "label_boundaries": 14,
+   "median_dist_to_segment_edge_s": 0.04331065759637198,
+   "share_within_0.1s": 0.9285714285714286,
+   "beats_saved": 436,
+   "beat_span_s": [
+    0.06965986394557823,
+    200.3649886621315
+   ],
+   "median_segment_s": 0.46439909297052395
+  },
+  "mariah_carey_all_i_want_for_christmas_is_you": {
+   "label_boundaries": 51,
+   "median_dist_to_segment_edge_s": 0.3873061224489902,
+   "share_within_0.1s": 0.1568627450980392,
+   "beats_saved": 214,
+   "beat_span_s": [
+    54.590113378684805,
+    224.81560090702948
+   ],
+   "median_segment_s": 0.7894784580498992
+  },
+  "miley_cyrus_party_in_the_u_s_a_audio": {
+   "label_boundaries": 38,
+   "median_dist_to_segment_edge_s": 0.0228015873015881,
+   "share_within_0.1s": 0.6842105263157895,
+   "beats_saved": 305,
+   "beat_span_s": [
+    11.354557823129252,
+    201.38666666666666
+   ],
+   "median_segment_s": 0.6269387755102045
+  },
+  "ne_yo_so_sick": {
+   "label_boundaries": 15,
+   "median_dist_to_segment_edge_s": 0.007326530612246529,
+   "share_within_0.1s": 1.0,
+   "beats_saved": 302,
+   "beat_span_s": [
+    11.633197278911565,
+    201.73496598639457
+   ],
+   "median_segment_s": 0.6269387755102116
+  },
+  "one_dance_drake_full_song": {
+   "label_boundaries": 7,
+   "median_dist_to_segment_edge_s": 0.17637188208616905,
+   "share_within_0.1s": 0.2857142857142857,
+   "beats_saved": 377,
+   "beat_span_s": [
+    1.9272562358276644,
+    168.34467120181407
+   ],
+   "median_segment_s": 0.4411791383219956
+  },
+  "paramore_the_only_exception_audio": {
+   "label_boundaries": 26,
+   "median_dist_to_segment_edge_s": 0.057158730158736404,
+   "share_within_0.1s": 0.8846153846153846,
+   "beats_saved": 525,
+   "beat_span_s": [
+    25.820589569160997,
+    254.1191836734694
+   ],
+   "median_segment_s": 0.44117913832198496
+  },
+  "tame_impala_let_it_happen_official_audio": {
+   "label_boundaries": 35,
+   "median_dist_to_segment_edge_s": 0.008117913832201396,
+   "share_within_0.1s": 1.0,
+   "beats_saved": 941,
+   "beat_span_s": [
+    9.798820861678005,
+    461.4965986394558
+   ],
+   "median_segment_s": 0.4876190476190345
+  }
+ },
+ "song_keys": {
+  "ariana_grande_into_you_official_video": {
+   "keys": [
+    "F#:minor"
+   ],
+   "main_key": "F#:minor",
+   "key_changes_on_timeline": 0
+  },
+  "billiejean_mj_full_song": {
+   "keys": [
+    "F#:minor"
+   ],
+   "main_key": "F#:minor",
+   "key_changes_on_timeline": 0
+  },
+  "bruno_mars_when_i_was_your_man_audio": {
+   "keys": [
+    "C:major"
+   ],
+   "main_key": "C:major",
+   "key_changes_on_timeline": 0
+  },
+  "christina_aguilera_hurt_audio": {
+   "keys": [
+    "E:minor"
+   ],
+   "main_key": "E:minor",
+   "key_changes_on_timeline": 0
+  },
+  "demi_lovato_stone_cold_audio_only": {
+   "keys": [
+    "F:minor"
+   ],
+   "main_key": "F:minor",
+   "key_changes_on_timeline": 0
+  },
+  "gotye_somebody_that_i_used_to_know_2015_remaster": {
+   "keys": [
+    "D:minor"
+   ],
+   "main_key": "D:minor",
+   "key_changes_on_timeline": 0
+  },
+  "i_have_nothing": {
+   "keys": [
+    "G:major"
+   ],
+   "main_key": "G:major",
+   "key_changes_on_timeline": 0
+  },
+  "justin_bieber_baby_ft_ludacris": {
+   "keys": [
+    "Eb:major"
+   ],
+   "main_key": "Eb:major",
+   "key_changes_on_timeline": 0
+  },
+  "kacey_musgraves_rainbow_official_audio": {
+   "keys": [
+    "Eb:major"
+   ],
+   "main_key": "Eb:major",
+   "key_changes_on_timeline": 0
+  },
+  "mariah_carey_all_i_want_for_christmas_is_you": {
+   "keys": [
+    "G:major"
+   ],
+   "main_key": "G:major",
+   "key_changes_on_timeline": 0
+  },
+  "miley_cyrus_party_in_the_u_s_a_audio": {
+   "keys": [
+    "F#:major"
+   ],
+   "main_key": "F#:major",
+   "key_changes_on_timeline": 0
+  },
+  "ne_yo_so_sick": {
+   "keys": [
+    "Eb:minor"
+   ],
+   "main_key": "Eb:minor",
+   "key_changes_on_timeline": 0
+  },
+  "one_dance_drake_full_song": {
+   "keys": [
+    "Bb:minor"
+   ],
+   "main_key": "Bb:minor",
+   "key_changes_on_timeline": 0
+  },
+  "paramore_the_only_exception_audio": {
+   "keys": [
+    "B:mixolydian"
+   ],
+   "main_key": "B:mixolydian",
+   "key_changes_on_timeline": 0
+  },
+  "tame_impala_let_it_happen_official_audio": {
+   "keys": [
+    "A:lydian",
+    "Eb:minor"
+   ],
+   "main_key": "Eb:minor",
+   "key_changes_on_timeline": 1
+  }
+ },
+ "seconds": 6.3814783330017235
+}

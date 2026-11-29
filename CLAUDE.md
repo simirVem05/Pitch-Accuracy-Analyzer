@@ -458,7 +458,88 @@ Findings:
 - **Weighting matters only when several chords are combined.** It halves clash leakage relative to uniform top-5; inside the gated method about one chord qualifies per beat.
 - **The pre-registered gate is too strict for real stems.** At γ = 0.15 only 27% of real beats accept a chord, so the gated hybrid is chroma-only for 71% of notes.
 
-**Provisional recommendation (chosen post hoc): confidence-gated chord-only compatibility.** Score with excess-fit-weighted chord tiers when a chord passes γ ≈ 0.10. Otherwise use the full chord distribution, flagged LOW_EVIDENCE, and abstain only when the chroma is uninformative. On real songs it scores almost exactly like chord-only; its gain is principled abstention and transparency. γ, κ and the tier spacing still need real chord annotations and a human-labelled pilot.
+**Provisional recommendation (chosen post hoc): confidence-gated chord-only compatibility.** Score with excess-fit-weighted chord tiers when a chord passes γ ≈ 0.10. Otherwise use the full chord distribution, flagged LOW_EVIDENCE, and abstain only when the chroma is uninformative. On real songs it scores almost exactly like chord-only; its gain is principled abstention and transparency. γ, κ and the tier spacing still need real chord annotations and a human-labelled pilot. Experiment 4 names this baseline `Dchord_Bfb` / M1 and reproduces it to 1e-15.
+
+**Axis 1 experiment 4 — global and section context for local chord identification:** `ml/experiments/axis1_global_context/` (2026-11-28; read `protocol.md` then `summary.md`). **Exploratory and in-corpus; no real chord labels were used, so it shows nothing about real chord accuracy.**
+
+How a prior enters:
+- Each prior gives every chord a penalty in [0, 1]. It is applied as a shift of β (in correlation units) to the baseline's own local quantities: excess fit in `CHORD` beats, Pearson fit in `LOW_EVIDENCE` beats.
+- So a prior can change a beat's top chord only where the local fit margin is below β (verified: 0 flips at margin ≥ β).
+- Status, evidence and abstention stay local and are identical for every β.
+- All global and section statistics are leave-neighbourhood-out (beats j ± 2), so CENS smoothing cannot double-count a beat as its own context.
+
+Methods compared:
+- M2: soft key/scale prior
+- M3: global chord vocabulary
+- **M3r: repetition-aligned vocabulary** (chords at the 8 beats whose surrounding context best matches; candidates more than 6 beats away)
+- M4: section vocabulary (±16 beats)
+- M5: chord-free interval kernels (Huron dyadic consonance, Tonnetz)
+- M6: sparse NNLS template fitting
+- placebos: wrong key, another song's vocabulary, and a song-independent corpus chord-quality prior
+
+Findings:
+- **Primary β was chosen on synthetic songs only:** 0.04 for M3, M3r and M4, 0.01 for M2. The rule required ≤ 1% harm on clean beats and ≥ 98% retention of clean non-diatonic chords.
+- **Key/scale prior: not demonstrated.** On synthetic data the gain is +0.0007 (CI includes 0), and β ≥ 0.02 overrode a clean borrowed chord. On real songs its changes go 233:2 toward diatonic chords, so it mostly *biases* rather than corrects.
+- **Vocabulary-type priors met every pre-registered criterion.** M3r was strongest:
+  - +5.7 points on ambiguous synthetic beats [+4.7, +6.9], with clean beats and borrowed chords retained
+  - on a real-song *recovery proxy* (degrade confidently-estimated beats, then recover M1's own clean estimate), +6.3 points over M1 and +4.5 over the corpus-quality placebo, and it raises non-diatonic recovery
+  - but about 40% of M3's proxy gain is reproduced by the song-independent quality placebo
+- **The recovery proxy's labels are M1's own estimates.** Its gains mean consistency with the song's confident harmony, not chord accuracy.
+- **What the bound costs:** confidently wrong local estimates (margin > β) can never be fixed. The section prior can prefer the more frequent of two plausible chords.
+- **The user-visible effect is small.** Top chords change on ≤ 6.6% of real beats, about 2% of sung notes move by more than 0.1, and compatibility aggregates are unchanged at two decimals.
+- **Chord-free kernels are the most stable but not specific.** Clash tones score 0.24–0.48, and the interval model penalizes a dominant 7th's own seventh, because it forms a tritone inside the chord.
+- **NNLS** is better on clean frames and much worse under ambiguity (λ landed at the grid edge).
+
+Status: exploratory. Recommendation at the time: keep M1 as the core, with M3r as an optional bounded disambiguator, pending real annotations. Experiment 5 below evaluates that against independent labels.
+
+**Axis 1 experiment 5 — real-song chord accuracy:** `ml/experiments/axis1_real_chord_validation/` (2026-11-28; read `summary.md`, then `annotation_sources.md` and `ANNOTATING.md`). The first comparison with chord labels that are independent of this project.
+
+**Source search** (no audio downloaded): **no expert, recording-matched chord annotations exist for any of the 63 songs.**
+- Billboard, Uspop2002, RWC, JAAH and Chordify: no matching songs
+- Isophonics "Billie Jean": structure only
+- Isophonics "Natural Woman": structure only, and Carole King's recording rather than ours
+
+**Labels used:** Hooktheory TheoryTabs (Sheet Sage release, **CC BY-NC-SA 3.0, non-commercial**; the source and derived files live only in `data/experiment_archives/axis1_real_chord_validation/`).
+- They are human but **crowd-sourced and unverified**.
+- Tabs were aligned to our recordings **using only the saved vocal f0 against each tab's melody** (never the instrumental chroma), with pre-registered acceptance.
+- **27 of 75 tabs were accepted: 15 songs, 1,300 beats, 633 s**, as excerpts. A post-hoc label-shift check peaks at 0 s.
+- **Not measurable** with this source: inter-annotator agreement, no-chord, key changes.
+
+**Results against these labels** (duration-weighted; M1/`Dchord_Bfb` reproduced exactly):
+
+| measure | value |
+|---|---|
+| exact chord | **34%** |
+| root | **80%** |
+| Jaccard | 0.70 |
+| top-3 / top-5 | 64% / 76% |
+| repetition prior M3r at β = 0.04 | **+1.0 point** [+0.3, +1.8]: 26 fixes vs 11 harms, almost all in `LOW_EVIDENCE` beats |
+
+The plain vocabulary prior gives +1.4; the key prior nothing. Borrowed and one-off chords are not helped.
+
+**Largest error classes:**
+- **power chord in place of a triad (third missing from the `other` stem), 20% of time**
+- root a fourth/fifth away, 17%
+- seventh added or missing, 12%
+
+Some may be crowd-label simplifications.
+
+**Evidence and confidence:**
+- **Excess fit is a real confidence signal**: AUROC 0.79. At γ = 0.10, accepted beats are 54% exact vs 15% rejected.
+- **The softmax posterior is not**: AUROC 0.61. 55% of errors carry posterior ≥ 0.9.
+
+**Compatibility:**
+- Wrong chords often still support the sung pitch class: in 36% of note time the chord is wrong but the score is within 0.1 of the annotated-chord reference.
+- About 11% of note time moves by a full tier.
+
+**Audio-dependent problems found:**
+- **saved beat tracks cover only part of several songs**: the extrapolated grid is 27% exact vs 36% inside
+- `billiejean` is tuned +42 ¢
+
+**Recommendation:**
+- keep M3r off by default in the first backend integration
+- never surface the posterior as confidence
+- get listener-verified labels (workflow and priority passages in `ANNOTATING.md`) before recalibrating γ or the tiers
 
 ## Working in this repo
 
