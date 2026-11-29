@@ -1,6 +1,11 @@
 import React from "react";
 import { clamp01, toPct } from "../lib/scoring";
 
+// Both indices are 0-1 ordinal values, not percentages, and are never combined.
+function fmtIndex(x) {
+  return x === null || x === undefined ? "—" : Number(x).toFixed(2);
+}
+
 function Card({ label, value, sub, emphasis }) {
   return (
     <div
@@ -17,17 +22,21 @@ function Card({ label, value, sub, emphasis }) {
   );
 }
 
-export default function MetricsPanel({ metrics }) {
-  const hasKey = metrics?.key_compliance !== null && metrics?.key_compliance !== undefined;
-  const keyCompliance = clamp01(metrics?.key_compliance ?? 0);
-  const intonation = clamp01(metrics?.intonation_accuracy ?? 0);
-  const coverage = clamp01(metrics?.voiced_coverage ?? 0);
+export default function MetricsPanel({ result }) {
+  const a1 = result?.axis1 || {};
+  const a2 = result?.axis2 || {};
+  const diag = result?.audio_diagnostics || {};
+  const hasFit = a1.harmonic_fit_index !== null && a1.harmonic_fit_index !== undefined;
+  const meanDev = a2.mean_absolute_predicted_deviation_cents;
+  const hasDev = meanDev !== null && meanDev !== undefined;
+  const coverage = clamp01(diag.voiced_coverage ?? 0);
 
-  const total = Number(metrics?.total_notes_analyzed ?? 0) || 0;
-  const scoredForKey = Number(metrics?.notes_scored_for_key ?? 0) || 0;
-  const deviation = Number(metrics?.median_cents_deviation ?? 0);
-  const tuning = Number(metrics?.tuning_offset_cents ?? 0);
-  const tempo = Number(metrics?.tempo_bpm ?? 0);
+  const total = Number(diag.notes_detected ?? 0) || 0;
+  const scoredForFit = Number(a1.notes_scored ?? 0) || 0;
+  const chordShare = a1.evidence_distribution?.note_time_share_by_status?.CHORD;
+  const tuning = Number(diag.tuning_offset_cents ?? 0);
+  const tuningFromSong = diag.tuning_source === "accompaniment";
+  const tempo = Number(diag.tempo_bpm ?? 0);
 
   const lowCoverage = coverage < 0.7;
 
@@ -41,19 +50,28 @@ export default function MetricsPanel({ metrics }) {
       <div className="grid grid-cols-1 gap-3">
         <Card
           emphasis
-          label="Key compliance"
-          value={hasKey ? toPct(keyCompliance, 1) : "—"}
+          label="Harmonic fit"
+          value={hasFit ? fmtIndex(a1.harmonic_fit_index) : "—"}
           sub={
-            hasKey
-              ? `Do the chosen notes fit the song's harmony · ${scoredForKey} notes scored`
-              : "No instrumental found — upload the full song to measure note choice"
+            hasFit
+              ? `Do the chosen notes fit the chords · 0–1 index, not a % · ${scoredForFit} notes scored` +
+                (chordShare !== null && chordShare !== undefined
+                  ? ` · confident chords for ${toPct(chordShare, 0)} of note time`
+                  : "")
+              : "Not measured — no trustworthy instrumental reference was found"
           }
         />
         <Card
           emphasis
-          label="Intonation accuracy"
-          value={toPct(intonation, 1)}
-          sub={`Were those notes sung cleanly · median ${deviation.toFixed(1)}c off target`}
+          label="Intonation"
+          value={hasDev ? `${Number(meanDev).toFixed(1)}¢` : "—"}
+          sub={
+            hasDev
+              ? `Estimated pitch-center deviation (lower is closer) · median ${Number(
+                  a2.median_absolute_predicted_deviation_cents
+                ).toFixed(1)}¢ · provisional index ${fmtIndex(a2.intonation_index)}`
+              : "Not measured"
+          }
         />
 
         <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -70,8 +88,7 @@ export default function MetricsPanel({ metrics }) {
             <div className="flex justify-between">
               <dt className="text-white/50">Tuning offset</dt>
               <dd className="text-white/75">
-                {tuning >= 0 ? "+" : ""}
-                {tuning.toFixed(1)}c
+                {tuningFromSong ? `${tuning >= 0 ? "+" : ""}${tuning.toFixed(1)}c` : "A440 (no instrumental reference)"}
               </dd>
             </div>
             <div className="flex justify-between">
@@ -83,8 +100,8 @@ export default function MetricsPanel({ metrics }) {
       </div>
 
       <div className="mt-3 text-xs leading-relaxed text-white/40">
-        The two scores are independent and deliberately not combined — expressive
-        note choices can score low on key compliance while being sung perfectly.
+        The two measurements are independent and deliberately not combined — an
+        expressive note choice can score low on harmonic fit while being sung perfectly.
         {lowCoverage
           ? " Coverage is low, so parts of this vocal could not be confidently analyzed."
           : ""}

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Build reusable, score-free features from the production audio pipeline."""
+"""
+Build reusable, score-free features from the production audio pipeline (schema 3).
+
+Uses the canonical backend: Demucs, tuning-corrected CENS chroma of `other` and the accompaniment
+guard (harmony.build_harmonic_context), CREPE, and canonical note segmentation. The existing
+63-song store in data/main_data is schema 2 (extracted before the chroma tuning-units fix);
+this script refuses to write into a store at a different schema, so pass a new --output-dir.
+"""
 
 from __future__ import annotations
 
@@ -22,8 +29,8 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from harmony import CHROMA_HOP, CHROMA_SR, HARMONIC_PROFILES, PROFILE_HISTORICAL, build_harmonic_context  # noqa: E402
-from note_segmentation import segment_notes_with_frame_indices  # noqa: E402
+from harmony import CHROMA_HOP, CHROMA_SR, build_harmonic_context  # noqa: E402
+from note_segmentation import segment_notes  # noqa: E402
 from preprocess import PreprocessConfig, PitchTrack, detect_pitch  # noqa: E402
 from separation import Stems, separate  # noqa: E402
 
@@ -39,9 +46,10 @@ from main_data_io import (  # noqa: E402
 )
 
 
-DATASET_SCHEMA_VERSION = 1
+DATASET_SCHEMA_VERSION = 3
+SEGMENTATION_ALGORITHM = "backend/note_segmentation.py:segment_notes (canonical; the schema-2 algorithm)"
 DEFAULT_INPUT_DIR = REPO_ROOT / "data" / "test_songs"
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "data" / "main_data"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "data" / "main_data_schema3"   # never the schema-2 canonical store
 AUDIO_SUFFIXES = {".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".aiff", ".aif"}
 
 LOGGER = logging.getLogger("build_main_dataset")
@@ -104,10 +112,9 @@ def _choose_song_id(path: Path, source_sha256: str, manifest: Mapping[str, Any],
 def _harmony_arrays(context: Any, vocal_track: PitchTrack, bass_track: PitchTrack) -> Dict[str, np.ndarray]:
     return {
         "other_chroma_cens": np.asarray(context.salience, dtype=np.float32),
-        "other_chroma_rank": np.asarray(context.rank, dtype=np.float32),
         "chroma_frame_times_s": np.asarray(context.frame_times, dtype=np.float64),
-        "global_chroma_profile": np.asarray(context.global_profile, dtype=np.float64),
-        "global_chroma_rank": np.asarray(context.global_rank, dtype=np.float64),
+        "global_chroma_profile": np.asarray(context.salience.mean(axis=1) if context.salience.shape[1] else np.zeros(12),
+                                            dtype=np.float64),
         "beat_times_s": np.asarray(context.beat_times, dtype=np.float64),
         "estimated_tempo_bpm": np.asarray(context.tempo_bpm, dtype=np.float64),
         "tuning_offset_semitones": np.asarray(context.tuning_semitones, dtype=np.float64),
@@ -167,10 +174,11 @@ def _metadata(
         "bass_voiced_frame_count": bass_voiced,
         "bass_coverage": bass_track.coverage,
         "other_chromagram_only": True,
-        # The canonical store was extracted with the historical profile (chroma tuning-units bug,
-        # RMS a cappella guard). Recorded so a rebuild with --harmonic-profile v2 is never mixed in silently.
-        "harmonic_profile": context.profile,
         "chroma_version": context.chroma_version,
+        "tuning_source": context.tuning_source,
+        "tuning_estimate_semitones": context.tuning_estimate_semitones,
+        "accompaniment_status": (context.accompaniment or {}).get("status"),
+        "segmentation_algorithm": SEGMENTATION_ALGORITHM,
         "processing_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
     }
@@ -178,7 +186,8 @@ def _metadata(
 
 def _existing_output_is_current(song_dir: Path, source_sha256: str) -> Tuple[bool, int]:
     try:
-        result = validate_song_output(song_dir, expected_source_sha256=source_sha256)
+        result = validate_song_output(song_dir, expected_source_sha256=source_sha256,
+                                      accepted_schema_versions=(DATASET_SCHEMA_VERSION,))
     except (OSError, ValueError, ValidationError):
         return False, 0
     return True, int(result["note_count"])
@@ -190,19 +199,17 @@ def _process_song(
     source_sha256: str,
     output_dir: Path,
     git_commit: str | None,
-    harmonic_profile: str = PROFILE_HISTORICAL,
 ) -> Dict[str, Any]:
     config = PreprocessConfig()
     stems = separate(str(path))
 
     # Production intentionally builds chroma from `other` only; bass stays an
     # independent contour and is never mixed into this harmonic representation.
-    context = build_harmonic_context(stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals,
-                                     profile=harmonic_profile)
+    context = build_harmonic_context(stems.other, stems.percussive, stems.sample_rate, vocals=stems.vocals)
     vocal_track = detect_pitch(stems.vocals, stems.sample_rate, config=config)
-    segments, frame_indices = segment_notes_with_frame_indices(
-        vocal_track.time, vocal_track.frequency, context.tuning_semitones
-    )
+    segments = segment_notes(vocal_track.time, vocal_track.frequency, context.tuning_semitones,
+                             confidence=vocal_track.confidence)
+    frame_indices = [s["frame_indices"] for s in segments]
     if not segments:
         raise ValidationError("Production segmentation detected no vocal notes")
 
@@ -280,8 +287,6 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=None, help="Process up to N sorted songs without valid output")
     parser.add_argument("--force", action="store_true", help="Reprocess valid current-schema outputs")
     parser.add_argument("--validate-only", action="store_true", help="Validate existing outputs without processing audio")
-    parser.add_argument("--harmonic-profile", choices=HARMONIC_PROFILES, default=PROFILE_HISTORICAL,
-                        help="chroma/guard profile; default v1_historical matches the existing store (use a new --output-dir for v2)")
     return parser.parse_args()
 
 
@@ -302,9 +307,9 @@ def main() -> int:
 
     manifest = _load_manifest(output_dir)
     if manifest.get("songs") and manifest.get("dataset_schema_version") != DATASET_SCHEMA_VERSION:
-        # This builder writes v1-segmented, schema-1 notes. A store already
-        # re-segmented to a later schema (scripts/resegment_main_dataset.py)
-        # must not be partially rewritten with older notes.
+        # This builder writes schema-3 notes and corrected chroma. A store at another
+        # schema (the schema-2 canonical store, built with historical-profile chroma)
+        # must not be partially rewritten with differently extracted features.
         raise SystemExit(
             f"{output_dir} is at schema {manifest.get('dataset_schema_version')}; this builder writes schema "
             f"{DATASET_SCHEMA_VERSION}. Refusing to mix schemas. Use a new --output-dir."
@@ -352,7 +357,7 @@ def main() -> int:
                 }
                 print(f"  skipped: valid schema {DATASET_SCHEMA_VERSION} output ({existing_notes} notes)", flush=True)
             else:
-                record = _process_song(path, song_id, source_sha256, output_dir, git_commit, args.harmonic_profile)
+                record = _process_song(path, song_id, source_sha256, output_dir, git_commit)
                 count = int(record["number_of_notes"])
                 processed += 1
                 total_notes += count

@@ -4,219 +4,191 @@ Technical orientation for working in this repo. `README.md` is the high-level ov
 
 ## What the system is
 
-A two-axis vocal analyzer. Given a full mixed song, it separates the stems, derives the harmony from the instrumental, tracks the vocal f0, groups frames into notes, and scores each note twice:
+A two-axis vocal analyzer. Given a full mixed song, it separates the stems, estimates the chords from the instrumental, tracks the vocal f0, groups frames into notes, and scores each note twice:
 
-| Axis | Question | Reference | State |
+| Axis | Question | Method | State |
 |---|---|---|---|
-| 1 — harmonic fit | Do the chosen notes fit the music? | CENS chroma of the `other` stem, per frame | built, measured |
-| 2 — intonation precision | Were those notes sung cleanly? | cents from a tuning-corrected 12-TET target | Phase A in production; Phase B offline only — a frozen V3 model has been evaluated once on the sealed test, nothing shipped |
+| 1 — harmonic fit | Do the chosen notes fit the chords sounding when they are sung? | deterministic chord estimation from the `other`-stem CENS + Table B tier compatibility (`axis1_chord.py`, method `chord_v1`) | production, the only Axis 1 method |
+| 2 — intonation | How accurately were the notes pitched, allowing for expressive contour? | frozen V3 model: 50-tree RF + natural-offset HGB + dynamic gate (`axis2_model.py`) | production, the only Axis 2 method |
 
-**The axes are never averaged.** That is the single most important invariant in the project. Averaging recreates the exact problem the redesign existed to fix: a deliberate ♭5 sung dead-center is low Axis 1 and excellent Axis 2, and averages to "mediocre," which describes nothing. A singer who picked safe notes and sang them all 30 cents flat averages to the same value. The entire diagnostic content is in the split. The axes also differ in reliability — Axis 1's published ceiling is r ≈ 0.611 — so averaging contaminates the firmer number with the softer one.
+The backend was consolidated on 2026-11-29: the legacy chroma-rank Axis 1, the Phase A cents curve, V1 segmentation as a segmenter, the historical harmonic profile and every method/profile switch were removed (pre-consolidation revision `6f15b546`). `docs/consolidation/` records what was removed, how parity was proven, and the first real-song results; read `summary.md` first.
+
+**The axes are never averaged.** That is the single most important invariant in the project. Averaging recreates the exact problem the redesign existed to fix: a deliberate ♭5 sung dead-center is low Axis 1 and excellent Axis 2, and averages to "mediocre," which describes nothing. A singer who picked safe notes and sang them all 30 cents flat averages to the same value. The entire diagnostic content is in the split. The axes also differ in reliability, so averaging contaminates the firmer number with the softer one.
 
 A third number, **coverage**, is load-bearing rather than cosmetic. The `vocals` stem contains lead plus backing plus harmonies plus doubles, and CREPE is monophonic, so it can follow whichever voice is loudest and jump between lead and harmony mid-phrase. The chosen mitigation is to confidence-gate hard and drop ambiguous frames — score fewer notes rather than score them wrong — which is only honest if the user sees how much was skipped.
 
 ## Repo layout
 
 ```
-backend/           pipeline modules (11 files) + tests/
-  separation.py      Demucs → Stems
-  harmony.py         tuning, CENS chroma, beats, Axis 1 scoring
+backend/           the canonical pipeline + tests/
+  main.py            run_analysis / analyze_stems: the pipeline, response schema, json_safe, CLI
+  api.py             FastAPI: POST /analyze (file, diagnostics), GET /health; loads the model at startup
+  separation.py      Demucs -> Stems(vocals, other, bass, percussive)
+  harmony.py         tuning, tuning-corrected CENS of `other`, accompaniment trust + A440 fallback, beats,
+                     local_reference_mask. Measures only, scores nothing.
+  accompaniment.py   accompaniment-presence guard (band level + chord evidence), per-note local level
   preprocess.py      CREPE f0, voicing mask, coverage
-  note_segmentation.py  v1: frames → note segments, tuning-aware targets (production)
-  note_segmentation_v2.py  v2 segmentation — offline only, builds the canonical notes
-  scoring.py         Axis 2 scoring, chart point construction
-  axis1_chord.py     EXPERIMENTAL opt-in chord-based Axis 1 ("chord_v1"); numpy only, no ml/ imports
-  accompaniment.py   v2 accompaniment-presence guard (band level + chord evidence) and per-note local level
-  tests/             unittest: chord_v1 unit tests, run_backend/API integration on synthetic stems
-  main.py            orchestration, metric aggregation, Gemini, CLI
-  api.py             FastAPI: POST /analyze, GET /health
-  evaluate.py        label-free evaluation harness
+  note_segmentation.py  canonical segmentation + shared pitch helpers (_core_slice, cents_diff, ...)
+  axis1_chord.py     Axis 1: chord evidence, tiers, uncertainty, context rules, chord timeline, beat/tuning diagnostics
+  axis2_features.py  exact port of the frozen Axis 2 feature code (24 RF, 71 natural, 20 gate inputs)
+  axis2_model.py     hash-verified cached model loading, frozen inference, Axis 2 aggregation, provisional index
+  axis2_model_config.json  artifact hashes, versions, frozen hyperparameters, training ranges, index definition
+  reporting.py       numeric-only Gemini prompt for the two-axis system
+  tests/             82 unittest tests (synthetic stems; Demucs and CREPE replaced)
 frontend/          React 19 + Vite + Tailwind + Recharts SPA
 scripts/
-  build_main_dataset.py      audio → feature store (schema 1, v1 notes)
-  main_data_io.py            shared audio-free note arrays, atomic writers, validation
-  resegment_main_dataset.py  harmony.npz → notes (stage/compare-v1/backup/promote/validate)
-  build_axis2_ml_dataset.py  canonical notes → synthetic-corruption ML dataset
-  synthetic_axis1_audio.py   original synthetic recordings (score → stems + ground truth)
-  run_synthetic_axis1_validation.py  generate / validate / clean / full / compare (Axis 1 end-to-end)
-  analyze_real_audio_chord_v1.py     run the real pipeline with chord_v1 on one file + diagnostics
+  analyze_real_audio.py      canonical pipeline on one real recording, every intermediate written out
+  run_synthetic_axis1_validation.py  generate / validate / clean / full / compare (synthetic end-to-end)
+  synthetic_axis1_audio.py   original synthetic recordings (score -> stems + ground truth)
+  build_main_dataset.py      audio -> feature store (schema 3, canonical backend)
+  main_data_io.py            shared audio-free note arrays, atomic writers, validation (schemas 1-3)
+  resegment_main_dataset.py  harmony.npz -> notes (stage/backup/promote/validate)
+  build_axis2_ml_dataset.py  canonical notes -> synthetic-corruption ML dataset
 data/              (gitignored)
   song_mp3s/         source audio — currently EMPTY, see below
   main_data/         canonical feature store, 63 songs + manifest.json, schema 2
   dataset_selections.json   which songs may be used for what, plus Axis 2 splits
   ml_dataset/        axis2_v1/ (v1 notes), axis2_v2/ (v2 notes), axis2_v3/ (v2 notes, target-preserving signs)
-  backups/           verified pre-migration copy of main_data (schema 1)
-  migration_v2/      staging dirs and logs from the v2 migration
-  models/axis2_v3/   the final frozen Axis 2 model files (not in Git; see "Large artifacts")
-  experiment_archives/  bulky ML outputs moved out of Git, mirroring their ml/ paths
+  models/axis2_v3/   the three frozen Axis 2 model files production loads (not in Git)
+  real_audio_validation/  Paradise (Sade): previous and consolidated diagnostic runs, stems
+  synthetic_axis1_validation/  27 synthetic recordings + runs (runs/consolidated_* are post-consolidation)
+  backups/, migration_v2/, experiment_archives/
 ml/
   audits/            segmentation tail, stable center, segmentation v2 sweep, v2 migration records
   baselines/         zero, median, core-median, Ridge; v1-vs-v2 comparison
-  experiments/       v2: natural-offset HGB, TCN, hybrids; v3: RF, gates, hybrids, final test
-  results/           baseline outputs for axis2_v1/v2/v3, the v3 model ladder, final_model_test_results.md
+  experiments/       Axis 1 experiments 1-7 + integration/fix records; Axis 2 v2/v3 experiments, final test;
+                     backend_consolidation/ (parity scripts + results, Paradise analysis, synthetic rerun)
+  results/           baseline outputs, the v3 model ladder, final_model_test_results.md
   artifact_paths.py  resolver for relocated artifacts: final model dir, verify, restore
   artifact_relocation_manifest.json  every relocated file: old path, new path, SHA-256
-docs/              RESEARCH.md only (tracked)
+docs/              RESEARCH.md (evidence base), consolidation/ (the 2026-11-29 consolidation record)
 ```
 
-`data/` is gitignored (`.gitignore:13`), so the feature store, ML datasets and trained models are **not under version control**. `docs/` is *not* ignored; `docs/RESEARCH.md` is tracked.
+`data/` is gitignored, so the feature store, ML datasets, trained models and every real-audio output are **not under version control**. `docs/` is tracked.
 
-**The source audio is gone.** `data/song_mp3s/` is empty, and the `evaluate.py` stem cache (`/tmp/pitch_eval_cache`) is empty too. Until audio is restored, `evaluate.py` and `build_main_dataset.py` have nothing to run on, and `harmony.npz` (with the full saved vocal tracks) is the only copy of the extracted signal. Everything after the original extraction has been regenerated from it without audio.
+**The source audio is gone.** `data/song_mp3s/` is empty. `harmony.npz` (with the full saved vocal tracks) is the only copy of the extracted signal of the 63 songs. The only real recording on disk is `data/real_audio_validation/Sade - Paradise - Official - 1988.mp3`.
 
-## Architecture: one measurement core, four consumers
+## Architecture: one canonical pipeline
 
-```
-             separation.py  →  Stems
-             harmony.py     →  HarmonicContext
-             preprocess.py  →  PitchTrack
-             note_segmentation.py → segments (list of dicts)
-                        │
-   ┌────────────┬───────┴────────┬──────────────────┐
-   ▼            ▼                ▼                  ▼
-main.py      api.py         evaluate.py    build_main_dataset.py
- (CLI)     (HTTP+CORS)     (validation)   (offline features)
-```
+`main.run_analysis` (CLI and API) runs, in order: load + hash-verify the Axis 2 model (before Demucs, so a missing model fails fast) → `separate` → `build_harmonic_context` (tuning from `other`, corrected CENS, trust decision, A440 fallback, beats) → `detect_pitch` → `segment_notes` on the accompaniment's tuning → `local_reference_mask` → Axis 1 `score_chord_v1` → Axis 2 `score_notes` → response. Demucs and CREPE run once; both axes read the same notes. `docs/consolidation/architecture.md` has the step table, the note record, the full response schema and the error contract.
 
-All four entry points call the *same* primitives. This is deliberate and worth preserving: it is why the audio dataset builder cannot drift from production behavior, and why `evaluate.py` measures the configuration that actually ships. `build_main_dataset.py` imports from `backend/` by injecting it onto `sys.path` (`scripts/build_main_dataset.py:22-23`) rather than duplicating any DSP.
+Every consumer calls the same primitives: `main.py` (CLI), `api.py`, `scripts/analyze_real_audio.py`, `scripts/run_synthetic_axis1_validation.py` (which only wraps functions to record their outputs), and `scripts/build_main_dataset.py` (offline features, injecting `backend/` onto `sys.path` rather than duplicating DSP). There is no alternative production mode.
 
-**One deliberate exception: note segmentation.** Production (`main.py`, `api.py`) and `evaluate.py` still segment with **v1** (`note_segmentation.py`). The canonical feature store's `notes.npz` and the `axis2_v2` ML dataset were re-segmented with **v2** (`note_segmentation_v2.py`, `CANONICAL_CONFIG`) by `scripts/resegment_main_dataset.py`, working from `harmony.npz` with no audio. So the notes the Axis 2 research trains on are not the notes production scores. v2 has not been evaluated for Axis 1, and moving production to it would change Axis 1 inputs too.
+### Four cross-module contracts
 
-### Three cross-module contracts
+1. **`NaN` means unvoiced.** `preprocess.detect_pitch` masks the f0 array rather than returning a separate boolean; `note_segmentation.segment_notes` and `harmony.npz` consumers test `np.isnan` / `np.isfinite`. `harmony.npz` also stores an explicit mask, redundantly, because it survives a dtype conversion that would lose `NaN`.
 
-Breaking any of these breaks things far from the edit site.
+2. **Notes are plain dicts, and scorers never mutate them.** `segment_notes` returns dicts with scalar fields plus numpy per-frame contours (`frame_indices`, `frame_times`, `f0_hz`, `cents`, `confidence`). Axis 1 returns new records keyed by note index; Axis 2 returns a parallel list. `note_id` is the time-order position and is the id shared by both axes and the response.
 
-1. **`NaN` means unvoiced.** `preprocess.py` masks the f0 array rather than returning a separate boolean, and every downstream consumer tests `np.isnan` / `np.isfinite`. Established at `preprocess.py:153-154`, relied on in `note_segmentation.py:109` and in the voiced masks `build_main_dataset.py:118` and `:122` derive. v2 segmentation reads the same NaN-masked f0 back out of `harmony.npz`.
+3. **`None` means unmeasured, never zero.** Untrusted accompaniment → `HarmonicContext.has_accompaniment = False` → Axis 1 status `NO_HARMONIC_REFERENCE`, every note `harmonic_fit = None`, `harmonic_fit_index = None` → response `null` (`json_safe` also maps NaN/Inf to `null`) → `MetricsPanel.jsx` renders "—" → the report prompt says "NOT MEASURED". A zero would read as "every note was wrong."
 
-2. **`segments` is a list of plain dicts, mutated in place by scorers.** `score_key_compliance` and `score_intonation` add keys rather than returning new objects. This is what lets `evaluate.py` shallow-copy a segment, swap one integer, and re-score for nearly free — see `_mean_rank` at `evaluate.py:83`. Converting segments to a frozen dataclass would be tidier and would break the harness.
+4. **The axes share exactly one input: the tuning reference.** It is estimated from the accompaniment and sets the note targets, so it shifts every cents value and therefore Axis 2's inputs. Nothing else crosses: Axis 1 never reads cents, Axis 2 never reads chroma or chords. `test_axes_are_independent` pins the tuning and checks that a chord change leaves Axis 2 bit-identical and a vocal shift leaves every Axis 1 note unchanged.
 
-3. **`None` means unmeasured, never zero.** When there is no usable harmony, `key_compliance` is `None`, and that propagates coherently through four layers: `harmony.py:358-363` → `compute_metrics` skips those notes and reports `None` → `build_gemini_prompt` switches to a branch that states the axis was not measured → `MetricsPanel.jsx` renders "—". Never coerce it to 0.0; a zero would read as "every note was wrong."
+## Axis 1 — harmonic fit (`axis1_chord.py`)
 
-## Axis 1, precisely (`harmony.py`)
+The note score is the **expected ordinal tier** of the sung pitch class under the chords estimated from the accompaniment: T1 chord tone 1, T2 stable extension ⅔, T3 tension ⅓, T4 clash 0. It is a theory-derived ordinal index, **not a percentage and not listener-validated**. Never render it with "%", and never combine it with Axis 2. The song index is the note-span-duration-weighted mean over scored notes (`harmonic_fit_index`); the context-adjusted index is reported separately.
 
-For each note segment with pitch class `pc`:
+**Frozen algorithm** (selected offline in experiments 3–7; integration record `ml/experiments/axis1_backend_integration/`, read `summary.md` then `configuration.md`):
+- chord evidence: experiment 4 M1 / `Dchord_Bfb` — beat-synchronous segment chroma, Pearson fit against 112 merged chord sets; **excess fit** = fit minus the median best fit of 200 pitch-class permutations; γ = 0.10 makes a chord eligible (`CHORD` status, weights = excess-fit shares); otherwise `LOW_EVIDENCE` with softmax(r/0.02) weights (**not probabilities**); chroma informativeness below κ = 0.013909029140657012 → `INSUFFICIENT`, abstain
+- experiment 6 Table B (Table A + six corrections), tiers 1 / ⅔ / ⅓ / 0
+- model C as separate fields: point, `rule_band`, `chord_identity_spread`, `evidence_status`
+- context D: PASSING, exact-return NEIGHBOR, prepared SUSPENSION, same-pitch ANTICIPATION, 0.35 s limit; as `context_adjusted` per note and `context_adjusted_index` per song; lifts only notes with H < 0.5 to ⅔
+- notes overlapping several beat segments are overlap-weighted; notes without a local harmonic reference (accompaniment band level < 0.01 × vocal within ±0.5 s) abstain with `ABSTAIN_NO_LOCAL_HARMONIC_REFERENCE`
+- **excluded by design:** the repetition prior (M3r), the key prior, D_key, any chroma blend, experiment 2 posterior scoring, the dropped context rules
 
-```
-local  = max over 3 window positions of mean(rank[pc, window])
-             positions: the note's own span, that span shifted one beat
-             earlier, and that span shifted one beat later
-global = rank of pc in the whole-song mean chroma profile
+**The vocal never decides the chord.** Chord hypotheses come from the accompaniment chroma only; the sung pitch class is looked up afterwards. Searching for a chord that makes the note compatible would be circular.
 
-combined     = local^0.75 * global^0.25            # GLOBAL_WEIGHT = 0.25
-harmonic_fit = clamp01((combined - 0.50) / (0.75 - 0.50))   # RANK_LOW / RANK_HIGH
-```
+**Parity.** `ml/experiments/backend_consolidation/axis1_parity.py`: on all 63 stored songs, with and without a local-reference mask, every summary and per-note field is identical to the pre-consolidation code (126/126 cases); only the new per-note `dominant_chord` and the interpretation text differ. The pre-consolidation code was itself bit-for-bit identical to the frozen experiment code (`axis1_backend_integration/parity_check.py`, reproducible at `6f15b546`).
 
-The reported metric is the **duration-weighted** mean over scorable notes, so a grace note does not count as much as a sustained one (`main.py:47`).
+**Weighting.** The index weights notes by span (first to last voiced frame), as validated. Under V1 segmentation that weight included long silences (Paradise: 144.1 s of note span for 88.5 s of voiced audio). Canonical segmentation never bridges a gap over 0.5 s, so span ≈ voiced time (Paradise: 88.6 s vs 88.0 s). `axis1.weighting_check` reports the voiced-duration-weighted index alongside (Paradise: 0.748 span-weighted vs 0.739 voiced-weighted).
 
-**Exactly two features feed the score**: local chroma and global chroma, both from the `other` stem. No bass, no chord labels, no beat-position weighting, no genre, no key, no allowlist.
+### Design decisions that still hold
 
-Five design decisions here are measured rather than assumed, and each has a failure mode if reverted:
+- **`other` only, never `other + bass`.** Bass is 2.8–4.6× louder, so summing waveforms lets root notes dominate and drown out the voicings that distinguish one harmony from another (measured with the legacy scorer: margin +0.043 → +0.014). Bass as a separate root-motion feature is untested; bass-in-chroma is tested and harmful. Do not conflate them.
+- **Octave is ignored by design**, permanently. A chord is a set of pitch classes. The only octave reference available is the original artist's, a property of their range rather than of the music. Describe harmonic fit as a *pitch-class* measure.
+- **Presence is not role.** The retired chroma-rank scorer failed key identification exclusively to perfect fourths and fifths (6/20 songs), because raw pitch-class presence cannot distinguish I from V. That is why the project moved to chord estimation; see the research record below.
 
-- **Rank, not raw salience** (`_to_rank`, `harmony.py:131`, double-`argsort`). Absolute chroma energy tracks level and arrangement density, so no raw threshold is comparable across sections of one song. Rank roughly doubled the separation between real and transposed notes.
+### Harmonic reference: tuning units and the accompaniment guard (`harmony.py`, `accompaniment.py`)
 
-- **`other` only, never `other + bass`.** Bass is 2.8–4.6× louder, so summing waveforms lets root notes dominate and drown out the voicings that distinguish one harmony from another. Measured: margin +0.043 → +0.014, and the true key stops ranking first on half the songs. Note that `Stems.harmony` (`separation.py:26`) still sums them — it exists **only** for `evaluate.py`'s bleed test. Production passes `stems.other` (`main.py:195`). Do not "fix" the inconsistency by wiring `.harmony` into production.
+**Tuning units.** `librosa.estimate_tuning` returns semitones, but `chroma_cens(tuning=...)` reads fractions of its 36-per-octave CQT bin. The historical code passed the semitone value straight through, so the chroma got only ⅓ of the correction while segmentation got all of it (C read as Cmaj7 at −40 c). `harmony.tuning_semitones_to_cqt_bins` converts (× 36/12), so chroma and vocal share one grid. Near ±50 c the estimate can wrap: vocal and chroma then relabel together by a semitone, so compatibility is unaffected but absolute chord names are off by one. Synthetic exact-ET signals estimate −2 to −4 c, the estimator's resolution.
 
-- **Slack shifts a fixed-width window; it does not widen it** (`harmony.py:382`). This was a real bug once. Widening dilutes a short note into beats of unrelated harmony and lifts every pitch class equally, forgiving wrong notes exactly as much as anticipated ones. Shifting asks the intended question — was this note supported by the chord just before or just after?
+**Accompaniment guard** (`accompaniment.assess_accompaniment`, the only guard; the full-band RMS guard `MIN_HARMONY_TO_VOCAL_RMS` is deleted). An a cappella upload still yields a nominal `other` stem of separation residue; scoring against it compares the vocal to its own leakage. Decision on the 60–4000 Hz accompaniment/vocal amplitude ratio (Demucs a cappella residue 0.0043–0.0052) and, in the quiet zone only, the share of vocal-active time that passes chord_v1's own evidence gate:
 
-- **Geometric mean, not a weighted sum** (`harmony.py:390-393`). Local support alone cannot separate a note outside the key from an in-key note over a chord that does not contain it (a passing tone or suspension, musically fine). A genuinely wrong note is weak on *both* terms; a passing tone is strong on one. Geometric so the terms **gate** rather than compensate — a sum would let high key membership drag a locally-rejected note up linearly. `GLOBAL_WEIGHT` anywhere in 0.20–0.30 performs the same, so 0.25 is mid-plateau, not a fitted peak.
+| status | condition | trusted |
+|---|---|---|
+| ABSENT | level < 0.01 | no |
+| PRESENT | level ≥ 0.10 | yes |
+| PRESENT_QUIET | 0.01 ≤ level < 0.10 and chord share ≥ 0.5 | yes |
+| RESIDUE_ONLY | 0.01 ≤ level < 0.10 and chord share < 0.5 | no |
+| NOT_ASSESSED | no vocal stem | yes |
 
-- **Octave is ignored by design**, permanently (a reversed earlier decision). Harmony is octave-invariant: a chord is a set of pitch classes, so a pitch class supported by the sounding harmony is supported in every octave. The only octave reference available is whichever one the original artist sang in, a property of their range rather than of the music, so checking it would penalize every singer whose range differs — which is most of them, and would silently turn a note-choice score into an unrequested voice-type judgment. Describe harmonic fit as a *pitch-class* measure, not as "octave-blind."
+Untrusted → both Axis 1 outputs are `null` with the reason, and tuning falls back to **A440** (`tuning_source = fallback_a440_no_trusted_accompaniment`); Axis 2 then measures against standard pitch and warns. On 27 synthetic recordings through real Demucs, decisions contradicting the case intent went from 6 (old guard) to 0. **It is a heuristic from a small synthetic set.** Blind spots: an accompaniment that only doubles the melody passes; a quiet *sparse* real accompaniment may be left unscored; a separator that puts the whole voice into `other` is read as PRESENT. 29 of the 63 stored songs have a chord share below 0.5, which is why the chord criterion is not applied at normal level. The response carries these limitations in `audio_diagnostics.accompaniment.limitations`.
 
-`RANK_LOW = 0.50` and `RANK_HIGH = 0.75` are a **presentation choice, not a measurement**. The same audio reports 66% or 85% depending on where they sit. Any recalibration must be re-validated with `evaluate.py`, never by eye.
+### Known reliability limits (measured)
 
-Two escape hatches return `None`: zero chroma frames, and the a cappella guard. **Since 2026-11-29 the default (`harmonic_profile="v2"`) guard is `accompaniment.assess_accompaniment`; the description below is of the historical guard (`MIN_HARMONY_TO_VOCAL_RMS = 0.04`), still used by `harmonic_profile="v1_historical"`.** An a cappella upload still yields a nominal `other` stem, but it holds only separation residue of the voice itself — scoring against it compares the vocal to its own leakage and returns a confident, meaningless number (measured at 78% before the guard existed). Real mixes measure 0.29–0.60 on this ratio, so there is an order of magnitude of headroom, but the threshold was validated when chroma used `other+bass` and has **not** been re-confirmed against an actual a cappella since. **The synthetic-audio validation (2026-11-29) shows it failing on Demucs output.** A synthetic a cappella's Demucs `other` residue measured 9.3% of the vocal RMS, so the guard passed. Legacy then returned 0.794, chord_v1 0.717, and the residue-derived tuning (−44 c) dropped Axis 2 intonation from 0.983 to 0.736. On clean stems the same guard rejected a real −30 dB accompaniment.
+- **Chord recognition** on crowd-sourced real-song labels (experiment 5): root 80%, exact 34%; the largest error class is a power chord where a triad sounds (the third is quiet in `other`), 20% of time. Paradise's most frequent top chord is F5.
+- **Evidence** is mostly `LOW_EVIDENCE` on real songs (Paradise 84% of note time; experiment 3's γ = 0.15 accepted only 27% of beats). Excess fit is a real confidence signal (AUROC 0.79); the softmax posterior is not (0.61) — never surface it as confidence.
+- **Beats** (`librosa.beat.beat_track(trim=True)` on the drums stem): drumless intros/outros are untracked and extrapolated with the median IBI (which drifts; a mean-IBI step is documented, not applied), a near-silent drums stem gives spurious regular beats, 180 BPM is tracked at half time, tempi are quantized to frame lags. All reported in `audio_diagnostics.beats`.
 
-**Fixed in v2** (`ml/experiments/axis1_tuning_and_accompaniment_fix/`, read `summary.md`).
-- **The decision uses two properties:**
-  - the accompaniment/vocal amplitude ratio in **60–4000 Hz**, which excludes the fricative/reverb residue: Demucs a cappella residue measures 0.0043–0.0052
-  - in the quiet zone only, the share of vocal-active time that passes chord_v1's frozen chord-evidence gate
-- **Thresholds and statuses:**
+## Axis 2 — intonation (`axis2_model.py`, `axis2_features.py`)
 
-  | status | condition |
-  |---|---|
-  | ABSENT | level < 0.01 |
-  | PRESENT | level ≥ 0.10 |
-  | PRESENT_QUIET | 0.01 ≤ level < 0.10 and chord share ≥ 0.5 |
-  | RESIDUE_ONLY | 0.01 ≤ level < 0.10 and chord share < 0.5 |
+Production runs the frozen V3 model: a 50-tree Random Forest on 24 contour features, a natural-offset HistGradientBoosting model on 71 features (61 contour, centered on the note's own core median, + 10 neighbour-context), and a 481-parameter dynamic gate that weights them per note. `final = w·rf + (1−w)·natural`, where `natural = observed core median − HGB(features)`. There is no handcrafted fallback; if the model cannot be loaded the analysis fails (API 503). `docs/consolidation/axis2_integration.md` is the full record.
 
-- **Untrusted** means both Axis 1 methods are unscored with an explicit reason, and tuning falls back to **A440**: Axis 2 then measures against standard pitch, reported as `harmonic_reference.tuning_source`.
-- **Per note:** a note whose local band level (±0.5 s) is below 0.01 gets `key_compliance = None`, and chord_v1 marks it `ABSTAIN_NO_LOCAL_HARMONIC_REFERENCE`, so a cappella passages inside accompanied songs are not scored.
-- **On 27 synthetic recordings through real Demucs, decisions contradicting the case intent went from 6 to 0.**
-- **Remaining blind spots:** an accompaniment that only doubles the melody passes, and a quiet *sparse* real accompaniment may be left unscored. 29 of the 63 stored songs have a chord share below 0.5, but the chord criterion is not applied at normal level.
+**Loading.** `load_model()` resolves `AXIS2_MODEL_DIR` or `data/models/axis2_v3`, SHA-256-checks all three files against `backend/axis2_model_config.json` **before** deserializing (the `.joblib` files are pickle), requires scikit-learn 1.7.1 exactly, checks class, hyperparameters, feature counts and the gate's feature order and 481 parameters, loads the gate with `torch.load(weights_only=True)` in float64, and caches per process. `api.py` loads it at startup; `/health` reports `degraded` with the reason if it failed.
 
-### Known failure mode: fourths and fifths
+**Features are an exact port.** `axis2_features.py` reproduces `ridge_baseline.extract_features`, `natural_offset_feature_experiment.contour_features/context_features` and `dynamic_hybrid.gate_inputs`. Inputs are exactly the training inputs: per-frame cents from the tuning-corrected target, per-frame CREPE confidence, note-span `duration_s`, rounded core-median target MIDI, and neighbours' target MIDI and timing from the same recording's segmentation (never their cents, never a clean reference). **Parity** (`ml/experiments/backend_consolidation/axis2_parity.py`, validation split only, test split never opened): all 24 + 71 features bitwise identical on 18,700 examples; expert outputs, gate weights and final predictions identical (0.0) to the frozen formula and within the 6-decimal rounding of the archived selection CSV; validation MAE reproduces **12.970283420292777** exactly; the live path (stored CREPE track → `segment_notes` → features) is bitwise identical to the training rows on 12 non-test songs.
 
-On the 20-song evaluation the true key ranks #1 of 12 on 14 songs. **All 6 failures lost to a perfect fourth or fifth, and to no other interval.** The mechanism: the score is a mean over pitch-class ranks with no harmonic-function awareness, and transposing by a fourth or fifth maps most scale degrees onto other degrees of the same key, so the shifted melody still lands on pitch classes the chromagram rates highly. Diatonic set overlap is maximal at ±5 and ±7 semitones (6 of 7 notes shared), which is why exactly those two shifts are confusable.
+**What the output means.** The model was trained to recover a constant shift added to released vocals. On a new recording, `predicted_deviation_cents` estimates how far a note's pitch center sits from where a reference-quality rendition would put it, having learned which contour shapes (scoops, vibrato, expressive thirds) occur at zero shift. It is **not** the raw deviation from the 12-TET target (`raw_core_deviation_cents`, also returned; on Paradise they correlate at 0.87 with slope 0.60). Properties that bound it (validation split): unmodified released vocals read 10.44 ¢ mean / 8.37 ¢ median |prediction| — the model's floor; large shifts are under-predicted (slope 0.61); the corruption was symbolic, so the model has never seen real off-pitch singing or real pitch-shift artefacts.
 
-The chromagram measures pitch-class **presence**, not **role**. That is why chord estimation, not reweighting, is the plausible fix — a chord label distinguishes I from V where raw pitch-class presence cannot — and why the P4/P5 problem should not be debugged as a chroma-quality problem.
+**Reported.** Primary: per-note signed and absolute predicted deviation; song-level note-span-weighted mean |prediction|, median |prediction|, signed mean, percentiles, note-time shares ≤10 / 10–25 / 25–50 / >50 ¢, scored coverage, mean gate weight. Applicability: `TUNING_FALLBACK_A440` (song) and `DURATION/FRAME_COUNT/PITCH_OUTSIDE_TRAINING_RANGE` (per note, exact train-split bounds).
 
-A related design position: scoring does not need discrete chord labels, and surfacing them in the UI would add interpretability plus a new failure mode. That is a statement about *display*, and it does not settle whether chord estimation should replace raw chroma as the scoring feature — which remains the open, and most promising, question.
+**Provisional index.** `intonation_index = 1 − min(|prediction|, 50)/50`, note-span weighted, status `PROVISIONAL_UNCALIBRATED`. Both anchors are structural (0 ¢; 50 ¢ = half a semitone and the top of the training shifts), linear in between because nothing justifies curvature. Not tuned on any song, not calibrated on the consumed test split, not a percentage of correct notes. Because of the floor, a reference-quality rendition reads about 0.79–0.83. The UI leads with the cents value.
 
-Two things to keep straight when reading eval numbers. Uniform global transposition is not how singers err, so this result bounds *key identification* and says less about catching an individual wrong note; the perturbation test is the better proxy there and passes 20/20 with every draw positive. And **mean margin is a misleading summary** — it was identical (+0.023) across a 5-song set with 0% failures and a 20-song set with 30%. Always report the placement distribution with it.
+**Why ML fits Axis 2 and not Axis 1.** For note choice no label exists and part of the target is genuinely undetermined; for intonation, a known injected shift *is* the label. Because the target is the released vocal rather than a grid, expressive practice is baked in: a just major third (−13.7 ¢ from ET), a sharpened leading tone (~+10 ¢), a blue note appear at 0-shift throughout training. Two traps remain recorded for any future retraining: **artifact leakage** if real pitch-shifting is ever used (include zero-shift controls through the full shifting pipeline from the first run), and **vibrato is not-penalized, not assessable** (judging vibrato quality needs human labels; keep vibrato and portamento reported-not-judged).
 
-## Axis 2, currently (`scoring.py`)
+**Tuning correction is what makes the cents meaningful.** Offsets on real recordings span roughly −16 to +35 c (Paradise +12 c, Billie Jean +42 c). The offset is estimated from the instrumental because fixed-pitch instruments define the grid the singer aims at. Without it a perfect performance over a sharp backing track would read as uniformly sharp.
 
-Phase A only: `|cents|` from a tuning-corrected target, measured off the core-trimmed median, mapped through a hand-tuned piecewise curve (`intonation_score_from_cents`, `scoring.py:25`) — linear to 25 ¢, steeper to 45 ¢, exponential decay beyond. The result is clipped to `SCORE_FLOOR = 0.05`, so a catastrophically flat note reads as 5% rather than 0%; keep that in mind when reading a low score or comparing against a hand computation.
+## Note segmentation (`note_segmentation.py`)
 
-Phase A **exists to be the baseline Phase B must beat.** Building the model first would leave nothing to compare against. It is a 12-TET grid and therefore wrong for the target genres by construction: a just major third sits −13.7 ¢ from equal temperament, a just minor third +15.6 ¢, skilled singers sharpen leading tones ~+10 ¢, and blue notes are deliberately microtonal. Measured median deviation on this repo's samples is ~22.5 ¢, of which a just major third alone would account for 13.7. The system cannot currently distinguish "sang an expressive third" from "sang a sloppy third."
+The single production segmentation is the configuration selected in the Axis 2 research (`gapv1local_g0.5_s100`, formerly `note_segmentation_v2.CANONICAL_CONFIG`; recorded in every schema-2 `metadata.json`). Rules, in order:
+1. **hard gap**: any gap > 0.5 s between consecutive voiced frames ends the note;
+2. **short-gap rule**: inside a region, a shorter gap (> 1.5 hops) splits only if the median pitch of up to 10 contiguous frames after it differs by > 100 c from up to 10 before it;
+3. **semitone commit** (V1's hysteresis, now the private `_semitone_commit_pieces`): inside each piece a new note commits after more than 3 consecutive voiced frames sit ≥ 40 c from the current target and agree on the same different semitone.
 
-Tuning correction is what makes the axis defensible at all. Offsets on real recordings span roughly −16 to +35 cents, and the curve's entire "pro zone" is 0–25 ¢ — so a 16-cent offset would consume 64% of that budget before the singer sings a note, and would apply uniformly, making a perfect performance over a sharp backing track read as consistently sharp. The offset is estimated from the *instrumental* (`estimate_tuning_semitones`, `harmony.py:116`) because fixed-pitch instruments define the grid the singer is aiming at, and it feeds both axes.
+Pieces under 3 voiced frames are dropped. The target is the rounded median of the core (middle 60%, `_core_slice`), not the first frame, because onsets are where scoops live. Boundaries are tracked in voiced-frame positions. **The V1 algorithm as a segmenter is removed**, but its commit loop is a step of the canonical configuration (`mode="gap_v1"`); removing it would change every note the model was trained on. `_core_slice`, `cents_diff`, `midi_to_hz`, `hz_to_midi_float` are shared with `axis2_features`, the feature-store tools and the frozen research code — editing them changes Axis 2's inputs.
 
-**Tuning-units bug, fixed in the v2 profile (2026-11-29).** `librosa.estimate_tuning` returns semitones, but `chroma_cens(tuning=...)` reads fractions of its 36-per-octave CQT bin. The historical code passed the semitone value straight through, so the chroma got **only ⅓ of the correction** while segmentation and Axis 2 got all of it. At ±40 c every chord tone leaked into its semitone neighbour (C read as Cmaj7 at −40 c).
+**Parity:** `ml/experiments/backend_consolidation/segmentation_parity.py` re-derives all 63 stored `notes.npz` from `harmony.npz`: 31,803 notes, every scalar and contour array **bitwise identical**.
 
-v2 converts with `harmony.tuning_semitones_to_cqt_bins` (× bins_per_octave / 12, with `bins_per_octave=36` passed explicitly), so chroma and vocal now share one grid. Results:
-- **Controlled sweep:** exact chords at −40…−49 c go 0.03–0.31 → 1.00.
-- **End to end:** −40 / −45 / −49 c go 0.47 / 0.05 / 0.08 → 0.97 / 0.89 / 0.91.
-- **Near ±50 c** the estimate can wrap. Vocal and chroma then relabel together by a semitone, so compatibility is unaffected, but absolute chord names are off by one.
-- **`key_compliance` changes on detuned mixes,** mostly upward. `RANK_LOW` / `RANK_HIGH` were not re-validated with `evaluate.py`, which needs audio.
-
-**The 63-song store holds historical-profile CENS and is not reinterpreted.** Corrected chroma needs the source audio. Its residual is under 10 c on 59 songs and 28 c on Billie Jean.
-
-**Phase B (offline; a frozen model exists, not shipped)** trains on synthetic corruption. As built, the corruption is *symbolic*: a constant shift is added to the saved cents contour, and audio is never pitch-shifted (see `ml/` below). The design intent was: take a released vocal, apply a known pitch shift, and the shift amount *is* the label. This is why ML fits Axis 2 and not Axis 1 — for note choice no label exists and part of the target is genuinely undetermined, while here labels are free. Because the target becomes *the released vocal* rather than a grid, expressive practice is baked in: a just third appears at 0-shift throughout training, so the model learns it as the target rather than a 14-cent error.
-
-Two traps recorded before anyone starts:
-
-- **Artifact leakage.** Pitch-shifting leaves resampling and phase-vocoder fingerprints. A model can score perfectly by detecting "this frame was shifted" while understanding nothing about pitch, then collapse on real vocals. Defense: include zero-shift controls that still pass through the full shifting pipeline, so artifacts carry a label of 0 cents and are uninformative. Do this from the first run — retrofitting invalidates every prior result.
-- **It makes vibrato not-penalized, not assessable.** The model only ever sees good vibrato at 0-shift and pitch-shifted good vibrato at X-shift, so it learns vibrato is irrelevant to its prediction. Judging vibrato quality needs human labels that do not exist here. Keep vibrato and portamento in the reported-not-judged category.
-
-### Known inconsistency: the metrics panel and the chart disagree
-
-`compute_metrics` averages the **unsmoothed** `intonation_score` (`main.py:73`), while `build_graph_points` plots a **median-smoothed** version over a ±0.5 s window (`SMOOTHING_HALF_WINDOW_S`, `scoring.py:64-71`). The headline number and the line in the chart are therefore computed from different values, and a user can see a dip in the graph that the reported score does not reflect — or vice versa.
-
-This is live, not stale. It is the last surviving item from the original known-bugs list; the others have all been fixed (the bare `except` in the scoring path is gone, CREPE's `activation` is explicitly discarded as `_activation`, `/analyze` no longer blocks the event loop, and metrics are now duration-weighted rather than note-count weighted).
-
-Whichever way it gets resolved, both consumers should read from one source. Smoothing exists to make the chart legible across short notes, which is a presentation concern, so averaging the raw per-note scores and smoothing only for display is the more defensible direction — but it is a genuine choice and changing the metric changes a user-visible number.
+**Why V1 was replaced** (`ml/audits/axis2_segmentation_tail/`): V1 walks voiced frames by position and never looks at elapsed time, so it bridged unvoiced gaps of any length (up to 10.4 s); 12.1% of V1 notes on the 50 Axis 2 songs were clearly invalid. V2 on those songs: clear-invalid 12.06% → 0.92%, notes bridging a gap over 0.5 s 1,024 → 0, 94.4% of V1-valid notes unchanged, note count +14.9%. On Paradise: 238 → 278 notes, 30 → 0 notes bridging > 0.5 s, note span 144.1 s → 88.6 s against 88.0–88.5 s of voiced audio. Known residuals: vibrato/ornament over-splitting (inherited from V1; 14 A-B-A short splits on Paradise) and small same-pitch tails.
 
 ## Signal-processing constants that matter
 
 | Where | Constant | Value | Why |
 |---|---|---|---|
-| `preprocess.py:25` | `conf_threshold` | 0.60 | load-bearing, not cosmetic — gates layered-vocal ambiguity |
-| `preprocess.py:19` | highpass | 85 Hz, order 5 | removes rumble below sung range |
-| `preprocess.py:28-29` | f0 range | 65–1200 Hz | separation bleed often lands outside it |
-| `preprocess.py:31-32` | min run / gap fill | 5 frames / 1 frame | morphological voicing cleanup |
-| `note_segmentation.py:9` | `DRIFT_CENTS` | 40.0 | hysteresis threshold for a new note |
-| `note_segmentation.py:10` | `TRIGGER_FRAMES` | 3 | needs 4 agreeing frames (~80 ms) to commit |
-| `note_segmentation.py:12` | core trim | 0.20 | keeps middle 60%, excluding scoops and releases |
-| `scoring.py:11` | `SCORE_FLOOR` | 0.05 | worst possible intonation score is 5%, not 0% |
-| `scoring.py:9` | `SMOOTHING_HALF_WINDOW_S` | 0.5 | chart-only median smoothing — see the inconsistency above |
-| `scoring.py:8` | `SILENCE_BREAK_S` | 0.1 | gap that inserts a `None` so the chart lifts the pen |
-| `harmony.py:22-23` | `RANK_LOW` / `RANK_HIGH` | 0.50 / 0.75 | presentation choice, re-validate if touched |
-| `harmony.py:44` | `GLOBAL_WEIGHT` | 0.25 | mid-plateau of 0.20–0.30 |
-| `harmony.py:51` | `MIN_HARMONY_TO_VOCAL_RMS` | 0.04 | historical (`v1_historical`) a cappella guard only |
-| `accompaniment.py` | `LEVEL_ABSENT` / `LEVEL_CLEAR` / `CHORD_MIN_QUIET` | 0.01 / 0.10 / 0.5 | v2 guard: band-level floor ≈ 2× measured Demucs residue; chord criterion only in the quiet zone |
+| `preprocess.py` | `conf_threshold` | 0.60 | load-bearing — gates layered-vocal ambiguity |
+| `preprocess.py` | highpass | 85 Hz, order 5 | removes rumble below sung range |
+| `preprocess.py` | f0 range | 65–1200 Hz | separation bleed often lands outside it |
+| `preprocess.py` | min run / gap fill | 5 frames / 1 frame | morphological voicing cleanup |
+| `note_segmentation.py` | `HARD_GAP_S` / `SEPARATION_CENTS` / `GAP_CONTEXT_FRAMES` | 0.5 s / 100 c / 10 | canonical boundary rules (selected by the v2 sweep) |
+| `note_segmentation.py` | `DRIFT_CENTS` / `TRIGGER_FRAMES` | 40 c / 3 | semitone commit: needs 4 agreeing frames (~80 ms) |
+| `note_segmentation.py` | `CORE_TRIM_FRACTION` / `MIN_VOICED_FOR_CORE` | 0.20 / 10 | core = middle 60%; also an Axis 2 feature definition |
+| `harmony.py` | `CHROMA_BINS_PER_OCTAVE` | 36 | tuning converted to these CQT bins |
+| `harmony.py` | `TUNING_FALLBACK_SEMITONES` | 0.0 | A440 when the accompaniment is untrusted |
+| `accompaniment.py` | `LEVEL_ABSENT` / `LEVEL_CLEAR` / `CHORD_MIN_QUIET` | 0.01 / 0.10 / 0.5 | guard: band-level floor ≈ 2× Demucs residue; chord criterion only in the quiet zone |
+| `axis1_chord.py` | `GAMMA` / `KAPPA` / `TAU` | 0.10 / 0.0139 / 0.02 | frozen evidence gate, informativeness floor, low-evidence softmax temperature |
+| `axis1_chord.py` | `CTX_SHORT_EMBELLISH_S` | 0.35 s | PASSING/NEIGHBOR limit, tempo-blind (a ½-beat limit is a pending design decision) |
+| `axis2_model.py` | `INDEX_CAP_CENTS` | 50 | provisional index reaches 0 here |
+| `main.py` | `SILENCE_BREAK_S` | 0.1 s | gap that inserts a `null` so the chart lifts the pen |
 
-Two segmentation subtleties that were bugs and are now fixed — do not regress them:
+## Response schema, API and frontend
 
-- **The target note comes from the core-trimmed median, not the first voiced frame** (`_finalize_segment`, `note_segmentation.py:55`). Onsets are exactly where scoops live, so anchoring there can pick the wrong semitone and bias every deviation measured against it, including the core-trimmed median specifically designed to ignore onsets.
-- **Segment boundaries are tracked in voiced-frame positions, not raw frame indices** (`note_segmentation.py:155`). The loop skips `NaN` frames, so tracking raw indices put boundaries in the wrong place whenever unvoiced frames interleaved a transition.
+`POST /analyze` takes a multipart `file` and an optional `diagnostics` flag. Validation: filename present (400), extension in a 9-item allowlist (415), non-empty (400), ≤ 60 MB enforced **while streaming** (413). `ValueError` (undecodable audio, no sung notes) → 422; `Axis2ModelUnavailable` → 503; anything else → generic 500 with detail kept server-side. The upload is deleted in a `finally` block and nothing is persisted. The endpoint is intentionally `def`, **not** `async def`: separation is minutes of blocking CPU work, so a sync handler runs on Starlette's threadpool. There is no job queue. The old `axis1_method` field no longer exists and is ignored if sent.
 
-### v1's measured failure modes, and v2 (`note_segmentation_v2.py`)
+Response (`schema_version` "2.0"): `axis1`, `axis2`, `audio_diagnostics`, `notes` (one record per note with `axis1` and `axis2` sub-records sharing the note `id`), `visualizations` (`intonation_timeline`: per-note predicted |deviation| in cents, unsmoothed; `harmonic_fit_timeline`), `report`, and `diagnostics` (only on request: Axis 1 config, per-note top-3 chord hypotheses, the per-beat chord timeline, Axis 2 expert predictions, gate weights and all 95 features per note). Full field list: `docs/consolidation/architecture.md`. The chart and the headline now read the same per-note values (the old smoothed-chart vs unsmoothed-metric inconsistency is gone).
 
-`ml/audits/axis2_segmentation_tail/` found that **12.1% of v1 notes on the 50 Axis 2 songs are clearly invalid** as single-note units, plus 8.4% probably invalid. The main cause: v1 walks voiced frames by position and **never looks at elapsed time**, so it bridges unvoiced gaps of any length (up to 10.4 s). The material after a gap is usually short or gliding, so the 4-agreeing-frames rule rarely fires and the next fragment gets absorbed into the previous note. CREPE errors were rare in that tail.
+The frontend is a thin presenter: one `fetch`, a four-state machine, no client-side scoring. `MetricsPanel.jsx` shows harmonic fit as a 0–1 index (never "%"), intonation as mean predicted deviation in cents with the provisional index secondary, and "—" for unmeasured values. `PerformanceChart.jsx` plots the intonation timeline in cents. CORS is `allow_origins=["*"]` with `allow_credentials=False`. The `/api` proxy in `vite.config.js` is dead config.
 
-v2 keeps v1's inputs, voiced-only frames, the 3-frame minimum and the output dict schema, and changes the boundary rules. `CANONICAL_CONFIG` (`mode="gap_v1"`, `hard_gap_s=0.5`, `separation_cents=100`, `gap_before="local"`, `gap_context_frames=10`, `target_estimator="core_median"`) splits unconditionally at any gap over 0.5 s, applies a short-gap rule comparing the local pitch either side of a gap, and otherwise falls back to v1's exact-semitone commit. The `SegmentationV2Config` dataclass defaults are the sweep's *base* configuration, **not** the canonical one; they are left unchanged so every recorded sweep result still reproduces. Use `CANONICAL_CONFIG`.
-
-On the 50 songs (`ml/audits/axis2_segmentation_v2/segmentation_v2_summary.md`): clear-invalid 12.06% → 0.92%, notes bridging a gap over 0.5 s 1,024 → 0, 94.4% of v1-valid notes unchanged, note count +14.9%. A pre-registered check on the other 13 songs passed all 11 criteria. Known residuals: vibrato over-splitting (inherited from v1) and small same-pitch tails (~1.6% of notes). v2 imports v1's helpers (`_core_slice`, `cents_diff`, `MIN_SEGMENT_VOICED_FRAMES`, …), so editing those changes both.
+`reporting.build_report_prompt` interpolates **only numeric fields and fixed status codes** through format specs, never a filename or any user string, so the prompt-injection surface is closed by construction. It describes the axes separately, states that neither index is a validated percentage, distinguishes weak evidence from poor performance, does not attribute mistakes to low harmonic-fit scores, keeps the model estimate and the raw deviation apart, and forbids vibrato/expression judgements. SDK failures return a generic message (details are logged, not returned). Every diagnostic script runs with the report off.
 
 ## The dataset
 
@@ -244,11 +216,13 @@ data/main_data/
 ### Schema versions
 
 - **Schema 1:** `notes.npz` produced by v1 segmentation directly from audio by `build_main_dataset.py`.
-- **Schema 2 (current, all 63 songs):** `notes.npz` re-segmented from `harmony.npz` by `resegment_main_dataset.py` with v2 `CANONICAL_CONFIG`. The array layout is identical; schema 2 adds provenance to `metadata.json` (`SCHEMA2_METADATA_KEYS`, `main_data_io.py:44`): segmentation version, algorithm, config, code hash, `harmony_npz_sha256`, content hashes of the new and v1 notes, v1 note count, and the re-segmentation commit and timestamp.
+- **Schema 2 (current, all 63 songs):** `notes.npz` re-segmented from `harmony.npz` by `resegment_main_dataset.py` with the canonical segmentation (then `note_segmentation_v2.CANONICAL_CONFIG`, now `note_segmentation.segment_notes`). The array layout is identical; schema 2 adds provenance to `metadata.json` (`SCHEMA2_METADATA_KEYS`, `main_data_io.py:44`): segmentation version, algorithm, config, code hash, `harmony_npz_sha256`, content hashes of the new and v1 notes, v1 note count, and the re-segmentation commit and timestamp.
 
 The store holds **31,803 v2 notes** across 63 songs; the v1 notes (`notes_v1.npz`) total **27,554**. The migration ran 2026-10-14 and is recorded in `ml/audits/axis2_migration_v2/migration_report.md`. A verified, hashed schema-1 backup is at `data/backups/main_data_v1_20261014/`.
 
-`build_main_dataset.py` still writes schema 1, and **refuses to write into a store at a different schema** (`build_main_dataset.py:296`), so an audio rebuild cannot silently downgrade the v2 store. To rebuild from audio, use a new `--output-dir`.
+- **Schema 3:** what `build_main_dataset.py` writes now, from audio, with the canonical backend: canonical segmentation (the schema-2 algorithm) and tuning-corrected chroma (`cens_v2_tuning_in_cqt_bins`); `harmony.npz` drops the rank arrays of the retired scorer; metadata adds `segmentation_algorithm`, `chroma_version`, `tuning_source`, `accompaniment_status` (`SCHEMA3_METADATA_KEYS`). No schema-3 store exists yet (no audio).
+
+The schema-2 store's CENS is historical-profile chroma (the tuning-units bug); it is not reinterpreted. `build_main_dataset.py` **refuses to write into a store at a different schema** and defaults to `data/main_data_schema3`, so an audio rebuild can never mix into the schema-2 store.
 
 ### `notes.npz` — the flat-plus-offsets pattern
 
@@ -284,11 +258,11 @@ The feature-store tooling is stricter than typical script code, deliberately, be
 
 ### Re-segmentation tooling (`scripts/resegment_main_dataset.py`)
 
-Subcommands, in migration order: `stage` (segment every manifest song into a staging dir, `--segmentation v1|v2`), `compare-v1` (array-for-array and byte-for-byte check of a v1 staging run against the canonical v1 notes), `backup` (copy, hash, re-read and re-hash), `promote` (rename `notes.npz` → `notes_v1.npz` and `metadata.json` → `metadata_v1.json`, verified against the backup, then move staged files in, manifest last; resumable), and `validate`.
+Subcommands, in migration order: `stage` (segment every manifest song into a staging dir with the canonical segmentation), `backup` (copy, hash, re-read and re-hash), `promote` (rename `notes.npz` → `notes_v1.npz` and `metadata.json` → `metadata_v1.json`, verified against the backup, then move staged files in, manifest last; resumable), and `validate`.
 
-It is deterministic: two `stage` runs with the same `--timestamp` are byte-identical. Re-segmenting v1 from `harmony.npz` reproduced all 63 songs' original notes byte-for-byte, which is what licensed regenerating the store without audio.
+It is deterministic: two `stage` runs with the same `--timestamp` are byte-identical. Re-segmenting v1 from `harmony.npz` reproduced all 63 songs' original notes byte-for-byte, which is what licensed regenerating the store without audio. That v1 check (`--segmentation v1`, `compare-v1`, and the v1 re-derivation in `validate`) was removed with the v1 algorithm and reproduces at `6f15b546`; `validate` still hash-checks the v1 sidecars and re-derives the v2 notes. After the consolidation, `stage` re-creates all 63 songs with notes content hashes identical to the stored ones.
 
-Both default input paths (`build_main_dataset.py:43`, `evaluate.py:35`) point at a `data/test_songs` / `test_songs` directory that does not exist in this tree. `data/song_mp3s` exists but is currently empty, so pass explicit paths to restored audio.
+The default input path of `build_main_dataset.py` points at `data/test_songs`, which does not exist in this tree. `data/song_mp3s` exists but is currently empty, so pass explicit paths to restored audio.
 
 ## `data/dataset_selections.json`
 
@@ -326,7 +300,7 @@ Deliberately absent from this file: synthetic-corruption parameters (they live i
 
 ## `ml/` — Axis 2 research
 
-Everything under `ml/` is offline research. **Nothing here is wired into production**: `scoring.py` still uses the Phase A curve, and no code path loads a trained model.
+Everything under `ml/` is offline research, and nothing in `backend/` imports from it. **The one result that reached production is the frozen V3 model**, loaded from `data/models/axis2_v3/` by `backend/axis2_model.py` with a byte-for-byte port of its feature code (`backend/axis2_features.py`); see "Axis 2" above. The research scripts themselves are unchanged.
 
 ### The extraction-quality audit that informed song selection (not in the tree)
 
@@ -420,11 +394,11 @@ from artifact_paths import final_model_paths   # with ml/ on sys.path
 paths = final_model_paths()   # {"rf_model", "natural_model", "dynamic_gate"}, SHA-256-checked first
 ```
 
-Set `AXIS2_MODEL_DIR=/path/to/dir` to load the same three filenames from elsewhere, e.g. a deployment volume. The hashes are still checked against the tracked manifest. **`.joblib` is pickle**: loading runs arbitrary code, so only load hash-verified files from a trusted source. Load the gate with `torch.load(..., weights_only=True)`. Production does **not** load this model yet; `scoring.py` is still Phase A.
+Set `AXIS2_MODEL_DIR=/path/to/dir` to load the same three filenames from elsewhere, e.g. a deployment volume. The hashes are still checked against the tracked manifest. **`.joblib` is pickle**: loading runs arbitrary code, so only load hash-verified files from a trusted source. Load the gate with `torch.load(..., weights_only=True)`. Production loads exactly these three files through `backend/axis2_model.py` (hashes in `backend/axis2_model_config.json`, copied from the relocation manifest), not through `ml/artifact_paths.py`.
 
 **The sealed test is consumed.** `ml/experiments/axis2_v3_final_test/` evaluated the frozen V3 model once (`TEST_OPENED`, 2026-11-25), on 8 songs, 4,070 notes and 20,350 examples. Results: test MAE 10.7760 ¢ / RMSE 14.5513 ¢, against validation 12.9703 / 16.7909. Most of that gap is easier test songs, not better generalization: the median and core-median baselines also improved by 3.5–4.1 ¢. **Do not use those 8 songs for any further model selection, tuning, or comparison-driven iteration.** A new held-out set is needed for that. The before/after manifests in that directory are historical records and are never edited. Their paths are the pre-relocation paths, and the relocation manifest maps them to the current ones.
 
-**Historical scripts are deliberately unedited.** The frozen test manifests record SHA-256 hashes of `final_test_evaluation.py`, `axis2_v3_shared/frozen_experts.py`, the v2 hybrid/gate/natural scripts and three baselines. Changing their hard-coded paths would break that record. They still read artifacts from the old in-tree paths, so before re-running one, copy its inputs back:
+**Historical scripts are deliberately unedited.** The frozen test manifests record SHA-256 hashes of `final_test_evaluation.py`, `axis2_v3_shared/frozen_experts.py`, the v2 hybrid/gate/natural scripts and three baselines. They also record `backend/note_segmentation.py`, which the consolidation rewrote: that one recorded hash is now stale by design (the manifests are not edited). `_core_slice`, the only thing the research code imports from it, is behaviourally unchanged — the runtime features are bitwise identical to the research features. Changing their hard-coded paths would break that record. They still read artifacts from the old in-tree paths, so before re-running one, copy its inputs back:
 
 ```
 python ml/artifact_paths.py verify                       # hash-check all 28 at their current locations
@@ -437,31 +411,11 @@ The scripts that read archived files are: `rf_compression.py` and `rf_natural_hy
 
 **Backups and deployment.** `data/` exists only on this machine. A copy elsewhere inside `data/` does not protect against losing the computer, and as of 2026-11-26 no off-device backup is configured. With the source audio gone, `data/main_data/` (especially `harmony.npz`), `data/ml_dataset/` and `data/models/` must be backed up separately. A deployment that clones this repo gets **no** model files: provision the three files independently (e.g. object storage or a mounted volume), verify their hashes, and point `AXIS2_MODEL_DIR` at them.
 
-## API and frontend
+## Axis 1 research record
 
-`POST /analyze` takes a multipart upload and validates: filename present (400), extension in a 9-item allowlist (415), non-empty (400), ≤60 MB (413). `ValueError` maps to 422 because it carries genuine user-facing conditions such as "no sung notes detected"; everything else becomes a generic 500 with detail kept server-side. The upload is deleted in a `finally` block and nothing is persisted.
+**The retired chroma-rank scorer (removed 2026-11-29, reproducible at `6f15b546`).** Until the consolidation, production Axis 1 was `harmony.score_key_compliance`: per note, the max over three beat-shifted windows of the mean per-frame chroma *rank* of the sung pitch class, combined geometrically with its whole-song rank (`local^0.75 · global^0.25`) and mapped through `RANK_LOW`/`RANK_HIGH` = 0.50/0.75 — a presentation choice, not a measurement. Its label-free harness `backend/evaluate.py` (transposition, perturbation, bleed tests on cached stems) placed the true key first on 14/20 songs, every failure being a perfect fourth or fifth; the audio-free harness below found per-note discrimination weak (63.8% of alternatives beaten). Lessons that carried over: rank beat raw salience; `other` beat `other + bass`; slack must shift a window, never widen it; and **feature choice dominated** — removing bass tripled the margin while every combination-level tweak moved it by ≤ 0.002, which is why chord estimation (new information) was pursued instead of reweighting.
 
-The endpoint is intentionally `def`, **not** `async def` (`api.py:44`). Separation is minutes of blocking CPU work, so a sync handler runs on Starlette's threadpool instead of stalling the event loop. Do not "modernize" it to `async` without also moving the work off the loop. There is no job queue, so one request occupies one worker for its full duration.
-
-One rough edge: the size check happens *after* the full stream to disk (`api.py:68-79`), so an oversized upload is written before rejection.
-
-The frontend is a thin presenter — one `fetch`, a four-state machine (`idle → loading → done | error`), and no client-side scoring beyond `toPct` / `clamp01`. It never combines the axes, and its copy explains why. CORS is `allow_origins=["*"]` with `allow_credentials=False`, which is a safe pairing but wide open for deployment. The `/api` proxy in `vite.config.js` is dead config: `api.js` calls the absolute `VITE_API_BASE` and never uses that prefix.
-
-`POST /analyze` also accepts an optional multipart field `axis1_method` (`legacy` default, `chord_v1` experimental; anything else gives 400). The API always uses the default `v2` harmonic profile, so the response carries the additive `metrics.harmonic_reference` block; every pre-existing field keeps its name and type. `chord_v1` adds `metrics.axis1_method` and `metrics.axis1_chord_v1` (about 0.5 kB per note) and changes no existing field.
-
-`build_gemini_prompt` (`main.py:91`) interpolates **only numeric metrics** through format specs, never a filename or any user string, so the prompt-injection surface is closed by construction. Keep it that way. The report degrades gracefully — a missing key or any SDK failure returns an explanatory string rather than raising.
-
-## Evaluation
-
-`evaluate.py` is the only automated check of production scoring. It is label-free: released vocals are by definition in-key, so the system should rank the notes actually sung above the same notes relabelled to a wrong pitch class.
-
-Perturbation is **symbolic** — only the integer `pitch_class` changes. This is valid because Axis 1 reads nothing but pitch class and time bounds, so relabelling fully simulates "a different note was sung here," and it avoids re-running separation and CREPE, which would change segmentation and confound the result. All 12 transpositions score in milliseconds.
-
-Three tests: **transposition** (all 11 wrong global shifts; report margin over *best* wrong, not mean — mean flatters the system), **perturbation** (20% of notes shifted ±1–2 semitones, seeded, 5 draws — the closest proxy to real user behavior), and **bleed** (`other+bass` vs `other` vs `bass` alone, checking the signal is real harmony rather than the vocal's own leakage into `other`).
-
-Stems cache to `/tmp/pitch_eval_cache` keyed on **filename stem with no content hash**, so a changed file with an unchanged name serves stale stems. That cache is currently empty and the source audio is gone, so `evaluate.py` cannot run until audio is restored. The 20-song figures above are historical measurements, not something this checkout can reproduce today. `evaluate.py` segments with v1.
-
-**An audio-free Axis 1 harness now exists:** `ml/experiments/axis1_chroma_evaluation/` (2026-11-26; read `protocol.md` then `summary.md`). It scores all 63 songs' v2 notes from the saved CENS, and it reproduces production `score_key_compliance` to 1e-12. Its main findings, all label-free proxies:
+**An audio-free Axis 1 harness now exists:** `ml/experiments/axis1_chroma_evaluation/` (2026-11-26; read `protocol.md` then `summary.md`). It scores all 63 songs' v2 notes from the saved CENS, and it reproduced the then-production `score_key_compliance` to 1e-12. Its main findings, all label-free proxies:
 
 - **Per-note discrimination is weak.** The sung pitch class beats 63.8% of the 11 alternatives, is top-1 for 14% of notes, and is at chance for notes under 0.1 s.
 - **Production's local/global combination does not beat the global key profile alone per note.** The local term matters for key identification across the song.
@@ -655,59 +609,6 @@ PASSING/NEIGHBOR's absolute 0.35 s limit is tempo-blind: it explains every passi
 
 **Recommendation:** keep experiment 6's B, C and D unchanged. Treat the ½-beat limit as a design decision after beat tracking is fixed. Model 6 chords later. Listener data is still the missing evidence.
 
-## Experimental Axis 1 in the backend (`chord_v1`, opt-in)
-
-`backend/axis1_chord.py` (2026-11-28; records in `ml/experiments/axis1_backend_integration/`, read `summary.md` then `configuration.md`) is a self-contained numpy port of the selected configuration. **Legacy stays the default everywhere, and `key_compliance` is untouched.**
-
-**Enable:**
-- `run_backend(path, axis1_method="chord_v1", axis1_debug=False)`
-- CLI `--axis1-method chord_v1 [--axis1-debug]`
-- API form field `axis1_method=chord_v1`
-
-The result lands in `metrics["axis1_chord_v1"]` with `summary`, `notes`, `diagnostics` and `config`. It reads `HarmonicContext` (`salience`, `frame_times`, `beat_times`, `tempo`, `tuning`, `has_accompaniment`) and each segment's timing and pitch class. It never mutates segments, and never uses the vocal to choose the chord.
-
-**Frozen algorithm:**
-- experiment 4 M1 / `Dchord_Bfb` evidence: γ = 0.10, κ = 0.013909029140657012, `LOW_EVIDENCE` = softmax(r/0.02), `INSUFFICIENT` abstains
-- experiment 6 Table B (six corrections only), tiers 1 / ⅔ / ⅓ / 0
-- model C reported as separate fields: point, `rule_band`, `chord_identity_spread`, `evidence_status`
-- context D (PASSING, return-NEIGHBOR, plus configurable prepared SUSPENSION and same-pitch ANTICIPATION, 0.35 s) as a separate `context` output and a separate `context_adjusted_index`
-- **excluded:** the repetition prior, the key prior, D_key, a chroma blend, experiment 2 posterior scoring, and the dropped context rules
-
-The index is an ordinal expected tier, **not a percentage**, and is not listener-validated. Never render it with "%", and never average it with Axis 2.
-
-**Verified:**
-- `parity_check.py` reproduces the frozen experiment code **bit for bit** on all 63 songs, from segment chroma through context and song index
-- the only port change is a clamp for notes beyond the last chroma edge, where experiment 3 would crash
-- `verify_legacy_unchanged.py` shows legacy-mode metrics, graph, report, prompt and API body are byte-identical to the pre-integration code
-- 44 unittest tests pass
-
-**Not verified:** no real audio was analysed. The integration tests replace Demucs and CREPE with synthetic stems, and the 63-song runs use stored features.
-
-**V1 vs V2 through chord_v1:** song index mean 0.746 vs 0.750, mean abs difference 0.012, Spearman 0.91. Production stays on v1.
-
-**Reliability audit** (`reliability_audit.md`); none of this changed the DSP:
-- **Partial beat coverage is always at the start or end of a song.** `librosa.beat.beat_track(trim=True)` runs on the drums stem, and drumless intros and outros get trimmed (reproduced on synthetic audio). 12% of note time is on an extrapolated grid on average, up to 90%.
-- **A near-silent drums stem gives spurious regular beats.**
-- **180 BPM is tracked at half time.** Tempi are quantized to frame lags (120 reports 117.45).
-- **Median-IBI extrapolation drifts.** 35–37% of hidden tracked beats fall within 0.1 IBI at 64 beats, vs 65% with a mean-IBI step. That candidate fix is documented, not applied.
-- **The tuning grid is consistent enough on these songs.** The unshifted vocal pitch class beats a ±1-semitone shift on 63 / 63. But chroma and vocal do **not** share one grid (see the tuning-units bug below); the residual is under 10 c on 59 songs and 28 c on Billie Jean (+42 c).
-
-## Harmonic profiles (`v2` default, `v1_historical`)
-
-Selected by:
-- `run_backend(..., harmonic_profile=...)`
-- CLI `--harmonic-profile`
-- `build_harmonic_context(..., profile=...)`
-
-**`v2`:**
-- corrected chroma tuning units
-- the multi-property accompaniment guard
-- A440 tuning fallback
-- per-note local reference
-- additive `metrics["harmonic_reference"]` (status, reason, band level, chord share, tuning source / estimate / used, chroma version, notes without local reference)
-
-**`v1_historical`** reproduces the pre-fix pipeline **byte-for-byte**, with exactly the 9 legacy metric keys (`verify_legacy_unchanged.py`). The canonical store was extracted with it, so `scripts/build_main_dataset.py` defaults to `--harmonic-profile v1_historical` and records `harmonic_profile` / `chroma_version` in metadata. `chord_v1` echoes `chroma_version` in its `config`.
-
 ## Synthetic-audio end-to-end validation (2026-11-29)
 
 `ml/experiments/axis1_synthetic_audio_validation/` (read `summary.md`). **Data:** 14 original synthesized recordings with exact symbolic ground truth, in Git-ignored `data/synthetic_axis1_validation/`. They are generated and analysed by `scripts/run_synthetic_axis1_validation.py {generate,validate,clean,full,compare,all}`, with synthesis in `scripts/synthetic_axis1_audio.py`.
@@ -729,33 +630,38 @@ Selected by:
 
 Legacy fields and Axis 2 were identical between modes in all 28 runs.
 
-**Real-song procedure:** put a file in `data/real_audio_validation/` and run `python scripts/analyze_real_audio_chord_v1.py data/real_audio_validation/<file> --save-stems`. Nothing there has been run on real audio yet.
+**Real-song procedure:** put a file in `data/real_audio_validation/` and run `python scripts/analyze_real_audio.py data/real_audio_validation/<file> --save-stems`. Paradise (Sade) has been run; see `docs/consolidation/paradise_results.md`.
+
+**Consolidated rerun (2026-11-29, after the consolidation).** All 27 recordings, clean and full mode, through `main.run_analysis` (runs in `runs/consolidated_*`; the earlier `runs/clean`, `runs/full`, `runs/*_v1_historical` are left as records). Results: `ml/experiments/backend_consolidation/synthetic/results_summary.json` (per-note detail in Git-ignored `data/experiment_archives/backend_consolidation/synthetic/results.json`), compared with the last pre-consolidation results (`axis1_tuning_and_accompaniment_fix/results_summary.json`):
+- **Identical** (segmentation-independent): beat F (0.765 clean / 0.926 full), chord root (0.950 / 0.987) and exact chord (0.936 / 0.871), accompaniment decisions (0 contradicting errors in both modes); Demucs stems bit-identical to the recorded ones.
+- **Note recall fell** 0.968 → 0.930 (clean) and 0.863 → 0.812 (full); precision 0.972 → 0.960 / 0.880 → 0.869; pitch-class accuracy of matched notes rose 0.960 → 0.963 / 0.926 → 0.953. The matcher counts a ground-truth note as found only if one detected note covers ≥ 50% of it; 69% of the newly unmatched notes are less than half voiced in CREPE's track (median 35%), so V1 "found" them only by bridging unvoiced time. The rest are real boundary changes (short-gap splits, onsets absorbed into the previous note) and are worth a listen.
+- **Compatibility vs the oracle** essentially unchanged: MAE 0.0056 → 0.0062 (clean), 0.0205 → 0.0206 (full); category means still land on the tier values (full: chord tone 0.97, extension 0.70, tension 0.38, clash 0.006).
+- **Axis 2** on the on-pitch synthetic voice: mean |prediction| 2.3–6.5 ¢ in 26 of 27 cases (raw median |core| 3–10 ¢). The exception is `12d_a_cappella_plus40`: no trusted accompaniment, so targets fall back to A440 and a voice 40 ¢ off standard pitch reads 29 ¢ (index 0.43) with the `TUNING_FALLBACK_A440` warning — designed behaviour, and a real limitation for a cappella singing in a non-A440 key.
 
 ## Working in this repo
 
-**Tests (58) exist only for the experimental chord_v1 path, the v2 harmonic profile (tuning units, guard, fallback, local reference) and the backend/API contract.** Run them with `python -m unittest discover -s backend/tests` (pytest is not installed). They cover `axis1_chord.py` plus integration of `run_backend` and `/analyze` on synthetic stems (Demucs and CREPE replaced, report stubbed). The legacy DSP itself is still untested: every constant above is unguarded, and `evaluate.py` would surface a regression as metric drift rather than a failure. The cheapest high-value tests would be pure-function ones needing no audio: `smooth_voicing_mask`, `_to_rank`, `intonation_score_from_cents`, `build_graph_points`, and `segment_notes` on synthetic f0 arrays.
+**Tests (82)**: `python -m unittest discover -s backend/tests` (pytest is not installed). Demucs and CREPE are replaced by synthetic stems (`tests/synthetic.py`); everything else, including the real frozen model, runs. Files: `test_axis1_chord.py` (tables, known chords, evidence states, timing, context, diagnostics), `test_harmonic_reference.py` (tuning units, every guard status, A440 fallback, local reference, Axis 1 abstention), `test_note_segmentation.py` (hard/short gaps, vibrato, scoops, tuning-corrected targets, frame alignment, store parity on two songs), `test_axis2.py` (index, features, loading integrity, tampering, missing files, env override, research parity sample), `test_integration.py` (schema, shared ids, independence of the axes, quiet accompaniment, a cappella, no vocals, diagnostics, report prompt, API 200/400/413/415/422/503, `/health`). Model- and data-dependent tests skip if the Git-ignored files are absent.
 
-Script-level checks do exist for the offline side, and are the closest thing to tests: `build_main_dataset.py --validate-only`, `resegment_main_dataset.py validate` / `compare-v1`, `build_axis2_ml_dataset.py --reproduce-check`, `ml/audits/axis2_segmentation_v2/synthetic_checks.py` (v2 segmentation on synthetic contours), and `ml/artifact_paths.py verify` (relocated artifacts against their recorded hashes). There is no CI, no Docker, and `requirements.txt` is a single flat freeze covering production and ML.
+Parity and offline checks: `ml/experiments/backend_consolidation/{segmentation,axis1,axis2}_parity.py`, `scripts/resegment_main_dataset.py validate`, `build_main_dataset.py --validate-only`, `build_axis2_ml_dataset.py --reproduce-check`, `ml/artifact_paths.py verify`. Real audio: `scripts/analyze_real_audio.py <file> [--save-stems] [--stems-dir DIR]`. Synthetic end-to-end: `scripts/run_synthetic_axis1_validation.py clean|full|compare`. There is no CI, no Docker, and `requirements.txt` is a single flat freeze covering production and ML.
 
-Some conventions the existing code follows:
-
-- Frozen dataclasses for the inter-module payloads (`Stems`, `PitchTrack`, `HarmonicContext`, `PreprocessConfig`); plain dicts for note segments, per the contract above.
-- Constants at module top with a comment explaining *why* that value, and what was measured. Several carry the measurement that justified them. Extend that habit rather than dropping bare numbers in.
+Conventions the code follows:
+- Frozen dataclasses for inter-module payloads (`Stems`, `PitchTrack`, `HarmonicContext`, `PreprocessConfig`, `Axis2Model`); plain dicts for notes.
+- Constants at module top with a comment explaining *why* that value, and what was measured. Extend that habit rather than dropping bare numbers in.
 - `from __future__ import annotations` in every backend module.
-- Comments explain non-obvious *why* — the sync endpoint, the shifting window, the geometric mean. The code is unusually well-commented for its size, and the comments carry real decision history.
-
-**The single most useful methodological lesson**, from the work that produced the current scoring: feature choice dominated everything. Removing bass from the chromagram tripled the margin, while *every* combination-level tweak swept — log-compression, HPSS, beat-sync aggregation, CQT-vs-CENS — moved it by ≤0.002. Prefer new information over new ways of combining existing information. This is why chord estimation outranks fitting the local/global weights despite being far more expensive.
+- Comments explain non-obvious *why* — the sync endpoint, the frozen formulas, the guard thresholds.
+- Never edit frozen research files or manifests under `ml/`; never reopen the consumed Axis 2 test split.
 
 ## Current state
 
-Built and measured: separation, tuning estimation, CENS chroma, Axis 1 scoring, Axis 2 Phase A, coverage reporting, beat tracking (tempo only), the a cappella guard, the local/global split, the evaluation harness, the 63-song feature store, and the Axis 2 candidate audit (not in the tree).
+Production (consolidated 2026-11-29): Demucs → corrected CENS + guard + A440 fallback + beats → CREPE → canonical segmentation → chord-based Axis 1 → frozen V3 Axis 2, with parity proven against the stored notes (bitwise), the pre-consolidation Axis 1 (identical) and the frozen Axis 2 research code (bitwise features, exact validation MAE). First full real-song run: Paradise (`docs/consolidation/paradise_results.md`).
 
-Built offline for Axis 2, not shipped: the segmentation tail and stable-center audits, v2 segmentation and the schema-2 migration of the feature store, the `axis2_v1` / `axis2_v2` synthetic-corruption datasets with locked song-level splits, four baselines (zero, median, core median, Ridge), and two natural-offset models (HGB, TCN), all on validation only. Then the `axis2_v3` dataset and the V3 model ladder (Random Forest, fixed and dynamic hybrids, RF compression to 50 trees), ending in a frozen RF + natural + dynamic-gate model that was evaluated once on the sealed test split. That split is now consumed.
+What still stands between these numbers and trust (details in `docs/consolidation/summary.md`):
+1. **No listener data for either axis.** The Axis 1 tiers and the Axis 2 index are theory/structure-derived.
+2. **Chord recognition accuracy** (34% exact on crowd labels; power-chord-for-triad; mostly low-evidence beats on real songs).
+3. **Axis 2 on real mistuned singing is unmeasured**; the model was validated only on symbolic shifts of released vocals and has a ~10 c floor.
+4. **The guard and the beat tracker** are heuristics with known blind spots (doubling accompaniment; drumless sections; tempo octave).
+5. **One real recording** has been run end to end.
 
-Validated on synthetic audio (end to end, real Demucs): see "Synthetic-audio end-to-end validation". The two production defects found there (the a cappella guard on Demucs output, the tuning units in CENS) are **fixed in the default `v2` harmonic profile**, with `v1_historical` kept for reproducibility (`ml/experiments/axis1_tuning_and_accompaniment_fix/`).
+Recommended next steps, in order: listen-through review of the Paradise F♯ notes and low-evidence passages; real a cappella and quiet-accompaniment recordings for the guard; listener-verified chord labels for ~10 songs (`ml/experiments/axis1_real_chord_validation/ANNOTATING.md`) before recalibrating γ or the tiers; a small human-rated intonation set to replace the provisional index; beat fallback for drumless sections and mean-IBI extrapolation; a new held-out set before any further Axis 2 model selection.
 
-Built as an opt-in experiment, not the default: the chord-based Axis 1 `chord_v1` in `backend/axis1_chord.py`, with tests and bit-for-bit parity against experiments 4–7 (see "Experimental Axis 1 in the backend"). Before it could become the default it needs: listener validation; a real-audio end-to-end run; a beat fallback for drumless sections, a guard against noise beats, tempo-octave handling and mean-IBI extrapolation; better chord accuracy; a v1/v2 decision; and a frontend design that does not present the index as a percentage.
-
-Next, in the recommended order: a first real-song diagnostic run (`scripts/analyze_real_audio_chord_v1.py`); re-validate the v2 guard on real a cappella and quiet-accompaniment recordings; re-validate legacy `RANK_LOW` / `RANK_HIGH` under corrected chroma once audio exists; rename `key_compliance` → `harmonic_fit` in code (docs renamed it 2026-08-11; the rename must leave `evaluate.py` output byte-identical, and that *is* the check); re-verify the a cappella guard; strong/weak beat weighting, since `beat_times` is computed but unread and beat position is what distinguishes a suspension from a mistake; chord estimation, the direct attack on P4/P5; bass root motion, noting that bass-*in-chroma* is tested and harmful while bass-as-root-motion is untested — do not conflate them; a labelled set, which is what makes "more accurate" mean anything beyond the transposition proxy. Then finish Axis 2 Phase B. A frozen model exists, but shipping it still needs three things: a decision on v1 vs v2 segmentation in production (v2 also changes Axis 1 inputs), a defined mapping from predicted shift to a user-facing score, and a new held-out set for any further model selection, since the original test split is consumed.
-
-Deliberately not being done: octave checking (reversed by decision, not deferred), a learned note-set generator for Axis 1 (rejected on three grounds — no label exists, part of the target is genuinely undetermined, and feeding the vocal in leaks the answer since the cheapest way to minimize loss is to learn "whatever was sung is allowed"), and a high-accuracy dry-vocal mode (deferred).
+Deliberately not being done: octave checking (reversed by decision), a learned note-set generator for Axis 1 (no label exists, part of the target is undetermined, and feeding the vocal in leaks the answer), a high-accuracy dry-vocal mode (deferred), and any fallback scorer when the Axis 2 model is missing.

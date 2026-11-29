@@ -8,15 +8,14 @@ unvoiced, vocal_crepe_confidence, tuning_offset_semitones), and v1 notes were
 shown to be exactly reproducible from it. This script never reads audio and
 never runs Demucs or CREPE, and it never writes harmony.npz.
 
+Segmentation is backend/note_segmentation.py:segment_notes, the canonical production
+algorithm (formerly note_segmentation_v2 CANONICAL_CONFIG; the config it implements is
+recorded in RECORDED_SEGMENTATION_CONFIG and in every schema-2 metadata.json).
+
 Subcommands, in migration order:
 
   stage      Segment every manifest song into a staging directory (notes.npz +
              metadata.json per song, plus manifest.json) and validate it.
-             `--segmentation v2` builds the schema-2 store with CANONICAL_CONFIG;
-             `--segmentation v1` rebuilds v1 notes for the reproduction check.
-  compare-v1 Check a v1 staging directory against the canonical v1 notes
-             (notes_v1.npz once migrated, notes.npz before) array-for-array
-             and byte-for-byte.
   backup     Copy data/main_data to a new backup directory, hash every file,
              re-read and re-hash the copy, and record protected-file hashes.
   promote    Move a validated v2 staging directory into data/main_data:
@@ -25,6 +24,10 @@ Subcommands, in migration order:
              then the manifest last. Resumable: songs already promoted with the
              same content are verified and skipped.
   validate   Post-migration checks over the whole store.
+
+The v1 algorithm was removed from the backend in the consolidation; `stage --segmentation v1`,
+`compare-v1` and the v1 re-derivation inside `validate` (which licensed regenerating the store
+without audio) are reproducible at git revision 6f15b546. The v1 sidecars are still hash-checked.
 
 Determinism: segmentation is a pure function of harmony.npz and the config,
 np.savez stamps zip entries with a fixed date, and JSON is written with
@@ -40,7 +43,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -61,18 +63,21 @@ from main_data_io import (  # noqa: E402
     validate_song_output,
 )
 
-from note_segmentation import segment_notes_with_frame_indices  # noqa: E402
-from note_segmentation_v2 import CANONICAL_CONFIG, segment_notes_v2_with_frame_indices  # noqa: E402
+from note_segmentation import segment_notes  # noqa: E402
 
 
 MAIN_DIR = REPO_ROOT / "data" / "main_data"
 SELECTIONS = REPO_ROOT / "data" / "dataset_selections.json"
 ML_V1_DIR = REPO_ROOT / "data" / "ml_dataset" / "axis2_v1"
 SCHEMA_VERSION = 2
-SEGMENTATION_ALGORITHM = "backend/note_segmentation_v2.py:segment_notes_v2_with_frame_indices"
+SEGMENTATION_ALGORITHM = "backend/note_segmentation.py:segment_notes"
+# What the schema-2 store recorded when it was built (2026-10-14); the file no longer exists, the algorithm does.
+RECORDED_SEGMENTATION_ALGORITHMS = ("backend/note_segmentation_v2.py:segment_notes_v2_with_frame_indices", SEGMENTATION_ALGORITHM)
+RECORDED_SEGMENTATION_CONFIG = {"center_window_frames": 50, "gap_before": "local", "gap_context_frames": 10, "hard_gap_s": 0.5,
+                                "mode": "gap_v1", "persistence_frames": 4, "return_window_frames": 3, "separation_cents": 100,
+                                "target_estimator": "core_median"}
 SEGMENTATION_SOURCE = "harmony.npz: vocal_frame_times_s, vocal_f0_hz, vocal_crepe_confidence, tuning_offset_semitones"
-CODE_FILES = ("backend/note_segmentation.py", "backend/note_segmentation_v2.py",
-              "scripts/main_data_io.py", "scripts/resegment_main_dataset.py")
+CODE_FILES = ("backend/note_segmentation.py", "scripts/main_data_io.py", "scripts/resegment_main_dataset.py")
 # Files a promote/validate run checks for byte-identity against the backup.
 PROTECTED_PER_SONG = ("harmony.npz",)
 
@@ -117,14 +122,10 @@ def _track(harmony_path: Path) -> Tuple[SimpleNamespace, float]:
     return track, tuning
 
 
-def segment(harmony_path: Path, version: str) -> Tuple[List[Dict], List[np.ndarray], SimpleNamespace, float]:
+def segment(harmony_path: Path) -> Tuple[List[Dict], List[np.ndarray], SimpleNamespace, float]:
     track, tuning = _track(harmony_path)
-    if version == "v1":
-        segs, idx = segment_notes_with_frame_indices(track.time, track.frequency, tuning)
-    elif version == "v2":
-        segs, idx = segment_notes_v2_with_frame_indices(track.time, track.frequency, tuning, CANONICAL_CONFIG)
-    else:
-        raise ValueError(version)
+    segs = segment_notes(track.time, track.frequency, tuning, confidence=track.confidence)
+    idx = [s_["frame_indices"] for s_ in segs]
     if not segs:
         raise ValidationError(f"{harmony_path.parent.name}: segmentation produced no notes")
     return segs, idx, track, tuning
@@ -164,23 +165,22 @@ def stage(args: argparse.Namespace) -> int:
     if out.exists():
         raise SystemExit(f"{out} already exists; staging never overwrites. Choose a new directory.")
     git = _git_state()
-    if args.segmentation == "v2" and (git["code_dirty"] or not git["commit"]) and not args.allow_dirty:
+    if (git["code_dirty"] or not git["commit"]) and not args.allow_dirty:
         raise SystemExit("Segmentation code has uncommitted changes, so provenance would not point at real "
                          "code. Commit first, or pass --allow-dirty for a throwaway staging run.")
     timestamp = args.timestamp or datetime.now(timezone.utc).isoformat()
     songs = _manifest_songs(main_dir)
     out.mkdir(parents=True)
-    report: Dict[str, Any] = {"segmentation": args.segmentation, "main_dir": str(main_dir), "timestamp_utc": timestamp,
-                              "git": git, "code_sha256": _code_hashes(), "songs": {}}
-    if args.segmentation == "v2":
-        report["segmentation_config"] = asdict(CANONICAL_CONFIG)
+    report: Dict[str, Any] = {"segmentation": "v2", "main_dir": str(main_dir), "timestamp_utc": timestamp,
+                              "git": git, "code_sha256": _code_hashes(), "songs": {},
+                              "segmentation_config": RECORDED_SEGMENTATION_CONFIG}
 
     manifest = _load_json(main_dir / "manifest.json")
     records = {r["song_id"]: dict(r) for r in manifest["songs"]}
     for i, song in enumerate(songs, 1):
         song_dir = main_dir / song
         harmony = song_dir / "harmony.npz"
-        segs, idx, track, tuning = segment(harmony, args.segmentation)
+        segs, idx, track, tuning = segment(harmony)
         notes = _note_arrays(segs, idx, track, tuning)
         dst = out / song
         _atomic_npz(dst / "notes.npz", notes)
@@ -188,88 +188,55 @@ def stage(args: argparse.Namespace) -> int:
         entry = {"number_of_notes": len(segs), "notes_npz_content_sha256": content,
                  "harmony_npz_sha256": _sha256(harmony)}
 
-        if args.segmentation == "v2":
-            v1_notes, v1_meta = _v1_paths(song_dir)
-            base = _load_json(v1_meta)
-            if base["dataset_schema_version"] != 1:
-                raise ValidationError(f"{song}: v1 metadata is not schema 1")
-            if abs(float(base["tuning_offset_semitones"]) - tuning) > 1e-12:
-                raise ValidationError(f"{song}: tuning in metadata and harmony.npz disagree")
-            meta = dict(base)
-            meta.update({
-                "dataset_schema_version": SCHEMA_VERSION,
-                "number_of_segmented_notes": len(segs),
-                "segmentation_version": "v2",
-                "segmentation_algorithm": SEGMENTATION_ALGORITHM,
-                "segmentation_config": asdict(CANONICAL_CONFIG),
-                "segmentation_source": SEGMENTATION_SOURCE,
-                "segmentation_code_sha256": report["code_sha256"],
-                "harmony_npz_sha256": entry["harmony_npz_sha256"],
-                "notes_npz_content_sha256": content,
-                "v1_notes_path": "notes_v1.npz",
-                "v1_metadata_path": "metadata_v1.json",
-                "v1_notes_sha256": _sha256(v1_notes),
-                "v1_notes_content_sha256": npz_content_sha256(v1_notes),
-                "v1_number_of_segmented_notes": int(base["number_of_segmented_notes"]),
-                "resegmentation_git_commit": git["commit"],
-                "resegmentation_timestamp_utc": timestamp,
-            })
-            _atomic_json(dst / "metadata.json", meta)
-            validate_song_output(dst, accepted_schema_versions=(SCHEMA_VERSION,), harmony_path=harmony)
-            entry.update(v1_number_of_notes=meta["v1_number_of_segmented_notes"],
-                         v1_notes_sha256=meta["v1_notes_sha256"],
-                         metadata_sha256=_sha256(dst / "metadata.json"))
-            rec = records[song]
-            rec.update(number_of_notes=len(segs), validation_status="passed", segmentation_version="v2",
-                       notes_v1_path=_rel(song_dir / "notes_v1.npz"),
-                       metadata_v1_path=_rel(song_dir / "metadata_v1.json"),
-                       resegmented_at_utc=timestamp)
+        v1_notes, v1_meta = _v1_paths(song_dir)
+        base = _load_json(v1_meta)
+        if base["dataset_schema_version"] != 1:
+            raise ValidationError(f"{song}: v1 metadata is not schema 1")
+        if abs(float(base["tuning_offset_semitones"]) - tuning) > 1e-12:
+            raise ValidationError(f"{song}: tuning in metadata and harmony.npz disagree")
+        meta = dict(base)
+        meta.update({
+            "dataset_schema_version": SCHEMA_VERSION,
+            "number_of_segmented_notes": len(segs),
+            "segmentation_version": "v2",
+            "segmentation_algorithm": SEGMENTATION_ALGORITHM,
+            "segmentation_config": RECORDED_SEGMENTATION_CONFIG,
+            "segmentation_source": SEGMENTATION_SOURCE,
+            "segmentation_code_sha256": report["code_sha256"],
+            "harmony_npz_sha256": entry["harmony_npz_sha256"],
+            "notes_npz_content_sha256": content,
+            "v1_notes_path": "notes_v1.npz",
+            "v1_metadata_path": "metadata_v1.json",
+            "v1_notes_sha256": _sha256(v1_notes),
+            "v1_notes_content_sha256": npz_content_sha256(v1_notes),
+            "v1_number_of_segmented_notes": int(base["number_of_segmented_notes"]),
+            "resegmentation_git_commit": git["commit"],
+            "resegmentation_timestamp_utc": timestamp,
+        })
+        _atomic_json(dst / "metadata.json", meta)
+        validate_song_output(dst, accepted_schema_versions=(SCHEMA_VERSION,), harmony_path=harmony)
+        entry.update(v1_number_of_notes=meta["v1_number_of_segmented_notes"],
+                     v1_notes_sha256=meta["v1_notes_sha256"],
+                     metadata_sha256=_sha256(dst / "metadata.json"))
+        rec = records[song]
+        rec.update(number_of_notes=len(segs), validation_status="passed", segmentation_version="v2",
+                   notes_v1_path=_rel(song_dir / "notes_v1.npz"),
+                   metadata_v1_path=_rel(song_dir / "metadata_v1.json"),
+                   resegmented_at_utc=timestamp)
         entry["notes_sha256"] = _sha256(dst / "notes.npz")
         report["songs"][song] = entry
         print(f"[{i}/{len(songs)}] {song}: {len(segs)} notes", flush=True)
 
-    if args.segmentation == "v2":
-        manifest = dict(manifest)
-        manifest.update(dataset_schema_version=SCHEMA_VERSION, updated_at_utc=timestamp,
-                        segmentation_version="v2", segmentation_config=asdict(CANONICAL_CONFIG),
-                        songs=[records[s] for s in songs])
-        _atomic_json(out / "manifest.json", manifest)
-        report["manifest_sha256"] = _sha256(out / "manifest.json")
+    manifest = dict(manifest)
+    manifest.update(dataset_schema_version=SCHEMA_VERSION, updated_at_utc=timestamp,
+                    segmentation_version="v2", segmentation_config=RECORDED_SEGMENTATION_CONFIG,
+                    songs=[records[s] for s in songs])
+    _atomic_json(out / "manifest.json", manifest)
+    report["manifest_sha256"] = _sha256(out / "manifest.json")
     report["total_notes"] = sum(e["number_of_notes"] for e in report["songs"].values())
     _atomic_json(out / "_stage_report.json", report)
     print(f"staged {len(songs)} songs, {report['total_notes']:,} notes -> {out}")
     return 0
-
-
-# ---------------------------------------------------------------- compare-v1
-
-
-def compare_v1(args: argparse.Namespace) -> int:
-    main_dir, staging = args.main_dir.resolve(), args.staging.resolve()
-    rep = _load_json(staging / "_stage_report.json")
-    if rep["segmentation"] != "v1":
-        raise SystemExit("compare-v1 needs a --segmentation v1 staging directory")
-    songs = _manifest_songs(main_dir)
-    result = {"songs": len(songs), "notes": 0, "array_mismatches": [], "byte_identical": 0, "byte_different": []}
-    for song in songs:
-        canon, _ = _v1_paths(main_dir / song)
-        staged = staging / song / "notes.npz"
-        with np.load(canon, allow_pickle=False) as a, np.load(staged, allow_pickle=False) as b:
-            if sorted(a.files) != sorted(b.files):
-                result["array_mismatches"].append(f"{song}: keys differ")
-                continue
-            for k in a.files:
-                if a[k].dtype != b[k].dtype or a[k].shape != b[k].shape or not np.array_equal(a[k], b[k]):
-                    result["array_mismatches"].append(f"{song}:{k}")
-            result["notes"] += int(a["note_index"].size)
-        if _sha256(canon) == _sha256(staged):
-            result["byte_identical"] += 1
-        else:
-            result["byte_different"].append(song)
-    print(json.dumps(result, indent=1))
-    ok = not result["array_mismatches"]
-    print("V1 REPRODUCED EXACTLY" if ok else "V1 MISMATCH")
-    return 0 if ok else 1
 
 
 # ---------------------------------------------------------------- backup
@@ -390,7 +357,7 @@ def validate(args: argparse.Namespace) -> int:
             fails.append(name)
 
     check("manifest_schema_2", manifest.get("dataset_schema_version") == SCHEMA_VERSION, manifest.get("dataset_schema_version"))
-    check("manifest_config_canonical", manifest.get("segmentation_config") == asdict(CANONICAL_CONFIG))
+    check("manifest_config_canonical", manifest.get("segmentation_config") == RECORDED_SEGMENTATION_CONFIG)
     check("song_dirs_match_manifest", dirs == songs, {"dirs": len(dirs), "manifest": len(songs)})
     sel = _load_json(SELECTIONS)["songs"]
     check("songs_match_selections", sorted(sel) == songs, len(sel))
@@ -405,8 +372,8 @@ def validate(args: argparse.Namespace) -> int:
             meta = _load_json(sd / "metadata.json")
             n = res["note_count"]
             assert recs[song]["number_of_notes"] == n == meta["number_of_segmented_notes"], "counts disagree"
-            assert meta["segmentation_config"] == asdict(CANONICAL_CONFIG), "config differs"
-            assert meta["segmentation_version"] == "v2" and meta["segmentation_algorithm"] == SEGMENTATION_ALGORITHM
+            assert meta["segmentation_config"] == RECORDED_SEGMENTATION_CONFIG, "config differs"
+            assert meta["segmentation_version"] == "v2" and meta["segmentation_algorithm"] in RECORDED_SEGMENTATION_ALGORITHMS
             assert subprocess.run(["git", "cat-file", "-e", f"{meta['resegmentation_git_commit']}^{{commit}}"],
                                   cwd=REPO_ROOT).returncode == 0, "provenance commit not in repo"
             # v1 sidecars present and exactly what the metadata says they are
@@ -418,13 +385,9 @@ def validate(args: argparse.Namespace) -> int:
             with np.load(sd / "notes_v1.npz", allow_pickle=False) as v:
                 assert v["note_index"].size == meta["v1_number_of_segmented_notes"], "v1 notes length"
             # provenance is accurate: re-segmenting harmony.npz now reproduces the stored notes exactly
-            segs, idx, track, tuning = segment(sd / "harmony.npz", "v2")
+            segs, idx, track, tuning = segment(sd / "harmony.npz")
             assert npz_content_sha256(_note_arrays(segs, idx, track, tuning)) == meta["notes_npz_content_sha256"], \
                 "re-segmentation differs from stored notes"
-            # and the v1 sidecar is still what v1 segmentation produces
-            segs1, idx1, _, _ = segment(sd / "harmony.npz", "v1")
-            assert npz_content_sha256(_note_arrays(segs1, idx1, track, tuning)) == meta["v1_notes_content_sha256"], \
-                "v1 re-segmentation differs from notes_v1.npz"
             total += n
             total_v1 += meta["v1_number_of_segmented_notes"]
         except (AssertionError, ValidationError, OSError, KeyError) as exc:
@@ -458,12 +421,9 @@ def main() -> int:
     p.add_argument("--main-dir", type=Path, default=MAIN_DIR)
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("stage")
-    s.add_argument("--segmentation", choices=("v1", "v2"), required=True)
     s.add_argument("--staging", type=Path, required=True)
     s.add_argument("--timestamp", help="fixed ISO timestamp, for byte-reproducible staging")
     s.add_argument("--allow-dirty", action="store_true")
-    c = sub.add_parser("compare-v1")
-    c.add_argument("--staging", type=Path, required=True)
     b = sub.add_parser("backup")
     b.add_argument("--backup-dir", type=Path, required=True)
     pr = sub.add_parser("promote")
@@ -474,7 +434,7 @@ def main() -> int:
     v.add_argument("--backup-dir", type=Path)
     v.add_argument("--report", type=Path)
     args = p.parse_args()
-    return {"stage": stage, "compare-v1": compare_v1, "backup": backup, "promote": promote, "validate": validate}[args.cmd](args)
+    return {"stage": stage, "backup": backup, "promote": promote, "validate": validate}[args.cmd](args)
 
 
 if __name__ == "__main__":

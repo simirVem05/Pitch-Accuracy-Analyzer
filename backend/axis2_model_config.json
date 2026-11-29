@@ -1,0 +1,63 @@
+{
+  "model_version": "axis2_v3_rf50_natural_hgb_dynamic_gate",
+  "description": "Frozen Axis 2 V3 model: 50-tree Random Forest (24 features) + natural-offset HistGradientBoosting (71 features), combined per note by a 481-parameter dynamic gate. Predicts the signed shift (cents) of a note's pitch center relative to a reference-quality rendition, as learned from symbolic constant-shift corruptions of released vocals.",
+  "provenance": {
+    "rf_config": "ml/experiments/axis2_v3_rf_compression/selected_rf_config.json",
+    "gate_config": "ml/experiments/axis2_v3_rf_natural_hybrid/dynamic_gate_config.json",
+    "gate_results": "ml/experiments/axis2_v3_rf_compression/selected_dynamic_hybrid_results.json",
+    "natural_selection": "ml/experiments/axis2_v2_natural_offset/natural_offset_results.json (selected_model: ALL / hgb / hgb_leaf31_lr05)",
+    "sealed_test_record": "ml/experiments/axis2_v3_final_test/ (consumed 2026-11-25; never used here)",
+    "artifact_manifest": "ml/artifact_relocation_manifest.json"
+  },
+  "default_model_dir": "data/models/axis2_v3",
+  "model_dir_env": "AXIS2_MODEL_DIR",
+  "artifacts": {
+    "rf_model": {"file": "selected_rf_model.joblib", "sha256": "eeb77c5b07433b9e8af20fdbe54c4a589d81de45384bea978f88fa3caac134e0", "bytes": 10783734, "format": "joblib (pickle) - load only after hash verification"},
+    "natural_model": {"file": "natural_offset_model.joblib", "sha256": "fffb541918578183d8579d3b33c7301490f0e7548a63ff6a16c31bb6c5f34f71", "bytes": 553851, "format": "joblib (pickle) - load only after hash verification"},
+    "dynamic_gate": {"file": "selected_dynamic_gate.pt", "sha256": "08ab42c3bc1955b20519a325cbfd88e09b3fc6310dd4d042435dfb247958ab6d", "bytes": 8401, "format": "torch state dict, torch.load(weights_only=True)"}
+  },
+  "required_versions": {"scikit_learn": "1.7.1", "torch_recorded": "2.13.0"},
+  "rf": {
+    "class": "sklearn.ensemble.RandomForestRegressor",
+    "params": {"n_estimators": 50, "max_depth": 20, "min_samples_leaf": 10, "max_features": 0.5, "random_state": 20260824},
+    "inference_n_jobs": 1,
+    "target": "injected signed shift (cents)",
+    "n_features": 24
+  },
+  "natural": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "params": {"max_iter": 300, "learning_rate": 0.05, "max_leaf_nodes": 31, "min_samples_leaf": 20, "l2_regularization": 0.0},
+    "feature_set": "ALL",
+    "columns": "all 71 in axis2_features.NATURAL_FEATURES order",
+    "target": "clean core median N (cents); shift estimate = observed core median - N_hat",
+    "n_features": 71
+  },
+  "gate": {
+    "architecture": "Linear(20,16) -> GELU -> Linear(16,8) -> GELU -> Linear(8,1) -> sigmoid",
+    "parameters": 481,
+    "dtype": "float64",
+    "input_standardisation": "z-score with scaler_mean / scaler_std stored in the checkpoint",
+    "output": "w = weight on the RF prediction; final = w * rf + (1 - w) * natural"
+  },
+  "training_ranges_train_split_clean_notes": {
+    "duration_s": [0.03999999999996362, 15.159999999999968],
+    "frame_count": [3, 759],
+    "target_midi": [41, 85],
+    "note": "min/max over the 35 train songs' clean notes of data/ml_dataset/axis2_v3; used only for applicability warnings"
+  },
+  "validation_reference": {
+    "split": "axis2_v3 validation (7 songs; not the consumed test split)",
+    "mae_cents": 12.970283420292777,
+    "rmse_cents": 16.790947367334056,
+    "clean_note_mae_cents": 10.43783956681274,
+    "clean_note_median_abs_prediction_cents": 8.367869454361156,
+    "note": "clean_note_mae_cents is the mean |prediction| the model reports for unmodified released vocals: the model's floor, not singer error"
+  },
+  "intonation_index": {
+    "status": "PROVISIONAL_UNCALIBRATED",
+    "per_note": "1 - min(|predicted deviation|, 50) / 50",
+    "song": "note-span-duration-weighted mean over scored notes",
+    "anchors": "1 at zero predicted deviation; 0 at >= 50 cents, half a semitone, where the nearest-semitone target is ambiguous and which is the upper edge of the model's training shifts (5-50 cents). Linear in between.",
+    "not": "not listener-validated, not a percentage of correct notes, not tuned on any song; the 10.8 c test MAE is a model-error figure, not a perceptual calibration"
+  }
+}

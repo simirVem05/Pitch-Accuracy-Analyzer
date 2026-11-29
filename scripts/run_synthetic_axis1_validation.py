@@ -1,5 +1,5 @@
 """
-Synthetic-audio end-to-end validation of Axis 1 chord_v1 (and legacy, and Axis 2 invariance).
+Synthetic-audio end-to-end validation of the canonical backend (Axis 1 chord_v1, Axis 2 model).
 
   python scripts/run_synthetic_axis1_validation.py generate [--force]
   python scripts/run_synthetic_axis1_validation.py validate
@@ -9,19 +9,19 @@ Synthetic-audio end-to-end validation of Axis 1 chord_v1 (and legacy, and Axis 2
   python scripts/run_synthetic_axis1_validation.py all      [--force]
 
 Data: data/synthetic_axis1_validation/<case>/ (WAVs, ground_truth.json, runs/, demucs/).
-Results: ml/experiments/axis1_synthetic_audio_validation/results.json (+ generated tables).
+Results: ml/experiments/backend_consolidation/synthetic/results_summary.json (aggregates + comparison
+with the pre-consolidation post-fix results in ml/experiments/axis1_tuning_and_accompaniment_fix/);
+per-note detail in data/experiment_archives/backend_consolidation/synthetic/results.json (Git-ignored).
 
-Modes
+Modes (run directories runs/consolidated_clean and runs/consolidated_full; the earlier
+runs/clean, runs/full, runs/*_v1_historical are historical records and are not rewritten)
   clean : the generated clean stems are handed to the backend in place of Demucs
           (main.separate replaced by a loader). Everything downstream -- tuning, CENS,
-          beat tracking, CREPE, v1 segmentation, both axes -- is the production code.
-  full  : full_mix.wav through the unmodified run_backend: Demucs -> CENS -> beats ->
-          CREPE -> segmentation -> chord_v1. Nothing is mocked. The functions are only
-          wrapped to *record* their outputs; python/numpy/torch RNGs are seeded so the
-          Demucs random time shift is reproducible.
-  Legacy mode is run after each chord_v1 run on the *same* separated stems (recorded
-  in the chord_v1 run), so legacy-vs-chord_v1 differences cannot come from Demucs'
-  random shift. The report is disabled (with_report=False) so no data leaves the machine.
+          guard, beat tracking, CREPE, canonical segmentation, both axes -- is production code.
+  full  : full_mix.wav through the unmodified main.run_analysis: Demucs -> harmony -> CREPE ->
+          segmentation -> Axis 1 -> Axis 2. Nothing is mocked. The functions are only wrapped
+          to *record* their outputs; python/numpy/torch RNGs are seeded so the Demucs random
+          time shift is reproducible. The report is disabled, so no data leaves the machine.
 """
 
 from __future__ import annotations
@@ -45,13 +45,10 @@ import synthetic_axis1_audio as S  # noqa: E402
 from synthetic_axis1_audio import Case, Chord, Note  # noqa: E402
 
 DATA = REPO / "data" / "synthetic_axis1_validation"
-OUT = REPO / "ml" / "experiments" / "axis1_synthetic_audio_validation"
-PROFILES = ("v2", "v1_historical")
-
-
-def run_dir_name(mode: str, profile: str) -> str:
-    """runs/<mode> for the default v2 profile, runs/<mode>_v1_historical for the pre-fix pipeline."""
-    return mode if profile == "v2" else f"{mode}_{profile}"
+OUT = REPO / "ml" / "experiments" / "backend_consolidation" / "synthetic"
+ARCHIVE = REPO / "data" / "experiment_archives" / "backend_consolidation" / "synthetic"
+PREVIOUS_RESULTS = REPO / "ml" / "experiments" / "axis1_tuning_and_accompaniment_fix" / "results_summary.json"
+RUNS = {"clean": "consolidated_clean", "full": "consolidated_full"}
 STEM_FILES = ("full_mix", "vocals", "other", "bass", "drums")
 C, Cs, D, Ds, E, F, Fs, G, Gs, A, As, B = range(12)
 TIER_CATEGORY = {0: "chord_tone", 1: "extension", 2: "tension", 3: "clash"}
@@ -405,11 +402,31 @@ def _seed_all(seed: int = 0) -> None:
         pass
 
 
-def run_case(c: Case, mode: str, force: bool, profile: str = "v2") -> Dict:
+def _legacy_shaped(result: Dict) -> Dict:
+    """The evaluation below predates the consolidation; give it the same per-note fields from the new response."""
+    a1, ad = result["axis1"], result["audio_diagnostics"]
+    hyps = (result.get("diagnostics") or {}).get("axis1_note_hypotheses") or [None] * len(result["notes"])
+    notes = [{"index": n["id"], "start_s": n["start_s"], "end_s": n["end_s"], "pitch_class": n["pitch_class"],
+              "harmonic_compatibility": n["axis1"]["harmonic_fit"], "evidence_status": n["axis1"]["evidence_status"],
+              "context": None if n["axis1"]["context_rule"] is None and n["axis1"]["context_adjusted"] is None
+              else {"rule": n["axis1"]["context_rule"], "adjusted": n["axis1"]["context_adjusted"]},
+              "beat_extrapolated_share": n["axis1"]["beat_extrapolated_share"], "debug": h or {}}
+             for n, h in zip(result["notes"], hyps)]
+    summary = {"status": a1["status"], "harmonic_compatibility_index": a1["harmonic_fit_index"],
+               "context_adjusted_index": a1["context_adjusted_index"], "rule_band_index": a1["rule_uncertainty_band"],
+               "mean_chord_identity_spread": (a1.get("chord_identity_uncertainty") or {}).get("mean_spread"),
+               "notes_scored": a1["notes_scored"], "notes_total": a1["notes_total"], "scored_note_time_share": a1["scored_note_coverage"],
+               "note_time_share_by_status": (a1.get("evidence_distribution") or {}).get("note_time_share_by_status"),
+               "notes_context_lifted": a1.get("notes_context_lifted")}
+    return {"axis1": {"summary": summary, "notes": notes, "diagnostics": {"beats": ad.get("beats")}}, "axis2": result["axis2"],
+            "voiced_coverage": ad["voiced_coverage"]}
+
+
+def run_case(c: Case, mode: str, force: bool) -> Dict:
     d = DATA / c.case_id
-    rd = d / "runs" / run_dir_name(mode, profile)
+    rd = d / "runs" / RUNS[mode]
     if (rd / "run.json").exists() and not force:
-        print(f"  {c.case_id} [{mode}/{profile}]: cached")
+        print(f"  {c.case_id} [{mode}]: cached")
         return json.loads((rd / "run.json").read_text())
     rd.mkdir(parents=True, exist_ok=True)
     import main
@@ -442,42 +459,45 @@ def run_case(c: Case, mode: str, force: bool, profile: str = "v2") -> Dict:
 
     main.separate = clean_sep if mode == "clean" else rec_sep
     main.build_harmonic_context, main.detect_pitch, main.segment_notes = rec_ctx, rec_pitch, rec_seg
-    run: Dict[str, Any] = {"case_id": c.case_id, "mode": mode, "profile": profile, "input": str((d / "full_mix.wav").relative_to(REPO))}
+    run: Dict[str, Any] = {"case_id": c.case_id, "mode": mode, "input": str((d / "full_mix.wav").relative_to(REPO))}
     try:
         _seed_all(0)
         t0 = time.perf_counter()
         try:
-            g, m, _ = main.run_backend(str(d / "full_mix.wav"), with_report=False, axis1_method="chord_v1", axis1_debug=True,
-                                       harmonic_profile=profile)
+            result = main.run_analysis(str(d / "full_mix.wav"), with_report=False, include_diagnostics=True)
             run["error"] = None
         except ValueError as e:
-            g, m, run["error"] = None, None, f"ValueError: {e}"
+            result, run["error"] = None, f"ValueError: {e}"
         run["runtime_s"] = time.perf_counter() - t0
         stems = rec["stems"]
         ctx, track = rec["ctx"], rec["track"]
         segs = rec.get("segments")
-        # legacy on the identical separated stems
-        main.separate = lambda path: stems
-        if m is not None:
-            g2, m2, _ = main.run_backend(str(d / "full_mix.wav"), with_report=False, harmonic_profile=profile)
-            legacy_keys = set(m2)
-            run["legacy_metrics"] = main._to_jsonable(m2)
-            run["legacy_fields_identical_between_modes"] = {k: m[k] for k in legacy_keys} == m2
-            run["graph_identical_between_modes"] = g == g2
-            run["legacy_metric_keys_exact"] = sorted(legacy_keys)
-        run["metrics"] = main._to_jsonable(m) if m is not None else None
-        run["segments"] = main._to_jsonable(segs) if segs is not None else None
-        run["graph_points"] = main._to_jsonable(g) if g is not None else None
-        run["harmonic_reference"] = main._to_jsonable(main.harmonic_reference_metrics(ctx)) if profile == "v2" else None
+        if result is not None:
+            result.get("diagnostics", {}).pop("axis2", None)         # per-note feature vectors: not needed here
+        run["result"] = result
+        run["metrics"] = _legacy_shaped(result) if result is not None else None
+        run["segments"] = ([{k: s_[k] for k in ("start", "end", "target_note", "pitch_class", "duration_s", "voiced_duration_s",
+                                                "core_median_cents", "n_voiced_frames")} for s_ in segs] if segs else None)
+        acc = ctx.accompaniment or {}
+        run["harmonic_reference"] = {"accompaniment_status": acc.get("status"), "accompaniment_trusted": bool(ctx.has_accompaniment),
+                                     "accompaniment_reason": acc.get("reason"), "level_ratio_band": acc.get("level_ratio_band"),
+                                     "chord_evidence_share": acc.get("chord_evidence_share"), "local_low_level_share": acc.get("local_low_level_share"),
+                                     "tuning_source": ctx.tuning_source, "tuning_estimate_cents": float(ctx.tuning_estimate_semitones * 100.0),
+                                     "tuning_used_cents": float(ctx.tuning_cents)}
         np.savez_compressed(rd / "context_and_pitch.npz", salience=ctx.salience, frame_times=ctx.frame_times, beat_times=ctx.beat_times,
                             tempo=np.float64(ctx.tempo_bpm), tuning=np.float64(ctx.tuning_semitones), has_acc=np.bool_(ctx.has_accompaniment),
                             pitch_time=track.time, pitch_f0=track.frequency, pitch_conf=track.confidence, coverage=np.float64(track.coverage))
-        if mode == "full" and (profile == "v2" or not (d / "demucs" / "vocals.wav").exists()):
+        if mode == "full":
             dd = d / "demucs"
-            dd.mkdir(exist_ok=True)
-            for k_ in ("vocals", "other", "bass"):
-                write_wav(dd / f"{k_}.wav", getattr(stems, k_))
-            write_wav(dd / "drums.wav", stems.percussive)
+            run["demucs_stems_identical_to_recorded"] = None
+            if (dd / "vocals.wav").exists():
+                run["demucs_stems_identical_to_recorded"] = bool(all(np.array_equal(read_wav(dd / f"{k_}.wav"), getattr(stems, a_))
+                                                                     for k_, a_ in (("vocals", "vocals"), ("other", "other"), ("bass", "bass"), ("drums", "percussive"))))
+            else:
+                dd.mkdir(exist_ok=True)
+                for k_ in ("vocals", "other", "bass"):
+                    write_wav(dd / f"{k_}.wav", getattr(stems, k_))
+                write_wav(dd / "drums.wav", stems.percussive)
             run["demucs_sample_rate"] = stems.sample_rate
             run["demucs_model"] = __import__("os").getenv("DEMUCS_MODEL", "htdemucs")
             run["demucs_device"] = __import__("os").getenv("DEMUCS_DEVICE") or __import__("separation")._pick_device()
@@ -485,13 +505,13 @@ def run_case(c: Case, mode: str, force: bool, profile: str = "v2") -> Dict:
         for k, v in orig.items():
             setattr(main, k, v)
     (rd / "run.json").write_text(json.dumps(run, indent=0, allow_nan=False))
-    print(f"  {c.case_id} [{mode}/{profile}]: {run['runtime_s']:.1f} s, error={run['error']}", flush=True)
+    print(f"  {c.case_id} [{mode}]: {run['runtime_s']:.1f} s, error={run['error']}", flush=True)
     return run
 
 
 def cmd_run(args, mode: str) -> None:
     for c in selected(args):
-        run_case(c, mode, args.force, args.profile)
+        run_case(c, mode, args.force)
 
 
 # ================================================================ evaluation
@@ -611,24 +631,6 @@ def chord_eval(gt: Dict, ctx: Dict, beat_times: np.ndarray) -> Dict:
             "top_confusions_s": dict(sorted(res["confusions"].items(), key=lambda kv: -kv[1])[:6])}
 
 
-def corrected_units_chords(c: Case, gt: Dict, ctx: Dict, other_path: Path) -> Optional[Dict]:
-    """
-    DIAGNOSTIC ONLY (not production): recompute CENS from the same `other` signal with the
-    estimated tuning converted to CQT-bin units (x3, bins_per_octave=36), keep the run's beats,
-    and evaluate chord recognition. Isolates the tuning-units bug (repro_tuning_units.py).
-    """
-    import librosa
-    import harmony
-    if not other_path.exists():
-        return None
-    y = read_wav(other_path)
-    y22 = librosa.resample(y, orig_sr=S.SR, target_sr=harmony.CHROMA_SR)
-    sal = librosa.feature.chroma_cens(y=np.ascontiguousarray(y22, dtype=np.float32), sr=harmony.CHROMA_SR,
-                                      hop_length=harmony.CHROMA_HOP, tuning=float(ctx["tuning"]) * 3.0)
-    ft = librosa.frames_to_time(np.arange(sal.shape[1]), sr=harmony.CHROMA_SR, hop_length=harmony.CHROMA_HOP)
-    return chord_eval(gt, {"frame_times": ft, "salience": sal}, np.asarray(ctx["beat_times"]))
-
-
 def shifted_gt(gt: Dict, shift: int) -> Dict:
     """GT with every chord and note pitch class moved by `shift` semitones (for a uniform grid relabelling)."""
     g = json.loads(json.dumps(gt))
@@ -656,7 +658,7 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
     rd = DATA / c.case_id / "runs" / (run_dir or run["mode"])
     z = np.load(rd / "context_and_pitch.npz")
     ctx = {k: z[k] for k in z.files}
-    ev: Dict[str, Any] = {"mode": run["mode"], "profile": run.get("profile", "v1_historical"), "error": run["error"], "runtime_s": run["runtime_s"]}
+    ev: Dict[str, Any] = {"mode": run["mode"], "error": run["error"], "runtime_s": run["runtime_s"]}
     ev["beats"] = beat_eval(gt, ctx)
     ev["has_accompaniment"] = bool(ctx["has_acc"])
     ev["tuning_cents_estimated"] = float(ctx["tuning"]) * 100.0          # the tuning USED (after any fallback)
@@ -664,21 +666,15 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
     ref = run.get("harmonic_reference")
     exp = gt.get("accompaniment_expectation", "present")
     ev["reference"] = {"expectation": exp, "trusted": bool(ctx["has_acc"]),
-                       "status": ref.get("accompaniment_status") if ref else ("historical_rms_guard_pass" if ctx["has_acc"] else "historical_rms_guard_fail"),
-                       "level_ratio_band": ref.get("level_ratio_band") if ref else None,
-                       "chord_evidence_share": ref.get("chord_evidence_share") if ref else None,
-                       "local_low_level_share": ref.get("local_low_level_share") if ref else None,
-                       "tuning_source": ref.get("tuning_source") if ref else "accompaniment",
-                       "tuning_estimate_cents": ref.get("tuning_estimate_cents") if ref else ev["tuning_cents_estimated"],
+                       "status": ref["accompaniment_status"], "level_ratio_band": ref["level_ratio_band"],
+                       "chord_evidence_share": ref["chord_evidence_share"], "local_low_level_share": ref["local_low_level_share"],
+                       "tuning_source": ref["tuning_source"], "tuning_estimate_cents": ref["tuning_estimate_cents"],
                        "decision_matches_expectation": (bool(ctx["has_acc"]) if exp in ("present", "quiet", "partial") else
                                                         (not bool(ctx["has_acc"])) if exp == "absent" else None)}
     sgt = sounded_gt(gt)
     sounded = sgt is not None
     ev["chords_tracked_beats"] = chord_eval(sgt, ctx, ctx["beat_times"]) if sounded else None
     ev["chords_true_beats"] = chord_eval(sgt, ctx, np.array(gt["beat_times_s"])) if sounded else None
-    if sounded and abs(gt["tuning_offset_cents"]) > 0 and ev["profile"] == "v1_historical":
-        src = DATA / c.case_id / ("other.wav" if run["mode"] == "clean" else "demucs/other.wav")
-        ev["chords_corrected_tuning_units_DIAGNOSTIC"] = corrected_units_chords(c, sgt, ctx, src)
     if run["metrics"] is None:
         ev["notes"] = {"recall": 0.0, "n_detected": 0}
         return ev
@@ -700,16 +696,19 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
     else:
         gt_or = sgt
     m = run["metrics"]
-    cv = m["axis1_chord_v1"]
+    cv = m["axis1"]
     ev["chord_v1_summary"] = {k: cv["summary"].get(k) for k in ("status", "harmonic_compatibility_index", "context_adjusted_index", "rule_band_index",
                                                             "mean_chord_identity_spread", "notes_scored", "notes_total", "scored_note_time_share",
                                                             "note_time_share_by_status", "notes_context_lifted")}
     ev["chord_v1_diag_beats"] = cv["diagnostics"].get("beats")
-    ev["legacy"] = {"key_compliance": m["key_compliance"], "notes_scored_for_key": m["notes_scored_for_key"], "has_accompaniment": m["has_accompaniment"],
-                    "fields_identical_between_modes": run.get("legacy_fields_identical_between_modes"),
-                    "graph_identical_between_modes": run.get("graph_identical_between_modes"),
-                    "legacy_metric_keys": run.get("legacy_metric_keys_exact")}
-    ev["axis2"] = {"intonation_accuracy": m["intonation_accuracy"], "median_cents_deviation": m["median_cents_deviation"], "voiced_coverage": m["voiced_coverage"]}
+    a2 = m["axis2"]
+    ev["axis2"] = {k: a2.get(k) for k in ("status", "notes_scored", "mean_absolute_predicted_deviation_cents",
+                                          "median_absolute_predicted_deviation_cents", "mean_signed_predicted_deviation_cents",
+                                          "intonation_index", "applicability_warnings")}
+    ev["axis2"]["raw_median_abs_cents"] = (a2.get("raw_target_deviation") or {}).get("median_abs_cents")
+    ev["axis2"]["voiced_coverage"] = m["voiced_coverage"]
+    ev["segmentation"] = {"note_span_total_s": float(sum(s_["duration_s"] for s_ in run["segments"])),
+                          "voiced_note_total_s": float(sum(s_["voiced_duration_s"] for s_ in run["segments"]))}
     # per detected note: backend H vs oracle (generated chords, detected timing and pc)
     notes = {x["index"]: x for x in cv["notes"]}
     ordered = [notes[i] for i in range(len(segs))]
@@ -760,7 +759,7 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
             row.update({"det_pitch_class_correct": r["pc_correct"], "det_midi": seg["target_note"], "H": x["harmonic_compatibility"],
                         "oracle_H_det": None if not np.isfinite(Osung[k]) else float(Osung[k]),
                         "context_rule": (x["context"] or {}).get("rule"), "H_ctx": (x["context"] or {}).get("adjusted"),
-                        "status": x["evidence_status"], "legacy_key_compliance": seg.get("key_compliance"),
+                        "status": x["evidence_status"],
                         "det_start_s": round(seg["start"], 3), "det_end_s": round(seg["end"], 3),
                         "top_chord": (x.get("debug", {}).get("top_hypotheses") or [{}])[0].get("chord"),
                         "beat_extrapolated_share": x["beat_extrapolated_share"]})
@@ -769,16 +768,14 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
     uns = [p for p in per if not p["harmony_sounded"] and p["matched"]]
     sc = [p for p in uns if p.get("H") is not None]
     ev["scored_without_sounded_harmony"] = {"matched_notes_without_harmony": len(uns), "scored": len(sc),
-                                            "mean_H": float(np.mean([p["H"] for p in sc])) if sc else None,
-                                            "legacy_scored": sum(1 for p in uns if p.get("legacy_key_compliance") is not None)}
+                                            "mean_H": float(np.mean([p["H"] for p in sc])) if sc else None}
     # by intended category
     cat = {}
     for k_ in ("chord_tone", "extension", "tension", "clash", "spans_chords"):
         rows = [p for p in per if p["category"] == k_ and p["matched"] and p.get("H") is not None and p["harmony_sounded"]]
         if rows:
             cat[k_] = {"n": len(rows), "mean_H": float(np.mean([p["H"] for p in rows])), "mean_expected": float(np.mean([p["expected_H"] for p in rows])),
-                       "mean_H_ctx": float(np.mean([p["H_ctx"] for p in rows if p["H_ctx"] is not None])) if any(p["H_ctx"] is not None for p in rows) else None,
-                       "mean_legacy": float(np.mean([p["legacy_key_compliance"] for p in rows if p["legacy_key_compliance"] is not None])) if any(p["legacy_key_compliance"] is not None for p in rows) else None}
+                       "mean_H_ctx": float(np.mean([p["H_ctx"] for p in rows if p["H_ctx"] is not None])) if any(p["H_ctx"] is not None for p in rows) else None}
     ev["by_category"] = cat
     # paired A/B
     a_rows = [p for p in per if "pass_A" in p["labels"]]
@@ -792,11 +789,8 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
                             "A_changed_mean_H": mean([x for x, _ in changed], "H"), "B_changed_mean_H": mean([y for _, y in changed], "H"),
                             "A_changed_mean_H_ctx": mean([x for x, _ in changed], "H_ctx"), "B_changed_mean_H_ctx": mean([y for _, y in changed], "H_ctx"),
                             "A_changed_expected": mean([x for x, _ in changed], "expected_H"), "B_changed_expected": mean([y for _, y in changed], "expected_H"),
-                            "A_changed_legacy": mean([x for x, _ in changed], "legacy_key_compliance"), "B_changed_legacy": mean([y for _, y in changed], "legacy_key_compliance"),
                             "pairs_B_lower_than_A": int(sum(1 for x, y in changed if x.get("H") is not None and y.get("H") is not None and y["H"] < x["H"] - 1e-9)),
-                            "pairs_B_lower_ctx": int(sum(1 for x, y in changed if x.get("H_ctx") is not None and y.get("H_ctx") is not None and y["H_ctx"] < x["H_ctx"] - 1e-9)),
-                            "pairs_legacy_B_lower": int(sum(1 for x, y in changed if x.get("legacy_key_compliance") is not None and y.get("legacy_key_compliance") is not None
-                                                            and y["legacy_key_compliance"] < x["legacy_key_compliance"] - 1e-9))}
+                            "pairs_B_lower_ctx": int(sum(1 for x, y in changed if x.get("H_ctx") is not None and y.get("H_ctx") is not None and y["H_ctx"] < x["H_ctx"] - 1e-9))}
     # context structures
     ctxrows = [p for p in per if set(p["labels"]) & {"passing", "neighbor", "chromatic_leap", "suspension", "anticipation"}]
     if ctxrows:
@@ -911,9 +905,30 @@ def separation_eval(c: Case, gt: Dict) -> Optional[Dict]:
     return res
 
 
+def compare_with_previous(agg: Dict) -> Dict:
+    """Side by side with the last recorded pre-consolidation results (v2 harmonic profile, v1 segmentation)."""
+    if not PREVIOUS_RESULTS.exists():
+        return {"available": False}
+    prev = json.loads(PREVIOUS_RESULTS.read_text())["aggregate"]
+    keys = ("note_recall", "note_precision", "pc_accuracy", "beat_f_70ms", "chord_root_accuracy", "chord_exact", "chord_jaccard",
+            "compat_mae_vs_oracle", "compat_share_err_gt_0.1")
+    out = {"previous_source": str(PREVIOUS_RESULTS.relative_to(REPO))}
+    for old_mode, new_mode in (("clean", RUNS["clean"]), ("full", RUNS["full"])):
+        if old_mode not in prev or new_mode not in agg:
+            continue
+        p, n = prev[old_mode], agg[new_mode]
+        out[old_mode] = {k: {"previous": (p.get(k) or {}).get("mean"), "consolidated": (n.get(k) or {}).get("mean")} for k in keys}
+        out[old_mode]["pooled_by_category"] = {k: {"previous_mean_H": v["mean_H"], "consolidated_mean_H": n["pooled_by_category"].get(k, {}).get("mean_H"),
+                                                   "previous_n": v["n"], "consolidated_n": n["pooled_by_category"].get(k, {}).get("n")}
+                                               for k, v in p.get("pooled_by_category", {}).items()}
+        out[old_mode]["reference_decision_errors"] = {"previous": p.get("reference_decision_errors"), "consolidated": n.get("reference_decision_errors")}
+        out[old_mode]["attribution_counts"] = {"previous": p.get("attribution_counts"), "consolidated": n.get("attribution_counts")}
+    return out
+
+
 def cmd_compare(args) -> Dict:
     OUT.mkdir(parents=True, exist_ok=True)
-    RUN_KEYS = [run_dir_name(m, p_) for p_ in PROFILES for m in ("clean", "full")]      # clean, full, clean_v1_historical, full_v1_historical
+    RUN_KEYS = [RUNS["clean"], RUNS["full"]]
     allres: Dict[str, Any] = {"cases": {}, "attribution": {k: [] for k in RUN_KEYS}}
     for c in selected(args):
         d = DATA / c.case_id
@@ -926,7 +941,6 @@ def cmd_compare(args) -> Dict:
                 cr[mode] = {"executed": False}
                 continue
             run = json.loads(rp.read_text())
-            run.setdefault("profile", "v1_historical" if mode.endswith("v1_historical") else "v2")
             evs[mode] = evaluate_run(c, gt, run, mode)
             cr[mode] = {"executed": True, **evs[mode]}
         for mode in RUN_KEYS:
@@ -934,14 +948,15 @@ def cmd_compare(args) -> Dict:
                 continue
             z = np.load(d / "runs" / mode / "context_and_pitch.npz")
             ctx = {k: z[k] for k in z.files}
-            rows = attribute(gt, evs[mode], evs.get(mode.replace("full", "clean")) if mode.startswith("full") else None, ctx, c.case_id)
+            rows = attribute(gt, evs[mode], evs.get(mode.replace("full", "clean")) if mode == RUNS["full"] else None, ctx, c.case_id)
             beat_cause(evs[mode], rows, gt, ctx, json.loads((d / "runs" / mode / "run.json").read_text()))
             allres["attribution"][mode] += rows
             cr[mode]["poor_outcomes"] = len(rows)
         cr["separation"] = separation_eval(c, gt)
-        if "clean" in evs and "full" in evs and evs["clean"].get("per_gt_note") and evs["full"].get("per_gt_note"):
-            pc = {p["gt_index"]: p for p in evs["clean"]["per_gt_note"]}
-            dh = [abs(p["H"] - pc[p["gt_index"]]["H"]) for p in evs["full"]["per_gt_note"]
+        ck, fk = RUNS["clean"], RUNS["full"]
+        if ck in evs and fk in evs and evs[ck].get("per_gt_note") and evs[fk].get("per_gt_note"):
+            pc = {p["gt_index"]: p for p in evs[ck]["per_gt_note"]}
+            dh = [abs(p["H"] - pc[p["gt_index"]]["H"]) for p in evs[fk]["per_gt_note"]
                   if p.get("H") is not None and pc.get(p["gt_index"], {}).get("H") is not None]
             cr["clean_vs_full"] = {"gt_notes_with_both": len(dh), "mean_abs_H_diff": float(np.mean(dh)) if dh else None,
                                    "share_abs_H_diff_gt_0.1": float(np.mean(np.array(dh) > 0.1)) if dh else None}
@@ -971,8 +986,10 @@ def cmd_compare(args) -> Dict:
                      "compat_mae_vs_oracle": col(("compatibility", "mae_vs_oracle")),
                      "compat_share_err_gt_0.1": col(("compatibility", "share_abs_err_gt_0.1")),
                      "tuning_abs_err_cents": {"values": [abs(e["tuning_cents_error"]) for e in E]},
-                     "legacy_identical_all": all(e.get("legacy", {}).get("fields_identical_between_modes") in (True, None) for e in E),
-                     "graph_identical_all": all(e.get("legacy", {}).get("graph_identical_between_modes") in (True, None) for e in E),
+                     "axis2_mean_abs_predicted_cents": col(("axis2", "mean_absolute_predicted_deviation_cents")),
+                     "axis2_raw_median_abs_cents": col(("axis2", "raw_median_abs_cents")),
+                     "note_span_total_s": col(("segmentation", "note_span_total_s")),
+                     "voiced_note_total_s": col(("segmentation", "voiced_note_total_s")),
                      "attribution_counts": {k: sum(1 for r in allres["attribution"][mode] if r["cause"] == k)
                                             for k in sorted({r["cause"] for r in allres["attribution"][mode]})}}
         # pooled category means
@@ -980,10 +997,9 @@ def cmd_compare(args) -> Dict:
         for e in E:
             for p in e.get("per_gt_note", []):
                 if p["matched"] and p.get("H") is not None and p.get("harmony_sounded", True) and p.get("expected_H") is not None:
-                    pool.setdefault(p["category"], []).append((p["H"], p.get("H_ctx"), p.get("expected_H"), p.get("legacy_key_compliance")))
+                    pool.setdefault(p["category"], []).append((p["H"], p.get("H_ctx"), p.get("expected_H")))
         agg[mode]["pooled_by_category"] = {k: {"n": len(v), "mean_H": float(np.mean([x[0] for x in v])), "mean_expected": float(np.mean([x[2] for x in v])),
-                                               "mean_H_ctx": float(np.mean([x[1] for x in v if x[1] is not None])) if any(x[1] is not None for x in v) else None,
-                                               "mean_legacy": float(np.mean([x[3] for x in v if x[3] is not None])) if any(x[3] is not None for x in v) else None}
+                                               "mean_H_ctx": float(np.mean([x[1] for x in v if x[1] is not None])) if any(x[1] is not None for x in v) else None}
                                            for k, v in pool.items()}
         decisions = {cid: {"expectation": cr[mode]["reference"]["expectation"], "status": cr[mode]["reference"]["status"],
                            "trusted": cr[mode]["reference"]["trusted"], "matches": cr[mode]["reference"]["decision_matches_expectation"],
@@ -991,11 +1007,15 @@ def cmd_compare(args) -> Dict:
                      for cid, cr in allres["cases"].items() if cr.get(mode, {}).get("executed")}
         agg[mode]["reference_decisions"] = decisions
         agg[mode]["reference_decision_errors"] = sorted(k for k, v in decisions.items() if v["matches"] is False)
-        agg[mode]["notes_scored_without_sounded_harmony"] = {
-            "chord_v1": sum(cr[mode].get("scored_without_sounded_harmony", {}).get("scored", 0) for cr in allres["cases"].values() if cr.get(mode, {}).get("executed")),
-            "legacy": sum(cr[mode].get("scored_without_sounded_harmony", {}).get("legacy_scored", 0) for cr in allres["cases"].values() if cr.get(mode, {}).get("executed"))}
+        agg[mode]["notes_scored_without_sounded_harmony"] = sum(
+            cr[mode].get("scored_without_sounded_harmony", {}).get("scored", 0) for cr in allres["cases"].values() if cr.get(mode, {}).get("executed"))
     allres["aggregate"] = agg
-    (OUT / "results.json").write_text(json.dumps(allres, indent=1, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    allres["comparison_with_previous"] = compare_with_previous(agg)
+    dumps = lambda o: json.dumps(o, indent=1, allow_nan=False, default=lambda x: x.item() if hasattr(x, "item") else str(x))  # noqa: E731
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    (ARCHIVE / "results.json").write_text(dumps(allres))                      # per-note detail, Git-ignored
+    (OUT / "results_summary.json").write_text(dumps({"aggregate": agg, "comparison_with_previous": allres["comparison_with_previous"],
+                                                     "full_results": str((ARCHIVE / "results.json").relative_to(REPO))}))
     print(json.dumps(agg, indent=1, default=str)[:6000])
     return allres
 
@@ -1006,7 +1026,6 @@ def main() -> int:
     ap.add_argument("command", choices=("generate", "validate", "clean", "full", "compare", "all"))
     ap.add_argument("--force", action="store_true", help="regenerate / rerun even if outputs are current")
     ap.add_argument("--cases", nargs="*", help="case-id prefixes (default: all)")
-    ap.add_argument("--profile", choices=PROFILES, default="v2", help="harmonic profile for clean/full runs")
     ap.add_argument("--out", type=Path, default=OUT, help="directory for results.json / validation JSON")
     args = ap.parse_args()
     OUT = args.out

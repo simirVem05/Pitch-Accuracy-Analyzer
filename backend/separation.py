@@ -2,30 +2,29 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
-from typing import Dict, Optional
+from typing import Optional
 
 import numpy as np
 import torch
 
 
 VOCAL_STEM = "vocals"
-HARMONY_STEMS = ("other", "bass")
+REQUIRED_STEMS = ("vocals", "other", "bass")
 
 
 @dataclass(frozen=True)
 class Stems:
-    """Mono float32 waveforms at `sample_rate`."""
+    """
+    Mono float32 waveforms at `sample_rate`. `other` (pitched accompaniment without bass) is
+    the harmonic reference; `bass` is separated but deliberately not mixed into the chroma
+    (see harmony.py); `percussive` (drums) is used only for beat tracking.
+    """
 
     vocals: np.ndarray
     other: np.ndarray
     bass: np.ndarray
     percussive: np.ndarray
     sample_rate: int
-
-    @property
-    def harmony(self) -> np.ndarray:
-        """Pitched accompaniment: the grid the singer is aiming at."""
-        return self.other + self.bass
 
     @property
     def duration_s(self) -> float:
@@ -48,12 +47,8 @@ def _to_mono(wav: torch.Tensor) -> np.ndarray:
 
 def separate(audio_path: str, model_name: Optional[str] = None) -> Stems:
     """
-    Split a full mix into vocals / harmony / percussive.
-
-    `harmony` is other+bass summed — the pitched accompaniment that defines the
-    grid the singer is aiming at. Drums are excluded from it because broadband
-    transients smear energy across all 12 chroma bins and flatten the harmonic
-    profile; they are returned separately only because beat tracking wants them.
+    Split a full mix into vocals / other / bass / drums with Demucs (default `htdemucs`).
+    Raises ValueError for a file Demucs cannot decode as audio.
     """
     from demucs import api
 
@@ -61,9 +56,12 @@ def separate(audio_path: str, model_name: Optional[str] = None) -> Stems:
     device = os.getenv("DEMUCS_DEVICE") or _pick_device()
 
     separator = api.Separator(model=model_name, device=device, progress=False)
-    _origin, sources = separator.separate_audio_file(audio_path)
+    try:
+        _origin, sources = separator.separate_audio_file(audio_path)
+    except api.LoadAudioError as e:
+        raise ValueError("The uploaded file could not be decoded as audio.") from e
 
-    missing = [s for s in (VOCAL_STEM, *HARMONY_STEMS) if s not in sources]
+    missing = [s for s in REQUIRED_STEMS if s not in sources]
     if missing:
         raise RuntimeError(
             f"Demucs model '{model_name}' did not return required stems: {missing}. "

@@ -12,6 +12,11 @@ Schema versions of data/main_data/<song>/:
   2  notes.npz re-segmented from harmony.npz by a recorded segmentation
      config; v1 notes preserved alongside as notes_v1.npz. The notes.npz array
      layout is identical in both; schema 2 adds provenance to metadata.json.
+     The canonical 63-song store is schema 2 (historical-profile chroma).
+  3  written by build_main_dataset.py from audio with the canonical backend:
+     canonical segmentation (= the schema-2 algorithm) and tuning-corrected
+     chroma (cens_v2). Same notes.npz layout; harmony.npz no longer carries the
+     rank arrays of the retired chroma-rank scorer.
 """
 
 from __future__ import annotations
@@ -37,7 +42,7 @@ from note_segmentation import cents_diff, midi_to_hz  # noqa: E402
 
 
 NOTE_NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
-KNOWN_SCHEMA_VERSIONS = (1, 2)
+KNOWN_SCHEMA_VERSIONS = (1, 2, 3)
 
 # Metadata a schema-2 song must carry so every note can be traced to the exact
 # segmentation code, config, and source track that produced it.
@@ -54,6 +59,15 @@ SCHEMA2_METADATA_KEYS = (
     "v1_number_of_segmented_notes",
     "resegmentation_git_commit",
     "resegmentation_timestamp_utc",
+)
+
+
+# Metadata a schema-3 song (built from audio by the canonical backend) must carry.
+SCHEMA3_METADATA_KEYS = (
+    "segmentation_algorithm",
+    "chroma_version",
+    "tuning_source",
+    "accompaniment_status",
 )
 
 
@@ -300,7 +314,9 @@ def validate_song_output(
                     raise ValidationError("Note contours do not match their source frames in harmony.npz")
             notes_hash = npz_content_sha256({k: notes[k] for k in notes.files})
 
-    if schema >= 2:
+    if schema == 3:
+        _require_keys(metadata, SCHEMA3_METADATA_KEYS, "schema-3 metadata")
+    if schema == 2:
         _require_keys(metadata, SCHEMA2_METADATA_KEYS, "schema-2 metadata")
         if metadata["harmony_npz_sha256"] != _sha256(harmony_path):
             raise ValidationError("harmony.npz differs from the file recorded in metadata.json")

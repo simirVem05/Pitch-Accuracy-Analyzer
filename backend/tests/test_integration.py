@@ -1,9 +1,7 @@
 """
-Integration tests: run_backend, the API and the report prompt with chord_v1 opt-in.
-
-Demucs and CREPE are replaced by synthetic stems / pitch tracks (tests/synthetic.py);
-the report is stubbed so no network call is made. Everything else is production code.
-Run: python -m unittest discover -s backend/tests
+End-to-end pipeline and API on synthetic stems: Demucs and CREPE are replaced (tests/synthetic.py),
+the report is stubbed, and everything else -- harmony, guard, segmentation, Axis 1, the frozen
+Axis 2 model, the response -- is production code. Needs the three model files.
 """
 
 from __future__ import annotations
@@ -12,167 +10,241 @@ import io
 import json
 import sys
 import unittest
+import warnings
 from pathlib import Path
 
+warnings.filterwarnings("ignore", message=r".*encountered in matmul")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import axis2_model as M  # noqa: E402
 import main  # noqa: E402
+import reporting  # noqa: E402
 import synthetic as SYN  # noqa: E402
 
-LEGACY_KEYS = {"key_compliance", "intonation_accuracy", "median_cents_deviation", "total_notes_analyzed",
-               "notes_scored_for_key", "voiced_coverage", "tuning_offset_cents", "tempo_bpm", "has_accompaniment"}
-V2_KEYS = LEGACY_KEYS | {"harmonic_reference"}      # default (v2) profile adds one diagnostics block
+MODELS_PRESENT = all((M.model_dir() / a["file"]).is_file() for a in M.CONFIG["artifacts"].values())
+TOP_KEYS = {"schema_version", "axis1", "axis2", "audio_diagnostics", "notes", "visualizations", "report"}
 
 
-class _Patched(unittest.TestCase):
-    accompaniment = True
+def run(**kw):
+    diagnostics = kw.pop("include_diagnostics", False)
+    saved = SYN.patch_backend(main, **kw)
+    try:
+        return main.run_analysis("x.wav", with_report=True, include_diagnostics=diagnostics)
+    finally:
+        SYN.unpatch(saved)
 
+
+@unittest.skipUnless(MODELS_PRESENT, "frozen Axis 2 model files not provisioned")
+class TestPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls._saved = SYN.patch_backend(main, accompaniment=cls.accompaniment)
-        cls.legacy = main.run_backend("synthetic.wav", with_report=False)
-        cls.chord = main.run_backend("synthetic.wav", with_report=False, axis1_method="chord_v1")
+        cls.base = run()
 
-    @classmethod
-    def tearDownClass(cls):
-        SYN.unpatch(cls._saved)
+    def test_schema(self):
+        r = self.base
+        self.assertEqual(set(r), TOP_KEYS)
+        self.assertEqual(r["schema_version"], main.SCHEMA_VERSION)
+        json.loads(json.dumps(r, allow_nan=False))
+        for k in ("harmonic_fit_index", "context_adjusted_index", "rule_uncertainty_band", "chord_identity_uncertainty",
+                  "evidence_distribution", "scored_note_coverage", "status", "method"):
+            self.assertIn(k, r["axis1"])
+        for k in ("intonation_index", "intonation_index_status", "mean_absolute_predicted_deviation_cents",
+                  "median_absolute_predicted_deviation_cents", "scored_note_coverage", "model_version", "status",
+                  "raw_target_deviation"):
+            self.assertIn(k, r["axis2"])
+        for k in ("voiced_coverage", "tempo_bpm", "tuning_offset_cents", "tuning_source", "accompaniment", "beats", "notes_detected"):
+            self.assertIn(k, r["audio_diagnostics"])
+        self.assertEqual(r["report"], "REPORT")
+        self.assertNotIn("diagnostics", r)
+        for legacy in ("key_compliance", "intonation_accuracy", "graph_points", "metrics", "axis1_chord_v1", "harmonic_reference"):
+            self.assertNotIn(legacy, json.dumps(list(r)) + json.dumps(list(r["axis1"])) + json.dumps(list(r["axis2"])))
 
+    def test_notes_share_ids_across_axes(self):
+        notes = self.base["notes"]
+        self.assertEqual(len(notes), len(SYN.MELODY))
+        self.assertEqual([n["id"] for n in notes], list(range(len(notes))))
+        self.assertEqual([n["target_midi"] for n in notes], [m for _a, _b, m in SYN.MELODY])
+        for n in notes:
+            self.assertIn("harmonic_fit", n["axis1"])
+            self.assertIn("predicted_deviation_cents", n["axis2"])
+            self.assertTrue(n["axis2"]["scored"])
+            self.assertAlmostEqual(n["axis2"]["predicted_abs_deviation_cents"], abs(n["axis2"]["predicted_deviation_cents"]))
 
-class TestRunBackend(_Patched):
-    def test_legacy_metrics_contract(self):
-        _, m, _ = self.legacy
-        self.assertEqual(set(m), V2_KEYS)
-        self.assertIsNotNone(m["key_compliance"])
-        self.assertEqual(m["harmonic_reference"]["profile"], "v2")
-        self.assertEqual(m["harmonic_reference"]["accompaniment_status"], "PRESENT")
-        _, mh, _ = main.run_backend("synthetic.wav", with_report=False, harmonic_profile="v1_historical")
-        self.assertEqual(set(mh), LEGACY_KEYS)                         # historical profile: original contract
+    def test_chord_tone_melody_scores_high(self):
+        a1 = self.base["axis1"]
+        self.assertEqual(a1["status"], "SCORED")
+        self.assertGreater(a1["harmonic_fit_index"], 0.8)
+        self.assertEqual(self.base["audio_diagnostics"]["accompaniment"]["status"], "PRESENT")
 
-    def test_chord_v1_adds_only_new_fields(self):
-        _, m_leg, _ = self.legacy
-        _, m, _ = self.chord
-        self.assertEqual(set(m) - V2_KEYS, {"axis1_method", "axis1_chord_v1"})
-        self.assertEqual({k: m[k] for k in V2_KEYS}, m_leg)              # legacy values identical
-        self.assertEqual(m["axis1_method"], "chord_v1")
-
-    def test_axis2_and_graph_unchanged(self):
-        g_leg, m_leg, _ = self.legacy
-        g, m, _ = self.chord
-        self.assertEqual(g, g_leg)
-        for k in ("intonation_accuracy", "median_cents_deviation"):
-            self.assertEqual(m[k], m_leg[k])
-
-    def test_chord_v1_valid_and_json_safe(self):
-        _, m, _ = self.chord
-        c = m["axis1_chord_v1"]
-        json.dumps(main._to_jsonable(m), allow_nan=False)
-        s = c["summary"]
-        self.assertEqual(s["status"], "SCORED")
-        self.assertEqual(s["notes_total"], m["total_notes_analyzed"])
-        # a melody of chord tones over clean synthetic chords scores near the top of the scale
-        self.assertGreater(s["harmonic_compatibility_index"], 0.9)
-        self.assertGreaterEqual(s["scored_note_time_share"], 0.99)
-        self.assertIn("not a percentage", s["interpretation"])
-        for n in c["notes"]:
-            self.assertNotIn("debug", n)                                 # debug only on request
-        self.assertEqual(c["config"]["tier_table"], "B (experiment 6)")
-        bd = c["diagnostics"]["beats"]
-        self.assertGreater(bd["n_tracked_beats"], 10)
-        # 120 BPM clicks: the tracker reports a frame-quantized tempo; the mean IBI recovers it
-        self.assertAlmostEqual(bd["tempo_bpm_from_mean_ibi"], 120.0, delta=1.0)
-        self.assertFalse(bd["tempo_outside_typical_range"])
-
-    def test_debug_flag(self):
-        _, m, _ = main.run_backend("synthetic.wav", with_report=False, axis1_method="chord_v1", axis1_debug=True)
-        self.assertIn("debug", m["axis1_chord_v1"]["notes"][0])
-        json.dumps(main._to_jsonable(m), allow_nan=False)
-
-    def test_unknown_method_rejected_before_separation(self):
-        calls = []
-        orig = main.separate
-        main.separate = lambda p: calls.append(p)
+    def test_axes_are_independent(self):
+        # Moving the vocal by 30 c changes Axis 2 and leaves every Axis 1 note score unchanged.
+        sharp = run(cents=30.0)
+        self.assertEqual([n["axis1"]["harmonic_fit"] for n in sharp["notes"]], [n["axis1"]["harmonic_fit"] for n in self.base["notes"]])
+        self.assertNotEqual(sharp["axis2"]["mean_absolute_predicted_deviation_cents"], self.base["axis2"]["mean_absolute_predicted_deviation_cents"])
+        # The only designed path from the accompaniment into Axis 2 is the tuning reference (it sets
+        # the note targets). With the tuning held fixed, changing the chords changes Axis 1 and
+        # leaves Axis 2 bit-identical.
+        import harmony
+        saved = [(harmony, "estimate_tuning_semitones", harmony.estimate_tuning_semitones)]
+        harmony.estimate_tuning_semitones = lambda y, sr: 0.0
         try:
-            with self.assertRaises(ValueError):
-                main.run_backend("x.wav", with_report=False, axis1_method="chord_v2")
+            same = run()
+            other = run(chords=[(0.0, 12.0, (1, 5, 8))])      # C#/Db major under a C-major melody
         finally:
-            main.separate = orig
-        self.assertEqual(calls, [])
+            SYN.unpatch(saved)
+        self.assertEqual([n["axis2"] for n in other["notes"]], [n["axis2"] for n in same["notes"]])
+        self.assertEqual(other["axis2"], same["axis2"])
+        self.assertLess(other["axis1"]["harmonic_fit_index"], same["axis1"]["harmonic_fit_index"] - 0.3)
+        # Never combined.
+        for r in (self.base, sharp, other):
+            self.assertFalse(any(k in r for k in ("overall", "overall_score", "combined_score")))
 
-    def test_report_prompt(self):
-        _, m_leg, _ = self.legacy
-        _, m, _ = self.chord
-        self.assertEqual(main.build_report_prompt(m_leg), main.build_gemini_prompt(m_leg))
-        p = main.build_report_prompt(m)
-        self.assertIn("EXPERIMENTAL CHORD-BASED INDEX", p)
+    def test_quiet_accompaniment_trusted(self):
+        r = run(level_db=-30.0)
+        self.assertEqual(r["audio_diagnostics"]["accompaniment"]["status"], "PRESENT_QUIET")
+        self.assertIsNotNone(r["axis1"]["harmonic_fit_index"])
+
+    def test_a_cappella_axis1_unmeasured_axis2_on_a440(self):
+        r = run(accompaniment=False)
+        ad = r["audio_diagnostics"]
+        self.assertFalse(ad["accompaniment"]["trusted"])
+        self.assertIn(ad["accompaniment"]["status"], ("ABSENT", "RESIDUE_ONLY"))
+        self.assertEqual(ad["tuning_source"], "fallback_a440_no_trusted_accompaniment")
+        self.assertEqual(ad["tuning_offset_cents"], 0.0)
+        self.assertIsNone(r["axis1"]["harmonic_fit_index"])               # unmeasured -> null, never 0
+        self.assertEqual(r["axis1"]["status"], "NO_HARMONIC_REFERENCE")
+        self.assertTrue(all(n["axis1"]["harmonic_fit"] is None for n in r["notes"]))
+        self.assertEqual(r["axis2"]["status"], "SCORED")
+        self.assertTrue(any("TUNING_FALLBACK_A440" in w for w in r["axis2"]["applicability_warnings"]))
+        json.dumps(r, allow_nan=False)
+        p = reporting.build_report_prompt(r)
+        self.assertIn("HARMONIC FIT - NOT MEASURED", p)
+        self.assertIn("standard A440", p)
+
+    def test_no_vocals_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            run(melody=())
+
+    def test_diagnostics_on_request(self):
+        r = run(include_diagnostics=True)
+        d = r["diagnostics"]
+        self.assertEqual(len(d["axis1_note_hypotheses"]), len(r["notes"]))
+        self.assertTrue(d["chord_timeline"])
+        self.assertEqual(len(d["axis2"]["per_note"][0]["rf_features"]), 24)
+        self.assertEqual(len(d["axis2"]["per_note"][0]["natural_features"]), 71)
+        json.dumps(r, allow_nan=False)
+
+    def test_report_prompt_is_numeric_and_honest(self):
+        p = reporting.build_report_prompt(self.base)
         self.assertIn("NOT a percentage", p)
-        self.assertNotIn("nan", p.lower().replace("never combine", ""))
-        self.assertNotIn("synthetic.wav", p)
-        # legacy part of the prompt is preserved verbatim around the insertion
-        self.assertTrue(p.startswith(main.build_gemini_prompt(m).split("\n\nContext:\n")[0]))
+        self.assertIn("never average or combine", p)
+        self.assertIn("different", p)            # model estimate vs raw deviation distinguished
+        self.assertNotIn("x.wav", p)
+
+    def test_visualizations(self):
+        v = self.base["visualizations"]
+        self.assertGreater(len(v["intonation_timeline"]), len(self.base["notes"]))
+        self.assertTrue(any(p[1] is None for p in v["intonation_timeline"]))   # pen lifts across rests
 
 
-class TestNoAccompaniment(_Patched):
-    accompaniment = False
+class TestModelMissing(unittest.TestCase):
+    def test_run_analysis_fails_before_separation(self):
+        called = []
+        saved = [(main, "separate", main.separate), (main, "load_model", main.load_model)]
 
-    def test_unscored_both_methods(self):
-        _, m_leg, _ = self.legacy
-        _, m, _ = self.chord
-        self.assertIsNone(m_leg["key_compliance"])
-        self.assertIsNone(m["key_compliance"])
-        c = m["axis1_chord_v1"]
-        self.assertEqual(c["summary"]["status"], "NO_HARMONIC_REFERENCE")
-        self.assertIsNone(c["summary"]["harmonic_compatibility_index"])
-        self.assertTrue(all(not n["scored"] for n in c["notes"]))
-        json.dumps(main._to_jsonable(m), allow_nan=False)
-        self.assertIn("NOT MEASURED", main.build_report_prompt(m))
+        def missing():
+            raise M.Axis2ModelUnavailable("missing")
+
+        main.separate = lambda p: called.append(p)
+        main.load_model = missing
+        try:
+            with self.assertRaises(M.Axis2ModelUnavailable):
+                main.run_analysis("x.wav", with_report=False)
+        finally:
+            SYN.unpatch(saved)
+        self.assertEqual(called, [])
 
 
+@unittest.skipUnless(MODELS_PRESENT, "frozen Axis 2 model files not provisioned")
 class TestAPI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from fastapi.testclient import TestClient
         import api
+        cls.api = api
         cls._saved = SYN.patch_backend(main, accompaniment=True, report="REPORT")
-        cls.client = TestClient(api.app)
+        cls.client_cm = TestClient(api.app)
+        cls.client = cls.client_cm.__enter__()          # runs the lifespan (model load)
 
     @classmethod
     def tearDownClass(cls):
+        cls.client_cm.__exit__(None, None, None)
         SYN.unpatch(cls._saved)
 
-    def post(self, **data):
-        files = {"file": ("song.wav", io.BytesIO(b"RIFF0000WAVE"), "audio/wav")}
-        return self.client.post("/analyze", files=files, data=data)
+    def post(self, name="song.wav", content=b"RIFF0000WAVE", **data):
+        return self.client.post("/analyze", files={"file": (name, io.BytesIO(content), "audio/wav")}, data=data)
 
-    def test_default_is_legacy(self):
+    def test_ok_schema(self):
         r = self.post()
         self.assertEqual(r.status_code, 200, r.text)
-        body = r.json()
-        self.assertEqual(set(body), {"metrics", "graph_points", "report"})
-        self.assertEqual(set(body["metrics"]), V2_KEYS)
+        body = json.loads(r.text)                          # strict JSON
+        self.assertEqual(set(body), TOP_KEYS | {"diagnostics"})
+        self.assertIsNone(body["diagnostics"])
         self.assertEqual(body["report"], "REPORT")
-        r2 = self.post(axis1_method="legacy")
-        self.assertEqual(r2.json(), body)
+        r2 = self.post(diagnostics="true")
+        self.assertIsNotNone(r2.json()["diagnostics"])
 
-    def test_chord_v1_backward_compatible(self):
-        leg = self.post().json()
-        r = self.post(axis1_method="chord_v1")
-        self.assertEqual(r.status_code, 200, r.text)
-        body = r.json()
-        self.assertEqual({k: body["metrics"][k] for k in V2_KEYS}, leg["metrics"])
-        self.assertEqual(body["graph_points"], leg["graph_points"])
-        self.assertIn("axis1_chord_v1", body["metrics"])
-        json.loads(r.text)                                                # strict JSON
+    def test_validation(self):
+        self.assertEqual(self.post(name="song.txt").status_code, 415)
+        self.assertEqual(self.post(content=b"").status_code, 400)
+        old = self.api.MAX_UPLOAD_BYTES
+        try:
+            self.api.MAX_UPLOAD_BYTES = 4
+            self.assertEqual(self.post().status_code, 413)
+        finally:
+            self.api.MAX_UPLOAD_BYTES = old
+        # retired parameter is not a mode switch any more: ignored, not honoured
+        self.assertEqual(self.post(axis1_method="legacy").status_code, 200)
 
-    def test_invalid_method_and_existing_validation(self):
-        self.assertEqual(self.post(axis1_method="bogus").status_code, 400)
-        files = {"file": ("song.txt", io.BytesIO(b"x"), "text/plain")}
-        self.assertEqual(self.client.post("/analyze", files=files).status_code, 415)
-        files = {"file": ("song.wav", io.BytesIO(b""), "audio/wav")}
-        self.assertEqual(self.client.post("/analyze", files=files).status_code, 400)
+    def test_invalid_audio_and_no_vocals_are_422(self):
+        saved = [(main, "separate", main.separate)]
+
+        def bad(path):
+            raise ValueError("The uploaded file could not be decoded as audio.")
+
+        main.separate = bad
+        try:
+            r = self.post()
+        finally:
+            SYN.unpatch(saved)
+        self.assertEqual(r.status_code, 422)
+        self.assertIn("could not be decoded", r.json()["detail"])
+        saved = [(main, "detect_pitch", main.detect_pitch)]
+        main.detect_pitch = lambda y, sr: SYN.make_pitch_track(melody=())
+        try:
+            r = self.post()
+        finally:
+            SYN.unpatch(saved)
+        self.assertEqual(r.status_code, 422)
+
+    def test_model_unavailable_is_503(self):
+        saved = [(main, "load_model", main.load_model)]
+
+        def missing():
+            raise M.Axis2ModelUnavailable("gone")
+
+        main.load_model = missing
+        try:
+            r = self.post()
+        finally:
+            SYN.unpatch(saved)
+        self.assertEqual(r.status_code, 503)
 
     def test_health(self):
-        self.assertEqual(self.client.get("/health").json(), {"status": "ok"})
+        h = self.client.get("/health").json()
+        self.assertEqual(h["status"], "ok")
+        self.assertEqual(h["axis2_model"], M.MODEL_VERSION)
 
 
 if __name__ == "__main__":

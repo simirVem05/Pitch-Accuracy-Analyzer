@@ -9,21 +9,21 @@ import { analyzeAudio } from "./lib/api";
 export default function App() {
   const [status, setStatus] = useState("idle"); // idle | loading | done | error
   const [error, setError] = useState("");
-  const [metrics, setMetrics] = useState(null);
+  const [result, setResult] = useState(null);
   const [graphPoints, setGraphPoints] = useState([]);
   const [report, setReport] = useState("");
 
   async function handleAnalyze({ file }) {
     setStatus("loading");
     setError("");
-    setMetrics(null);
+    setResult(null);
     setGraphPoints([]);
     setReport("");
 
     try {
       const data = await analyzeAudio({ file });
-      setMetrics(data.metrics);
-      setGraphPoints(data.graph_points);
+      setResult(data);
+      setGraphPoints(data.visualizations?.intonation_timeline || []);
       setReport(data.report);
       setStatus("done");
     } catch (e) {
@@ -88,7 +88,7 @@ export default function App() {
                 <PerformanceChart graphPoints={graphPoints} />
               </div>
               <div className="lg:col-span-4">
-                <MetricsPanel metrics={metrics} />
+                <MetricsPanel result={result} />
                 <button
                   onClick={() => setStatus("idle")}
                   className="mt-4 w-full rounded-2xl border border-white/15 bg-black/40 text-white py-3 text-sm hover:border-white/25 hover:bg-black/55 transition"

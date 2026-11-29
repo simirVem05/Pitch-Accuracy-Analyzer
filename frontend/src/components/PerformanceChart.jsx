@@ -6,7 +6,6 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
   CartesianGrid,
 } from "recharts";
 
@@ -18,9 +17,9 @@ function fmtTime(sec) {
   return `${m}:${r.toFixed(0).padStart(2, "0")}`;
 }
 
-function fmtPct(v) {
+function fmtCents(v) {
   if (v === null || v === undefined) return "N/A";
-  return `${(Number(v) || 0).toFixed(1)}%`;
+  return `${(Number(v) || 0).toFixed(1)}¢`;
 }
 
 export default function PerformanceChart({ graphPoints }) {
@@ -29,8 +28,8 @@ export default function PerformanceChart({ graphPoints }) {
       (graphPoints || []).map(([t, s]) => ({
         t: Number(t) || 0,
         // Preserve null so the line breaks across silences instead of
-        // interpolating through a rest.
-        score: s === null ? null : (Number(s) || 0) * 100,
+        // interpolating through a rest. Values are predicted |deviation| in cents.
+        score: s === null ? null : Number(s) || 0,
       })),
     [graphPoints]
   );
@@ -39,7 +38,7 @@ export default function PerformanceChart({ graphPoints }) {
     <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
       <div className="flex items-center justify-between mb-3">
         <div className="text-sm font-medium text-white/90">Intonation Over Time</div>
-        <div className="text-xs text-white/50">Score (0–100%)</div>
+        <div className="text-xs text-white/50">Estimated deviation (¢, lower is closer)</div>
       </div>
 
       <div className="h-[320px] md:h-[420px]">
@@ -58,8 +57,9 @@ export default function PerformanceChart({ graphPoints }) {
               minTickGap={24}
             />
             <YAxis
-              domain={[0, 100]}
-              tickFormatter={(v) => `${v}%`}
+              domain={[0, 50]}
+              allowDataOverflow
+              tickFormatter={(v) => `${v}¢`}
               stroke="rgba(255,255,255,0.35)"
               tick={{ fill: "rgba(255,255,255,0.6)", fontSize: 12 }}
               axisLine={{ strokeOpacity: 0.2 }}
@@ -67,8 +67,6 @@ export default function PerformanceChart({ graphPoints }) {
               width={42}
             />
 
-            <ReferenceLine y={60} stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-            <ReferenceLine y={80} stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
 
             <Tooltip
               contentStyle={{
@@ -77,7 +75,7 @@ export default function PerformanceChart({ graphPoints }) {
                 borderRadius: 12,
               }}
               labelStyle={{ color: "rgba(255,255,255,0.7)" }}
-              formatter={(value) => [fmtPct(value), "Intonation"]}
+              formatter={(value) => [fmtCents(value), "Deviation"]}
               labelFormatter={(label) => `Time: ${fmtTime(label)}`}
             />
 
@@ -95,8 +93,8 @@ export default function PerformanceChart({ graphPoints }) {
       </div>
 
       <div className="mt-3 text-xs text-white/50">
-        Each sustained note is drawn at its own width; gaps are rests. This graph
-        shows intonation only — key compliance is reported separately.
+        Each note is drawn at its own width; gaps are rests. This graph shows the
+        model's estimated pitch-center deviation per note — harmonic fit is reported separately.
       </div>
     </div>
   );

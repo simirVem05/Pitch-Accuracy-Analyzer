@@ -1,0 +1,1146 @@
+{
+ "reference_revision": "6f15b546",
+ "songs": 63,
+ "cases": 126,
+ "all_identical": true,
+ "ignored_fields": [
+  "dominant_chord",
+  "interpretation"
+ ],
+ "per_case": [
+  {
+   "song": "adele_hello",
+   "case": "no_mask",
+   "notes": 523,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7845804333026886,
+   "index_ref": 0.7845804333026886
+  },
+  {
+   "song": "adele_hello",
+   "case": "mask",
+   "notes": 523,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.785253673162868,
+   "index_ref": 0.785253673162868
+  },
+  {
+   "song": "amy_winehouse_love_is_a_losing_game_audio",
+   "case": "no_mask",
+   "notes": 292,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.797355800664966,
+   "index_ref": 0.797355800664966
+  },
+  {
+   "song": "amy_winehouse_love_is_a_losing_game_audio",
+   "case": "mask",
+   "notes": 292,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7787364311410752,
+   "index_ref": 0.7787364311410752
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "case": "no_mask",
+   "notes": 550,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6961112275994212,
+   "index_ref": 0.6961112275994212
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "case": "mask",
+   "notes": 550,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6964985903218741,
+   "index_ref": 0.6964985903218741
+  },
+  {
+   "song": "at_last",
+   "case": "no_mask",
+   "notes": 278,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6760672615852454,
+   "index_ref": 0.6760672615852454
+  },
+  {
+   "song": "at_last",
+   "case": "mask",
+   "notes": 278,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6899746484459363,
+   "index_ref": 0.6899746484459363
+  },
+  {
+   "song": "billiejean_mj_full_song",
+   "case": "no_mask",
+   "notes": 563,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7418801493720955,
+   "index_ref": 0.7418801493720955
+  },
+  {
+   "song": "billiejean_mj_full_song",
+   "case": "mask",
+   "notes": 563,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7420975521862092,
+   "index_ref": 0.7420975521862092
+  },
+  {
+   "song": "black_beatles",
+   "case": "no_mask",
+   "notes": 752,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7392933009410957,
+   "index_ref": 0.7392933009410957
+  },
+  {
+   "song": "black_beatles",
+   "case": "mask",
+   "notes": 752,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7471214486234599,
+   "index_ref": 0.7471214486234599
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "case": "no_mask",
+   "notes": 481,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7764215279927392,
+   "index_ref": 0.7764215279927392
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "case": "mask",
+   "notes": 481,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7780820318387252,
+   "index_ref": 0.7780820318387252
+  },
+  {
+   "song": "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "case": "no_mask",
+   "notes": 595,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.800551584807446,
+   "index_ref": 0.800551584807446
+  },
+  {
+   "song": "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "case": "mask",
+   "notes": 595,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7933994680468142,
+   "index_ref": 0.7933994680468142
+  },
+  {
+   "song": "chris_stapleton_tennessee_whiskey_official_audio",
+   "case": "no_mask",
+   "notes": 552,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6961067164468332,
+   "index_ref": 0.6961067164468332
+  },
+  {
+   "song": "chris_stapleton_tennessee_whiskey_official_audio",
+   "case": "mask",
+   "notes": 552,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.686001260130254,
+   "index_ref": 0.686001260130254
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "case": "no_mask",
+   "notes": 510,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7379299777671415,
+   "index_ref": 0.7379299777671415
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "case": "mask",
+   "notes": 510,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7404270696363269,
+   "index_ref": 0.7404270696363269
+  },
+  {
+   "song": "ckay_love_nwantinti_official_audio",
+   "case": "no_mask",
+   "notes": 370,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7170690500728157,
+   "index_ref": 0.7170690500728157
+  },
+  {
+   "song": "ckay_love_nwantinti_official_audio",
+   "case": "mask",
+   "notes": 370,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7190815947016729,
+   "index_ref": 0.7190815947016729
+  },
+  {
+   "song": "dangerously_in_love",
+   "case": "no_mask",
+   "notes": 731,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7232481050204667,
+   "index_ref": 0.7232481050204667
+  },
+  {
+   "song": "dangerously_in_love",
+   "case": "mask",
+   "notes": 731,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7281117951526228,
+   "index_ref": 0.7281117951526228
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "case": "no_mask",
+   "notes": 486,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7515747818917906,
+   "index_ref": 0.7515747818917906
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "case": "mask",
+   "notes": 486,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7488750490733252,
+   "index_ref": 0.7488750490733252
+  },
+  {
+   "song": "don_t",
+   "case": "no_mask",
+   "notes": 391,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.692670646162832,
+   "index_ref": 0.692670646162832
+  },
+  {
+   "song": "don_t",
+   "case": "mask",
+   "notes": 391,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6932446033539991,
+   "index_ref": 0.6932446033539991
+  },
+  {
+   "song": "ella_langley_choosin_texas_lyrics",
+   "case": "no_mask",
+   "notes": 479,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7597964148227916,
+   "index_ref": 0.7597964148227916
+  },
+  {
+   "song": "ella_langley_choosin_texas_lyrics",
+   "case": "mask",
+   "notes": 479,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7559055205835041,
+   "index_ref": 0.7559055205835041
+  },
+  {
+   "song": "florence_the_machine_never_let_me_go",
+   "case": "no_mask",
+   "notes": 516,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7541209183993771,
+   "index_ref": 0.7541209183993771
+  },
+  {
+   "song": "florence_the_machine_never_let_me_go",
+   "case": "mask",
+   "notes": 516,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7539858883329189,
+   "index_ref": 0.7539858883329189
+  },
+  {
+   "song": "floyymenor_gata_only_ft_cris_mj_letralyrics",
+   "case": "no_mask",
+   "notes": 547,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7856837000841759,
+   "index_ref": 0.7856837000841759
+  },
+  {
+   "song": "floyymenor_gata_only_ft_cris_mj_letralyrics",
+   "case": "mask",
+   "notes": 547,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7891864087072081,
+   "index_ref": 0.7891864087072081
+  },
+  {
+   "song": "frank_ocean_pink_white",
+   "case": "no_mask",
+   "notes": 331,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7929571258324299,
+   "index_ref": 0.7929571258324299
+  },
+  {
+   "song": "frank_ocean_pink_white",
+   "case": "mask",
+   "notes": 331,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7961930144335956,
+   "index_ref": 0.7961930144335956
+  },
+  {
+   "song": "giveon_heartbreak_anniversary_audio",
+   "case": "no_mask",
+   "notes": 476,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6796399780261498,
+   "index_ref": 0.6796399780261498
+  },
+  {
+   "song": "giveon_heartbreak_anniversary_audio",
+   "case": "mask",
+   "notes": 476,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.672096388572974,
+   "index_ref": 0.672096388572974
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "case": "no_mask",
+   "notes": 387,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7801542888092926,
+   "index_ref": 0.7801542888092926
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "case": "mask",
+   "notes": 387,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7724370979351646,
+   "index_ref": 0.7724370979351646
+  },
+  {
+   "song": "i_have_nothing",
+   "case": "no_mask",
+   "notes": 627,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7768334013356621,
+   "index_ref": 0.7768334013356621
+  },
+  {
+   "song": "i_have_nothing",
+   "case": "mask",
+   "notes": 627,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7803327058815022,
+   "index_ref": 0.7803327058815022
+  },
+  {
+   "song": "if_i_ain_t_got_you_alicia_keys_hq_audio",
+   "case": "no_mask",
+   "notes": 607,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7143525116317495,
+   "index_ref": 0.7143525116317495
+  },
+  {
+   "song": "if_i_ain_t_got_you_alicia_keys_hq_audio",
+   "case": "mask",
+   "notes": 607,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7173458378276919,
+   "index_ref": 0.7173458378276919
+  },
+  {
+   "song": "jazmine_sullivan_bust_your_windows_audio",
+   "case": "no_mask",
+   "notes": 754,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6650507798828554,
+   "index_ref": 0.6650507798828554
+  },
+  {
+   "song": "jazmine_sullivan_bust_your_windows_audio",
+   "case": "mask",
+   "notes": 754,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6705642591233031,
+   "index_ref": 0.6705642591233031
+  },
+  {
+   "song": "jeff_buckley_hallelujah",
+   "case": "no_mask",
+   "notes": 748,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7561496051522635,
+   "index_ref": 0.7561496051522635
+  },
+  {
+   "song": "jeff_buckley_hallelujah",
+   "case": "mask",
+   "notes": 748,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7584190040031793,
+   "index_ref": 0.7584190040031793
+  },
+  {
+   "song": "jennifer_hudson_spotlight",
+   "case": "no_mask",
+   "notes": 739,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6859475385095766,
+   "index_ref": 0.6859475385095766
+  },
+  {
+   "song": "jennifer_hudson_spotlight",
+   "case": "mask",
+   "notes": 739,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6914375488062642,
+   "index_ref": 0.6914375488062642
+  },
+  {
+   "song": "jessie_j_who_you_are_audio",
+   "case": "no_mask",
+   "notes": 512,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7007852001425517,
+   "index_ref": 0.7007852001425517
+  },
+  {
+   "song": "jessie_j_who_you_are_audio",
+   "case": "mask",
+   "notes": 512,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6992481418143365,
+   "index_ref": 0.6992481418143365
+  },
+  {
+   "song": "jingle_bells_with_lyrics_christmas_songs_hd_christmas_songs_and_carols",
+   "case": "no_mask",
+   "notes": 157,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8854785178029897,
+   "index_ref": 0.8854785178029897
+  },
+  {
+   "song": "jingle_bells_with_lyrics_christmas_songs_hd_christmas_songs_and_carols",
+   "case": "mask",
+   "notes": 157,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.880797211285613,
+   "index_ref": 0.880797211285613
+  },
+  {
+   "song": "john_legend_ordinary_people_hq",
+   "case": "no_mask",
+   "notes": 638,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6769989594824227,
+   "index_ref": 0.6769989594824227
+  },
+  {
+   "song": "john_legend_ordinary_people_hq",
+   "case": "mask",
+   "notes": 638,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.683121998539235,
+   "index_ref": 0.683121998539235
+  },
+  {
+   "song": "justin_bieber_baby_ft_ludacris",
+   "case": "no_mask",
+   "notes": 525,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7156477676397227,
+   "index_ref": 0.7156477676397227
+  },
+  {
+   "song": "justin_bieber_baby_ft_ludacris",
+   "case": "mask",
+   "notes": 525,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7073209667757736,
+   "index_ref": 0.7073209667757736
+  },
+  {
+   "song": "kacey_musgraves_rainbow_official_audio",
+   "case": "no_mask",
+   "notes": 393,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7882759660362744,
+   "index_ref": 0.7882759660362744
+  },
+  {
+   "song": "kacey_musgraves_rainbow_official_audio",
+   "case": "mask",
+   "notes": 393,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.791985254603253,
+   "index_ref": 0.791985254603253
+  },
+  {
+   "song": "kelly_clarkson_because_of_you_audio",
+   "case": "no_mask",
+   "notes": 496,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7540290153170127,
+   "index_ref": 0.7540290153170127
+  },
+  {
+   "song": "kelly_clarkson_because_of_you_audio",
+   "case": "mask",
+   "notes": 496,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7488681088259903,
+   "index_ref": 0.7488681088259903
+  },
+  {
+   "song": "lady_gaga_million_reasons_official_audio",
+   "case": "no_mask",
+   "notes": 372,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7688305035141189,
+   "index_ref": 0.7688305035141189
+  },
+  {
+   "song": "lady_gaga_million_reasons_official_audio",
+   "case": "mask",
+   "notes": 372,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7741554433301598,
+   "index_ref": 0.7741554433301598
+  },
+  {
+   "song": "lately",
+   "case": "no_mask",
+   "notes": 493,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7422948573359767,
+   "index_ref": 0.7422948573359767
+  },
+  {
+   "song": "lately",
+   "case": "mask",
+   "notes": 493,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7394468004680685,
+   "index_ref": 0.7394468004680685
+  },
+  {
+   "song": "love_of_my_life",
+   "case": "no_mask",
+   "notes": 311,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8620681982138952,
+   "index_ref": 0.8620681982138952
+  },
+  {
+   "song": "love_of_my_life",
+   "case": "mask",
+   "notes": 311,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8638091510767774,
+   "index_ref": 0.8638091510767774
+  },
+  {
+   "song": "luis_fonsi_despacito_lyrics_lyric_video_ft_daddy_yankee",
+   "case": "no_mask",
+   "notes": 537,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8188438789749871,
+   "index_ref": 0.8188438789749871
+  },
+  {
+   "song": "luis_fonsi_despacito_lyrics_lyric_video_ft_daddy_yankee",
+   "case": "mask",
+   "notes": 537,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8269213188467157,
+   "index_ref": 0.8269213188467157
+  },
+  {
+   "song": "luis_miguel_hasta_que_me_olvides_video_con_letra",
+   "case": "no_mask",
+   "notes": 478,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7777520627795772,
+   "index_ref": 0.7777520627795772
+  },
+  {
+   "song": "luis_miguel_hasta_que_me_olvides_video_con_letra",
+   "case": "mask",
+   "notes": 478,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7731081959670989,
+   "index_ref": 0.7731081959670989
+  },
+  {
+   "song": "luther_vandross_here_and_now",
+   "case": "no_mask",
+   "notes": 876,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6836774784323086,
+   "index_ref": 0.6836774784323086
+  },
+  {
+   "song": "luther_vandross_here_and_now",
+   "case": "mask",
+   "notes": 876,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6870979795713749,
+   "index_ref": 0.6870979795713749
+  },
+  {
+   "song": "marc_anthony_ahora_quien_cover_audio_video",
+   "case": "no_mask",
+   "notes": 531,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7667908859660211,
+   "index_ref": 0.7667908859660211
+  },
+  {
+   "song": "marc_anthony_ahora_quien_cover_audio_video",
+   "case": "mask",
+   "notes": 531,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7597481497803458,
+   "index_ref": 0.7597481497803458
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "case": "no_mask",
+   "notes": 647,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7434357786157908,
+   "index_ref": 0.7434357786157908
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "case": "mask",
+   "notes": 647,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7492041813277311,
+   "index_ref": 0.7492041813277311
+  },
+  {
+   "song": "mark_ronson_uptown_funk_official_audio_ft_bruno_mars",
+   "case": "no_mask",
+   "notes": 449,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6436462749465276,
+   "index_ref": 0.6436462749465276
+  },
+  {
+   "song": "mark_ronson_uptown_funk_official_audio_ft_bruno_mars",
+   "case": "mask",
+   "notes": 449,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6357740121750404,
+   "index_ref": 0.6357740121750404
+  },
+  {
+   "song": "michael_jackson_chicago_official_audio",
+   "case": "no_mask",
+   "notes": 450,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8080941630900593,
+   "index_ref": 0.8080941630900593
+  },
+  {
+   "song": "michael_jackson_chicago_official_audio",
+   "case": "mask",
+   "notes": 450,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8063310193471434,
+   "index_ref": 0.8063310193471434
+  },
+  {
+   "song": "midas_the_jagaban_party_with_a_jagaban_lyrics",
+   "case": "no_mask",
+   "notes": 536,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7389973984988486,
+   "index_ref": 0.7389973984988486
+  },
+  {
+   "song": "midas_the_jagaban_party_with_a_jagaban_lyrics",
+   "case": "mask",
+   "notes": 536,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7398629940118322,
+   "index_ref": 0.7398629940118322
+  },
+  {
+   "song": "miguel_adorn_audio",
+   "case": "no_mask",
+   "notes": 539,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7036230727544143,
+   "index_ref": 0.7036230727544143
+  },
+  {
+   "song": "miguel_adorn_audio",
+   "case": "mask",
+   "notes": 539,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7063457450399185,
+   "index_ref": 0.7063457450399185
+  },
+  {
+   "song": "miley_cyrus_party_in_the_u_s_a_audio",
+   "case": "no_mask",
+   "notes": 393,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7762174198322378,
+   "index_ref": 0.7762174198322378
+  },
+  {
+   "song": "miley_cyrus_party_in_the_u_s_a_audio",
+   "case": "mask",
+   "notes": 393,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7602882013971723,
+   "index_ref": 0.7602882013971723
+  },
+  {
+   "song": "ne_yo_so_sick",
+   "case": "no_mask",
+   "notes": 579,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7559293170356595,
+   "index_ref": 0.7559293170356595
+  },
+  {
+   "song": "ne_yo_so_sick",
+   "case": "mask",
+   "notes": 579,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7557906799531935,
+   "index_ref": 0.7557906799531935
+  },
+  {
+   "song": "no_ordinary_love",
+   "case": "no_mask",
+   "notes": 542,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.706972938455332,
+   "index_ref": 0.706972938455332
+  },
+  {
+   "song": "no_ordinary_love",
+   "case": "mask",
+   "notes": 542,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7066041067640512,
+   "index_ref": 0.7066041067640512
+  },
+  {
+   "song": "norah_jones_don_t_know_why",
+   "case": "no_mask",
+   "notes": 363,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7154728818688646,
+   "index_ref": 0.7154728818688646
+  },
+  {
+   "song": "norah_jones_don_t_know_why",
+   "case": "mask",
+   "notes": 363,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7172887315699185,
+   "index_ref": 0.7172887315699185
+  },
+  {
+   "song": "one_dance_drake_full_song",
+   "case": "no_mask",
+   "notes": 426,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7465468838421955,
+   "index_ref": 0.7465468838421955
+  },
+  {
+   "song": "one_dance_drake_full_song",
+   "case": "mask",
+   "notes": 426,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7393520109960086,
+   "index_ref": 0.7393520109960086
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "case": "no_mask",
+   "notes": 451,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7481074259292207,
+   "index_ref": 0.7481074259292207
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "case": "mask",
+   "notes": 451,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7576505761307076,
+   "index_ref": 0.7576505761307076
+  },
+  {
+   "song": "post_malone_swae_lee_sunflower_spider_man_into_the_spider_verse",
+   "case": "no_mask",
+   "notes": 278,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8041384564752548,
+   "index_ref": 0.8041384564752548
+  },
+  {
+   "song": "post_malone_swae_lee_sunflower_spider_man_into_the_spider_verse",
+   "case": "mask",
+   "notes": 278,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8051830100006666,
+   "index_ref": 0.8051830100006666
+  },
+  {
+   "song": "prince_royce_corazon_sin_cara_audio",
+   "case": "no_mask",
+   "notes": 440,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7603026742764908,
+   "index_ref": 0.7603026742764908
+  },
+  {
+   "song": "prince_royce_corazon_sin_cara_audio",
+   "case": "mask",
+   "notes": 440,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7580005776369166,
+   "index_ref": 0.7580005776369166
+  },
+  {
+   "song": "romeo_santos_propuesta_indecente_audio",
+   "case": "no_mask",
+   "notes": 485,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7566847793505065,
+   "index_ref": 0.7566847793505065
+  },
+  {
+   "song": "romeo_santos_propuesta_indecente_audio",
+   "case": "mask",
+   "notes": 485,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7738755346967439,
+   "index_ref": 0.7738755346967439
+  },
+  {
+   "song": "sam_smith_lay_me_down_lyric_video",
+   "case": "no_mask",
+   "notes": 526,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7677115501527809,
+   "index_ref": 0.7677115501527809
+  },
+  {
+   "song": "sam_smith_lay_me_down_lyric_video",
+   "case": "mask",
+   "notes": 526,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7635393246386692,
+   "index_ref": 0.7635393246386692
+  },
+  {
+   "song": "sheila_ki_jawani_audio_song_tees_maar_khan_katrina_kaif_vishal_dadlani_sunidhi_chauhan",
+   "case": "no_mask",
+   "notes": 634,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7206044042559265,
+   "index_ref": 0.7206044042559265
+  },
+  {
+   "song": "sheila_ki_jawani_audio_song_tees_maar_khan_katrina_kaif_vishal_dadlani_sunidhi_chauhan",
+   "case": "mask",
+   "notes": 634,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7134651739865342,
+   "index_ref": 0.7134651739865342
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "case": "no_mask",
+   "notes": 398,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7838128809368984,
+   "index_ref": 0.7838128809368984
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "case": "mask",
+   "notes": 398,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7904819224508177,
+   "index_ref": 0.7904819224508177
+  },
+  {
+   "song": "teri_ore_full_audio_singh_is_kinng_akshay_kkatrina_kpritamrahat_fateh_ali_khanshreya_ghoshal",
+   "case": "no_mask",
+   "notes": 761,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7912187896772368,
+   "index_ref": 0.7912187896772368
+  },
+  {
+   "song": "teri_ore_full_audio_singh_is_kinng_akshay_kkatrina_kpritamrahat_fateh_ali_khanshreya_ghoshal",
+   "case": "mask",
+   "notes": 761,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7900258714755981,
+   "index_ref": 0.7900258714755981
+  },
+  {
+   "song": "the_weeknd_starboy_audio_ft_daft_punk",
+   "case": "no_mask",
+   "notes": 347,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8213097463906895,
+   "index_ref": 0.8213097463906895
+  },
+  {
+   "song": "the_weeknd_starboy_audio_ft_daft_punk",
+   "case": "mask",
+   "notes": 347,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8240310566311301,
+   "index_ref": 0.8240310566311301
+  },
+  {
+   "song": "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+   "case": "no_mask",
+   "notes": 489,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7639441983086414,
+   "index_ref": 0.7639441983086414
+  },
+  {
+   "song": "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+   "case": "mask",
+   "notes": 489,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7696075752082823,
+   "index_ref": 0.7696075752082823
+  },
+  {
+   "song": "usher_burn",
+   "case": "no_mask",
+   "notes": 667,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7603961172313604,
+   "index_ref": 0.7603961172313604
+  },
+  {
+   "song": "usher_burn",
+   "case": "mask",
+   "notes": 667,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7601490447969192,
+   "index_ref": 0.7601490447969192
+  },
+  {
+   "song": "wild_thoughts",
+   "case": "no_mask",
+   "notes": 475,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6988998488538942,
+   "index_ref": 0.6988998488538942
+  },
+  {
+   "song": "wild_thoughts",
+   "case": "mask",
+   "notes": 475,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7076336335818068,
+   "index_ref": 0.7076336335818068
+  },
+  {
+   "song": "work_rihanna_full_song",
+   "case": "no_mask",
+   "notes": 592,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6945426783000433,
+   "index_ref": 0.6945426783000433
+  },
+  {
+   "song": "work_rihanna_full_song",
+   "case": "mask",
+   "notes": 592,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.6967815738119475,
+   "index_ref": 0.6967815738119475
+  },
+  {
+   "song": "you_make_me_feel_like_a_natural_woman",
+   "case": "no_mask",
+   "notes": 368,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.757496246825921,
+   "index_ref": 0.757496246825921
+  },
+  {
+   "song": "you_make_me_feel_like_a_natural_woman",
+   "case": "mask",
+   "notes": 368,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.7497837822452477,
+   "index_ref": 0.7497837822452477
+  },
+  {
+   "song": "you_raise_me_up",
+   "case": "no_mask",
+   "notes": 364,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8441483132289888,
+   "index_ref": 0.8441483132289888
+  },
+  {
+   "song": "you_raise_me_up",
+   "case": "mask",
+   "notes": 364,
+   "differences": [],
+   "n_differences": 0,
+   "index_new": 0.8468120667554175,
+   "index_ref": 0.8468120667554175
+  }
+ ]
+}

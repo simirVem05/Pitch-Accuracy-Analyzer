@@ -1,28 +1,55 @@
 from __future__ import annotations
 
+import logging
 import os
-import shutil
 import tempfile
-from typing import Any, Dict, List, Optional, Tuple
+from contextlib import asynccontextmanager
+from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from main import AXIS1_LEGACY, AXIS1_METHODS, run_backend
+from axis2_model import MODEL_VERSION, Axis2ModelUnavailable, load_model
+from main import SCHEMA_VERSION, run_analysis
 
+log = logging.getLogger(__name__)
 
 MAX_UPLOAD_BYTES = 60 * 1024 * 1024
 ALLOWED_SUFFIXES = {".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".aiff", ".aif"}
+COPY_CHUNK = 1024 * 1024
 
 
 class AnalyzeResponse(BaseModel):
-    metrics: Dict[str, Any]
-    graph_points: List[Tuple[float, Optional[float]]]
-    report: str
+    schema_version: str
+    axis1: Dict[str, Any]
+    axis2: Dict[str, Any]
+    audio_diagnostics: Dict[str, Any]
+    notes: List[Dict[str, Any]]
+    visualizations: Dict[str, Any]
+    report: Optional[str] = None
+    diagnostics: Optional[Dict[str, Any]] = None
 
 
-app = FastAPI(title="Pitch Accuracy Analyzer API", version="2.0.0")
+_model_error: Optional[str] = None
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Load and hash-verify the Axis 2 model once at startup, so the first request does not pay
+    # for it and a missing model is visible on /health immediately. A failure is recorded,
+    # not fatal: /analyze then answers 503 with the reason rather than scoring without it.
+    global _model_error
+    try:
+        load_model()
+        _model_error = None
+    except Axis2ModelUnavailable as e:
+        _model_error = str(e)
+        log.error("Axis 2 model unavailable: %s", e)
+    yield
+
+
+app = FastAPI(title="Pitch Accuracy Analyzer API", version=SCHEMA_VERSION, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,25 +61,19 @@ app.add_middleware(
 
 
 @app.get("/health")
-def health() -> Dict[str, str]:
-    return {"status": "ok"}
+def health() -> Dict[str, Any]:
+    return {"status": "ok" if _model_error is None else "degraded", "schema_version": SCHEMA_VERSION,
+            "axis2_model": MODEL_VERSION if _model_error is None else None, "axis2_model_error": _model_error}
 
 
-# Deliberately sync: separation and pitch tracking are minutes of blocking CPU
-# work, so this must run on the threadpool rather than the event loop.
-@app.post("/analyze", response_model=AnalyzeResponse)
+# Deliberately sync: separation and pitch tracking are minutes of blocking CPU work, so this
+# must run on the threadpool rather than the event loop.
+@app.post("/analyze", response_model=AnalyzeResponse, response_model_exclude_none=False)
 def analyze(
     file: UploadFile = File(...),
-    # Optional and experimental. Omitted (as the frontend does) -> legacy, and the
-    # response is exactly the production response. "chord_v1" adds fields to
-    # `metrics` without changing any existing one.
-    axis1_method: str = Form(AXIS1_LEGACY),
+    # Optional: include chord hypotheses, the chord timeline and Axis 2 feature vectors.
+    diagnostics: bool = Form(False),
 ) -> AnalyzeResponse:
-    if axis1_method not in AXIS1_METHODS:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Unsupported axis1_method. Supported: {', '.join(AXIS1_METHODS)}",
-        )
     if not file.filename:
         raise HTTPException(status_code=400, detail="Missing filename.")
 
@@ -65,27 +86,30 @@ def analyze(
 
     tmp_path = None
     try:
+        size = 0
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
             tmp_path = tmp.name
-            shutil.copyfileobj(file.file, tmp, length=1024 * 1024)
-
-        size = os.path.getsize(tmp_path)
+            # Size is enforced while streaming, so an oversized upload is never fully written.
+            while chunk := file.file.read(COPY_CHUNK):
+                size += len(chunk)
+                if size > MAX_UPLOAD_BYTES:
+                    raise HTTPException(status_code=413, detail=f"File exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.")
+                tmp.write(chunk)
         if size == 0:
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
-        if size > MAX_UPLOAD_BYTES:
-            raise HTTPException(
-                status_code=413,
-                detail=f"File is {size / 1e6:.0f} MB; limit is {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
-            )
 
-        graph_points, metrics, report = run_backend(tmp_path, axis1_method=axis1_method)
-        return AnalyzeResponse(metrics=metrics, graph_points=graph_points, report=report)
+        result = run_analysis(tmp_path, include_diagnostics=diagnostics)
+        return AnalyzeResponse(**result)
 
     except HTTPException:
         raise
+    except Axis2ModelUnavailable as e:
+        log.error("Axis 2 model unavailable: %s", e)
+        raise HTTPException(status_code=503, detail="The intonation model is not available on this server.")
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception:
+        log.exception("Analysis failed")
         raise HTTPException(status_code=500, detail="Analysis failed. See server logs for details.")
     finally:
         file.file.close()

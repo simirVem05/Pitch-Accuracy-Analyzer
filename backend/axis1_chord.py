@@ -1,10 +1,9 @@
 """
-Experimental chord-based Axis 1 (harmonic compatibility), method id "chord_v1".
+Axis 1 -- harmonic fit. The only Axis 1 algorithm in the backend; method id "chord_v1".
 
-OPT-IN ONLY. Production default remains the legacy local/global chroma score in
-harmony.score_key_compliance; this module never replaces `key_compliance`. It is
-a self-contained port (numpy only) of the configuration selected offline in
-ml/experiments/axis1_* and frozen for provisional integration:
+Are the notes the singer chose harmonically compatible with the accompaniment at the time
+they are sung? A self-contained numpy port of the configuration selected offline in
+ml/experiments/axis1_* (records: ml/experiments/axis1_backend_integration/):
 
   chord evidence  experiment 4 "M1" (= experiment 3 Dchord_Bfb), no context prior
   tier table      experiment 6 Table B (= experiment 2's table + six corrections)
@@ -13,18 +12,21 @@ ml/experiments/axis1_* and frozen for provisional integration:
   context         experiment 6/7 final rules D: PASSING, exact-return NEIGHBOR
                   (+ optional prepared SUSPENSION, same-pitch ANTICIPATION), 0.35 s
 
-Nothing here imports from ml/ or reads data/: production must not depend on
-experiment scripts or Git-ignored files. Parity with the experiment code is
-checked by ml/experiments/axis1_backend_integration/parity_check.py.
+Nothing here imports from ml/ or reads data/: production must not depend on experiment
+scripts or Git-ignored files. Bit-for-bit parity with the experiment code was checked by
+ml/experiments/axis1_backend_integration/parity_check.py (at the commit recorded there), and
+parity of this file with that version by ml/experiments/backend_consolidation/axis1_parity.py.
 
 What the output is, and is not
 ------------------------------
-The note score is the *expected ordinal tier* of the sung pitch class under the
-estimated chord distribution of the accompaniment (T1 chord tone 1, T2 stable
-extension 2/3, T3 tension 1/3, T4 clash 0). It is a theory-derived ordinal index,
-NOT a validated percentage and NOT a perceptual judgement: no listener data has
-been collected. Chord identity is estimated from the accompaniment chroma only;
-the vocal pitch is never used to decide which chord is present.
+The note score is the *expected ordinal tier* of the sung pitch class under the estimated
+chord distribution of the accompaniment (T1 chord tone 1, T2 stable extension 2/3, T3
+tension 1/3, T4 clash 0). It is a theory-derived ordinal index, NOT a validated percentage
+and NOT a perceptual judgement: no listener data has been collected. It is not key
+compliance, not a test of whether the note is literally present in the accompaniment, and
+not a comparison with the original melody. Chord identity is estimated from the
+accompaniment chroma only; the vocal pitch is never used to decide which chord is present,
+so the score cannot search for a chord that makes the sung note fit.
 """
 
 from __future__ import annotations
@@ -583,6 +585,43 @@ def _tier_reason(h: float) -> str:
     return "T4_CLASH"
 
 
+def _dominant_chord(state: "SegmentState", j: int) -> Optional[Dict[str, Any]]:
+    """Top chord hypothesis of the beat segment covering most of the note (reporting only)."""
+    if j < 0 or not np.isfinite(state.weights[j][0]):
+        return None
+    k = int(np.argsort(-state.weights[j], kind="stable")[0])
+    return {"chord": VOCAB.names[k], "weight": _f(state.weights[j][k]), "segment_status": str(state.status[j])}
+
+
+def chord_timeline(salience: np.ndarray, frame_times: np.ndarray, beat_times: np.ndarray, top_n: int = 3) -> List[Dict[str, Any]]:
+    """
+    Per beat segment: span, tracked or extrapolated beat grid, evidence status and the top
+    chord hypotheses with their weights. Diagnostic output; derived from the accompaniment
+    chroma only, exactly as score_chord_v1 sees it.
+    """
+    salience = np.asarray(salience, dtype=float)
+    frame_times = np.asarray(frame_times, dtype=float)
+    beat_times = np.asarray(beat_times, dtype=float)
+    if salience.ndim != 2 or salience.shape[1] == 0 or not np.all(np.isfinite(salience)):
+        return []
+    edges = beat_segments(frame_times, beat_times)
+    st = segment_state(segment_mean_chroma(salience, frame_times, edges))
+    out: List[Dict[str, Any]] = []
+    for j in range(len(edges) - 1):
+        W = st.weights[j]
+        top = []
+        if np.isfinite(W[0]):
+            for k in np.argsort(-W, kind="stable")[:top_n]:
+                top.append({"chord": VOCAB.names[k], "weight": _f(W[k]), "pearson_fit": _f(st.r[j, k]),
+                            "excess_fit": _f(st.c[j, k]), "eligible": bool(st.S[j, k])})
+        tracked = bool(beat_times.size >= 2 and edges[j] >= beat_times[0] - 1e-9 and edges[j + 1] <= beat_times[-1] + 1e-9)
+        out.append({"start_s": _f(edges[j]), "end_s": _f(edges[j + 1]), "beat_grid": "tracked" if tracked else "extrapolated",
+                    "status": str(st.status[j]), "fit_margin": _f(st.margin[j]), "top": top,
+                    "weight_kind": ("excess-fit share" if st.status[j] == STATUS_CHORD else
+                                    "softmax(fit/0.02) weight, NOT a probability" if st.status[j] == STATUS_LOW else None)})
+    return out
+
+
 def _wmean(v: np.ndarray, w: np.ndarray) -> Optional[float]:
     ok = np.isfinite(v) & np.isfinite(w)
     if not ok.any() or w[ok].sum() <= 0:
@@ -591,10 +630,10 @@ def _wmean(v: np.ndarray, w: np.ndarray) -> Optional[float]:
 
 
 INTERPRETATION = (
-    "Experimental ordinal index in [0, 1]: duration-weighted expected tier of each sung pitch "
-    "class under the estimated accompaniment chord (1 chord tone, 2/3 stable extension, 1/3 tension, "
-    "0 clash). Theory-derived and not listener-validated; not a percentage; not comparable to "
-    "key_compliance; never combine with intonation."
+    "Ordinal index in [0, 1]: duration-weighted expected tier of each sung pitch class under the "
+    "chords estimated from the accompaniment (1 chord tone, 2/3 stable extension, 1/3 tension, "
+    "0 clash). Theory-derived and not listener-validated; not a percentage; a low value is not by "
+    "itself evidence of a mistake; never combine with intonation."
 )
 
 
@@ -730,6 +769,7 @@ def score_chord_v1(
             "context": ({"rule": CONTEXT_RULE_NAMES[int(codes[i, pc[i]])], "adjusted": _f(ctxH[i])}
                         if context.enabled and scored[i] else None),
             "beat_extrapolated_share": float(extra[i] / tot[i]) if tot[i] > 0 else None,
+            "dominant_chord": _dominant_chord(state, int(dom[i])) if scored[i] else None,
         }
         if include_debug:
             j = int(dom[i])
@@ -792,11 +832,3 @@ def score_chord_v1(
         "segments": {"n": int(len(edges) - 1), "identity_diffuse_segments": int(comp["diffuse"].sum())},
     }
     return {"summary": summary, "notes": notes_out, "diagnostics": diagnostics, "config": cfg_out}
-
-
-def score_chord_v1_from_context(segments: Sequence[Dict[str, Any]], ctx: Any, **kwargs: Any) -> Dict[str, Any]:
-    """Convenience wrapper over a harmony.HarmonicContext (uses salience = CENS, frame_times, beats, tempo, tuning)."""
-    acc = getattr(ctx, "accompaniment", None) or {}
-    return score_chord_v1(segments, ctx.salience, ctx.frame_times, ctx.beat_times, tempo_bpm=float(ctx.tempo_bpm),
-                          tuning_cents=float(ctx.tuning_cents), has_accompaniment=bool(ctx.has_accompaniment),
-                          reference_reason=acc.get("reason"), chroma_version=getattr(ctx, "chroma_version", None), **kwargs)
