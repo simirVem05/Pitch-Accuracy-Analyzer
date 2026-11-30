@@ -1,0 +1,163 @@
+{
+ "baseline": {
+  "score": "prod"
+ },
+ "acoustic_opNLL": {
+  "score": "learned",
+  "tau": 0.15
+ },
+ "bass_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "bass_beta": 1,
+  "bass_mode": "root"
+ },
+ "key_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "key_lambda": 1
+ },
+ "repetition_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "rep_alpha": 1
+ },
+ "hmm_uniform_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "hmm_pstay": 0.3
+ },
+ "hmm_learned_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "hmm_pstay": 0.3,
+  "hmm_learned": true
+ },
+ "smooth_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "smooth": [
+   1,
+   0.5,
+   0.25
+  ]
+ },
+ "combined_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "hmm_pstay": 0.5,
+  "hmm_learned": true,
+  "bass_beta": 0.5,
+  "bass_mode": "tone"
+ },
+ "gated_low_tau_opNLL": {
+  "score": "gated",
+  "tau": 0.15
+ },
+ "gated_all_softmax_opNLL": {
+  "score": "gated",
+  "tau": 0.15,
+  "chord_tau": 0.1
+ },
+ "acoustic_opMAE": {
+  "score": "cosine",
+  "tau": 0.02
+ },
+ "bass_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "bass_beta": 2,
+  "bass_mode": "root"
+ },
+ "key_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "key_lambda": 3
+ },
+ "repetition_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "rep_alpha": 3
+ },
+ "hmm_uniform_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "hmm_pstay": 0.993
+ },
+ "hmm_learned_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "hmm_pstay": 0.993,
+  "hmm_learned": true
+ },
+ "smooth_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "smooth": [
+   1,
+   0.5
+  ]
+ },
+ "combined_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "hmm_pstay": 0.993,
+  "hmm_learned": true,
+  "key_lambda": 1,
+  "rep_alpha": 1,
+  "bass_beta": 2,
+  "bass_mode": "root"
+ },
+ "gated_low_tau_opMAE": {
+  "score": "gated",
+  "tau": 0.08
+ },
+ "gated_all_softmax_opMAE": {
+  "score": "gated",
+  "tau": 0.08,
+  "chord_tau": 0.02
+ },
+ "quality_placebo_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "qual_lambda": 1
+ },
+ "combined_placebo_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "hmm_pstay": 0.5,
+  "bass_beta": 0.5,
+  "bass_mode": "tone",
+  "qual_lambda": 0.5
+ },
+ "quality_placebo_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "qual_lambda": 2
+ },
+ "combined_placebo_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "hmm_pstay": 0.993,
+  "rep_alpha": 1,
+  "bass_beta": 2,
+  "bass_mode": "root",
+  "qual_lambda": 2
+ },
+ "context_fill_opMAE": {
+  "score": "cosine",
+  "tau": 0.02,
+  "fill": [
+   4,
+   0.5
+  ]
+ },
+ "context_fill_opNLL": {
+  "score": "learned",
+  "tau": 0.15,
+  "fill": [
+   4,
+   0.5
+  ]
+ }
+}

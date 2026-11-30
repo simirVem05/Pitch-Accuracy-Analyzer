@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Technical orientation for working in this repo. `README.md` is the high-level overview; this file is the internals. `docs/RESEARCH.md` is the evidence base — when this file and it disagree, it wins, and this file should be corrected.
+Technical orientation for working in this repo. `README.md` is the high-level overview; this file is the internals. `docs/research/v2-Research.md` is the evidence base — when this file and it disagree, it wins, and this file should be corrected.
 
 ## What the system is
 
@@ -61,7 +61,7 @@ ml/
   results/           baseline outputs, the v3 model ladder, final_model_test_results.md
   artifact_paths.py  resolver for relocated artifacts: final model dir, verify, restore
   artifact_relocation_manifest.json  every relocated file: old path, new path, SHA-256
-docs/              RESEARCH.md (evidence base), consolidation/ (the 2026-11-29 consolidation record)
+docs/              research/v2-Research.md (evidence base), research/chord-inference/ (Axis 1 chord-inference research), consolidation/ (the 2026-11-29 consolidation record)
 ```
 
 `data/` is gitignored, so the feature store, ML datasets, trained models and every real-audio output are **not under version control**. `docs/` is tracked.
@@ -638,6 +638,39 @@ Legacy fields and Axis 2 were identical between modes in all 28 runs.
 - **Compatibility vs the oracle** essentially unchanged: MAE 0.0056 → 0.0062 (clean), 0.0205 → 0.0206 (full); category means still land on the tier values (full: chord tone 0.97, extension 0.70, tension 0.38, clash 0.006).
 - **Axis 2** on the on-pitch synthetic voice: mean |prediction| 2.3–6.5 ¢ in 26 of 27 cases (raw median |core| 3–10 ¢). The exception is `12d_a_cappella_plus40`: no trusted accompaniment, so targets fall back to A440 and a voice 40 ¢ off standard pitch reads 29 ¢ (index 0.43) with the `TUNING_FALLBACK_A440` warning — designed behaviour, and a real limitation for a cappella singing in a non-A440 key.
 
+## Axis 1 chord-inference research (2026-11-29; research only, nothing integrated)
+
+`docs/research/chord-inference/` (start with `summary.md`, then `proposed_algorithm.md`); code
+`ml/experiments/axis1_chord_inference_research/`. External datasets, read-only: CASD (50 songs × 4 experts),
+McGill Billboard (890 entries, Chordino NNLS bass/treble chroma, no audio), GuitarSet (real guitar audio; downloaded
+from Zenodo to `Research-PAL-downloads/`), POP909-CL (accompaniment rendered with our synthesizer). Splits grouped by
+song/progression; each held-out split evaluated once; placebo controls throughout.
+
+New evidence, **measured against external labels, not yet in our own domain (Demucs `other` CENS)**:
+- **The production weights, not the chroma, are the main weakness.** ECE 0.45–0.48. 57% of weight falls on chords no CASD
+  expert chose. In LOW_EVIDENCE beats the τ = 0.02 softmax is ≥ 0.9 confident 37–54% of the time while right 24–37%.
+- **The Paradise F5 preference is mostly a Pearson artifact.** Mean-centring lets two-note templates win whenever a
+  third is present but weaker. Cosine similarity removes it (Paradise F5 26.7% → 2.2% of beats).
+- **Thirds are also genuinely absent.** 19.8% of POP909 beats, 16.9% of GuitarSet instructed triads. Annotators still
+  write the triad.
+- **Temporal marginals are the most robust gain.** Forward–backward marginals with learned rotation-invariant
+  transitions: −0.018 to −0.038 compatibility-vector MAE on all six held-out conditions. They transfer across datasets
+  and are insensitive to vocal leakage.
+- **The key prior is mostly chord-type frequency.** A song-independent quality-frequency placebo reproduces 85–93% of
+  its gain. The corpus priors are major-biased (Paradise: spurious F major).
+- **Calibration and compatibility MAE conflict without context.** Calibrated weights alone raise MAE everywhere, while
+  lowering squared error and severe errors.
+- **The best systems approach the expert floor.** CASD inter-expert compatibility floor 0.078; best systems
+  0.085–0.092; production 0.140.
+- **Small or negative effects:** bass helps roots (+5.6 pts) more than compatibility (−0.008); STFT, HPSS, learned
+  templates across domains and context fill do not help.
+
+Recommended minimal change, if approved: cosine score + HMM marginals with learned transitions, one weighting rule
+for all beats; keep excess fit and κ as diagnostics/abstention. Choosing calibrated vs sharp weights is a project
+decision about what H means, and needs in-domain labels. A mode-aware key/quality prior needs evaluation on
+minor/modal music first. These findings supersede none of experiments 1–7: experiment 5's excess-fit AUROC and
+experiment 4's placebo result are reproduced on external data.
+
 ## Working in this repo
 
 **Tests (82)**: `python -m unittest discover -s backend/tests` (pytest is not installed). Demucs and CREPE are replaced by synthetic stems (`tests/synthetic.py`); everything else, including the real frozen model, runs. Files: `test_axis1_chord.py` (tables, known chords, evidence states, timing, context, diagnostics), `test_harmonic_reference.py` (tuning units, every guard status, A440 fallback, local reference, Axis 1 abstention), `test_note_segmentation.py` (hard/short gaps, vibrato, scoops, tuning-corrected targets, frame alignment, store parity on two songs), `test_axis2.py` (index, features, loading integrity, tampering, missing files, env override, research parity sample), `test_integration.py` (schema, shared ids, independence of the axes, quiet accompaniment, a cappella, no vocals, diagnostics, report prompt, API 200/400/413/415/422/503, `/health`). Model- and data-dependent tests skip if the Git-ignored files are absent.
@@ -662,6 +695,6 @@ What still stands between these numbers and trust (details in `docs/consolidatio
 4. **The guard and the beat tracker** are heuristics with known blind spots (doubling accompaniment; drumless sections; tempo octave).
 5. **One real recording** has been run end to end.
 
-Recommended next steps, in order: listen-through review of the Paradise F♯ notes and low-evidence passages; real a cappella and quiet-accompaniment recordings for the guard; listener-verified chord labels for ~10 songs (`ml/experiments/axis1_real_chord_validation/ANNOTATING.md`) before recalibrating γ or the tiers; a small human-rated intonation set to replace the provisional index; beat fallback for drumless sections and mean-IBI extrapolation; a new held-out set before any further Axis 2 model selection.
+Recommended next steps, in order: decide on the chord-inference changes proposed in `docs/research/chord-inference/proposed_algorithm.md` (cosine + HMM marginals) and on the weighting operating point; listen-through review of the Paradise F♯ notes and low-evidence passages; real a cappella and quiet-accompaniment recordings for the guard; listener-verified chord labels for ~10 songs (`ml/experiments/axis1_real_chord_validation/ANNOTATING.md`) before recalibrating γ or the tiers; a small human-rated intonation set to replace the provisional index; beat fallback for drumless sections and mean-IBI extrapolation; a new held-out set before any further Axis 2 model selection.
 
 Deliberately not being done: octave checking (reversed by decision), a learned note-set generator for Axis 1 (no label exists, part of the target is undetermined, and feeding the vocal in leaks the answer), a high-accuracy dry-vocal mode (deferred), and any fallback scorer when the Axis 2 model is missing.

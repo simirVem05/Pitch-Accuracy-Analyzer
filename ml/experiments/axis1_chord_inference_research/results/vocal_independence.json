@@ -1,0 +1,776 @@
+{
+ "level1": {
+  "pop_I_vi_IV_V": {
+   "chord_weights_identical_across_vocal_variants": {
+    "baseline_prod": true,
+    "cosine_sharp": true,
+    "cosine_hmm_uniform": true,
+    "cosine_hmm_learned": true,
+    "cosine_key": true,
+    "cosine_repetition": true,
+    "pearson_calibrated": true
+   },
+   "accompaniment_status_by_variant": {
+    "chord_tones": "PRESENT",
+    "extensions": "PRESENT",
+    "dissonant": "PRESENT",
+    "low_register": "PRESENT",
+    "high_register": "PRESENT",
+    "loud": "PRESENT",
+    "quiet": "PRESENT",
+    "none": "NOT_ASSESSED"
+   }
+  },
+  "minor_i_iv_V": {
+   "chord_weights_identical_across_vocal_variants": {
+    "baseline_prod": true,
+    "cosine_sharp": true,
+    "cosine_hmm_uniform": true,
+    "cosine_hmm_learned": true,
+    "cosine_key": true,
+    "cosine_repetition": true,
+    "pearson_calibrated": true
+   },
+   "accompaniment_status_by_variant": {
+    "chord_tones": "PRESENT",
+    "extensions": "PRESENT",
+    "dissonant": "PRESENT",
+    "low_register": "PRESENT",
+    "high_register": "PRESENT",
+    "loud": "PRESENT",
+    "quiet": "PRESENT",
+    "none": "NOT_ASSESSED"
+   }
+  }
+ },
+ "level2": {
+  "pop_I_vi_IV_V": {
+   "methods": {
+    "baseline_prod": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.028273400301955198,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.012269227522462832,
+      "sung_pc_compat_shift": -0.022823527916778
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.00528597725420367,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.002699867534930199,
+      "sung_pc_compat_shift": -0.0042649261153520635
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.006361963782415754,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0019610600082467775,
+      "sung_pc_compat_shift": 0.0006461274441733052
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.02725166157205118,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.011648768445643757,
+      "sung_pc_compat_shift": -0.01805354658318652
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.03297070525971531,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.013616937909167647,
+      "sung_pc_compat_shift": 0.013333469349663934
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.04412870330861943,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.01786998814564548,
+      "sung_pc_compat_shift": -0.042224012915674285
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.015185363238169035,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0046548514706569915,
+      "sung_pc_compat_shift": -0.0006966671738650558
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.02277968210244708,
+      "top1_changed_share": 0.017857142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.009245814433821954,
+      "sung_pc_compat_shift": -0.010583297701574098
+     }
+    },
+    "cosine_sharp": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.015809072577781268,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0064525684937218305,
+      "sung_pc_compat_shift": -0.019967399669524814
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.0008683377495453143,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0009380701243050753,
+      "sung_pc_compat_shift": -0.0005013770936719425
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.0004808675539216088,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0006049407203892114,
+      "sung_pc_compat_shift": 0.0002816623880468016
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.010322234027397709,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.004803649364821107,
+      "sung_pc_compat_shift": -0.010910836297869094
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.010221850934934058,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.005650155235898499,
+      "sung_pc_compat_shift": 0.001160040556503681
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.039379721708418275,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.010984170450224798,
+      "sung_pc_compat_shift": -0.03831720891192657
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.0010418554799937326,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0009164686246434401,
+      "sung_pc_compat_shift": 0.00047185356881428164
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.011160562861713139,
+      "top1_changed_share": 0.017857142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.004335717573429138,
+      "sung_pc_compat_shift": -0.009683323637089665
+     }
+    },
+    "cosine_hmm_uniform": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 6.933048270429495e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.9401361862732012e-05,
+      "sung_pc_compat_shift": -8.111385110497193e-07
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 1.0307360578095197e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 2.97278398541709e-05,
+      "sung_pc_compat_shift": -0.0001118143764465597
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 6.088780559313295e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.922122896602007e-05,
+      "sung_pc_compat_shift": 4.550413651249639e-06
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 4.749592179939207e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.4169186385843372e-05,
+      "sung_pc_compat_shift": -8.720524660374429e-07
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.00012657402898752024,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 8.878047768672645e-05,
+      "sung_pc_compat_shift": 9.631094758516534e-08
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 8.518283295955195e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.9143458835498214e-05,
+      "sung_pc_compat_shift": -2.1192128256478093e-06
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 1.932144592484762e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.647180879800988e-05,
+      "sung_pc_compat_shift": 3.239730124102169e-08
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 2.6070362828014323e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.241648034128584e-05,
+      "sung_pc_compat_shift": -1.5848236907031263e-05
+     }
+    },
+    "cosine_hmm_learned": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 7.773055379853491e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.984527925085699e-05,
+      "sung_pc_compat_shift": -2.1255134923098273e-06
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 1.038954415683486e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 2.9720886132015943e-05,
+      "sung_pc_compat_shift": -0.00011178742187303858
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 6.180353356185739e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.9285067344057162e-05,
+      "sung_pc_compat_shift": 4.4962358431824966e-06
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 4.33269715997635e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.4070914728360581e-05,
+      "sung_pc_compat_shift": 9.12057987363657e-08
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.00012469705577658125,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 8.721619277816634e-05,
+      "sung_pc_compat_shift": 2.5118502652854424e-07
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 9.408847791356053e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.9609454083583527e-05,
+      "sung_pc_compat_shift": -3.507671866447709e-06
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 1.934407005223847e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.650803802637562e-05,
+      "sung_pc_compat_shift": 1.9117180349859098e-07
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 2.6017946239003746e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.2322261763345164e-05,
+      "sung_pc_compat_shift": -1.6055829822835732e-05
+     }
+    },
+    "cosine_key": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.021881746111267825,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.010190944268089018,
+      "sung_pc_compat_shift": -0.02281402251006804
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.004486358319145764,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0043580759539245785,
+      "sung_pc_compat_shift": -0.00034327171784814467
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.0031523672605121393,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0036955741225051636,
+      "sung_pc_compat_shift": 0.003729863504935554
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.015504272502741868,
+      "top1_changed_share": 0.125,
+      "compat_vector_mae_vs_no_vocal": 0.008806177550184084,
+      "sung_pc_compat_shift": -0.019126924042197787
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.04700945822844623,
+      "top1_changed_share": 0.1875,
+      "compat_vector_mae_vs_no_vocal": 0.016452137762001436,
+      "sung_pc_compat_shift": 0.012887154110895513
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.038974384951333874,
+      "top1_changed_share": 0.125,
+      "compat_vector_mae_vs_no_vocal": 0.014603096014246876,
+      "sung_pc_compat_shift": -0.04214799705699394
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.006639961364997876,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.005216741341304475,
+      "sung_pc_compat_shift": 0.004676959552690405
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.01966407839120651,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.009046106716036518,
+      "sung_pc_compat_shift": -0.00901974830836949
+     }
+    },
+    "cosine_repetition": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.00017726849922825824,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0002509389074078412,
+      "sung_pc_compat_shift": -0.00012123876317835305
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.0008864208600402069,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0006480026210062307,
+      "sung_pc_compat_shift": -0.000623099551225359
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.00025675128420714273,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0003233291626109328,
+      "sung_pc_compat_shift": 0.00021100251641771456
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.0004926305425153087,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.000355336229880925,
+      "sung_pc_compat_shift": -8.410525010507652e-06
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.005405262949126233,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.003339530216792548,
+      "sung_pc_compat_shift": 4.961318394378078e-06
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.0012033096389009042,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0007017961654931585,
+      "sung_pc_compat_shift": -0.0011524570728003586
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.0010369820774836233,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0008990083366049638,
+      "sung_pc_compat_shift": 4.9769831430949985e-06
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.0013512322645002396,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.000931134519970943,
+      "sung_pc_compat_shift": -0.00024060929917991294
+     }
+    },
+    "pearson_calibrated": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.006763144316062886,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.014027063897710933,
+      "sung_pc_compat_shift": -0.00495208457617847
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.004024659365258955,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00846275567303288,
+      "sung_pc_compat_shift": -0.00012362150915509393
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.0030806385754334176,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.007184000456804104,
+      "sung_pc_compat_shift": 0.0035927454857109568
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.005337702405475234,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.012841687025345003,
+      "sung_pc_compat_shift": -0.009637237476254223
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.01874031261922912,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.027734755402139405,
+      "sung_pc_compat_shift": 0.035400840244758515
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.00942563767440942,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.017516522419537852,
+      "sung_pc_compat_shift": -0.026858184744958956
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.004401969406438309,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.011560881468340375,
+      "sung_pc_compat_shift": 0.014098673449362515
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.007396294908901049,
+      "top1_changed_share": 0.017857142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.014189666620415793,
+      "sung_pc_compat_shift": 0.0016458758390407492
+     }
+    }
+   },
+   "accompaniment_status": {
+    "chord_tones": "PRESENT",
+    "extensions": "PRESENT",
+    "dissonant": "PRESENT",
+    "low_register": "PRESENT",
+    "high_register": "PRESENT",
+    "loud": "PRESENT",
+    "quiet": "PRESENT",
+    "none": "PRESENT"
+   }
+  },
+  "minor_i_iv_V": {
+   "methods": {
+    "baseline_prod": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.02296866612921828,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.008395598644511183,
+      "sung_pc_compat_shift": -0.0011743288002378227
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.008746150892759038,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0035954732174491148,
+      "sung_pc_compat_shift": 0.0
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.008731924117432654,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0030103013047632784,
+      "sung_pc_compat_shift": 0.006636835740304065
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.021349095147300413,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.007450498502588589,
+      "sung_pc_compat_shift": -0.013338976862100109
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.06790679009680362,
+      "top1_changed_share": 0.125,
+      "compat_vector_mae_vs_no_vocal": 0.01563206980714395,
+      "sung_pc_compat_shift": 0.007878758007050218
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.03619584494317846,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.013318253007432427,
+      "sung_pc_compat_shift": -0.026052339557792174
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.019191524273535893,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.005154460848593443,
+      "sung_pc_compat_shift": 0.00011712901492261577
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.026441427942889763,
+      "top1_changed_share": 0.049107142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.00807952219035457,
+      "sung_pc_compat_shift": -0.0037047032082647437
+     }
+    },
+    "cosine_sharp": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.023689004175668046,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.008571987272817225,
+      "sung_pc_compat_shift": -0.0017531159136359373
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.004105575893902537,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0025915288674936304,
+      "sung_pc_compat_shift": 0.0016110228661654624
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.005371944637657525,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.002784966922165202,
+      "sung_pc_compat_shift": 0.004780516981847307
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.010595871290910441,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.005103693185624707,
+      "sung_pc_compat_shift": -0.0072904730369967065
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.0776511637366674,
+      "top1_changed_share": 0.15625,
+      "compat_vector_mae_vs_no_vocal": 0.01940113658849778,
+      "sung_pc_compat_shift": 0.00023951247510041462
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.03607203734150109,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.01290874349101098,
+      "sung_pc_compat_shift": -0.035568257316948126
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.012000511790909791,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.004259124399521568,
+      "sung_pc_compat_shift": 0.00017209094388209722
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.024212301266745263,
+      "top1_changed_share": 0.044642857142857144,
+      "compat_vector_mae_vs_no_vocal": 0.007945882961018728,
+      "sung_pc_compat_shift": -0.005401243285797927
+     }
+    },
+    "cosine_hmm_uniform": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 8.367424844303e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.456941899452912e-05,
+      "sung_pc_compat_shift": -1.2120829558093238e-07
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.00011151708547950029,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 7.014006317468807e-05,
+      "sung_pc_compat_shift": 4.273166442482837e-05
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 6.602200241755236e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.245370250580775e-05,
+      "sung_pc_compat_shift": 7.693194318705243e-05
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 7.038269815979738e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 3.3190806547201563e-05,
+      "sung_pc_compat_shift": -8.839391811357733e-07
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.0006297973311458592,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00016842953138318162,
+      "sung_pc_compat_shift": 9.270639252795254e-09
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 1.5236745078693295e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 1.2097669495535905e-05,
+      "sung_pc_compat_shift": -7.950909738360656e-06
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 4.201856520188335e-05,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 2.855695637949642e-05,
+      "sung_pc_compat_shift": 7.244096038305781e-09
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.00014552123941804511,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 5.420544978292006e-05,
+      "sung_pc_compat_shift": 1.5817723590299218e-05
+     }
+    },
+    "cosine_hmm_learned": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.0003277818422595056,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00013604631835131183,
+      "sung_pc_compat_shift": -1.3846343634160707e-08
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.00034199808857977604,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00027265690677990553,
+      "sung_pc_compat_shift": 6.278915968565071e-05
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.00026520759962718053,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0001300694779598149,
+      "sung_pc_compat_shift": 0.00030492356651442654
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.0002790120160319128,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0001319217066610367,
+      "sung_pc_compat_shift": -2.2380746070999047e-07
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.0005409731564816531,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0001952120037364362,
+      "sung_pc_compat_shift": 2.401316562261613e-09
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 7.718676356908812e-06,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 2.291510729057674e-05,
+      "sung_pc_compat_shift": -1.4059187849815857e-06
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.00015197091392968825,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00010569239651117962,
+      "sung_pc_compat_shift": 1.91533142471223e-09
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.00027352318475237504,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.00014207341675575165,
+      "sung_pc_compat_shift": 5.2296210036962644e-05
+     }
+    },
+    "cosine_key": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.014419442738243925,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0077182282028588735,
+      "sung_pc_compat_shift": -0.006139781862659118
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.013327862260192714,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.0045709954660000775,
+      "sung_pc_compat_shift": 0.007649350099940798
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.0028673067563170155,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0024892415961901807,
+      "sung_pc_compat_shift": 0.004220453230962916
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.009923373271419001,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.006025295572854239,
+      "sung_pc_compat_shift": -0.013864561721808583
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.052563007919667754,
+      "top1_changed_share": 0.15625,
+      "compat_vector_mae_vs_no_vocal": 0.01329096349938226,
+      "sung_pc_compat_shift": 0.0008972838739805741
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.042810993579713304,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.0160086092259064,
+      "sung_pc_compat_shift": -0.03655620607360678
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.006762170598749525,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0033155048690528834,
+      "sung_pc_compat_shift": 0.0007830273466937869
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.020382022446329036,
+      "top1_changed_share": 0.049107142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.007631262633177845,
+      "sung_pc_compat_shift": -0.00614434787235663
+     }
+    },
+    "cosine_repetition": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.003093784829748694,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0016760916700297756,
+      "sung_pc_compat_shift": -0.0023621820856066546
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.002410784242096199,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0007554958157475911,
+      "sung_pc_compat_shift": 0.0014351840810506618
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.0006728689725294341,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0004653882637512077,
+      "sung_pc_compat_shift": 0.0004903503071461399
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.03584193371133692,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.01379251271602174,
+      "sung_pc_compat_shift": -0.038421803979906195
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.038018030319083046,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.007981443904205564,
+      "sung_pc_compat_shift": -1.0733154148487994e-05
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.027851433098855457,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.011351695755232453,
+      "sung_pc_compat_shift": -0.026444760860093695
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.0019104700266421321,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.0007928972394679799,
+      "sung_pc_compat_shift": -0.00021463213840498818
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.015685615028613126,
+      "top1_changed_share": 0.017857142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.005259360766350902,
+      "sung_pc_compat_shift": -0.00936122540428046
+     }
+    },
+    "pearson_calibrated": {
+     "chord_tones": {
+      "jsd_vs_no_vocal": 0.007970045378856129,
+      "top1_changed_share": 0.0625,
+      "compat_vector_mae_vs_no_vocal": 0.014424697305969987,
+      "sung_pc_compat_shift": -0.012374425372040768
+     },
+     "extensions": {
+      "jsd_vs_no_vocal": 0.0037979713038354054,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.008048668758000354,
+      "sung_pc_compat_shift": 0.0014313324843834192
+     },
+     "dissonant": {
+      "jsd_vs_no_vocal": 0.00330023871973132,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.00842061767191588,
+      "sung_pc_compat_shift": 0.003745501760716335
+     },
+     "low_register": {
+      "jsd_vs_no_vocal": 0.012172350752233324,
+      "top1_changed_share": 0.03125,
+      "compat_vector_mae_vs_no_vocal": 0.019726699787092874,
+      "sung_pc_compat_shift": -0.03551484174855177
+     },
+     "high_register": {
+      "jsd_vs_no_vocal": 0.023872563526786385,
+      "top1_changed_share": 0.125,
+      "compat_vector_mae_vs_no_vocal": 0.024612850711457912,
+      "sung_pc_compat_shift": 0.02578459555990536
+     },
+     "loud": {
+      "jsd_vs_no_vocal": 0.014138736316966565,
+      "top1_changed_share": 0.09375,
+      "compat_vector_mae_vs_no_vocal": 0.022367390332366538,
+      "sung_pc_compat_shift": -0.047411956403805966
+     },
+     "quiet": {
+      "jsd_vs_no_vocal": 0.0041333333209232865,
+      "top1_changed_share": 0.0,
+      "compat_vector_mae_vs_no_vocal": 0.009294948202257965,
+      "sung_pc_compat_shift": 0.0058941530811862895
+     },
+     "mean_over_vocal_variants": {
+      "jsd_vs_no_vocal": 0.009912177045618918,
+      "top1_changed_share": 0.049107142857142856,
+      "compat_vector_mae_vs_no_vocal": 0.015270838967008787,
+      "sung_pc_compat_shift": -0.008349377234029584
+     }
+    }
+   },
+   "accompaniment_status": {
+    "chord_tones": "PRESENT",
+    "extensions": "PRESENT",
+    "dissonant": "PRESENT",
+    "low_register": "PRESENT",
+    "high_register": "PRESENT",
+    "loud": "PRESENT",
+    "quiet": "PRESENT",
+    "none": "PRESENT"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "beats_with_chords_ge_3_tones_and_accompaniment": 295602,
+ "all_annotated_tones_present_piano_only": 0.6437946969235662,
+ "all_annotated_tones_present_piano_plus_bridge": 0.7105330816435613,
+ "annotated_third_absent_from_accompaniment": 0.1979452101135987,
+ "mean_accompaniment_duration_share_on_non_chord_tones": 0.0633261458445149,
+ "lowest_accompaniment_pc_is_root": 0.8509042563988065,
+ "lowest_accompaniment_pc_is_annotated_bass": 0.880075236297454,
+ "beats_with_some_chord_tone_absent": 0.28946691835643873,
+ "of_those_supplied_by_melody_DIAGNOSTIC_ONLY": 0.24807460820176003
+}

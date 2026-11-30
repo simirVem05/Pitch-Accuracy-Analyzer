@@ -1,0 +1,249 @@
+{
+ "excluded_annotations": {
+  "99:A1": "transposed by one semitone against all three other experts (0.0 root agreement as written, 0.79-0.84 at -1 semitone)"
+ },
+ "songs": 50,
+ "beats": 24008,
+ "minutes": 198.84539217500003,
+ "A_pairwise_agreement": {
+  "exact_label_all_beats": 0.4619904078926322,
+  "chord_vs_N_agreement": 0.9651782521791913,
+  "exact_label": 0.4702128863485562,
+  "pitch_class_set": 0.5589649469411939,
+  "root": 0.7648592122754965,
+  "root_and_family": 0.725249347410458,
+  "reduced_to_frozen_quality": 0.581299569267384,
+  "jaccard_mean": 0.7695394899887082,
+  "bass_given_same_chord": 0.8963484969496719
+ },
+ "A_boundary_agreement": {
+  "change_beats_matched_F1_exact_beat": 0.7646559724247647
+ },
+ "C_disagreement_categories_time_share": {
+  "identical": 0.46199040789250084,
+  "same root+family, one adds tones (e.g. C vs Cmaj7)": 0.15270269324049882,
+  "different root, weak overlap": 0.120124790749712,
+  "inversion only": 0.05502139649002761,
+  "different root, strong overlap (Jaccard >= 0.5)": 0.04265338552891364,
+  "unrelated (no common pitch class)": 0.03610809336876498,
+  "N/X vs chord": 0.03482174782092834,
+  "notation only": 0.02920458234299805,
+  "different root, one set contains the other (e.g. Am vs C6, pedal)": 0.02437862903723278,
+  "same root, sus vs triad": 0.021268304488158536,
+  "same root, major vs minor": 0.012144641908955495,
+  "same root+family, different added tones": 0.0053030541224136024,
+  "same root, power/unison vs full chord": 0.0022322567196286845,
+  "same root, other quality change": 0.001975950739874031,
+  "same set, different root/bass": 7.00655493924823e-05
+ },
+ "C_share_among_disagreements": {
+  "same root+family, one adds tones (e.g. C vs Cmaj7)": 0.283828941863898,
+  "different root, weak overlap": 0.22327629936700089,
+  "inversion only": 0.10226843033503731,
+  "different root, strong overlap (Jaccard >= 0.5)": 0.07927997224330365,
+  "unrelated (no common pitch class)": 0.06711421859101402,
+  "N/X vs chord": 0.06472328436473425,
+  "notation only": 0.0542826424870929,
+  "different root, one set contains the other (e.g. Am vs C6, pedal)": 0.045312628984432154,
+  "same root, sus vs triad": 0.03953145966198488,
+  "same root, major vs minor": 0.02257328138218192,
+  "same root+family, different added tones": 0.009856802183842859,
+  "same root, power/unison vs full chord": 0.004149102083634709,
+  "same root, other quality change": 0.003672705410574202,
+  "same set, different root/bass": 0.00013023104126828018
+ },
+ "C_top_quality_pairs_time_s": {
+  "maj vs maj": 5082.469025819971,
+  "maj vs maj@other_root": 4073.7841313998097,
+  "dom7 vs maj": 3827.6345816999874,
+  "min vs min7": 3503.4773803399794,
+  "maj@other_root vs min": 1769.7519878000048,
+  "maj vs min@other_root": 1596.2550827000055,
+  "maj vs min7@other_root": 976.6461687999987,
+  "maj@other_root vs min7": 907.3951451999983,
+  "maj vs maj7": 829.0103340000021,
+  "dom7 vs maj@other_root": 749.8936697000039,
+  "maj vs sus2": 621.0804927999985,
+  "min vs min@other_root": 583.4166543999982,
+  "min vs min": 569.8871851999993,
+  "maj vs min": 555.2820831000024,
+  "min7 vs min9": 507.05418389999994,
+  "maj vs sus4": 500.03113699999994,
+  "maj7 vs maj9": 430.4050467999997,
+  "maj vs maj6": 397.5803696000004,
+  "min vs min9": 388.74820329999875,
+  "maj7@other_root vs min": 375.8742855000006,
+  "dom7@other_root vs maj": 359.2338999999999,
+  "min vs min7@other_root": 342.91098189999923,
+  "maj vs maj9": 291.7911281000004,
+  "dom7 vs min7@other_root": 279.3163484999997,
+  "9 vs maj": 235.81022970000015
+ },
+ "C_disagreement_explained_by_one_beat_timing_shift": {
+  "same root+family, one adds tones (e.g. C vs Cmaj7)": 0.07024367234392553,
+  "different root, weak overlap": 0.27230639966172454,
+  "different root, strong overlap (Jaccard >= 0.5)": 0.22533553629069505,
+  "unrelated (no common pitch class)": 0.241545820560706,
+  "different root, one set contains the other (e.g. Am vs C6, pedal)": 0.06836632265183486,
+  "same root, sus vs triad": 0.09251238523575687,
+  "same root, major vs minor": 0.03112961670304252,
+  "same root+family, different added tones": 0.028868918735773824,
+  "same root, power/unison vs full chord": 0.0,
+  "same root, other quality change": 0.12057815529880724
+ },
+ "C_disagreement_explained_by_one_beat_timing_shift_overall": 0.15797372153559333,
+ "B_annotator_profiles": {
+  "A1": {
+   "instrument": "Guitar",
+   "mean_pitch_classes": 3.3528450404914802,
+   "share_7ths_or_extensions": 0.29624058447192947,
+   "share_inversions": 0.0804172302205307,
+   "share_unsupported_quality": 0.056400574249936,
+   "share_no_chord": 0.04519198929645252,
+   "changes_per_minute": 29.45910081538964,
+   "mean_reported_difficulty": 2.4081632653061225,
+   "mean_minutes": 23.163265306122447
+  },
+  "A2": {
+   "instrument": "Guitar",
+   "mean_pitch_classes": 3.1932907661732663,
+   "share_7ths_or_extensions": 0.15828807627232408,
+   "share_inversions": 0.03679199161106922,
+   "share_unsupported_quality": 0.028028345729102178,
+   "share_no_chord": 0.0227050049108386,
+   "changes_per_minute": 34.91154571935295,
+   "mean_reported_difficulty": 1.6,
+   "mean_minutes": 15.66
+  },
+  "A3": {
+   "instrument": "Piano",
+   "mean_pitch_classes": 3.4112103736394217,
+   "share_7ths_or_extensions": 0.325941258867805,
+   "share_inversions": 0.15645304702232649,
+   "share_unsupported_quality": 0.09411488703144863,
+   "share_no_chord": 0.026155449610590242,
+   "changes_per_minute": 35.31386834360364,
+   "mean_reported_difficulty": 2.42,
+   "mean_minutes": 22.0
+  },
+  "A4": {
+   "instrument": "Piano",
+   "mean_pitch_classes": 3.197475246074699,
+   "share_7ths_or_extensions": 0.1775213529977471,
+   "share_inversions": 0.1667159802804666,
+   "share_unsupported_quality": 0.021024399546214503,
+   "share_no_chord": 0.03825210682262392,
+   "changes_per_minute": 27.93627722140675,
+   "mean_reported_difficulty": 1.96,
+   "mean_minutes": 26.1
+  }
+ },
+ "B_distinct_pitch_class_sets_per_beat": {
+  "1": 0.34955768534477155,
+  "2": 0.3834665843191203,
+  "3": 0.21943233555478178,
+  "4": 0.04754339478132635
+ },
+ "B_majority_share_distribution": {
+  "<=0.34 (no majority)": 0.05832877122441669,
+  "0.5": 0.28213320565185307,
+  "0.67-0.75": 0.3099803377789544,
+  "1.0 (all agree)": 0.3495576853447758
+ },
+ "E_beats_all_four_chords": 22169,
+ "E_beats_all_four_supported": 19610,
+ "E_compat_difference_by_category": {
+  "identical": {
+   "pairs": 59838,
+   "mean_abs_diff_12pc": 0.0,
+   "mean_max_diff": 0.0,
+   "share_pairs_mean_diff_lt_0.05": 1.0
+  },
+  "same root+family, one adds tones (e.g. C vs Cmaj7)": {
+   "pairs": 15268,
+   "mean_abs_diff_12pc": 0.12292358298683942,
+   "mean_max_diff": 0.4916943319473578,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "different root, weak overlap": {
+   "pairs": 13338,
+   "mean_abs_diff_12pc": 0.26006064950173363,
+   "mean_max_diff": 0.6890583490089861,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "inversion only": {
+   "pairs": 7775,
+   "mean_abs_diff_12pc": 0.0,
+   "mean_max_diff": 0.0,
+   "share_pairs_mean_diff_lt_0.05": 1.0
+  },
+  "different root, strong overlap (Jaccard >= 0.5)": {
+   "pairs": 5040,
+   "mean_abs_diff_12pc": 0.13943828075072623,
+   "mean_max_diff": 0.44316559749420803,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "unrelated (no common pitch class)": {
+   "pairs": 4623,
+   "mean_abs_diff_12pc": 0.3965617151029659,
+   "mean_max_diff": 0.750366367067815,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "notation only": {
+   "pairs": 3975,
+   "mean_abs_diff_12pc": 0.0,
+   "mean_max_diff": 0.0,
+   "share_pairs_mean_diff_lt_0.05": 1.0
+  },
+  "same root, sus vs triad": {
+   "pairs": 2557,
+   "mean_abs_diff_12pc": 0.15559180536829778,
+   "mean_max_diff": 0.5066760170012014,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "different root, one set contains the other (e.g. Am vs C6, pedal)": {
+   "pairs": 2249,
+   "mean_abs_diff_12pc": 0.09845586119617245,
+   "mean_max_diff": 0.4206462376099891,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "same root, major vs minor": {
+   "pairs": 1422,
+   "mean_abs_diff_12pc": 0.27583959182090645,
+   "mean_max_diff": 1.0,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "same root, power/unison vs full chord": {
+   "pairs": 377,
+   "mean_abs_diff_12pc": 0.18022681781750535,
+   "mean_max_diff": 0.33333333333333337,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "same root+family, different added tones": {
+   "pairs": 120,
+   "mean_abs_diff_12pc": 0.2116398257301043,
+   "mean_max_diff": 0.8465593029204173,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "same root, other quality change": {
+   "pairs": 44,
+   "mean_abs_diff_12pc": 0.24903804591423045,
+   "mean_max_diff": 1.0,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  },
+  "same set, different root/bass": {
+   "pairs": 14,
+   "mean_abs_diff_12pc": 0.08333333333333331,
+   "mean_max_diff": 0.33333333333333326,
+   "share_pairs_mean_diff_lt_0.05": 0.0
+  }
+ },
+ "E_expert_vs_mixture_mean_abs_diff": 0.056738657519445,
+ "E_share_of_beat_pcs_where_experts_differ_by": {
+  "ge_0.3333333333333333": 0.32845643746148356,
+  "ge_0.6666666666666666": 0.09091855233836921,
+  "ge_1.0": 0.011137963109097263
+ },
+ "E_disagreeing_pairs_compat_diff_lt_0.05": 0.2044908282424382,
+ "E_disagreeing_pairs_compat_diff_ge_0.2": 0.3316713671019561
+}

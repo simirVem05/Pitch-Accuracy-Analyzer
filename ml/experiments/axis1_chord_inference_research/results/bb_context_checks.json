@@ -1,0 +1,293 @@
+{
+ "nll": {
+  "acoustic": 2.6071177579409452,
+  "quality_placebo": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "qual_lambda": 1
+   },
+   "nll": 1.9478089624353934,
+   "gain": -0.6593087955055519,
+   "exact": 0.48676396687169765,
+   "compat_mae": 0.1356833933224409
+  },
+  "key_extended": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "key_lambda": 1
+   },
+   "nll": 1.8716235359767244,
+   "gain": -0.7354942219642209,
+   "exact": 0.5033055422763043,
+   "compat_mae": 0.1264955954021978
+  },
+  "wrong_key_placebo": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "key_lambda": 1,
+    "key_shift": 6
+   },
+   "nll": 2.565932320693045,
+   "gain": -0.041185437247900136,
+   "exact": 0.41141283300557485,
+   "compat_mae": 0.18630479577878103
+  },
+  "key_plus_quality": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "key_lambda": 1,
+    "qual_lambda": 0.5
+   },
+   "nll": 2.032353888669283,
+   "gain": -0.5747638692716621,
+   "exact": 0.4874720949531297,
+   "compat_mae": 0.1239750509672434
+  },
+  "hmm_uniform_ext": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "hmm_pstay": 0.3
+   },
+   "nll": 2.213721555793908,
+   "gain": -0.3933962021470374,
+   "exact": 0.42559385734643174,
+   "compat_mae": 0.125218022209734
+  },
+  "hmm_learned_ext": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "hmm_pstay": 0.3,
+    "hmm_learned": true
+   },
+   "nll": 1.6817805365220124,
+   "gain": -0.9253372214189328,
+   "exact": 0.5633671595991997,
+   "compat_mae": 0.1026172170269383
+  },
+  "hmm_uniform_plus_quality": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "hmm_pstay": 0.3,
+    "qual_lambda": 0.5
+   },
+   "nll": 2.142626736967304,
+   "gain": -0.46449102097364126,
+   "exact": 0.5370986077814378,
+   "compat_mae": 0.10262356125290027
+  },
+  "repetition_ext": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "rep_alpha": 1
+   },
+   "nll": 2.399228494108517,
+   "gain": -0.20788926383242812,
+   "exact": 0.4023660034708111,
+   "compat_mae": 0.13510454221544277
+  },
+  "bass_ext": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "bass_beta": 1,
+    "bass_mode": "root"
+   },
+   "nll": 2.570743973731632,
+   "gain": -0.036373784209313254,
+   "exact": 0.3543406727413362,
+   "compat_mae": 0.15751883686792836
+  },
+  "combined_path": [
+   [
+    "hmm_learned",
+    1.809029670461676
+   ],
+   [
+    "bass",
+    1.7564802777984
+   ]
+  ],
+  "combined": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "hmm_pstay": 0.5,
+    "hmm_learned": true,
+    "bass_beta": 0.5,
+    "bass_mode": "tone"
+   },
+   "nll": 1.7564802777984
+  },
+  "combined_placebo": {
+   "cfg": {
+    "score": "learned",
+    "tau": 0.15,
+    "hmm_pstay": 0.5,
+    "bass_beta": 0.5,
+    "bass_mode": "tone",
+    "qual_lambda": 0.5
+   },
+   "nll": 2.3474403177235392,
+   "compat_mae": 0.09983472238728468
+  }
+ },
+ "compat_mae": {
+  "acoustic": 0.1288146123482699,
+  "quality_placebo": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "qual_lambda": 2
+   },
+   "compat_mae": 0.10832784079128693,
+   "gain": -0.020486771556982974,
+   "exact": 0.5039048155646545,
+   "nll": 3.605463349917734
+  },
+  "key_extended": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "key_lambda": 3
+   },
+   "compat_mae": 0.10158990097834081,
+   "gain": -0.0272247113699291,
+   "exact": 0.5257188350501342,
+   "nll": 3.701058124343515
+  },
+  "wrong_key_placebo": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "key_lambda": 3,
+    "key_shift": 6
+   },
+   "compat_mae": 0.14189821589817678,
+   "gain": 0.01308360354990687,
+   "exact": 0.43242487953379993,
+   "nll": 4.71594931139442
+  },
+  "key_plus_quality": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "key_lambda": 3,
+    "qual_lambda": 0.5
+   },
+   "compat_mae": 0.10229520308108656,
+   "gain": -0.026519409267183353,
+   "exact": 0.5249529124514516,
+   "nll": 3.839679339536477
+  },
+  "hmm_uniform_ext": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "hmm_pstay": 0.993
+   },
+   "compat_mae": 0.10842346626072527,
+   "gain": -0.020391146087544637,
+   "exact": 0.4285847618614459,
+   "nll": 5.3752132416914185
+  },
+  "hmm_learned_ext": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "hmm_pstay": 0.993,
+    "hmm_learned": true
+   },
+   "compat_mae": 0.1006133094780939,
+   "gain": -0.028201302870176012,
+   "exact": 0.4749943505072626,
+   "nll": 4.952563711961629
+  },
+  "hmm_uniform_plus_quality": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "hmm_pstay": 0.993,
+    "qual_lambda": 2
+   },
+   "compat_mae": 0.09058167046705781,
+   "gain": -0.038232941881212096,
+   "exact": 0.5710287169281943,
+   "nll": 4.329507506326744
+  },
+  "repetition_ext": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "rep_alpha": 3
+   },
+   "compat_mae": 0.10725928938770875,
+   "gain": -0.02155532296056116,
+   "exact": 0.4251496883181852,
+   "nll": 6.0877074569960925
+  },
+  "bass_ext": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "bass_beta": 2,
+    "bass_mode": "root"
+   },
+   "compat_mae": 0.1258643199081924,
+   "gain": -0.0029502924400774955,
+   "exact": 0.3775736632900566,
+   "nll": 4.395222806391854
+  },
+  "combined_path": [
+   [
+    "hmm_learned",
+    0.1006133094780939
+   ],
+   [
+    "key",
+    0.08705345721804471
+   ],
+   [
+    "repetition",
+    0.08354895280625091
+   ],
+   [
+    "bass",
+    0.08119432858382118
+   ]
+  ],
+  "combined": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "hmm_pstay": 0.993,
+    "hmm_learned": true,
+    "key_lambda": 1,
+    "rep_alpha": 1,
+    "bass_beta": 2,
+    "bass_mode": "root"
+   },
+   "compat_mae": 0.08119432858382118
+  },
+  "combined_placebo": {
+   "cfg": {
+    "score": "cosine",
+    "tau": 0.02,
+    "hmm_pstay": 0.993,
+    "rep_alpha": 1,
+    "bass_beta": 2,
+    "bass_mode": "root",
+    "qual_lambda": 2
+   },
+   "compat_mae": 0.08269125158555725,
+   "nll": 4.466061580969372
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "cens": {
+  "pearson": 0.6488135351245922,
+  "sounding_represented": 0.8681851454226038,
+  "spurious_mass": 0.46629745433778963,
+  "spurious_harmonic_pc_mass_per_pc": 0.059924314396204846,
+  "spurious_other_pc_mass_per_pc": 0.0484639600566982,
+  "argmax_is_lowest_string": 0.5039913274859564,
+  "sym_argmax_is_lowest_string": 0.6848329555533655,
+  "played_tone_weak_in_chroma": 0.11662405349591895
+ },
+ "cqt": {
+  "pearson": 0.6659322684394287,
+  "sounding_represented": 0.842004235489498,
+  "spurious_mass": 0.508282935002339,
+  "spurious_harmonic_pc_mass_per_pc": 0.06234896716043488,
+  "spurious_other_pc_mass_per_pc": 0.05481498017182014,
+  "argmax_is_lowest_string": 0.5110870207943234,
+  "sym_argmax_is_lowest_string": 0.6848329555533655,
+  "played_tone_weak_in_chroma": 0.14574032189333594
+ },
+ "stft": {
+  "pearson": 0.5503689399957611,
+  "sounding_represented": 0.7666848309367342,
+  "spurious_mass": 0.5551568383486899,
+  "spurious_harmonic_pc_mass_per_pc": 0.06659216984705263,
+  "spurious_other_pc_mass_per_pc": 0.061131709090208014,
+  "argmax_is_lowest_string": 0.4176603922341579,
+  "sym_argmax_is_lowest_string": 0.6848329555533655,
+  "played_tone_weak_in_chroma": 0.22639394237388138
+ },
+ "hpss_cqt": {
+  "pearson": 0.6628594657918597,
+  "sounding_represented": 0.7444349943764349,
+  "spurious_mass": 0.4437308676440905,
+  "spurious_harmonic_pc_mass_per_pc": 0.05647990102411318,
+  "spurious_other_pc_mass_per_pc": 0.04669870214917998,
+  "argmax_is_lowest_string": 0.5176899576229428,
+  "sym_argmax_is_lowest_string": 0.6848329555533655,
+  "played_tone_weak_in_chroma": 0.23897793948929752
+ },
+ "cqt_log_raw": {
+  "pearson": 0.6760523192244506,
+  "sounding_represented": 0.9351518904783594,
+  "spurious_mass": 0.5580241407661696,
+  "spurious_harmonic_pc_mass_per_pc": 0.06827078946257907,
+  "spurious_other_pc_mass_per_pc": 0.06022150364825794,
+  "argmax_is_lowest_string": 0.5141421109687593,
+  "sym_argmax_is_lowest_string": 0.6848329555533655,
+  "played_tone_weak_in_chroma": 0.057919493886648965
+ },
+ "performed_vs_instructed": {
+  "beats": 10404,
+  "instructed_triad_third_omitted_in_performance": 0.16945405613225684,
+  "performed_adds_tones": 0.4472318339100346,
+  "performed_omits_tones": 0.31785851595540177
+ }
+}

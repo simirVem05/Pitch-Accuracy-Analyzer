@@ -17,7 +17,7 @@ The previous version asked for a key and a genre, then built a set of "allowed" 
 
 The instrumental answers the question directly, per song, per moment. Deriving the pitch reference from the accompaniment is validated in the literature — Hsieh et al. (Interspeech 2025) report r = 0.611 against human raters versus 0.364 and 0.232 for reference-free approaches. Notably, they used a *global* key; reading harmony per frame is a step beyond published work.
 
-See `docs/RESEARCH.md` for the evidence base and `CLAUDE.md` for the internals.
+See `docs/research/v2-Research.md` for the evidence base and `CLAUDE.md` for the internals.
 
 ## How it works
 
@@ -52,7 +52,7 @@ Demucs 4-stem separation → vocals / other / bass / drums
 
 **Unmeasured is never zero.** Without a trustworthy accompaniment, harmonic fit is reported as not measured, and intonation is measured against A440 with a warning.
 
-`CLAUDE.md` has the internals; `docs/consolidation/` documents the current backend and its validation; `docs/RESEARCH.md` is the evidence base.
+`CLAUDE.md` has the internals; `docs/consolidation/` documents the current backend and its validation; `docs/research/v2-Research.md` is the evidence base.
 
 ## Setup
 
