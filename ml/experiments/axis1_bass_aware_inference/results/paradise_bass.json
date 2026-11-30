@@ -1,0 +1,2818 @@
+{
+ "check": {
+  "reproduced_index": 0.7482832380849075,
+  "stored_index": 0.7482832380849075,
+  "reproduced_ctx": 0.7606116670144575,
+  "stored_ctx": 0.7606116670144575
+ },
+ "tuning_cents": 12.0,
+ "n_beats": 362,
+ "candidates": {
+  "baseline": {
+   "harmonic_fit_index": 0.7482832380849075,
+   "context_adjusted_index": 0.7606116670144575,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.26657279029462666,
+    "F_family_share": 0.47140381282495636,
+    "Bb_family_share": 0.3199740034662046,
+    "Fm_or_Fm7_share": 0.13420710571923755,
+    "top_chords": [
+     [
+      "F5",
+      95
+     ],
+     [
+      "A#",
+      79
+     ],
+     [
+      "Fm7",
+      32
+     ],
+     [
+      "A#maj7",
+      22
+     ],
+     [
+      "Fsus2/Csus4",
+      21
+     ],
+     [
+      "Fm",
+      16
+     ],
+     [
+      "Gm7",
+      12
+     ],
+     [
+      "Dm",
+      10
+     ]
+    ],
+    "one_beat_flips": 19,
+    "top_chord_changes": 246,
+    "mean_max_weight": 0.8207238333797912,
+    "mean_entropy": 0.09514659206105915,
+    "status_share": {
+     "CHORD": 0.2171873324071353,
+     "INSUFFICIENT": 0.015673317239728982,
+     "LOW_EVIDENCE": 0.7671393503531357
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.22443674176776446,
+    "Bb7": 0.011265164644713945,
+    "Bbmaj7": 0.06163344887348355,
+    "Fm": 0.044844020797227005,
+    "Fm7": 0.08936308492201055,
+    "F5": 0.27794627383015535
+   },
+   "top_interps": [
+    [
+     "F:power",
+     99
+    ],
+    [
+     "A#:maj",
+     80
+    ],
+    [
+     "F:min7",
+     32
+    ],
+    [
+     "A#:maj7",
+     22
+    ],
+    [
+     "F:min",
+     16
+    ],
+    [
+     "F:sus2",
+     15
+    ],
+    [
+     "G:min7",
+     13
+    ],
+    [
+     "D:min",
+     10
+    ]
+   ],
+   "per_note_change_vs_baseline": null
+  },
+  "A@compat_mae": {
+   "harmonic_fit_index": 0.7485433464659739,
+   "context_adjusted_index": 0.7583572342070607,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613468,
+    "F_family_share": 0.4292677642980933,
+    "Bb_family_share": 0.3282062391681112,
+    "Fm_or_Fm7_share": 0.2629982668977467,
+    "top_chords": [
+     [
+      "Fm7",
+      86
+     ],
+     [
+      "A#maj7",
+      65
+     ],
+     [
+      "A#",
+      25
+     ],
+     [
+      "Gm7",
+      25
+     ],
+     [
+      "Fsus2/Csus4",
+      25
+     ],
+     [
+      "F7",
+      21
+     ],
+     [
+      "A#7",
+      17
+     ],
+     [
+      "Dm7",
+      10
+     ]
+    ],
+    "one_beat_flips": 28,
+    "top_chord_changes": 262,
+    "mean_max_weight": 0.5534180718141333,
+    "mean_entropy": 0.2793906020190626,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06986568457539008,
+    "Bb7": 0.04755199306759112,
+    "Bbmaj7": 0.18544194107452322,
+    "Fm": 0.022097053726169828,
+    "Fm7": 0.24642547660311936,
+    "F5": 0.022422010398613468
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     88
+    ],
+    [
+     "A#:maj7",
+     66
+    ],
+    [
+     "G:min7",
+     27
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:dom7",
+     21
+    ],
+    [
+     "A#:dom7",
+     17
+    ],
+    [
+     "F:sus2",
+     16
+    ],
+    [
+     "F#:maj7",
+     11
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.06923744693364883,
+    "share_gt_0.1": 0.26022304832713755,
+    "share_full_tier": 0.02973977695167286
+   }
+  },
+  "B@compat_mae": {
+   "harmonic_fit_index": 0.7578013675702957,
+   "context_adjusted_index": 0.769271419332031,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613468,
+    "F_family_share": 0.5447357019064123,
+    "Bb_family_share": 0.2915944540727905,
+    "Fm_or_Fm7_share": 0.2966854419410744,
+    "top_chords": [
+     [
+      "Fm7",
+      95
+     ],
+     [
+      "A#maj7",
+      56
+     ],
+     [
+      "Fsus2/Csus4",
+      37
+     ],
+     [
+      "F7",
+      30
+     ],
+     [
+      "A#",
+      23
+     ],
+     [
+      "Gm7",
+      15
+     ],
+     [
+      "Dm7",
+      15
+     ],
+     [
+      "A#7",
+      14
+     ]
+    ],
+    "one_beat_flips": 24,
+    "top_chord_changes": 254,
+    "mean_max_weight": 0.5737675338687297,
+    "mean_entropy": 0.26232032721480364,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06412478336221855,
+    "Bb7": 0.03921143847487007,
+    "Bbmaj7": 0.16009532062391668,
+    "Fm": 0.030437608318890787,
+    "Fm7": 0.2662478336221836,
+    "F5": 0.025238301559791954
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     95
+    ],
+    [
+     "A#:maj7",
+     57
+    ],
+    [
+     "F:sus2",
+     36
+    ],
+    [
+     "F:dom7",
+     31
+    ],
+    [
+     "A#:maj",
+     23
+    ],
+    [
+     "G:min7",
+     15
+    ],
+    [
+     "D:min7",
+     15
+    ],
+    [
+     "A#:dom7",
+     14
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.0657981949744212,
+    "share_gt_0.1": 0.24907063197026022,
+    "share_full_tier": 0.022304832713754646
+   },
+   "bass": {
+    "reliable_share": 0.9898709838330108,
+    "bass_pc_shares_reliable": {
+     "C": 0.0026928048255062467,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.2473071951744936,
+     "E": 0.005601034037052948,
+     "F": 0.7443989659629473,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.39343906148164226,
+    "bass_is_other_chord_tone": 0.41103628068650894,
+    "bass_not_in_top_chord": 0.19552465783184886
+   }
+  },
+  "C@compat_mae": {
+   "harmonic_fit_index": 0.7630300124621028,
+   "context_adjusted_index": 0.7800341394740153,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613502,
+    "F_family_share": 0.5223136915077987,
+    "Bb_family_share": 0.3199740034662049,
+    "Fm_or_Fm7_share": 0.41843587521663744,
+    "top_chords": [
+     [
+      "Fm7",
+      147
+     ],
+     [
+      "A#maj7",
+      82
+     ],
+     [
+      "Gm7",
+      35
+     ],
+     [
+      "A#7",
+      18
+     ],
+     [
+      "Dm7",
+      18
+     ],
+     [
+      "F7",
+      18
+     ],
+     [
+      "Fsus2/Csus4",
+      11
+     ],
+     [
+      "A#",
+      10
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 99,
+    "mean_max_weight": 0.8262796525971542,
+    "mean_entropy": 0.10046778477802133,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.027946273830156056,
+    "Bb7": 0.05047660311958414,
+    "Bbmaj7": 0.23028596187175066,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.4128032928942804,
+    "F5": 0.022422010398613502
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     147
+    ],
+    [
+     "A#:maj7",
+     82
+    ],
+    [
+     "G:min7",
+     35
+    ],
+    [
+     "A#:dom7",
+     18
+    ],
+    [
+     "D:min7",
+     18
+    ],
+    [
+     "F:dom7",
+     18
+    ],
+    [
+     "A#:maj",
+     10
+    ],
+    [
+     "F:power",
+     8
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.10513323826772536,
+    "share_gt_0.1": 0.3308550185873606,
+    "share_full_tier": 0.09665427509293681
+   }
+  },
+  "D@compat_mae": {
+   "harmonic_fit_index": 0.7647445691045127,
+   "context_adjusted_index": 0.7794718751374942,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.5110485268630849,
+    "Bb_family_share": 0.3510615251299828,
+    "Fm_or_Fm7_share": 0.3760831889081454,
+    "top_chords": [
+     [
+      "Fm7",
+      134
+     ],
+     [
+      "A#7",
+      68
+     ],
+     [
+      "F7",
+      38
+     ],
+     [
+      "A#maj7",
+      36
+     ],
+     [
+      "Gm7",
+      35
+     ],
+     [
+      "A#",
+      21
+     ],
+     [
+      "Dm7",
+      12
+     ],
+     [
+      "Fsus2/Csus4",
+      7
+     ]
+    ],
+    "one_beat_flips": 4,
+    "top_chord_changes": 99,
+    "mean_max_weight": 0.8208307116109465,
+    "mean_entropy": 0.09957129351669386,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.05881715771230515,
+    "Bb7": 0.19096620450606597,
+    "Bbmaj7": 0.10127816291161164,
+    "Fm": 0.0,
+    "Fm7": 0.3760831889081454,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     134
+    ],
+    [
+     "A#:dom7",
+     68
+    ],
+    [
+     "F:dom7",
+     38
+    ],
+    [
+     "A#:maj7",
+     36
+    ],
+    [
+     "G:min7",
+     35
+    ],
+    [
+     "A#:maj",
+     21
+    ],
+    [
+     "D:min7",
+     12
+    ],
+    [
+     "C:sus4",
+     7
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.1272085672288422,
+    "share_gt_0.1": 0.3643122676579926,
+    "share_full_tier": 0.1412639405204461
+   }
+  },
+  "E@compat_mae": {
+   "harmonic_fit_index": 0.7576464056433111,
+   "context_adjusted_index": 0.7783299722538252,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.030870883882149026,
+    "F_family_share": 0.6660528596187173,
+    "Bb_family_share": 0.2692807625649916,
+    "Fm_or_Fm7_share": 0.48342720970537245,
+    "top_chords": [
+     [
+      "Fm7",
+      170
+     ],
+     [
+      "A#maj7",
+      64
+     ],
+     [
+      "A#",
+      25
+     ],
+     [
+      "Fsus2/Csus4",
+      21
+     ],
+     [
+      "Gm7",
+      20
+     ],
+     [
+      "Fmaj7",
+      17
+     ],
+     [
+      "F7",
+      16
+     ],
+     [
+      "F5",
+      11
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 84,
+    "mean_max_weight": 0.8306232749937896,
+    "mean_entropy": 0.09018789766006663,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06997400346620472,
+    "Bb7": 0.019605719237435017,
+    "Bbmaj7": 0.17970103986135186,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.4777946273830154,
+    "F5": 0.030870883882149026
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     170
+    ],
+    [
+     "A#:maj7",
+     64
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:sus2",
+     21
+    ],
+    [
+     "G:min7",
+     20
+    ],
+    [
+     "F:maj7",
+     17
+    ],
+    [
+     "F:dom7",
+     16
+    ],
+    [
+     "F:power",
+     11
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.11553583292101768,
+    "share_gt_0.1": 0.36059479553903345,
+    "share_full_tier": 0.10780669144981413
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.5784784098697735,
+    "bass_is_other_chord_tone": 0.4215215901302265,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "F@compat_mae": {
+   "harmonic_fit_index": 0.7425032111702533,
+   "context_adjusted_index": 0.758137629893328,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.8739168110918543,
+    "Bb_family_share": 0.12608318890814588,
+    "Fm_or_Fm7_share": 0.24469237435008656,
+    "top_chords": [
+     [
+      "F7",
+      118
+     ],
+     [
+      "Fsus2/Csus4",
+      88
+     ],
+     [
+      "Fm7",
+      87
+     ],
+     [
+      "A#7",
+      26
+     ],
+     [
+      "Fmaj7",
+      18
+     ],
+     [
+      "A#",
+      13
+     ],
+     [
+      "A#maj7",
+      6
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 43,
+    "mean_max_weight": 0.8511675928251682,
+    "mean_entropy": 0.08431446429189732,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.03639514731369168,
+    "Bb7": 0.07279029462738308,
+    "Bbmaj7": 0.016897746967071116,
+    "Fm": 0.0,
+    "Fm7": 0.24469237435008656,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:dom7",
+     118
+    ],
+    [
+     "F:sus2",
+     88
+    ],
+    [
+     "F:min7",
+     87
+    ],
+    [
+     "A#:dom7",
+     26
+    ],
+    [
+     "F:maj7",
+     18
+    ],
+    [
+     "A#:maj",
+     13
+    ],
+    [
+     "A#:maj7",
+     6
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.16666876544102385,
+    "share_gt_0.1": 0.5130111524163569,
+    "share_full_tier": 0.16728624535315986
+   },
+   "bass": {
+    "reliable_share": 0.9898709838330108,
+    "bass_pc_shares_reliable": {
+     "C": 0.0026928048255062467,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.2473071951744936,
+     "E": 0.005601034037052948,
+     "F": 0.7443989659629473,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6242667825331305,
+    "bass_is_other_chord_tone": 0.28231588094720855,
+    "bass_not_in_top_chord": 0.09341733651966093
+   }
+  },
+  "F_sets@compat_mae": {
+   "harmonic_fit_index": 0.7370199780622443,
+   "context_adjusted_index": 0.7530168641650463,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.851386481802426,
+    "Bb_family_share": 0.14016464471403844,
+    "Fm_or_Fm7_share": 0.2613734835355285,
+    "top_chords": [
+     [
+      "F7",
+      121
+     ],
+     [
+      "Fm7",
+      91
+     ],
+     [
+      "Fsus2/Csus4",
+      51
+     ],
+     [
+      "Fmaj7",
+      38
+     ],
+     [
+      "A#7",
+      26
+     ],
+     [
+      "A#",
+      21
+     ],
+     [
+      "Dm7",
+      3
+     ],
+     [
+      "A#maj7",
+      3
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 49,
+    "mean_max_weight": 0.8143565065044858,
+    "mean_entropy": 0.09813274411107195,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.05892547660311977,
+    "Bb7": 0.07279029462738308,
+    "Bbmaj7": 0.008448873483535591,
+    "Fm": 0.00552426343154242,
+    "Fm7": 0.2558492201039861,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:dom7",
+     121
+    ],
+    [
+     "F:min7",
+     91
+    ],
+    [
+     "C:sus4",
+     47
+    ],
+    [
+     "F:maj7",
+     38
+    ],
+    [
+     "A#:dom7",
+     26
+    ],
+    [
+     "A#:maj",
+     21
+    ],
+    [
+     "D#:maj7",
+     4
+    ],
+    [
+     "D:min7",
+     3
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.1544157732740082,
+    "share_gt_0.1": 0.4684014869888476,
+    "share_full_tier": 0.1524163568773234
+   },
+   "bass": {
+    "reliable_share": 0.9898709838330108,
+    "bass_pc_shares_reliable": {
+     "C": 0.0026928048255062467,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.2473071951744936,
+     "E": 0.005601034037052948,
+     "F": 0.7443989659629473,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.5089072344123396,
+    "bass_is_other_chord_tone": 0.39767542906799963,
+    "bass_not_in_top_chord": 0.09341733651966086
+   }
+  },
+  "F_pyin@compat_mae": {
+   "harmonic_fit_index": 0.7513994182062234,
+   "context_adjusted_index": 0.7695917974293159,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.742092720970537,
+    "Bb_family_share": 0.22422010398613554,
+    "Fm_or_Fm7_share": 0.43024263431542437,
+    "top_chords": [
+     [
+      "Fm7",
+      151
+     ],
+     [
+      "F7",
+      62
+     ],
+     [
+      "A#7",
+      36
+     ],
+     [
+      "Fmaj7",
+      33
+     ],
+     [
+      "A#",
+      22
+     ],
+     [
+      "A#maj7",
+      22
+     ],
+     [
+      "Fsus2/Csus4",
+      16
+     ],
+     [
+      "Gm7",
+      12
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 67,
+    "mean_max_weight": 0.7809718789202885,
+    "mean_entropy": 0.11581601408751933,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.061525129982669215,
+    "Bb7": 0.1007365684575391,
+    "Bbmaj7": 0.061958405545927256,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.42461005199306734,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     151
+    ],
+    [
+     "F:dom7",
+     62
+    ],
+    [
+     "A#:dom7",
+     36
+    ],
+    [
+     "F:maj7",
+     33
+    ],
+    [
+     "A#:maj",
+     22
+    ],
+    [
+     "A#:maj7",
+     22
+    ],
+    [
+     "F:sus2",
+     16
+    ],
+    [
+     "G:min7",
+     12
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13784793868014655,
+    "share_gt_0.1": 0.41263940520446096,
+    "share_full_tier": 0.11524163568773234
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6854009595613431,
+    "bass_is_other_chord_tone": 0.31459904043865694,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "A@compat_mse": {
+   "harmonic_fit_index": 0.7128222279095935,
+   "context_adjusted_index": 0.7206307723510941,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.01960571923743495,
+    "F_family_share": 0.4208188908145575,
+    "Bb_family_share": 0.3337305025996537,
+    "Fm_or_Fm7_share": 0.24068457538994767,
+    "top_chords": [
+     [
+      "Fm7",
+      80
+     ],
+     [
+      "A#maj7",
+      62
+     ],
+     [
+      "Fsus2/Csus4",
+      38
+     ],
+     [
+      "Gm7",
+      25
+     ],
+     [
+      "A#",
+      24
+     ],
+     [
+      "A#7",
+      17
+     ],
+     [
+      "A#sus2/Fsus4",
+      16
+     ],
+     [
+      "F7",
+      15
+     ]
+    ],
+    "one_beat_flips": 30,
+    "top_chord_changes": 269,
+    "mean_max_weight": 0.24774207221351474,
+    "mean_entropy": 0.5818708575171067,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06986568457539008,
+    "Bb7": 0.04755199306759112,
+    "Bbmaj7": 0.18544194107452322,
+    "Fm": 0.022097053726169828,
+    "Fm7": 0.24642547660311936,
+    "F5": 0.022422010398613468
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     88
+    ],
+    [
+     "A#:maj7",
+     66
+    ],
+    [
+     "G:min7",
+     27
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:dom7",
+     21
+    ],
+    [
+     "A#:dom7",
+     17
+    ],
+    [
+     "F:sus2",
+     16
+    ],
+    [
+     "F#:maj7",
+     11
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.113026828855881,
+    "share_gt_0.1": 0.44981412639405205,
+    "share_full_tier": 0.03717472118959108
+   }
+  },
+  "B@compat_mse": {
+   "harmonic_fit_index": 0.7284859863901398,
+   "context_adjusted_index": 0.7372609089294764,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613468,
+    "F_family_share": 0.5363951473136912,
+    "Bb_family_share": 0.33091421143847527,
+    "Fm_or_Fm7_share": 0.3054592720970535,
+    "top_chords": [
+     [
+      "Fm7",
+      102
+     ],
+     [
+      "A#maj7",
+      59
+     ],
+     [
+      "Fsus2/Csus4",
+      43
+     ],
+     [
+      "A#",
+      28
+     ],
+     [
+      "F7",
+      23
+     ],
+     [
+      "Gm7",
+      20
+     ],
+     [
+      "A#sus2/Fsus4",
+      18
+     ],
+     [
+      "A#7",
+      13
+     ]
+    ],
+    "one_beat_flips": 26,
+    "top_chord_changes": 243,
+    "mean_max_weight": 0.2774632886391722,
+    "mean_entropy": 0.5451571532215221,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.07820623916811112,
+    "Bb7": 0.03921143847487018,
+    "Bbmaj7": 0.17417677642980917,
+    "Fm": 0.022097053726169828,
+    "Fm7": 0.3000433275563258,
+    "F5": 0.022422010398613468
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     107
+    ],
+    [
+     "A#:maj7",
+     62
+    ],
+    [
+     "A#:maj",
+     28
+    ],
+    [
+     "F:dom7",
+     28
+    ],
+    [
+     "F:sus2",
+     27
+    ],
+    [
+     "G:min7",
+     23
+    ],
+    [
+     "A#:dom7",
+     14
+    ],
+    [
+     "F:maj7",
+     13
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.0992514197509463,
+    "share_gt_0.1": 0.38661710037174724,
+    "share_full_tier": 0.01858736059479554
+   },
+   "bass": {
+    "reliable_share": 0.03326580643643869,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6666666666666666,
+    "bass_is_other_chord_tone": 0.3333333333333333,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "C@compat_mse": {
+   "harmonic_fit_index": 0.7604456725008977,
+   "context_adjusted_index": 0.7766227387984254,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613502,
+    "F_family_share": 0.5194974003466202,
+    "Bb_family_share": 0.3257149046793766,
+    "Fm_or_Fm7_share": 0.41832755632582297,
+    "top_chords": [
+     [
+      "Fm7",
+      147
+     ],
+     [
+      "A#maj7",
+      86
+     ],
+     [
+      "Gm7",
+      35
+     ],
+     [
+      "Dm7",
+      17
+     ],
+     [
+      "A#7",
+      16
+     ],
+     [
+      "F7",
+      16
+     ],
+     [
+      "Fsus2/Csus4",
+      12
+     ],
+     [
+      "A#",
+      10
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 104,
+    "mean_max_weight": 0.7316694312742394,
+    "mean_entropy": 0.17070799017268343,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.027946273830156056,
+    "Bb7": 0.04495233968804172,
+    "Bbmaj7": 0.24155112651646474,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.418327556325823,
+    "F5": 0.022422010398613502
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     149
+    ],
+    [
+     "A#:maj7",
+     86
+    ],
+    [
+     "G:min7",
+     35
+    ],
+    [
+     "D:min7",
+     17
+    ],
+    [
+     "A#:dom7",
+     16
+    ],
+    [
+     "F:dom7",
+     16
+    ],
+    [
+     "A#:maj",
+     10
+    ],
+    [
+     "F:sus2",
+     10
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.09681965890569341,
+    "share_gt_0.1": 0.31226765799256506,
+    "share_full_tier": 0.07434944237918216
+   }
+  },
+  "D@compat_mse": {
+   "harmonic_fit_index": 0.7595157935661002,
+   "context_adjusted_index": 0.7739782885498913,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.49122616984402095,
+    "Bb_family_share": 0.3539861351819757,
+    "Fm_or_Fm7_share": 0.34792027729636044,
+    "top_chords": [
+     [
+      "Fm7",
+      124
+     ],
+     [
+      "A#7",
+      90
+     ],
+     [
+      "F7",
+      47
+     ],
+     [
+      "Gm7",
+      38
+     ],
+     [
+      "A#maj7",
+      23
+     ],
+     [
+      "Dm7",
+      14
+     ],
+     [
+      "A#",
+      13
+     ],
+     [
+      "Fmaj7",
+      4
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 108,
+    "mean_max_weight": 0.6712456727667522,
+    "mean_entropy": 0.20347180427084868,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.036503466204506,
+    "Bb7": 0.2528162911611787,
+    "Bbmaj7": 0.06466637781629099,
+    "Fm": 0.0,
+    "Fm7": 0.34792027729636044,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     124
+    ],
+    [
+     "A#:dom7",
+     90
+    ],
+    [
+     "F:dom7",
+     47
+    ],
+    [
+     "G:min7",
+     38
+    ],
+    [
+     "A#:maj7",
+     23
+    ],
+    [
+     "D:min7",
+     14
+    ],
+    [
+     "A#:maj",
+     13
+    ],
+    [
+     "F:maj7",
+     4
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13119635401743018,
+    "share_gt_0.1": 0.3828996282527881,
+    "share_full_tier": 0.09665427509293681
+   }
+  },
+  "E@compat_mse": {
+   "harmonic_fit_index": 0.757047384983665,
+   "context_adjusted_index": 0.7755787415392986,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.03650346620450606,
+    "F_family_share": 0.6745017331022528,
+    "Bb_family_share": 0.2551993067590991,
+    "Fm_or_Fm7_share": 0.47779462738301537,
+    "top_chords": [
+     [
+      "Fm7",
+      168
+     ],
+     [
+      "A#maj7",
+      59
+     ],
+     [
+      "A#",
+      25
+     ],
+     [
+      "Fsus2/Csus4",
+      21
+     ],
+     [
+      "Gm7",
+      20
+     ],
+     [
+      "F7",
+      19
+     ],
+     [
+      "Fmaj7",
+      17
+     ],
+     [
+      "F5",
+      13
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 86,
+    "mean_max_weight": 0.7553360396459707,
+    "mean_entropy": 0.13653091069759452,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06997400346620472,
+    "Bb7": 0.019605719237435017,
+    "Bbmaj7": 0.16561958405545937,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.47216204506065834,
+    "F5": 0.03650346620450606
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     168
+    ],
+    [
+     "A#:maj7",
+     59
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:sus2",
+     21
+    ],
+    [
+     "G:min7",
+     20
+    ],
+    [
+     "F:dom7",
+     19
+    ],
+    [
+     "F:maj7",
+     17
+    ],
+    [
+     "F:power",
+     13
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.11118011313520404,
+    "share_gt_0.1": 0.3382899628252788,
+    "share_full_tier": 0.08921933085501858
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.5784784098697735,
+    "bass_is_other_chord_tone": 0.4215215901302265,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "F@compat_mse": {
+   "harmonic_fit_index": 0.7549577615487739,
+   "context_adjusted_index": 0.770841472482423,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.7394930675909877,
+    "Bb_family_share": 0.22952772963604887,
+    "Fm_or_Fm7_share": 0.4076039861351818,
+    "top_chords": [
+     [
+      "Fm7",
+      145
+     ],
+     [
+      "F7",
+      89
+     ],
+     [
+      "A#7",
+      53
+     ],
+     [
+      "A#",
+      23
+     ],
+     [
+      "Fmaj7",
+      21
+     ],
+     [
+      "Gm7",
+      11
+     ],
+     [
+      "Fsus2/Csus4",
+      7
+     ],
+     [
+      "A#maj7",
+      6
+     ]
+    ],
+    "one_beat_flips": 6,
+    "top_chord_changes": 82,
+    "mean_max_weight": 0.6697741609081127,
+    "mean_entropy": 0.18752208310733617,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06444974003466208,
+    "Bb7": 0.14839688041594482,
+    "Bbmaj7": 0.016681109185441946,
+    "Fm": 0.0,
+    "Fm7": 0.4076039861351818,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     145
+    ],
+    [
+     "F:dom7",
+     89
+    ],
+    [
+     "A#:dom7",
+     53
+    ],
+    [
+     "A#:maj",
+     23
+    ],
+    [
+     "F:maj7",
+     21
+    ],
+    [
+     "G:min7",
+     11
+    ],
+    [
+     "F:sus2",
+     7
+    ],
+    [
+     "A#:maj7",
+     6
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13697606283714212,
+    "share_gt_0.1": 0.4163568773234201,
+    "share_full_tier": 0.11895910780669144
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6854009595613431,
+    "bass_is_other_chord_tone": 0.31459904043865694,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "F_sets@compat_mse": {
+   "harmonic_fit_index": 0.7541094975625909,
+   "context_adjusted_index": 0.7699897556646782,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.731044194107452,
+    "Bb_family_share": 0.2407928942807631,
+    "Fm_or_Fm7_share": 0.4076039861351818,
+    "top_chords": [
+     [
+      "Fm7",
+      145
+     ],
+     [
+      "F7",
+      89
+     ],
+     [
+      "A#7",
+      53
+     ],
+     [
+      "A#",
+      27
+     ],
+     [
+      "Fmaj7",
+      21
+     ],
+     [
+      "Gm7",
+      10
+     ],
+     [
+      "A#maj7",
+      6
+     ],
+     [
+      "Fsus2/Csus4",
+      5
+     ]
+    ],
+    "one_beat_flips": 6,
+    "top_chord_changes": 80,
+    "mean_max_weight": 0.6794844415167758,
+    "mean_entropy": 0.18128491330998206,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.07571490467937629,
+    "Bb7": 0.14839688041594482,
+    "Bbmaj7": 0.016681109185441946,
+    "Fm": 0.0,
+    "Fm7": 0.4076039861351818,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     145
+    ],
+    [
+     "F:dom7",
+     89
+    ],
+    [
+     "A#:dom7",
+     53
+    ],
+    [
+     "A#:maj",
+     27
+    ],
+    [
+     "F:maj7",
+     21
+    ],
+    [
+     "G:min7",
+     10
+    ],
+    [
+     "A#:maj7",
+     6
+    ],
+    [
+     "C:sus4",
+     5
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13683860921007154,
+    "share_gt_0.1": 0.40892193308550184,
+    "share_full_tier": 0.11524163568773234
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6497601096641531,
+    "bass_is_other_chord_tone": 0.35023989033584696,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "F_pyin@compat_mse": {
+   "harmonic_fit_index": 0.7549577615487739,
+   "context_adjusted_index": 0.770841472482423,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.7394930675909877,
+    "Bb_family_share": 0.22952772963604887,
+    "Fm_or_Fm7_share": 0.4076039861351818,
+    "top_chords": [
+     [
+      "Fm7",
+      145
+     ],
+     [
+      "F7",
+      89
+     ],
+     [
+      "A#7",
+      53
+     ],
+     [
+      "A#",
+      23
+     ],
+     [
+      "Fmaj7",
+      21
+     ],
+     [
+      "Gm7",
+      11
+     ],
+     [
+      "Fsus2/Csus4",
+      7
+     ],
+     [
+      "A#maj7",
+      6
+     ]
+    ],
+    "one_beat_flips": 6,
+    "top_chord_changes": 82,
+    "mean_max_weight": 0.6697741609081127,
+    "mean_entropy": 0.18752208310733617,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06444974003466208,
+    "Bb7": 0.14839688041594482,
+    "Bbmaj7": 0.016681109185441946,
+    "Fm": 0.0,
+    "Fm7": 0.4076039861351818,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     145
+    ],
+    [
+     "F:dom7",
+     89
+    ],
+    [
+     "A#:dom7",
+     53
+    ],
+    [
+     "A#:maj",
+     23
+    ],
+    [
+     "F:maj7",
+     21
+    ],
+    [
+     "G:min7",
+     11
+    ],
+    [
+     "F:sus2",
+     7
+    ],
+    [
+     "A#:maj7",
+     6
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13697606283714212,
+    "share_gt_0.1": 0.4163568773234201,
+    "share_full_tier": 0.11895910780669144
+   },
+   "bass": {
+    "reliable_share": 0.1555602935601424,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.0,
+     "E": 0.0,
+     "F": 1.0,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.6854009595613431,
+    "bass_is_other_chord_tone": 0.31459904043865694,
+    "bass_not_in_top_chord": 0.0
+   }
+  },
+  "A@nll_interp": {
+   "harmonic_fit_index": 0.7128222279095935,
+   "context_adjusted_index": 0.7206307723510941,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.01960571923743495,
+    "F_family_share": 0.4208188908145575,
+    "Bb_family_share": 0.3337305025996537,
+    "Fm_or_Fm7_share": 0.24068457538994767,
+    "top_chords": [
+     [
+      "Fm7",
+      80
+     ],
+     [
+      "A#maj7",
+      62
+     ],
+     [
+      "Fsus2/Csus4",
+      38
+     ],
+     [
+      "Gm7",
+      25
+     ],
+     [
+      "A#",
+      24
+     ],
+     [
+      "A#7",
+      17
+     ],
+     [
+      "A#sus2/Fsus4",
+      16
+     ],
+     [
+      "F7",
+      15
+     ]
+    ],
+    "one_beat_flips": 30,
+    "top_chord_changes": 269,
+    "mean_max_weight": 0.24774207221351474,
+    "mean_entropy": 0.5818708575171067,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06986568457539008,
+    "Bb7": 0.04755199306759112,
+    "Bbmaj7": 0.18544194107452322,
+    "Fm": 0.022097053726169828,
+    "Fm7": 0.24642547660311936,
+    "F5": 0.022422010398613468
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     88
+    ],
+    [
+     "A#:maj7",
+     66
+    ],
+    [
+     "G:min7",
+     27
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:dom7",
+     21
+    ],
+    [
+     "A#:dom7",
+     17
+    ],
+    [
+     "F:sus2",
+     16
+    ],
+    [
+     "F#:maj7",
+     11
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.113026828855881,
+    "share_gt_0.1": 0.44981412639405205,
+    "share_full_tier": 0.03717472118959108
+   }
+  },
+  "B@nll_interp": {
+   "harmonic_fit_index": 0.7331908471597725,
+   "context_adjusted_index": 0.7416641914875484,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613468,
+    "F_family_share": 0.5704072790294623,
+    "Bb_family_share": 0.27188041594454115,
+    "Fm_or_Fm7_share": 0.2829289428076257,
+    "top_chords": [
+     [
+      "Fm7",
+      90
+     ],
+     [
+      "Fsus2/Csus4",
+      53
+     ],
+     [
+      "A#maj7",
+      49
+     ],
+     [
+      "F7",
+      30
+     ],
+     [
+      "Dm7",
+      21
+     ],
+     [
+      "A#",
+      20
+     ],
+     [
+      "A#sus2/Fsus4",
+      16
+     ],
+     [
+      "A#7",
+      12
+     ]
+    ],
+    "one_beat_flips": 31,
+    "top_chord_changes": 254,
+    "mean_max_weight": 0.27388242562246584,
+    "mean_entropy": 0.5406436893563069,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.061308492201040087,
+    "Bb7": 0.03357885615251294,
+    "Bbmaj7": 0.1404896013864818,
+    "Fm": 0.03325389948006931,
+    "Fm7": 0.2692807625649913,
+    "F5": 0.025238301559791954
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     96
+    ],
+    [
+     "A#:maj7",
+     50
+    ],
+    [
+     "F:sus2",
+     41
+    ],
+    [
+     "F:dom7",
+     34
+    ],
+    [
+     "A#:maj",
+     22
+    ],
+    [
+     "D:min7",
+     21
+    ],
+    [
+     "F:maj7",
+     15
+    ],
+    [
+     "F:min",
+     12
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.10106623715475116,
+    "share_gt_0.1": 0.379182156133829,
+    "share_full_tier": 0.02973977695167286
+   },
+   "bass": {
+    "reliable_share": 0.9976543295697416,
+    "bass_pc_shares_reliable": {
+     "C": 0.004916105589398336,
+     "C#": 0.0,
+     "D": 0.005557336753232827,
+     "D#": 0.24537779202735904,
+     "E": 0.005557336753232827,
+     "F": 0.738591428876777,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.40641247833622174,
+    "bass_is_other_chord_tone": 0.40164644714038145,
+    "bass_not_in_top_chord": 0.19194107452339693
+   }
+  },
+  "C@nll_interp": {
+   "harmonic_fit_index": 0.7500913266520304,
+   "context_adjusted_index": 0.7627823198858231,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.022422010398613502,
+    "F_family_share": 0.4944757365684574,
+    "Bb_family_share": 0.28043760831889125,
+    "Fm_or_Fm7_share": 0.37933275563258223,
+    "top_chords": [
+     [
+      "Fm7",
+      135
+     ],
+     [
+      "A#maj7",
+      75
+     ],
+     [
+      "Dm7",
+      51
+     ],
+     [
+      "Gm7",
+      29
+     ],
+     [
+      "Fsus2/Csus4",
+      20
+     ],
+     [
+      "A#7",
+      15
+     ],
+     [
+      "F7",
+      13
+     ],
+     [
+      "A#",
+      10
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 84,
+    "mean_max_weight": 0.6274237053387877,
+    "mean_entropy": 0.2516525003812137,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.027946273830156056,
+    "Bb7": 0.04484402079722704,
+    "Bbmaj7": 0.21046360485268664,
+    "Fm": 0.005632582322357038,
+    "Fm7": 0.3933058925476602,
+    "F5": 0.022422010398613502
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     140
+    ],
+    [
+     "A#:maj7",
+     75
+    ],
+    [
+     "D:min7",
+     51
+    ],
+    [
+     "G:min7",
+     30
+    ],
+    [
+     "A#:dom7",
+     16
+    ],
+    [
+     "F:dom7",
+     13
+    ],
+    [
+     "A#:maj",
+     10
+    ],
+    [
+     "F:sus2",
+     9
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.09251026897491804,
+    "share_gt_0.1": 0.30855018587360594,
+    "share_full_tier": 0.05204460966542751
+   }
+  },
+  "D@nll_interp": {
+   "harmonic_fit_index": 0.7484502378169262,
+   "context_adjusted_index": 0.7611361156699616,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.46880415944540715,
+    "Bb_family_share": 0.3399046793760833,
+    "Fm_or_Fm7_share": 0.3311308492201039,
+    "top_chords": [
+     [
+      "Fm7",
+      118
+     ],
+     [
+      "A#7",
+      99
+     ],
+     [
+      "F7",
+      48
+     ],
+     [
+      "Dm7",
+      36
+     ],
+     [
+      "Gm7",
+      29
+     ],
+     [
+      "A#",
+      11
+     ],
+     [
+      "A#maj7",
+      11
+     ],
+     [
+      "Cm7",
+      3
+     ]
+    ],
+    "one_beat_flips": 4,
+    "top_chord_changes": 99,
+    "mean_max_weight": 0.5659580403474298,
+    "mean_entropy": 0.28011210104602124,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.030870883882149026,
+    "Bb7": 0.2781629116117853,
+    "Bbmaj7": 0.030870883882148994,
+    "Fm": 0.0,
+    "Fm7": 0.3311308492201039,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     118
+    ],
+    [
+     "A#:dom7",
+     99
+    ],
+    [
+     "F:dom7",
+     48
+    ],
+    [
+     "D:min7",
+     36
+    ],
+    [
+     "G:min7",
+     29
+    ],
+    [
+     "A#:maj",
+     11
+    ],
+    [
+     "A#:maj7",
+     11
+    ],
+    [
+     "C:min7",
+     3
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.12854099896673435,
+    "share_gt_0.1": 0.40148698884758366,
+    "share_full_tier": 0.09665427509293681
+   }
+  },
+  "E@nll_interp": {
+   "harmonic_fit_index": 0.7402968206452946,
+   "context_adjusted_index": 0.7534101451806848,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.963713171577123,
+    "Bb_family_share": 0.03347053726169845,
+    "Fm_or_Fm7_share": 0.18825823223570196,
+    "top_chords": [
+     [
+      "F7",
+      174
+     ],
+     [
+      "Fsus2/Csus4",
+      87
+     ],
+     [
+      "Fm7",
+      67
+     ],
+     [
+      "Fmaj7",
+      15
+     ],
+     [
+      "A#maj7",
+      5
+     ],
+     [
+      "A#",
+      5
+     ],
+     [
+      "A#7",
+      2
+     ],
+     [
+      "Gm7",
+      1
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 23,
+    "mean_max_weight": 0.7313426782478193,
+    "mean_entropy": 0.18036112500204782,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.01386481802426345,
+    "Bb7": 0.005632582322356972,
+    "Bbmaj7": 0.013973136915078028,
+    "Fm": 0.0,
+    "Fm7": 0.18825823223570196,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:dom7",
+     174
+    ],
+    [
+     "F:sus2",
+     87
+    ],
+    [
+     "F:min7",
+     67
+    ],
+    [
+     "F:maj7",
+     15
+    ],
+    [
+     "A#:maj7",
+     5
+    ],
+    [
+     "A#:maj",
+     5
+    ],
+    [
+     "A#:dom7",
+     2
+    ],
+    [
+     "G:min7",
+     1
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.16277961453154477,
+    "share_gt_0.1": 0.5092936802973977,
+    "share_full_tier": 0.13011152416356878
+   },
+   "bass": {
+    "reliable_share": 0.9976543295697416,
+    "bass_pc_shares_reliable": {
+     "C": 0.004916105589398336,
+     "C#": 0.0,
+     "D": 0.005557336753232827,
+     "D#": 0.24537779202735904,
+     "E": 0.005557336753232827,
+     "F": 0.738591428876777,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.712305025996534,
+    "bass_is_other_chord_tone": 0.1973570190641248,
+    "bass_not_in_top_chord": 0.09033795493934128
+   }
+  },
+  "F@nll_interp": {
+   "harmonic_fit_index": 0.7393823948774267,
+   "context_adjusted_index": 0.7526934559509111,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.7842287694974004,
+    "Bb_family_share": 0.19042461005199338,
+    "Fm_or_Fm7_share": 0.27296360485268617,
+    "top_chords": [
+     [
+      "F7",
+      124
+     ],
+     [
+      "Fm7",
+      97
+     ],
+     [
+      "A#7",
+      43
+     ],
+     [
+      "F",
+      33
+     ],
+     [
+      "A#",
+      25
+     ],
+     [
+      "Fsus2/Csus4",
+      22
+     ],
+     [
+      "Gm7",
+      5
+     ],
+     [
+      "Fmaj7",
+      3
+     ]
+    ],
+    "one_beat_flips": 2,
+    "top_chord_changes": 66,
+    "mean_max_weight": 0.5699984766008539,
+    "mean_entropy": 0.2740577090748343,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06997400346620461,
+    "Bb7": 0.12045060658578877,
+    "Bbmaj7": 0.0,
+    "Fm": 0.0,
+    "Fm7": 0.27296360485268617,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:dom7",
+     124
+    ],
+    [
+     "F:min7",
+     97
+    ],
+    [
+     "A#:dom7",
+     43
+    ],
+    [
+     "F:maj",
+     33
+    ],
+    [
+     "A#:maj",
+     25
+    ],
+    [
+     "F:sus2",
+     22
+    ],
+    [
+     "G:min7",
+     5
+    ],
+    [
+     "F:maj7",
+     3
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.132504221453531,
+    "share_gt_0.1": 0.40892193308550184,
+    "share_full_tier": 0.11524163568773234
+   },
+   "bass": {
+    "reliable_share": 0.9898709838330108,
+    "bass_pc_shares_reliable": {
+     "C": 0.0026928048255062467,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.2473071951744936,
+     "E": 0.005601034037052948,
+     "F": 0.7443989659629473,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.5427981751031936,
+    "bass_is_other_chord_tone": 0.3977840538779058,
+    "bass_not_in_top_chord": 0.05941777101890061
+   }
+  },
+  "F_sets@nll_interp": {
+   "harmonic_fit_index": 0.7395753807429087,
+   "context_adjusted_index": 0.7528099666883905,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.7675476603119584,
+    "Bb_family_share": 0.20439774696707133,
+    "Fm_or_Fm7_share": 0.2843370883882148,
+    "top_chords": [
+     [
+      "F7",
+      131
+     ],
+     [
+      "Fm7",
+      101
+     ],
+     [
+      "A#7",
+      50
+     ],
+     [
+      "F",
+      30
+     ],
+     [
+      "A#",
+      23
+     ],
+     [
+      "Fsus2/Csus4",
+      8
+     ],
+     [
+      "Gm7",
+      5
+     ],
+     [
+      "Fmaj7",
+      3
+     ]
+    ],
+    "one_beat_flips": 3,
+    "top_chord_changes": 73,
+    "mean_max_weight": 0.5636692085565842,
+    "mean_entropy": 0.27269458488189513,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.06726603119584064,
+    "Bb7": 0.13994800693240922,
+    "Bbmaj7": 0.0,
+    "Fm": 0.0,
+    "Fm7": 0.2898613518197572,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:dom7",
+     131
+    ],
+    [
+     "F:min7",
+     103
+    ],
+    [
+     "A#:dom7",
+     50
+    ],
+    [
+     "F:maj",
+     30
+    ],
+    [
+     "A#:maj",
+     24
+    ],
+    [
+     "C:sus4",
+     5
+    ],
+    [
+     "G:min7",
+     5
+    ],
+    [
+     "F:maj7",
+     3
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13274416789061105,
+    "share_gt_0.1": 0.41263940520446096,
+    "share_full_tier": 0.11524163568773234
+   },
+   "bass": {
+    "reliable_share": 0.9898709838330108,
+    "bass_pc_shares_reliable": {
+     "C": 0.0026928048255062467,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.2473071951744936,
+     "E": 0.005601034037052948,
+     "F": 0.7443989659629473,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.5119487290897241,
+    "bass_is_other_chord_tone": 0.4399304801216599,
+    "bass_not_in_top_chord": 0.048120790788616044
+   }
+  },
+  "F_pyin@nll_interp": {
+   "harmonic_fit_index": 0.747033306821113,
+   "context_adjusted_index": 0.7600539173208123,
+   "notes_scored": 269,
+   "timeline": {
+    "F5_share": 0.0,
+    "F_family_share": 0.784337088388215,
+    "Bb_family_share": 0.1931325823223572,
+    "Fm_or_Fm7_share": 0.4076039861351818,
+    "top_chords": [
+     [
+      "Fm7",
+      145
+     ],
+     [
+      "F7",
+      128
+     ],
+     [
+      "A#7",
+      53
+     ],
+     [
+      "A#",
+      16
+     ],
+     [
+      "Gm7",
+      7
+     ],
+     [
+      "F",
+      5
+     ],
+     [
+      "Fmaj7",
+      1
+     ],
+     [
+      "C",
+      1
+     ]
+    ],
+    "one_beat_flips": 5,
+    "top_chord_changes": 67,
+    "mean_max_weight": 0.5980637660968894,
+    "mean_entropy": 0.2379690568264834,
+    "status_share": {
+     "INSUFFICIENT": 0.015673317239728982,
+     "SCORED": 0.984326682760271
+    }
+   },
+   "interp_shares": {
+    "Bb_triad": 0.04484402079722704,
+    "Bb7": 0.14828856152513015,
+    "Bbmaj7": 0.0,
+    "Fm": 0.0,
+    "Fm7": 0.4076039861351818,
+    "F5": 0.0
+   },
+   "top_interps": [
+    [
+     "F:min7",
+     145
+    ],
+    [
+     "F:dom7",
+     128
+    ],
+    [
+     "A#:dom7",
+     53
+    ],
+    [
+     "A#:maj",
+     16
+    ],
+    [
+     "G:min7",
+     7
+    ],
+    [
+     "F:maj",
+     5
+    ],
+    [
+     "F:maj7",
+     1
+    ],
+    [
+     "C:maj",
+     1
+    ]
+   ],
+   "per_note_change_vs_baseline": {
+    "mean_abs": 0.13993293591555112,
+    "share_gt_0.1": 0.4423791821561338,
+    "share_full_tier": 0.12639405204460966
+   },
+   "bass": {
+    "reliable_share": 0.7279027581460534,
+    "bass_pc_shares_reliable": {
+     "C": 0.0,
+     "C#": 0.0,
+     "D": 0.0,
+     "D#": 0.003808407792588223,
+     "E": 0.0,
+     "F": 0.9961915922074118,
+     "F#": 0.0,
+     "G": 0.0,
+     "G#": 0.0,
+     "A": 0.0,
+     "A#": 0.0,
+     "B": 0.0
+    },
+    "bass_is_top_root": 0.817158097495925,
+    "bass_is_other_chord_tone": 0.18284190250407495,
+    "bass_not_in_top_chord": 0.0
+   }
+  }
+ },
+ "bass_timeline_pyin": {
+  "reliable_share": 0.0,
+  "pc_shares_reliable": {
+   "C": 0.0,
+   "C#": 0.0,
+   "D": 0.0,
+   "D#": 0.0,
+   "E": 0.0,
+   "F": 0.0,
+   "F#": 0.0,
+   "G": 0.0,
+   "G#": 0.0,
+   "A": 0.0,
+   "A#": 0.0,
+   "B": 0.0
+  }
+ }
+}

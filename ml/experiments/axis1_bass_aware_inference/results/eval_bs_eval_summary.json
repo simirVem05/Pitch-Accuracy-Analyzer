@@ -1,0 +1,5694 @@
+{
+ "status": "fresh evaluation, opened once",
+ "full_record": "data/experiment_archives/axis1_bass_aware_inference/results_full/eval_bs_eval.json",
+ "demucs": {
+  "n_recordings": 20,
+  "n_groups": null,
+  "compat_mae": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.02
+    },
+    "B": {
+     "tau": 0.02,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "empirical"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.02,
+     "p_stay": 0.9
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.02,
+     "p_stay": 0.9
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.02,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "inversion"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.0
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.0,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01677,
+      "compat_mse": 0.00328,
+      "nll_interp": 0.44711,
+      "exact": 0.94498,
+      "root_interp": 0.99346,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01817,
+      "compat_mse": 0.00409,
+      "nll_interp": 0.42164,
+      "exact": 0.89888,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02169,
+      "compat_mse": 0.00496,
+      "nll_interp": 0.58113,
+      "exact": 0.88653,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.02281,
+      "compat_mse": 0.005,
+      "nll_interp": 0.72071,
+      "exact": 0.89983,
+      "root_interp": 0.98775,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00986,
+      "compat_mse": 0.00131,
+      "nll_interp": 0.13392,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01869,
+      "compat_mse": 0.00416,
+      "nll_interp": 0.50807,
+      "exact": 0.95674,
+      "root_interp": 0.98834,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.0163,
+      "compat_mse": 0.00307,
+      "nll_interp": 0.43228,
+      "exact": 0.94212,
+      "root_interp": 0.9947,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02003,
+      "compat_mse": 0.00514,
+      "nll_interp": 0.66032,
+      "exact": 0.93374,
+      "root_interp": 0.97724,
+      "n_segments": 158
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.01326,
+      "compat_mse": 0.00206,
+      "nll_interp": 0.28954,
+      "exact": 0.92476,
+      "root_interp": 0.99418,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0151,
+      "compat_mse": 0.00236,
+      "nll_interp": 0.15581,
+      "exact": 0.94607,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01833,
+      "compat_mse": 0.00252,
+      "nll_interp": 0.2083,
+      "exact": 0.94015,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01994,
+      "compat_mse": 0.0035,
+      "nll_interp": 0.47493,
+      "exact": 0.86487,
+      "root_interp": 0.98909,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00561,
+      "compat_mse": 0.00041,
+      "nll_interp": 0.07734,
+      "exact": 0.99331,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01428,
+      "compat_mse": 0.00224,
+      "nll_interp": 0.25386,
+      "exact": 0.91931,
+      "root_interp": 0.98619,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01301,
+      "compat_mse": 0.00201,
+      "nll_interp": 0.29822,
+      "exact": 0.92608,
+      "root_interp": 0.99612,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.01658,
+      "compat_mse": 0.00341,
+      "nll_interp": 0.35761,
+      "exact": 0.91376,
+      "root_interp": 0.97547,
+      "n_segments": 158
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.01385,
+      "compat_mse": 0.00252,
+      "nll_interp": 0.29837,
+      "exact": 0.92158,
+      "root_interp": 0.98608,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0185,
+      "compat_mse": 0.00279,
+      "nll_interp": 0.17522,
+      "exact": 0.94607,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0209,
+      "compat_mse": 0.00285,
+      "nll_interp": 0.2145,
+      "exact": 0.94015,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.02115,
+      "compat_mse": 0.00425,
+      "nll_interp": 0.49228,
+      "exact": 0.86768,
+      "root_interp": 0.97684,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.0055,
+      "compat_mse": 0.00053,
+      "nll_interp": 0.07641,
+      "exact": 0.98327,
+      "root_interp": 0.99665,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01804,
+      "compat_mse": 0.00376,
+      "nll_interp": 0.31223,
+      "exact": 0.90336,
+      "root_interp": 0.95061,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01283,
+      "compat_mse": 0.00222,
+      "nll_interp": 0.29499,
+      "exact": 0.92601,
+      "root_interp": 0.9947,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02068,
+      "compat_mse": 0.00497,
+      "nll_interp": 0.45105,
+      "exact": 0.89403,
+      "root_interp": 0.94613,
+      "n_segments": 158
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.00678,
+      "compat_mse": 0.00145,
+      "nll_interp": 0.1378,
+      "exact": 0.94708,
+      "root_interp": 0.99688,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02061,
+      "compat_mse": 0.00349,
+      "nll_interp": 0.1579,
+      "exact": 0.96554,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02116,
+      "compat_mse": 0.00375,
+      "nll_interp": 0.2706,
+      "exact": 0.94264,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.00818,
+      "compat_mse": 0.00179,
+      "nll_interp": 0.14822,
+      "exact": 0.94997,
+      "root_interp": 0.99415,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00519,
+      "compat_mse": 0.00107,
+      "nll_interp": 0.12586,
+      "exact": 0.94377,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00112,
+      "compat_mse": 7e-05,
+      "nll_interp": 0.01481,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00816,
+      "compat_mse": 0.00179,
+      "nll_interp": 0.1677,
+      "exact": 0.93421,
+      "root_interp": 0.99612,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00391,
+      "compat_mse": 0.00122,
+      "nll_interp": 0.06055,
+      "exact": 0.98027,
+      "root_interp": 0.98685,
+      "n_segments": 158
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.00324,
+      "compat_mse": 0.00071,
+      "nll_interp": 0.07158,
+      "exact": 0.97768,
+      "root_interp": 0.99844,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00163,
+      "compat_mse": 7e-05,
+      "nll_interp": 0.0134,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00386,
+      "compat_mse": 0.00068,
+      "nll_interp": 0.08344,
+      "exact": 0.97132,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.00385,
+      "compat_mse": 0.00096,
+      "nll_interp": 0.08857,
+      "exact": 0.96684,
+      "root_interp": 0.99708,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00255,
+      "compat_mse": 0.00043,
+      "nll_interp": 0.05213,
+      "exact": 0.99009,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00047,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.00495,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00392,
+      "compat_mse": 0.00088,
+      "nll_interp": 0.08778,
+      "exact": 0.97225,
+      "root_interp": 0.99806,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00273,
+      "compat_mse": 0.00095,
+      "nll_interp": 0.03695,
+      "exact": 0.98685,
+      "root_interp": 0.99342,
+      "n_segments": 158
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.00804,
+      "compat_mse": 0.00184,
+      "nll_interp": 0.1552,
+      "exact": 0.93706,
+      "root_interp": 0.99262,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.03059,
+      "compat_mse": 0.00691,
+      "nll_interp": 0.24407,
+      "exact": 0.89513,
+      "root_interp": 0.94682,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0313,
+      "compat_mse": 0.00701,
+      "nll_interp": 0.36954,
+      "exact": 0.85474,
+      "root_interp": 0.95574,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01025,
+      "compat_mse": 0.0024,
+      "nll_interp": 0.16726,
+      "exact": 0.93412,
+      "root_interp": 0.98617,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00551,
+      "compat_mse": 0.00119,
+      "nll_interp": 0.14138,
+      "exact": 0.94042,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00182,
+      "compat_mse": 0.00013,
+      "nll_interp": 0.01943,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00955,
+      "compat_mse": 0.00225,
+      "nll_interp": 0.1882,
+      "exact": 0.92175,
+      "root_interp": 0.99083,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00445,
+      "compat_mse": 0.00123,
+      "nll_interp": 0.06129,
+      "exact": 0.98027,
+      "root_interp": 0.98685,
+      "n_segments": 158
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.005,
+      "compat_mse": 0.00116,
+      "nll_interp": 0.08827,
+      "exact": 0.97,
+      "root_interp": 0.9874,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01609,
+      "compat_mse": 0.0027,
+      "nll_interp": 0.11519,
+      "exact": 0.94906,
+      "root_interp": 0.94906,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01484,
+      "compat_mse": 0.00233,
+      "nll_interp": 0.13101,
+      "exact": 0.92893,
+      "root_interp": 0.95761,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.00767,
+      "compat_mse": 0.00184,
+      "nll_interp": 0.11208,
+      "exact": 0.9611,
+      "root_interp": 0.97639,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00194,
+      "compat_mse": 0.00037,
+      "nll_interp": 0.06102,
+      "exact": 0.98018,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0064,
+      "compat_mse": 0.00171,
+      "nll_interp": 0.06841,
+      "exact": 0.97024,
+      "root_interp": 0.97024,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00465,
+      "compat_mse": 0.00102,
+      "nll_interp": 0.0931,
+      "exact": 0.96994,
+      "root_interp": 0.99157,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00747,
+      "compat_mse": 0.00209,
+      "nll_interp": 0.12139,
+      "exact": 0.95701,
+      "root_interp": 0.96358,
+      "n_segments": 158
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00554,
+      "compat_mse": 0.00128,
+      "nll_interp": 0.09204,
+      "exact": 0.97132,
+      "root_interp": 0.98854,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02243,
+      "compat_mse": 0.00415,
+      "nll_interp": 0.16231,
+      "exact": 0.93109,
+      "root_interp": 0.94906,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02091,
+      "compat_mse": 0.00362,
+      "nll_interp": 0.1713,
+      "exact": 0.94264,
+      "root_interp": 0.95761,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.00872,
+      "compat_mse": 0.00208,
+      "nll_interp": 0.12151,
+      "exact": 0.96358,
+      "root_interp": 0.97853,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00191,
+      "compat_mse": 0.00037,
+      "nll_interp": 0.0583,
+      "exact": 0.98018,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00652,
+      "compat_mse": 0.00196,
+      "nll_interp": 0.07896,
+      "exact": 0.97024,
+      "root_interp": 0.97607,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00531,
+      "compat_mse": 0.00112,
+      "nll_interp": 0.09522,
+      "exact": 0.97158,
+      "root_interp": 0.99157,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.0076,
+      "compat_mse": 0.0023,
+      "nll_interp": 0.13013,
+      "exact": 0.95701,
+      "root_interp": 0.96839,
+      "n_segments": 158
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.00507,
+      "compat_mse": 0.00092,
+      "nll_interp": 0.07069,
+      "exact": 0.97756,
+      "root_interp": 0.99376,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01442,
+      "compat_mse": 0.00264,
+      "nll_interp": 0.07943,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01432,
+      "compat_mse": 0.00253,
+      "nll_interp": 0.12922,
+      "exact": 0.97132,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.00682,
+      "compat_mse": 0.00128,
+      "nll_interp": 0.0802,
+      "exact": 0.96953,
+      "root_interp": 0.98831,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00307,
+      "compat_mse": 0.0005,
+      "nll_interp": 0.05982,
+      "exact": 0.98675,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0046,
+      "compat_mse": 0.00093,
+      "nll_interp": 0.03894,
+      "exact": 0.97607,
+      "root_interp": 0.97607,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00518,
+      "compat_mse": 0.00092,
+      "nll_interp": 0.07842,
+      "exact": 0.97792,
+      "root_interp": 0.99806,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00545,
+      "compat_mse": 0.00119,
+      "nll_interp": 0.05012,
+      "exact": 0.9737,
+      "root_interp": 0.9737,
+      "n_segments": 158
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": 0.0017503480165289608,
+     "ci": [
+      -0.000376055314927941,
+      0.004437120451067472
+     ],
+     "n": 20,
+     "better": 11,
+     "worse": 9
+    },
+    "D-baseline": {
+     "diff": -0.013524686074170024,
+     "ci": [
+      -0.015957295792706334,
+      -0.011156170305384953
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F-baseline": {
+     "diff": -0.011774338057641064,
+     "ci": [
+      -0.014162119731823781,
+      -0.009434213399273616
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "B-A": {
+     "diff": 0.0005925598009626793,
+     "ci": [
+      -0.0003492495876444577,
+      0.0016703272781367418
+     ],
+     "n": 20,
+     "better": 11,
+     "worse": 9
+    },
+    "E-C": {
+     "diff": 0.001254647854238463,
+     "ci": [
+      0.00010198298613684211,
+      0.003320750848770965
+     ],
+     "n": 20,
+     "better": 10,
+     "worse": 10
+    },
+    "D-C": {
+     "diff": -0.0035397078173614424,
+     "ci": [
+      -0.0069526479322363135,
+      -0.0013953279794937663
+     ],
+     "n": 20,
+     "better": 17,
+     "worse": 3
+    },
+    "F-E": {
+     "diff": -0.0030440076550709455,
+     "ci": [
+      -0.006863367898551461,
+      -8.846337794036326e-05
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "F_sets-F": {
+     "diff": 0.0005482526247006442,
+     "ci": [
+      -0.00013249909059649976,
+      0.0017804828835711875
+     ],
+     "n": 20,
+     "better": 8,
+     "worse": 12
+    },
+    "A-baseline": {
+     "diff": -0.003508761179589633,
+     "ci": [
+      -0.005347344824250459,
+      -0.0016984254821036393
+     ],
+     "n": 20,
+     "better": 16,
+     "worse": 4
+    },
+    "D-A": {
+     "diff": -0.010015924894580393,
+     "ci": [
+      -0.012326066789646007,
+      -0.007925606569075656
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F_pyin-D": {
+     "diff": 0.001823249779016321,
+     "ci": [
+      2.509887597909959e-05,
+      0.004124527040186486
+     ],
+     "n": 20,
+     "better": 7,
+     "worse": 13
+    },
+    "F_pyin-F": {
+     "diff": 7.290176248736006e-05,
+     "ci": [
+      -0.0007303503907662912,
+      0.0009009986886304625
+     ],
+     "n": 20,
+     "better": 11,
+     "worse": 9
+    },
+    "F_pyin-baseline": {
+     "diff": -0.011701436295153708,
+     "ci": [
+      -0.014170989407812966,
+      -0.009449544486921153
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": -0.011040441617664713,
+     "ci": [
+      -0.022628768095914294,
+      -0.002386350077556377
+     ],
+     "n": 20,
+     "better": 5,
+     "worse": 0
+    },
+    "D-baseline": {
+     "diff": 0.004980199207968345,
+     "ci": [
+      0.0011360918440564446,
+      0.009486749607992877
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 4
+    },
+    "F-baseline": {
+     "diff": -0.006060242409696365,
+     "ci": [
+      -0.019187925626266665,
+      0.004101399804589144
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 2
+    },
+    "B-A": {
+     "diff": -0.0081003240129605,
+     "ci": [
+      -0.018532440845166576,
+      0.00042110329062143716
+     ],
+     "n": 20,
+     "better": 5,
+     "worse": 1
+    },
+    "E-C": {
+     "diff": -0.004260170406816273,
+     "ci": [
+      -0.012929464610902029,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "D-C": {
+     "diff": 0.0015600624024961077,
+     "ci": [
+      0.0,
+      0.00471301229839312
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "F-E": {
+     "diff": -0.005220208808352331,
+     "ci": [
+      -0.016403807794820795,
+      0.003520726005889361
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 2
+    },
+    "F_sets-F": {
+     "diff": 0.001140045601824083,
+     "ci": [
+      0.0,
+      0.003428159018463974
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "A-baseline": {
+     "diff": 0.0007200288011520527,
+     "ci": [
+      -0.0012411696336739253,
+      0.0034281796414502752
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "D-A": {
+     "diff": 0.004260170406816293,
+     "ci": [
+      0.0,
+      0.008876444656261206
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 3
+    },
+    "F_pyin-D": {
+     "diff": -0.0046801872074882945,
+     "ci": [
+      -0.01409330821788531,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F_pyin-F": {
+     "diff": 0.0063602544101764155,
+     "ci": [
+      0.001125459068830706,
+      0.013263081395348852
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 4
+    },
+    "F_pyin-baseline": {
+     "diff": 0.00030001200048005057,
+     "ci": [
+      -0.011263376669126274,
+      0.008780287867916342
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 4
+    }
+   }
+  },
+  "compat_mse": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.05
+    },
+    "B": {
+     "tau": 0.05,
+     "bass": {
+      "extractor": "combined_pyin_chroma",
+      "agg": "dominant",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "inversion"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.03,
+     "p_stay": 0.5
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.03,
+     "p_stay": 0.7,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01677,
+      "compat_mse": 0.00328,
+      "nll_interp": 0.44711,
+      "exact": 0.94498,
+      "root_interp": 0.99346,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01817,
+      "compat_mse": 0.00409,
+      "nll_interp": 0.42164,
+      "exact": 0.89888,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02169,
+      "compat_mse": 0.00496,
+      "nll_interp": 0.58113,
+      "exact": 0.88653,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.02281,
+      "compat_mse": 0.005,
+      "nll_interp": 0.72071,
+      "exact": 0.89983,
+      "root_interp": 0.98775,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00986,
+      "compat_mse": 0.00131,
+      "nll_interp": 0.13392,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01869,
+      "compat_mse": 0.00416,
+      "nll_interp": 0.50807,
+      "exact": 0.95674,
+      "root_interp": 0.98834,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.0163,
+      "compat_mse": 0.00307,
+      "nll_interp": 0.43228,
+      "exact": 0.94212,
+      "root_interp": 0.9947,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02003,
+      "compat_mse": 0.00514,
+      "nll_interp": 0.66032,
+      "exact": 0.93374,
+      "root_interp": 0.97724,
+      "n_segments": 158
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.03555,
+      "compat_mse": 0.0038,
+      "nll_interp": 0.58401,
+      "exact": 0.92338,
+      "root_interp": 0.99418,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.05398,
+      "compat_mse": 0.00787,
+      "nll_interp": 0.5294,
+      "exact": 0.94607,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.05727,
+      "compat_mse": 0.00841,
+      "nll_interp": 0.61912,
+      "exact": 0.92581,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.04506,
+      "compat_mse": 0.00588,
+      "nll_interp": 0.73765,
+      "exact": 0.86228,
+      "root_interp": 0.98909,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.02466,
+      "compat_mse": 0.00143,
+      "nll_interp": 0.40814,
+      "exact": 0.99331,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.03718,
+      "compat_mse": 0.00415,
+      "nll_interp": 0.56173,
+      "exact": 0.91931,
+      "root_interp": 0.98619,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.03515,
+      "compat_mse": 0.00371,
+      "nll_interp": 0.58942,
+      "exact": 0.92437,
+      "root_interp": 0.99612,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.03946,
+      "compat_mse": 0.00509,
+      "nll_interp": 0.6174,
+      "exact": 0.91376,
+      "root_interp": 0.97547,
+      "n_segments": 158
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.03429,
+      "compat_mse": 0.00388,
+      "nll_interp": 0.54676,
+      "exact": 0.91888,
+      "root_interp": 0.98404,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0569,
+      "compat_mse": 0.00873,
+      "nll_interp": 0.55305,
+      "exact": 0.93034,
+      "root_interp": 0.98427,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.05899,
+      "compat_mse": 0.00887,
+      "nll_interp": 0.62129,
+      "exact": 0.92706,
+      "root_interp": 0.98691,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.04381,
+      "compat_mse": 0.00605,
+      "nll_interp": 0.70504,
+      "exact": 0.85677,
+      "root_interp": 0.9701,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.0234,
+      "compat_mse": 0.00139,
+      "nll_interp": 0.36559,
+      "exact": 0.98996,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.04266,
+      "compat_mse": 0.00538,
+      "nll_interp": 0.62737,
+      "exact": 0.89722,
+      "root_interp": 0.9503,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.03226,
+      "compat_mse": 0.00351,
+      "nll_interp": 0.52716,
+      "exact": 0.92414,
+      "root_interp": 0.99224,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.04533,
+      "compat_mse": 0.00655,
+      "nll_interp": 0.69442,
+      "exact": 0.89555,
+      "root_interp": 0.94588,
+      "n_segments": 158
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.00794,
+      "compat_mse": 0.00139,
+      "nll_interp": 0.12108,
+      "exact": 0.9493,
+      "root_interp": 0.99688,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0298,
+      "compat_mse": 0.00533,
+      "nll_interp": 0.23722,
+      "exact": 0.93034,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02983,
+      "compat_mse": 0.00527,
+      "nll_interp": 0.31306,
+      "exact": 0.91334,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01036,
+      "compat_mse": 0.00187,
+      "nll_interp": 0.14394,
+      "exact": 0.94547,
+      "root_interp": 0.99415,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00517,
+      "compat_mse": 0.00083,
+      "nll_interp": 0.09491,
+      "exact": 0.95367,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00227,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.02903,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00932,
+      "compat_mse": 0.00169,
+      "nll_interp": 0.14346,
+      "exact": 0.93697,
+      "root_interp": 0.99612,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00469,
+      "compat_mse": 0.00105,
+      "nll_interp": 0.05969,
+      "exact": 0.98027,
+      "root_interp": 0.98685,
+      "n_segments": 158
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.00517,
+      "compat_mse": 0.00065,
+      "nll_interp": 0.06059,
+      "exact": 0.99046,
+      "root_interp": 1.0,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02241,
+      "compat_mse": 0.00478,
+      "nll_interp": 0.15148,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.021,
+      "compat_mse": 0.00408,
+      "nll_interp": 0.16747,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.008,
+      "compat_mse": 0.00109,
+      "nll_interp": 0.09017,
+      "exact": 0.98505,
+      "root_interp": 1.0,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00193,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.02674,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00296,
+      "compat_mse": 0.0002,
+      "nll_interp": 0.02974,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00571,
+      "compat_mse": 0.00076,
+      "nll_interp": 0.0681,
+      "exact": 0.98814,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00391,
+      "compat_mse": 0.00035,
+      "nll_interp": 0.03681,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 158
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.00949,
+      "compat_mse": 0.00194,
+      "nll_interp": 0.14338,
+      "exact": 0.93454,
+      "root_interp": 0.9898,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.04251,
+      "compat_mse": 0.01021,
+      "nll_interp": 0.36683,
+      "exact": 0.82472,
+      "root_interp": 0.91161,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.04276,
+      "compat_mse": 0.00993,
+      "nll_interp": 0.4626,
+      "exact": 0.79613,
+      "root_interp": 0.92643,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01286,
+      "compat_mse": 0.00275,
+      "nll_interp": 0.17013,
+      "exact": 0.92355,
+      "root_interp": 0.98089,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00563,
+      "compat_mse": 0.00101,
+      "nll_interp": 0.11276,
+      "exact": 0.94711,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00315,
+      "compat_mse": 0.00026,
+      "nll_interp": 0.03355,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01103,
+      "compat_mse": 0.00235,
+      "nll_interp": 0.17008,
+      "exact": 0.91862,
+      "root_interp": 0.98732,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00531,
+      "compat_mse": 0.00106,
+      "nll_interp": 0.06018,
+      "exact": 0.98027,
+      "root_interp": 0.98685,
+      "n_segments": 158
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.00623,
+      "compat_mse": 0.001,
+      "nll_interp": 0.06908,
+      "exact": 0.98152,
+      "root_interp": 0.99106,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02239,
+      "compat_mse": 0.00478,
+      "nll_interp": 0.15067,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0209,
+      "compat_mse": 0.00408,
+      "nll_interp": 0.16624,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.0099,
+      "compat_mse": 0.00175,
+      "nll_interp": 0.10562,
+      "exact": 0.9683,
+      "root_interp": 0.98325,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00204,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.02725,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0085,
+      "compat_mse": 0.00169,
+      "nll_interp": 0.07998,
+      "exact": 0.96226,
+      "root_interp": 0.96226,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00568,
+      "compat_mse": 0.00083,
+      "nll_interp": 0.06643,
+      "exact": 0.9862,
+      "root_interp": 0.99806,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00847,
+      "compat_mse": 0.00158,
+      "nll_interp": 0.07821,
+      "exact": 0.96889,
+      "root_interp": 0.96889,
+      "n_segments": 158
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00623,
+      "compat_mse": 0.001,
+      "nll_interp": 0.06895,
+      "exact": 0.98152,
+      "root_interp": 0.99106,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02239,
+      "compat_mse": 0.00478,
+      "nll_interp": 0.15073,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02089,
+      "compat_mse": 0.00408,
+      "nll_interp": 0.16629,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.0099,
+      "compat_mse": 0.00174,
+      "nll_interp": 0.10521,
+      "exact": 0.9683,
+      "root_interp": 0.98325,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00204,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.02745,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0084,
+      "compat_mse": 0.00169,
+      "nll_interp": 0.07933,
+      "exact": 0.96226,
+      "root_interp": 0.96226,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00571,
+      "compat_mse": 0.00083,
+      "nll_interp": 0.06643,
+      "exact": 0.9862,
+      "root_interp": 0.99806,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00846,
+      "compat_mse": 0.00159,
+      "nll_interp": 0.07767,
+      "exact": 0.96889,
+      "root_interp": 0.96889,
+      "n_segments": 158
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.00623,
+      "compat_mse": 0.001,
+      "nll_interp": 0.06908,
+      "exact": 0.98152,
+      "root_interp": 0.99106,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02239,
+      "compat_mse": 0.00478,
+      "nll_interp": 0.15067,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0209,
+      "compat_mse": 0.00408,
+      "nll_interp": 0.16624,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.0099,
+      "compat_mse": 0.00175,
+      "nll_interp": 0.10562,
+      "exact": 0.9683,
+      "root_interp": 0.98325,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00204,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.02725,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0085,
+      "compat_mse": 0.00169,
+      "nll_interp": 0.07998,
+      "exact": 0.96226,
+      "root_interp": 0.96226,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.00568,
+      "compat_mse": 0.00083,
+      "nll_interp": 0.06643,
+      "exact": 0.9862,
+      "root_interp": 0.99806,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00847,
+      "compat_mse": 0.00158,
+      "nll_interp": 0.07821,
+      "exact": 0.96889,
+      "root_interp": 0.96889,
+      "n_segments": 158
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": 0.0010635714919357408,
+     "ci": [
+      -0.00017211685115783022,
+      0.0025530771729332363
+     ],
+     "n": 20,
+     "better": 12,
+     "worse": 6
+    },
+    "D-baseline": {
+     "diff": -0.011599147569935391,
+     "ci": [
+      -0.01428771312023177,
+      -0.008396093214254078
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F-baseline": {
+     "diff": -0.010535576077999651,
+     "ci": [
+      -0.013472859049568216,
+      -0.0074008590828852725
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "B-A": {
+     "diff": -0.001255024889815701,
+     "ci": [
+      -0.002898176829576045,
+      0.0005983264934800982
+     ],
+     "n": 20,
+     "better": 12,
+     "worse": 8
+    },
+    "E-C": {
+     "diff": 0.0015515698456742644,
+     "ci": [
+      8.130570045783809e-05,
+      0.004158907073310631
+     ],
+     "n": 20,
+     "better": 9,
+     "worse": 11
+    },
+    "D-C": {
+     "diff": -0.0027701776567059092,
+     "ci": [
+      -0.004859891320119522,
+      -0.0009734438216012242
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "F-E": {
+     "diff": -0.0032581760104444337,
+     "ci": [
+      -0.008142568577972095,
+      0.00035340917734984716
+     ],
+     "n": 20,
+     "better": 12,
+     "worse": 8
+    },
+    "F_sets-F": {
+     "diff": -2.226620388780445e-07,
+     "ci": [
+      -6.18530968378023e-05,
+      5.6245169255355405e-05
+     ],
+     "n": 20,
+     "better": 9,
+     "worse": 11
+    },
+    "A-baseline": {
+     "diff": 0.018779472744730196,
+     "ci": [
+      0.01601372937964954,
+      0.022194748513651042
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "D-A": {
+     "diff": -0.030378620314665587,
+     "ci": [
+      -0.031924085546564666,
+      -0.028708611161253273
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F_pyin-D": {
+     "diff": 0.0010635714919357408,
+     "ci": [
+      -0.00017211685115783022,
+      0.0025530771729332363
+     ],
+     "n": 20,
+     "better": 12,
+     "worse": 6
+    },
+    "F_pyin-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "F_pyin-baseline": {
+     "diff": -0.010535576077999651,
+     "ci": [
+      -0.013472859049568216,
+      -0.0074008590828852725
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": -0.008940357614304582,
+     "ci": [
+      -0.01953235516355992,
+      -0.0015511275504116477
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 0
+    },
+    "D-baseline": {
+     "diff": 0.0065402616104644476,
+     "ci": [
+      0.0011360918440564446,
+      0.013956566203453095
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 4
+    },
+    "F-baseline": {
+     "diff": -0.002400096003840134,
+     "ci": [
+      -0.014658035206409757,
+      0.008592047273850661
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 2
+    },
+    "B-A": {
+     "diff": -0.010140405616224648,
+     "ci": [
+      -0.01950409424344775,
+      -0.0028102527270353985
+     ],
+     "n": 20,
+     "better": 5,
+     "worse": 0
+    },
+    "E-C": {
+     "diff": -0.007080283211328453,
+     "ci": [
+      -0.021488405973048436,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "D-C": {
+     "diff": 0.00312012480499221,
+     "ci": [
+      0.0,
+      0.009426024596786223
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "F-E": {
+     "diff": 0.0012600504020160788,
+     "ci": [
+      -0.015350405127924693,
+      0.02018299135855545
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 2
+    },
+    "F_sets-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "A-baseline": {
+     "diff": 0.0007200288011520527,
+     "ci": [
+      -0.0012411696336739253,
+      0.0034281796414502752
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "D-A": {
+     "diff": 0.005820232809312396,
+     "ci": [
+      0.0,
+      0.013171724756087327
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 3
+    },
+    "F_pyin-D": {
+     "diff": -0.008940357614304582,
+     "ci": [
+      -0.01953235516355992,
+      -0.0015511275504116477
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 0
+    },
+    "F_pyin-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "F_pyin-baseline": {
+     "diff": -0.002400096003840134,
+     "ci": [
+      -0.014658035206409757,
+      0.008592047273850661
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 2
+    }
+   }
+  },
+  "nll_interp": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.05
+    },
+    "B": {
+     "tau": 0.05,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.05,
+     "p_stay": 0.5
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.5
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.5,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.5
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01677,
+      "compat_mse": 0.00328,
+      "nll_interp": 0.44711,
+      "exact": 0.94498,
+      "root_interp": 0.99346,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01817,
+      "compat_mse": 0.00409,
+      "nll_interp": 0.42164,
+      "exact": 0.89888,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02169,
+      "compat_mse": 0.00496,
+      "nll_interp": 0.58113,
+      "exact": 0.88653,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.02281,
+      "compat_mse": 0.005,
+      "nll_interp": 0.72071,
+      "exact": 0.89983,
+      "root_interp": 0.98775,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00986,
+      "compat_mse": 0.00131,
+      "nll_interp": 0.13392,
+      "exact": 0.99665,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01869,
+      "compat_mse": 0.00416,
+      "nll_interp": 0.50807,
+      "exact": 0.95674,
+      "root_interp": 0.98834,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.0163,
+      "compat_mse": 0.00307,
+      "nll_interp": 0.43228,
+      "exact": 0.94212,
+      "root_interp": 0.9947,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02003,
+      "compat_mse": 0.00514,
+      "nll_interp": 0.66032,
+      "exact": 0.93374,
+      "root_interp": 0.97724,
+      "n_segments": 158
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.03555,
+      "compat_mse": 0.0038,
+      "nll_interp": 0.58401,
+      "exact": 0.92338,
+      "root_interp": 0.99418,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.05398,
+      "compat_mse": 0.00787,
+      "nll_interp": 0.5294,
+      "exact": 0.94607,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.05727,
+      "compat_mse": 0.00841,
+      "nll_interp": 0.61912,
+      "exact": 0.92581,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.04506,
+      "compat_mse": 0.00588,
+      "nll_interp": 0.73765,
+      "exact": 0.86228,
+      "root_interp": 0.98909,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.02466,
+      "compat_mse": 0.00143,
+      "nll_interp": 0.40814,
+      "exact": 0.99331,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.03718,
+      "compat_mse": 0.00415,
+      "nll_interp": 0.56173,
+      "exact": 0.91931,
+      "root_interp": 0.98619,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.03515,
+      "compat_mse": 0.00371,
+      "nll_interp": 0.58942,
+      "exact": 0.92437,
+      "root_interp": 0.99612,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.03946,
+      "compat_mse": 0.00509,
+      "nll_interp": 0.6174,
+      "exact": 0.91376,
+      "root_interp": 0.97547,
+      "n_segments": 158
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.03389,
+      "compat_mse": 0.0042,
+      "nll_interp": 0.52541,
+      "exact": 0.91582,
+      "root_interp": 0.98182,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.05858,
+      "compat_mse": 0.00958,
+      "nll_interp": 0.55111,
+      "exact": 0.91236,
+      "root_interp": 0.96629,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.06096,
+      "compat_mse": 0.00985,
+      "nll_interp": 0.61306,
+      "exact": 0.91209,
+      "root_interp": 0.97195,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.04319,
+      "compat_mse": 0.00662,
+      "nll_interp": 0.67034,
+      "exact": 0.85677,
+      "root_interp": 0.96886,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.02325,
+      "compat_mse": 0.00143,
+      "nll_interp": 0.35952,
+      "exact": 0.9834,
+      "root_interp": 0.99665,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.04216,
+      "compat_mse": 0.00586,
+      "nll_interp": 0.60532,
+      "exact": 0.90336,
+      "root_interp": 0.95061,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.03188,
+      "compat_mse": 0.00379,
+      "nll_interp": 0.50598,
+      "exact": 0.91885,
+      "root_interp": 0.98941,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.04484,
+      "compat_mse": 0.00711,
+      "nll_interp": 0.6831,
+      "exact": 0.87582,
+      "root_interp": 0.93424,
+      "n_segments": 158
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.01346,
+      "compat_mse": 0.00266,
+      "nll_interp": 0.1933,
+      "exact": 0.9163,
+      "root_interp": 0.97852,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.06789,
+      "compat_mse": 0.01925,
+      "nll_interp": 0.78814,
+      "exact": 0.64794,
+      "root_interp": 0.75131,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.06966,
+      "compat_mse": 0.01874,
+      "nll_interp": 0.92215,
+      "exact": 0.5904,
+      "root_interp": 0.79302,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01923,
+      "compat_mse": 0.00415,
+      "nll_interp": 0.26206,
+      "exact": 0.88938,
+      "root_interp": 0.95975,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00685,
+      "compat_mse": 0.00096,
+      "nll_interp": 0.1146,
+      "exact": 0.94711,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.0045,
+      "compat_mse": 0.00031,
+      "nll_interp": 0.05563,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01564,
+      "compat_mse": 0.00324,
+      "nll_interp": 0.22678,
+      "exact": 0.89595,
+      "root_interp": 0.9733,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00612,
+      "compat_mse": 0.00075,
+      "nll_interp": 0.07101,
+      "exact": 0.98685,
+      "root_interp": 0.99342,
+      "n_segments": 158
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.01036,
+      "compat_mse": 0.00175,
+      "nll_interp": 0.10753,
+      "exact": 0.98278,
+      "root_interp": 0.99448,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.05814,
+      "compat_mse": 0.01753,
+      "nll_interp": 0.54949,
+      "exact": 0.84195,
+      "root_interp": 0.93109,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.05347,
+      "compat_mse": 0.01492,
+      "nll_interp": 0.51218,
+      "exact": 0.86845,
+      "root_interp": 0.94264,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01737,
+      "compat_mse": 0.0032,
+      "nll_interp": 0.17474,
+      "exact": 0.96773,
+      "root_interp": 0.98966,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00234,
+      "compat_mse": 9e-05,
+      "nll_interp": 0.0306,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00625,
+      "compat_mse": 0.00034,
+      "nll_interp": 0.05557,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01136,
+      "compat_mse": 0.00209,
+      "nll_interp": 0.12016,
+      "exact": 0.97859,
+      "root_interp": 0.99314,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00717,
+      "compat_mse": 0.00046,
+      "nll_interp": 0.06174,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 158
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.01964,
+      "compat_mse": 0.00518,
+      "nll_interp": 0.31969,
+      "exact": 0.93214,
+      "root_interp": 0.9649,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.1041,
+      "compat_mse": 0.04608,
+      "nll_interp": 1.77118,
+      "exact": 0.57978,
+      "root_interp": 0.65169,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.10409,
+      "compat_mse": 0.04314,
+      "nll_interp": 2.00327,
+      "exact": 0.50748,
+      "root_interp": 0.68392,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.02956,
+      "compat_mse": 0.00903,
+      "nll_interp": 0.49029,
+      "exact": 0.89016,
+      "root_interp": 0.93423,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00828,
+      "compat_mse": 0.00077,
+      "nll_interp": 0.12441,
+      "exact": 0.98018,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01435,
+      "compat_mse": 0.00162,
+      "nll_interp": 0.14012,
+      "exact": 0.98405,
+      "root_interp": 0.98405,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.02093,
+      "compat_mse": 0.00604,
+      "nll_interp": 0.36335,
+      "exact": 0.91952,
+      "root_interp": 0.96024,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.01567,
+      "compat_mse": 0.00206,
+      "nll_interp": 0.16444,
+      "exact": 0.96839,
+      "root_interp": 0.97496,
+      "n_segments": 158
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.00968,
+      "compat_mse": 0.00182,
+      "nll_interp": 0.09925,
+      "exact": 0.97462,
+      "root_interp": 0.9886,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.04693,
+      "compat_mse": 0.01298,
+      "nll_interp": 0.40608,
+      "exact": 0.86067,
+      "root_interp": 0.94981,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0432,
+      "compat_mse": 0.01115,
+      "nll_interp": 0.37584,
+      "exact": 0.88404,
+      "root_interp": 0.95823,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01614,
+      "compat_mse": 0.00332,
+      "nll_interp": 0.16248,
+      "exact": 0.95245,
+      "root_interp": 0.97864,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00228,
+      "compat_mse": 9e-05,
+      "nll_interp": 0.02688,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01082,
+      "compat_mse": 0.00144,
+      "nll_interp": 0.10152,
+      "exact": 0.97024,
+      "root_interp": 0.97607,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.0094,
+      "compat_mse": 0.00191,
+      "nll_interp": 0.0987,
+      "exact": 0.97568,
+      "root_interp": 0.99165,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.01226,
+      "compat_mse": 0.00176,
+      "nll_interp": 0.11728,
+      "exact": 0.96358,
+      "root_interp": 0.96839,
+      "n_segments": 158
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00972,
+      "compat_mse": 0.00184,
+      "nll_interp": 0.10001,
+      "exact": 0.97462,
+      "root_interp": 0.98974,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.04784,
+      "compat_mse": 0.01334,
+      "nll_interp": 0.41951,
+      "exact": 0.86067,
+      "root_interp": 0.94981,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.04407,
+      "compat_mse": 0.01145,
+      "nll_interp": 0.38724,
+      "exact": 0.88404,
+      "root_interp": 0.95823,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01628,
+      "compat_mse": 0.00337,
+      "nll_interp": 0.16447,
+      "exact": 0.95245,
+      "root_interp": 0.98078,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00221,
+      "compat_mse": 9e-05,
+      "nll_interp": 0.02623,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01065,
+      "compat_mse": 0.00148,
+      "nll_interp": 0.10144,
+      "exact": 0.97024,
+      "root_interp": 0.97607,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.0095,
+      "compat_mse": 0.00193,
+      "nll_interp": 0.09967,
+      "exact": 0.97568,
+      "root_interp": 0.99306,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.01215,
+      "compat_mse": 0.00179,
+      "nll_interp": 0.11755,
+      "exact": 0.96358,
+      "root_interp": 0.96839,
+      "n_segments": 158
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.0105,
+      "compat_mse": 0.00201,
+      "nll_interp": 0.11004,
+      "exact": 0.97738,
+      "root_interp": 0.99022,
+      "n_segments": 658
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.05885,
+      "compat_mse": 0.01754,
+      "nll_interp": 0.55705,
+      "exact": 0.84195,
+      "root_interp": 0.93109,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.05393,
+      "compat_mse": 0.01492,
+      "nll_interp": 0.51743,
+      "exact": 0.86845,
+      "root_interp": 0.94264,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01763,
+      "compat_mse": 0.00369,
+      "nll_interp": 0.1807,
+      "exact": 0.95762,
+      "root_interp": 0.98168,
+      "n_segments": 357
+     },
+     "interior": {
+      "compat_mae": 0.00233,
+      "compat_mse": 9e-05,
+      "nll_interp": 0.02915,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00994,
+      "compat_mse": 0.00101,
+      "nll_interp": 0.08961,
+      "exact": 0.98619,
+      "root_interp": 0.98619,
+      "n_segments": 130
+     },
+     "root_position": {
+      "compat_mae": 0.01063,
+      "compat_mse": 0.00225,
+      "nll_interp": 0.115,
+      "exact": 0.97524,
+      "root_interp": 0.9912,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.01022,
+      "compat_mse": 0.00101,
+      "nll_interp": 0.09093,
+      "exact": 0.98862,
+      "root_interp": 0.98862,
+      "n_segments": 158
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": -0.0006794737935296883,
+     "ci": [
+      -0.0037365085770927546,
+      0.0016339376492812397
+     ],
+     "n": 20,
+     "better": 11,
+     "worse": 9
+    },
+    "D-baseline": {
+     "diff": -0.006409564705899037,
+     "ci": [
+      -0.011891492850316095,
+      0.0026382972693764013
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F-baseline": {
+     "diff": -0.007089038499428725,
+     "ci": [
+      -0.011585862619052265,
+      -0.0007531286444240833
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "B-A": {
+     "diff": -0.0016559622553594959,
+     "ci": [
+      -0.0033809486229550915,
+      0.0003802140494343754
+     ],
+     "n": 20,
+     "better": 16,
+     "worse": 4
+    },
+    "E-C": {
+     "diff": 0.006182489957257188,
+     "ci": [
+      0.002003479971974486,
+      0.012475517514042378
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 16
+    },
+    "D-C": {
+     "diff": -0.0030976538912711408,
+     "ci": [
+      -0.006937226301535768,
+      -0.0002365992378828928
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "F-E": {
+     "diff": -0.009959617642058018,
+     "ci": [
+      -0.022063118169195504,
+      -0.0030573082462502423
+     ],
+     "n": 20,
+     "better": 18,
+     "worse": 2
+    },
+    "F_sets-F": {
+     "diff": 4.085009779745009e-05,
+     "ci": [
+      -9.342174992671717e-05,
+      0.00023772376102558314
+     ],
+     "n": 20,
+     "better": 10,
+     "worse": 10
+    },
+    "A-baseline": {
+     "diff": 0.018779472744730196,
+     "ci": [
+      0.01601372937964954,
+      0.022194748513651042
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "D-A": {
+     "diff": -0.025189037450629236,
+     "ci": [
+      -0.028806882037479626,
+      -0.019287450533278266
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F_pyin-D": {
+     "diff": 0.00013527470739058158,
+     "ci": [
+      -0.0011619009474923899,
+      0.0016905338366743972
+     ],
+     "n": 20,
+     "better": 10,
+     "worse": 5
+    },
+    "F_pyin-F": {
+     "diff": 0.00081474850092027,
+     "ci": [
+      -0.0011281072006124918,
+      0.0037941794169436714
+     ],
+     "n": 20,
+     "better": 13,
+     "worse": 7
+    },
+    "F_pyin-baseline": {
+     "diff": -0.0062742899985084545,
+     "ci": [
+      -0.012144271738030907,
+      0.0028356007293574297
+     ],
+     "n": 20,
+     "better": 18,
+     "worse": 2
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": -0.005880235209408368,
+     "ci": [
+      -0.017652434197209927,
+      0.004275048169556848
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 1
+    },
+    "D-baseline": {
+     "diff": 0.0010200408016321,
+     "ci": [
+      -0.014293435829679861,
+      0.012602804567777102
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 4
+    },
+    "F-baseline": {
+     "diff": -0.004860194407776269,
+     "ci": [
+      -0.017969200049290347,
+      0.0053371286247998915
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 3
+    },
+    "B-A": {
+     "diff": -0.01236049441977677,
+     "ci": [
+      -0.024056703128827593,
+      -0.0022533909039841307
+     ],
+     "n": 20,
+     "better": 7,
+     "worse": 1
+    },
+    "E-C": {
+     "diff": -0.013620544821792887,
+     "ci": [
+      -0.03403094800822078,
+      0.0
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 0
+    },
+    "D-C": {
+     "diff": 0.015960638425537025,
+     "ci": [
+      0.0,
+      0.045900561597593176
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 2
+    },
+    "F-E": {
+     "diff": 0.023700948037921544,
+     "ci": [
+      -0.005745764719819915,
+      0.07894553246428626
+     ],
+     "n": 20,
+     "better": 2,
+     "worse": 1
+    },
+    "F_sets-F": {
+     "diff": 0.0011400456018240718,
+     "ci": [
+      0.0,
+      0.0034489592230701424
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "A-baseline": {
+     "diff": 0.0007200288011520527,
+     "ci": [
+      -0.0012411696336739253,
+      0.0034281796414502752
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "D-A": {
+     "diff": 0.0003000120004800477,
+     "ci": [
+      -0.014980353740504803,
+      0.011600095670892176
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 3
+    },
+    "F_pyin-D": {
+     "diff": -0.004260170406816288,
+     "ci": [
+      -0.009272793679041583,
+      0.0
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 0
+    },
+    "F_pyin-F": {
+     "diff": 0.0016200648025920818,
+     "ci": [
+      -0.008246733058044938,
+      0.011721834193744287
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 4
+    },
+    "F_pyin-baseline": {
+     "diff": -0.0032401296051841875,
+     "ci": [
+      -0.018316964657503796,
+      0.009187708447084263
+     ],
+     "n": 20,
+     "better": 3,
+     "worse": 3
+    }
+   }
+  }
+ },
+ "clean": {
+  "n_recordings": 20,
+  "n_groups": null,
+  "compat_mae": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.02
+    },
+    "B": {
+     "tau": 0.02,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "empirical"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.02,
+     "p_stay": 0.9
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.02,
+     "p_stay": 0.9
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.02,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "inversion"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.0
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.0,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.03,
+     "p_stay": 0.95,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 3.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01039,
+      "compat_mse": 0.00142,
+      "nll_interp": 0.206,
+      "exact": 0.9877,
+      "root_interp": 1.0,
+      "n_segments": 659
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00776,
+      "compat_mse": 0.00106,
+      "nll_interp": 0.10457,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0089,
+      "compat_mse": 0.00121,
+      "nll_interp": 0.1246,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01366,
+      "compat_mse": 0.00195,
+      "nll_interp": 0.30124,
+      "exact": 0.97696,
+      "root_interp": 1.0,
+      "n_segments": 358
+     },
+     "interior": {
+      "compat_mae": 0.00665,
+      "compat_mse": 0.00081,
+      "nll_interp": 0.09695,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00988,
+      "compat_mse": 0.00126,
+      "nll_interp": 0.14105,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.01052,
+      "compat_mse": 0.00146,
+      "nll_interp": 0.22167,
+      "exact": 0.98608,
+      "root_interp": 1.0,
+      "n_segments": 530
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00857,
+      "compat_mse": 0.0011,
+      "nll_interp": 0.12294,
+      "exact": 0.99543,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.00551,
+      "compat_mse": 0.00051,
+      "nll_interp": 0.11198,
+      "exact": 0.97974,
+      "root_interp": 0.99892,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0036,
+      "compat_mse": 0.0002,
+      "nll_interp": 0.03548,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00496,
+      "compat_mse": 0.00034,
+      "nll_interp": 0.05216,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00823,
+      "compat_mse": 0.00091,
+      "nll_interp": 0.18244,
+      "exact": 0.96197,
+      "root_interp": 0.99797,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.0024,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.03163,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00444,
+      "compat_mse": 0.0003,
+      "nll_interp": 0.0734,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00576,
+      "compat_mse": 0.00056,
+      "nll_interp": 0.12131,
+      "exact": 0.97618,
+      "root_interp": 0.99866,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00446,
+      "compat_mse": 0.00034,
+      "nll_interp": 0.0738,
+      "exact": 0.98883,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.00527,
+      "compat_mse": 0.00051,
+      "nll_interp": 0.10761,
+      "exact": 0.97667,
+      "root_interp": 0.99892,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00384,
+      "compat_mse": 0.00021,
+      "nll_interp": 0.03913,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00489,
+      "compat_mse": 0.00032,
+      "nll_interp": 0.05102,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00796,
+      "compat_mse": 0.00091,
+      "nll_interp": 0.1775,
+      "exact": 0.95622,
+      "root_interp": 0.99797,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00219,
+      "compat_mse": 6e-05,
+      "nll_interp": 0.02792,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00703,
+      "compat_mse": 0.00058,
+      "nll_interp": 0.1061,
+      "exact": 0.97069,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00484,
+      "compat_mse": 0.0005,
+      "nll_interp": 0.10798,
+      "exact": 0.97812,
+      "root_interp": 0.99866,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00714,
+      "compat_mse": 0.00063,
+      "nll_interp": 0.1092,
+      "exact": 0.96928,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.00066,
+      "compat_mse": 0.00013,
+      "nll_interp": 0.00498,
+      "exact": 0.99862,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00714,
+      "compat_mse": 0.00159,
+      "nll_interp": 0.04957,
+      "exact": 0.98281,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00614,
+      "compat_mse": 0.00134,
+      "nll_interp": 0.04322,
+      "exact": 0.98554,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00121,
+      "compat_mse": 0.00024,
+      "nll_interp": 0.00906,
+      "exact": 0.9974,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 3e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00031,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 2e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00024,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00081,
+      "compat_mse": 0.00016,
+      "nll_interp": 0.00612,
+      "exact": 0.99828,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 2e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00022,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.00055,
+      "compat_mse": 0.00014,
+      "nll_interp": 0.00452,
+      "exact": 0.99862,
+      "root_interp": 0.99862,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00402,
+      "compat_mse": 0.00156,
+      "nll_interp": 0.01864,
+      "exact": 0.98281,
+      "root_interp": 0.98281,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00344,
+      "compat_mse": 0.00132,
+      "nll_interp": 0.01636,
+      "exact": 0.98554,
+      "root_interp": 0.98554,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00099,
+      "compat_mse": 0.00026,
+      "nll_interp": 0.00793,
+      "exact": 0.9974,
+      "root_interp": 0.9974,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 5e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00063,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 7e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.0009,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00067,
+      "compat_mse": 0.00017,
+      "nll_interp": 0.0054,
+      "exact": 0.99828,
+      "root_interp": 0.99828,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 6e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00075,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.00019,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00172,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00166,
+      "compat_mse": 0.00013,
+      "nll_interp": 0.01329,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00153,
+      "compat_mse": 0.00011,
+      "nll_interp": 0.0127,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00034,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.00301,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 2e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00026,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 5e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00036,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00023,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00206,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 4e-05,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00031,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.00091,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.00703,
+      "exact": 0.99844,
+      "root_interp": 0.99844,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00073,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00759,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00074,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00794,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00115,
+      "compat_mse": 0.00012,
+      "nll_interp": 0.00946,
+      "exact": 0.99707,
+      "root_interp": 0.99707,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00063,
+      "compat_mse": 4e-05,
+      "nll_interp": 0.00425,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00222,
+      "compat_mse": 0.00026,
+      "nll_interp": 0.02056,
+      "exact": 0.99198,
+      "root_interp": 0.99198,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00059,
+      "compat_mse": 4e-05,
+      "nll_interp": 0.00375,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00332,
+      "compat_mse": 0.00035,
+      "nll_interp": 0.02413,
+      "exact": 0.9934,
+      "root_interp": 0.9934,
+      "n_segments": 157
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00064,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.0056,
+      "exact": 0.99844,
+      "root_interp": 0.99844,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00073,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00759,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00074,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00794,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.0009,
+      "compat_mse": 9e-05,
+      "nll_interp": 0.00806,
+      "exact": 0.99707,
+      "root_interp": 0.99707,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00035,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00279,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00195,
+      "compat_mse": 0.00023,
+      "nll_interp": 0.01765,
+      "exact": 0.99198,
+      "root_interp": 0.99198,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00033,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00268,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00221,
+      "compat_mse": 0.00021,
+      "nll_interp": 0.0181,
+      "exact": 0.9934,
+      "root_interp": 0.9934,
+      "n_segments": 157
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.00035,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.00295,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.0005,
+      "compat_mse": 0.0,
+      "nll_interp": 0.0043,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00069,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00692,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00057,
+      "compat_mse": 3e-05,
+      "nll_interp": 0.00475,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.0001,
+      "compat_mse": 0.0,
+      "nll_interp": 0.0009,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00061,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.0042,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00029,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.00265,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00059,
+      "compat_mse": 4e-05,
+      "nll_interp": 0.00389,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": 0.00035731625661730064,
+     "ci": [
+      -0.000695632865790333,
+      0.0016506765909987953
+     ],
+     "n": 20,
+     "better": 15,
+     "worse": 5
+    },
+    "D-baseline": {
+     "diff": -0.009846166024662251,
+     "ci": [
+      -0.011244181330444868,
+      -0.008424280861061423
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F-baseline": {
+     "diff": -0.009489420082459343,
+     "ci": [
+      -0.011101712065270228,
+      -0.007815629709363506
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "B-A": {
+     "diff": -0.00024079402250132165,
+     "ci": [
+      -0.0008493354526115239,
+      0.0004938665312060822
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "E-C": {
+     "diff": -0.000463550506668314,
+     "ci": [
+      -0.0013645888478350087,
+      -8.050360849039113e-06
+     ],
+     "n": 20,
+     "better": 18,
+     "worse": 2
+    },
+    "D-C": {
+     "diff": -0.00010547420207309101,
+     "ci": [
+      -0.0006730304437622888,
+      0.00021049196372498815
+     ],
+     "n": 20,
+     "better": 4,
+     "worse": 16
+    },
+    "F-E": {
+     "diff": 0.000715392561212524,
+     "ci": [
+      -0.00011183026054248447,
+      0.0018541858492931913
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 19
+    },
+    "F_sets-F": {
+     "diff": -0.0002629756937668297,
+     "ci": [
+      -0.000789100922033114,
+      1.0250536112178903e-07
+     ],
+     "n": 20,
+     "better": 10,
+     "worse": 10
+    },
+    "A-baseline": {
+     "diff": -0.004894276306902185,
+     "ci": [
+      -0.005910018362041968,
+      -0.0039072039144931285
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "D-A": {
+     "diff": -0.004956161625174362,
+     "ci": [
+      -0.006007463287592802,
+      -0.003927150596734333
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F_pyin-D": {
+     "diff": -0.0001997807904993923,
+     "ci": [
+      -0.0008099518134585818,
+      0.0002670232307454432
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "F_pyin-F": {
+     "diff": -0.000557097047116693,
+     "ci": [
+      -0.0016346562342467294,
+      0.00015803123786492238
+     ],
+     "n": 20,
+     "better": 11,
+     "worse": 9
+    },
+    "F_pyin-baseline": {
+     "diff": -0.010045476554513124,
+     "ci": [
+      -0.011396828925287908,
+      -0.00883556993949187
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": -0.0001803480717785403,
+     "ci": [
+      -0.0046402195289165105,
+      0.004142029594501302
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "D-baseline": {
+     "diff": -0.0013796826729852117,
+     "ci": [
+      -0.004180931317599294,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-baseline": {
+     "diff": -0.0015596412825050299,
+     "ci": [
+      -0.004706819517467933,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "B-A": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "E-C": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "D-C": {
+     "diff": -0.0013826685503020816,
+     "ci": [
+      -0.00419018597816108,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-E": {
+     "diff": -0.0015630166220806218,
+     "ci": [
+      -0.004720449547216087,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F_sets-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "A-baseline": {
+     "diff": -0.001079751657118867,
+     "ci": [
+      -0.003253796095444699,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "D-A": {
+     "diff": -0.00030058011963088153,
+     "ci": [
+      -0.004155612755839731,
+      0.0032055087261071012
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "F_pyin-D": {
+     "diff": 0.0013826685503020816,
+     "ci": [
+      0.0,
+      0.004190185978161079
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "F_pyin-F": {
+     "diff": 0.0015630166220806218,
+     "ci": [
+      0.0,
+      0.004720449547216087
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "F_pyin-baseline": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    }
+   }
+  },
+  "compat_mse": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.05
+    },
+    "B": {
+     "tau": 0.05,
+     "bass": {
+      "extractor": "combined_pyin_chroma",
+      "agg": "dominant",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "inversion"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.03,
+     "p_stay": 0.5
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.03,
+     "p_stay": 0.7,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.05,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "agg"
+     },
+     "beta": 2.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.0
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01039,
+      "compat_mse": 0.00142,
+      "nll_interp": 0.206,
+      "exact": 0.9877,
+      "root_interp": 1.0,
+      "n_segments": 659
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00776,
+      "compat_mse": 0.00106,
+      "nll_interp": 0.10457,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0089,
+      "compat_mse": 0.00121,
+      "nll_interp": 0.1246,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01366,
+      "compat_mse": 0.00195,
+      "nll_interp": 0.30124,
+      "exact": 0.97696,
+      "root_interp": 1.0,
+      "n_segments": 358
+     },
+     "interior": {
+      "compat_mae": 0.00665,
+      "compat_mse": 0.00081,
+      "nll_interp": 0.09695,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00988,
+      "compat_mse": 0.00126,
+      "nll_interp": 0.14105,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.01052,
+      "compat_mse": 0.00146,
+      "nll_interp": 0.22167,
+      "exact": 0.98608,
+      "root_interp": 1.0,
+      "n_segments": 530
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00857,
+      "compat_mse": 0.0011,
+      "nll_interp": 0.12294,
+      "exact": 0.99543,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.02583,
+      "compat_mse": 0.00174,
+      "nll_interp": 0.43309,
+      "exact": 0.97974,
+      "root_interp": 0.99892,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.03138,
+      "compat_mse": 0.00245,
+      "nll_interp": 0.31582,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.03232,
+      "compat_mse": 0.00276,
+      "nll_interp": 0.35688,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.03078,
+      "compat_mse": 0.00249,
+      "nll_interp": 0.50809,
+      "exact": 0.96197,
+      "root_interp": 0.99797,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.02019,
+      "compat_mse": 0.00089,
+      "nll_interp": 0.34757,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.02541,
+      "compat_mse": 0.00158,
+      "nll_interp": 0.39592,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.02593,
+      "compat_mse": 0.00178,
+      "nll_interp": 0.44209,
+      "exact": 0.97618,
+      "root_interp": 0.99866,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02531,
+      "compat_mse": 0.00152,
+      "nll_interp": 0.40191,
+      "exact": 0.98883,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.02292,
+      "compat_mse": 0.00153,
+      "nll_interp": 0.36298,
+      "exact": 0.97541,
+      "root_interp": 0.99567,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02774,
+      "compat_mse": 0.0023,
+      "nll_interp": 0.2903,
+      "exact": 0.9843,
+      "root_interp": 0.9843,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02811,
+      "compat_mse": 0.00245,
+      "nll_interp": 0.31605,
+      "exact": 0.9868,
+      "root_interp": 0.9868,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.02734,
+      "compat_mse": 0.00217,
+      "nll_interp": 0.43256,
+      "exact": 0.95385,
+      "root_interp": 0.99188,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.01788,
+      "compat_mse": 0.00081,
+      "nll_interp": 0.28364,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.03013,
+      "compat_mse": 0.00229,
+      "nll_interp": 0.41329,
+      "exact": 0.98797,
+      "root_interp": 0.99352,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.02118,
+      "compat_mse": 0.00135,
+      "nll_interp": 0.35081,
+      "exact": 0.97237,
+      "root_interp": 0.99619,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.03027,
+      "compat_mse": 0.00226,
+      "nll_interp": 0.42791,
+      "exact": 0.9835,
+      "root_interp": 0.99467,
+      "n_segments": 157
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.00135,
+      "compat_mse": 0.00017,
+      "nll_interp": 0.01211,
+      "exact": 0.99862,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01161,
+      "compat_mse": 0.00208,
+      "nll_interp": 0.08605,
+      "exact": 0.98281,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01027,
+      "compat_mse": 0.00176,
+      "nll_interp": 0.07859,
+      "exact": 0.98554,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00237,
+      "compat_mse": 0.00033,
+      "nll_interp": 0.02065,
+      "exact": 0.9974,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00019,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00237,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00018,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00226,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00164,
+      "compat_mse": 0.00022,
+      "nll_interp": 0.0145,
+      "exact": 0.99828,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00018,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00222,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.003,
+      "compat_mse": 0.00081,
+      "nll_interp": 0.02809,
+      "exact": 0.99447,
+      "root_interp": 0.99447,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02118,
+      "compat_mse": 0.00954,
+      "nll_interp": 0.154,
+      "exact": 0.93124,
+      "root_interp": 0.93124,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01878,
+      "compat_mse": 0.00804,
+      "nll_interp": 0.1411,
+      "exact": 0.94216,
+      "root_interp": 0.94216,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00526,
+      "compat_mse": 0.00152,
+      "nll_interp": 0.04818,
+      "exact": 0.98962,
+      "root_interp": 0.98962,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00042,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00518,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00081,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.00878,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00353,
+      "compat_mse": 0.001,
+      "nll_interp": 0.03276,
+      "exact": 0.99313,
+      "root_interp": 0.99313,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00079,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.00846,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.00059,
+      "compat_mse": 3e-05,
+      "nll_interp": 0.00578,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00364,
+      "compat_mse": 0.0003,
+      "nll_interp": 0.02933,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00355,
+      "compat_mse": 0.00026,
+      "nll_interp": 0.03066,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00096,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.00904,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00018,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00206,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00032,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00246,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00066,
+      "compat_mse": 3e-05,
+      "nll_interp": 0.00658,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00028,
+      "compat_mse": 0.0,
+      "nll_interp": 0.00227,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.00228,
+      "compat_mse": 0.00015,
+      "nll_interp": 0.02128,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00273,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02166,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00309,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02781,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00327,
+      "compat_mse": 0.00024,
+      "nll_interp": 0.03172,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00116,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.00938,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00389,
+      "compat_mse": 0.0003,
+      "nll_interp": 0.03278,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00189,
+      "compat_mse": 0.00011,
+      "nll_interp": 0.0185,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00503,
+      "compat_mse": 0.00038,
+      "nll_interp": 0.03575,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00204,
+      "compat_mse": 0.00012,
+      "nll_interp": 0.01988,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00272,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02166,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00309,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02781,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00302,
+      "compat_mse": 0.0002,
+      "nll_interp": 0.02989,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00093,
+      "compat_mse": 3e-05,
+      "nll_interp": 0.00847,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00366,
+      "compat_mse": 0.00027,
+      "nll_interp": 0.03048,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00165,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.01732,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00403,
+      "compat_mse": 0.00027,
+      "nll_interp": 0.03091,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.00228,
+      "compat_mse": 0.00015,
+      "nll_interp": 0.02128,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00273,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02166,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.00309,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02781,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00327,
+      "compat_mse": 0.00024,
+      "nll_interp": 0.03172,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00116,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.00938,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00389,
+      "compat_mse": 0.0003,
+      "nll_interp": 0.03278,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00189,
+      "compat_mse": 0.00011,
+      "nll_interp": 0.0185,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00503,
+      "compat_mse": 0.00038,
+      "nll_interp": 0.03575,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": -0.000715039444311771,
+     "ci": [
+      -0.004400747204729598,
+      0.0019400875343119851
+     ],
+     "n": 20,
+     "better": 15,
+     "worse": 5
+    },
+    "D-baseline": {
+     "diff": -0.007401733319754498,
+     "ci": [
+      -0.010171633602787895,
+      -0.0033172127094654703
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F-baseline": {
+     "diff": -0.008115274149720776,
+     "ci": [
+      -0.009986566137274736,
+      -0.006073228977370679
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "B-A": {
+     "diff": -0.002911511140667096,
+     "ci": [
+      -0.0049798332467251355,
+      -0.0008529030146665176
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "E-C": {
+     "diff": -0.0007587757555822377,
+     "ci": [
+      -0.002079976679653011,
+      -5.1291587696872884e-05
+     ],
+     "n": 20,
+     "better": 17,
+     "worse": 3
+    },
+    "D-C": {
+     "diff": 0.0016448723774043596,
+     "ci": [
+      0.0007833104900902143,
+      0.0032298263145218407
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "F-E": {
+     "diff": 0.0016886086886748258,
+     "ci": [
+      0.0006203250924615323,
+      0.0031471170927671716
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 19
+    },
+    "F_sets-F": {
+     "diff": -0.00024159469652092137,
+     "ci": [
+      -0.0006977645869656213,
+      -1.8937932881567045e-06
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "A-baseline": {
+     "diff": 0.015430878133058885,
+     "ci": [
+      0.013696879799233584,
+      0.01755878066317159
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "D-A": {
+     "diff": -0.022833313761149783,
+     "ci": [
+      -0.024196796769423327,
+      -0.020604961918659067
+     ],
+     "n": 20,
+     "better": 20,
+     "worse": 0
+    },
+    "F_pyin-D": {
+     "diff": -0.000715039444311771,
+     "ci": [
+      -0.004400747204729598,
+      0.0019400875343119851
+     ],
+     "n": 20,
+     "better": 15,
+     "worse": 5
+    },
+    "F_pyin-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "F_pyin-baseline": {
+     "diff": -0.008115274149720776,
+     "ci": [
+      -0.009986566137274736,
+      -0.006073228977370679
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": 0.005530674201208326,
+     "ci": [
+      0.0,
+      0.016760743912644316
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "D-baseline": {
+     "diff": -0.005518730691940847,
+     "ci": [
+      -0.016723725270397175,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-baseline": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "B-A": {
+     "diff": -0.003246265292013586,
+     "ci": [
+      -0.010544373069349213,
+      0.0021464985242822736
+     ],
+     "n": 20,
+     "better": 2,
+     "worse": 1
+    },
+    "E-C": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "D-C": {
+     "diff": -0.005530674201208326,
+     "ci": [
+      -0.01676074391264432,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-E": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "F_sets-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "A-baseline": {
+     "diff": -0.001079751657118867,
+     "ci": [
+      -0.003253796095444699,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "D-A": {
+     "diff": -0.004448585770537126,
+     "ci": [
+      -0.016723725270397175,
+      0.0032021728225170164
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "F_pyin-D": {
+     "diff": 0.005530674201208326,
+     "ci": [
+      0.0,
+      0.016760743912644316
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "F_pyin-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "F_pyin-baseline": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    }
+   }
+  },
+  "nll_interp": {
+   "configs": {
+    "baseline": {
+     "method": "production"
+    },
+    "A": {
+     "tau": 0.05
+    },
+    "B": {
+     "tau": 0.05,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical"
+    },
+    "C": {
+     "learned": false,
+     "tau": 0.05,
+     "p_stay": 0.5
+    },
+    "D": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5
+    },
+    "E": {
+     "learned": false,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical"
+    },
+    "F": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.5
+    },
+    "F_sets": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "crepe_tiny",
+      "agg": "dur",
+      "thr": 0.3,
+      "q_mode": "agg"
+     },
+     "beta": 1.0,
+     "bass_table": "empirical",
+     "bass_kappa": 0.5,
+     "sets_only": true
+    },
+    "F_pyin": {
+     "learned": true,
+     "tau": 0.08,
+     "p_stay": 0.5,
+     "bass": {
+      "extractor": "pyin",
+      "agg": "longest",
+      "thr": 0.1,
+      "q_mode": "sqrt"
+     },
+     "beta": 1.0,
+     "bass_table": "inversion",
+     "bass_kappa": 0.5
+    }
+   },
+   "subsets": {
+    "baseline": {
+     "all": {
+      "compat_mae": 0.01039,
+      "compat_mse": 0.00142,
+      "nll_interp": 0.206,
+      "exact": 0.9877,
+      "root_interp": 1.0,
+      "n_segments": 659
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.00776,
+      "compat_mse": 0.00106,
+      "nll_interp": 0.10457,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0089,
+      "compat_mse": 0.00121,
+      "nll_interp": 0.1246,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 71
+     },
+     "boundary": {
+      "compat_mae": 0.01366,
+      "compat_mse": 0.00195,
+      "nll_interp": 0.30124,
+      "exact": 0.97696,
+      "root_interp": 1.0,
+      "n_segments": 358
+     },
+     "interior": {
+      "compat_mae": 0.00665,
+      "compat_mse": 0.00081,
+      "nll_interp": 0.09695,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00988,
+      "compat_mse": 0.00126,
+      "nll_interp": 0.14105,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.01052,
+      "compat_mse": 0.00146,
+      "nll_interp": 0.22167,
+      "exact": 0.98608,
+      "root_interp": 1.0,
+      "n_segments": 530
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00857,
+      "compat_mse": 0.0011,
+      "nll_interp": 0.12294,
+      "exact": 0.99543,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "A": {
+     "all": {
+      "compat_mae": 0.02583,
+      "compat_mse": 0.00174,
+      "nll_interp": 0.43309,
+      "exact": 0.97974,
+      "root_interp": 0.99892,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.03138,
+      "compat_mse": 0.00245,
+      "nll_interp": 0.31582,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.03232,
+      "compat_mse": 0.00276,
+      "nll_interp": 0.35688,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.03078,
+      "compat_mse": 0.00249,
+      "nll_interp": 0.50809,
+      "exact": 0.96197,
+      "root_interp": 0.99797,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.02019,
+      "compat_mse": 0.00089,
+      "nll_interp": 0.34757,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.02541,
+      "compat_mse": 0.00158,
+      "nll_interp": 0.39592,
+      "exact": 0.99445,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.02593,
+      "compat_mse": 0.00178,
+      "nll_interp": 0.44209,
+      "exact": 0.97618,
+      "root_interp": 0.99866,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02531,
+      "compat_mse": 0.00152,
+      "nll_interp": 0.40191,
+      "exact": 0.98883,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "B": {
+     "all": {
+      "compat_mae": 0.02314,
+      "compat_mse": 0.00166,
+      "nll_interp": 0.36669,
+      "exact": 0.97511,
+      "root_interp": 0.99892,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.02744,
+      "compat_mse": 0.00222,
+      "nll_interp": 0.27735,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.02813,
+      "compat_mse": 0.00249,
+      "nll_interp": 0.30717,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.0279,
+      "compat_mse": 0.00242,
+      "nll_interp": 0.44163,
+      "exact": 0.95329,
+      "root_interp": 0.99797,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.01772,
+      "compat_mse": 0.0008,
+      "nll_interp": 0.28124,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.03278,
+      "compat_mse": 0.00263,
+      "nll_interp": 0.47679,
+      "exact": 0.96267,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.02081,
+      "compat_mse": 0.00143,
+      "nll_interp": 0.34005,
+      "exact": 0.97812,
+      "root_interp": 0.99866,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.03297,
+      "compat_mse": 0.00266,
+      "nll_interp": 0.4882,
+      "exact": 0.96268,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "C": {
+     "all": {
+      "compat_mae": 0.00453,
+      "compat_mse": 0.0007,
+      "nll_interp": 0.04385,
+      "exact": 0.99441,
+      "root_interp": 0.99717,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.03645,
+      "compat_mse": 0.00828,
+      "nll_interp": 0.30992,
+      "exact": 0.93049,
+      "root_interp": 0.96487,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.03273,
+      "compat_mse": 0.00707,
+      "nll_interp": 0.28805,
+      "exact": 0.94153,
+      "root_interp": 0.97045,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00757,
+      "compat_mse": 0.00129,
+      "nll_interp": 0.07064,
+      "exact": 0.98951,
+      "root_interp": 0.9947,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00107,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.01331,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00101,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.01135,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00538,
+      "compat_mse": 0.00086,
+      "nll_interp": 0.05172,
+      "exact": 0.99306,
+      "root_interp": 0.99649,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00101,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.01141,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "D": {
+     "all": {
+      "compat_mae": 0.0066,
+      "compat_mse": 0.00132,
+      "nll_interp": 0.06793,
+      "exact": 0.99158,
+      "root_interp": 0.99447,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.03941,
+      "compat_mse": 0.01484,
+      "nll_interp": 0.40741,
+      "exact": 0.89537,
+      "root_interp": 0.93124,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.03517,
+      "compat_mse": 0.01255,
+      "nll_interp": 0.36725,
+      "exact": 0.91198,
+      "root_interp": 0.94216,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.01136,
+      "compat_mse": 0.00247,
+      "nll_interp": 0.11502,
+      "exact": 0.9842,
+      "root_interp": 0.98962,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00117,
+      "compat_mse": 1e-05,
+      "nll_interp": 0.01423,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00303,
+      "compat_mse": 8e-05,
+      "nll_interp": 0.02692,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00746,
+      "compat_mse": 0.00162,
+      "nll_interp": 0.07785,
+      "exact": 0.98955,
+      "root_interp": 0.99313,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00306,
+      "compat_mse": 7e-05,
+      "nll_interp": 0.02714,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "E": {
+     "all": {
+      "compat_mae": 0.01107,
+      "compat_mse": 0.00134,
+      "nll_interp": 0.10655,
+      "exact": 0.98641,
+      "root_interp": 0.98918,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.04042,
+      "compat_mse": 0.00719,
+      "nll_interp": 0.33534,
+      "exact": 0.94768,
+      "root_interp": 0.98206,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.03767,
+      "compat_mse": 0.00628,
+      "nll_interp": 0.33413,
+      "exact": 0.95599,
+      "root_interp": 0.98491,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.01469,
+      "compat_mse": 0.00189,
+      "nll_interp": 0.13734,
+      "exact": 0.9833,
+      "root_interp": 0.98849,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00694,
+      "compat_mse": 0.00072,
+      "nll_interp": 0.07145,
+      "exact": 0.98996,
+      "root_interp": 0.98996,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.01857,
+      "compat_mse": 0.00183,
+      "nll_interp": 0.19212,
+      "exact": 0.98396,
+      "root_interp": 0.98396,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00925,
+      "compat_mse": 0.00123,
+      "nll_interp": 0.08585,
+      "exact": 0.98701,
+      "root_interp": 0.99044,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.02236,
+      "compat_mse": 0.00294,
+      "nll_interp": 0.20544,
+      "exact": 0.9604,
+      "root_interp": 0.9604,
+      "n_segments": 157
+     }
+    },
+    "F": {
+     "all": {
+      "compat_mae": 0.00459,
+      "compat_mse": 0.00038,
+      "nll_interp": 0.04669,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01533,
+      "compat_mse": 0.00172,
+      "nll_interp": 0.11244,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01461,
+      "compat_mse": 0.00151,
+      "nll_interp": 0.11338,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00738,
+      "compat_mse": 0.00066,
+      "nll_interp": 0.07429,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.0014,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.01521,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00747,
+      "compat_mse": 0.00048,
+      "nll_interp": 0.07292,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00389,
+      "compat_mse": 0.00035,
+      "nll_interp": 0.04034,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00733,
+      "compat_mse": 0.00043,
+      "nll_interp": 0.07092,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F_sets": {
+     "all": {
+      "compat_mae": 0.00455,
+      "compat_mse": 0.00038,
+      "nll_interp": 0.0465,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01531,
+      "compat_mse": 0.00171,
+      "nll_interp": 0.11233,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.0146,
+      "compat_mse": 0.00151,
+      "nll_interp": 0.11329,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00733,
+      "compat_mse": 0.00067,
+      "nll_interp": 0.07411,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00137,
+      "compat_mse": 5e-05,
+      "nll_interp": 0.01502,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00735,
+      "compat_mse": 0.00048,
+      "nll_interp": 0.07212,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00387,
+      "compat_mse": 0.00035,
+      "nll_interp": 0.0403,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.00722,
+      "compat_mse": 0.00043,
+      "nll_interp": 0.07025,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    },
+    "F_pyin": {
+     "all": {
+      "compat_mae": 0.00414,
+      "compat_mse": 0.00039,
+      "nll_interp": 0.03988,
+      "exact": 0.99693,
+      "root_interp": 0.99693,
+      "n_segments": 657
+     },
+     "one_beat_chord": {
+      "compat_mae": 0.01523,
+      "compat_mse": 0.002,
+      "nll_interp": 0.1033,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 59
+     },
+     "le_two_beat_chord": {
+      "compat_mae": 0.01442,
+      "compat_mse": 0.00173,
+      "nll_interp": 0.10612,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 70
+     },
+     "boundary": {
+      "compat_mae": 0.00681,
+      "compat_mse": 0.00071,
+      "nll_interp": 0.06393,
+      "exact": 0.99425,
+      "root_interp": 0.99425,
+      "n_segments": 356
+     },
+     "interior": {
+      "compat_mae": 0.00109,
+      "compat_mse": 2e-05,
+      "nll_interp": 0.01245,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 301
+     },
+     "inverted": {
+      "compat_mae": 0.00473,
+      "compat_mse": 0.00022,
+      "nll_interp": 0.0411,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 129
+     },
+     "root_position": {
+      "compat_mae": 0.00399,
+      "compat_mse": 0.00043,
+      "nll_interp": 0.03958,
+      "exact": 0.99619,
+      "root_interp": 0.99619,
+      "n_segments": 528
+     },
+     "bass_not_root": {
+      "compat_mae": 0.0046,
+      "compat_mse": 0.00019,
+      "nll_interp": 0.04006,
+      "exact": 1.0,
+      "root_interp": 1.0,
+      "n_segments": 157
+     }
+    }
+   },
+   "paired_compat_mae": {
+    "F-D": {
+     "diff": -0.00201021010898394,
+     "ci": [
+      -0.00669579278800299,
+      0.0010979113843942062
+     ],
+     "n": 20,
+     "better": 13,
+     "worse": 7
+    },
+    "D-baseline": {
+     "diff": -0.003806075008702435,
+     "ci": [
+      -0.007958613436156465,
+      0.003034236672652819
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F-baseline": {
+     "diff": -0.0058116455403677625,
+     "ci": [
+      -0.008453991074518753,
+      -0.0027320751999145416
+     ],
+     "n": 20,
+     "better": 17,
+     "worse": 3
+    },
+    "B-A": {
+     "diff": -0.0026872987736936004,
+     "ci": [
+      -0.004923852893256048,
+      -0.00018752029555171593
+     ],
+     "n": 20,
+     "better": 14,
+     "worse": 6
+    },
+    "E-C": {
+     "diff": 0.006534033404450408,
+     "ci": [
+      0.0027633490649683194,
+      0.011354147890747396
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "D-C": {
+     "diff": 0.0020647989120194084,
+     "ci": [
+      0.001756995241156714,
+      0.002330188256323509
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 19
+    },
+    "F-E": {
+     "diff": -0.0064794446014149396,
+     "ci": [
+      -0.011721579662601045,
+      -0.0021824730660962182
+     ],
+     "n": 20,
+     "better": 16,
+     "worse": 4
+    },
+    "F_sets-F": {
+     "diff": -4.034414034311426e-05,
+     "ci": [
+      -7.796513342658028e-05,
+      -1.3590566129479262e-05
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "A-baseline": {
+     "diff": 0.015430878133058885,
+     "ci": [
+      0.013696879799233584,
+      0.01755878066317159
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 20
+    },
+    "D-A": {
+     "diff": -0.019234430429651624,
+     "ci": [
+      -0.02199509962804603,
+      -0.014223681270860678
+     ],
+     "n": 20,
+     "better": 19,
+     "worse": 1
+    },
+    "F_pyin-D": {
+     "diff": -0.0024607341338748184,
+     "ci": [
+      -0.007058813541757841,
+      0.0005531025641932558
+     ],
+     "n": 20,
+     "better": 15,
+     "worse": 5
+    },
+    "F_pyin-F": {
+     "diff": -0.0004505240248908783,
+     "ci": [
+      -0.0014604704644690693,
+      0.0008478884020923555
+     ],
+     "n": 20,
+     "better": 17,
+     "worse": 3
+    },
+    "F_pyin-baseline": {
+     "diff": -0.006261147370925338,
+     "ci": [
+      -0.00894232774491267,
+      -0.0030281541967830537
+     ],
+     "n": 20,
+     "better": 18,
+     "worse": 2
+    }
+   },
+   "paired_root_interp": {
+    "F-D": {
+     "diff": 0.005530674201208326,
+     "ci": [
+      0.0,
+      0.016760743912644316
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 1
+    },
+    "D-baseline": {
+     "diff": -0.005518730691940847,
+     "ci": [
+      -0.016723725270397175,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-baseline": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "B-A": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "E-C": {
+     "diff": -0.00799543118218162,
+     "ci": [
+      -0.022038451872553436,
+      0.0027748371335504854
+     ],
+     "n": 20,
+     "better": 2,
+     "worse": 1
+    },
+    "D-C": {
+     "diff": -0.002705221076677994,
+     "ci": [
+      -0.008198189957271703,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F-E": {
+     "diff": 0.010820884306711952,
+     "ci": [
+      0.0,
+      0.02492428420906246
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 3
+    },
+    "F_sets-F": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 20,
+     "better": 0,
+     "worse": 0
+    },
+    "A-baseline": {
+     "diff": -0.001079751657118867,
+     "ci": [
+      -0.003253796095444699,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "D-A": {
+     "diff": -0.004448585770537126,
+     "ci": [
+      -0.016723725270397175,
+      0.0032021728225170164
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "F_pyin-D": {
+     "diff": 0.00246475698097327,
+     "ci": [
+      -0.009092232931799607,
+      0.016724181773164554
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 1
+    },
+    "F_pyin-F": {
+     "diff": -0.003065917220235056,
+     "ci": [
+      -0.009260709407709778,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    },
+    "F_pyin-baseline": {
+     "diff": -0.0030592963618367797,
+     "ci": [
+      -0.00924387517747637,
+      0.0
+     ],
+     "n": 20,
+     "better": 1,
+     "worse": 0
+    }
+   }
+  }
+ }
+}

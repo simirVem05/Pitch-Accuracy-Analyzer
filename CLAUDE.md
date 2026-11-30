@@ -61,7 +61,7 @@ ml/
   results/           baseline outputs, the v3 model ladder, final_model_test_results.md
   artifact_paths.py  resolver for relocated artifacts: final model dir, verify, restore
   artifact_relocation_manifest.json  every relocated file: old path, new path, SHA-256
-docs/              research/v2-Research.md (evidence base), research/chord-inference/ (Axis 1 chord-inference research), consolidation/ (the 2026-11-29 consolidation record)
+docs/              research/v2-Research.md (evidence base), research/chord-inference/ and research/bass-aware-chord-inference/ (Axis 1 chord-inference research), consolidation/ (the 2026-11-29 consolidation record)
 ```
 
 `data/` is gitignored, so the feature store, ML datasets, trained models and every real-audio output are **not under version control**. `docs/` is tracked.
@@ -671,6 +671,46 @@ decision about what H means, and needs in-domain labels. A mode-aware key/qualit
 minor/modal music first. These findings supersede none of experiments 1–7: experiment 5's excess-fit AUROC and
 experiment 4's placebo result are reproduced on external data.
 
+## Axis 1 bass-aware chord-inference research (2026-11-30; research only, nothing integrated)
+
+`docs/research/bass-aware-chord-inference/` (start with `summary.md`, then `ablation_results.md` and
+`proposed_final_algorithm.md`). Code: `ml/experiments/axis1_bass_aware_inference/`. Bulky outputs are in the
+Git-ignored `data/experiment_archives/axis1_bass_aware_inference/`.
+
+**New data:**
+- the controlled bass suite (20 conditions × 2 variants, Demucs-separated, exact bass ground truth);
+- P2: 48 POP909 pieces with a constructed bass line, Demucs-separated.
+
+**Consumed sets:** BS eval and P2 eval were opened once. BB-CO (the 72 Billboard CASD-overlap entries) is a
+follow-up.
+
+Findings:
+- **Bass helps after temporal context.** Cosine + learned-transition HMM over 132 interpretations, with and without a
+  reliability-mixed bass log-likelihood (F − D, intermediate operating point):
+
+  | set | F − D [95% CI] | root accuracy |
+  |---|---|---|
+  | P2 eval | −0.011 [−0.015, −0.007] | 0.86 → 0.92 |
+  | BB-CO | −0.015 [−0.020, −0.011] | 0.73 → 0.81 |
+  | BS eval | +0.001, n.s. | — |
+
+  Production is 0.085 / 0.132 on P2 / BB-CO.
+- **The root preference is what helps.** Constituent-only bass scoring gives ≈ 0. Bass hurts genuine inversions and
+  pulls pedals toward chords on the pedal (Paradise B♭ → F-rooted).
+- **Demucs is the bass bottleneck.** Clean-stem pYIN is 0.96–0.98 everywhere. An upright bass on pedals, modal or
+  one-beat changes, and a −18 dB bass, are lost into `other`; q → 0 then makes the bass neutral.
+- **Extractors.**
+  - pYIN (no high-pass, 30–400 Hz) is the most accurate on the bass stem and has the most usable confidence.
+  - CREPE `full` is not better than `tiny`.
+  - CREPE `tiny` reports confident bass on silence.
+  - Low-band chroma has good pitch content but an uninformative confidence.
+  - Every extractor fails on a polyphonic guitar.
+- **Weights are still not probabilities:** top-interpretation ECE is 0.11–0.17. The root marginal is close to
+  calibrated (ECE 0.02–0.05).
+- **Vocal independence holds:** no top-chord changes from vocal leakage for any HMM method.
+- **Recommended, not implemented:** F_pyin at the intermediate operating point (τ 0.05, p_stay 0.5, β 2, `inversion`
+  table, pYIN `longest`-run q). The plan is in `backend_migration_plan.md`.
+
 ## Working in this repo
 
 **Tests (82)**: `python -m unittest discover -s backend/tests` (pytest is not installed). Demucs and CREPE are replaced by synthetic stems (`tests/synthetic.py`); everything else, including the real frozen model, runs. Files: `test_axis1_chord.py` (tables, known chords, evidence states, timing, context, diagnostics), `test_harmonic_reference.py` (tuning units, every guard status, A440 fallback, local reference, Axis 1 abstention), `test_note_segmentation.py` (hard/short gaps, vibrato, scoops, tuning-corrected targets, frame alignment, store parity on two songs), `test_axis2.py` (index, features, loading integrity, tampering, missing files, env override, research parity sample), `test_integration.py` (schema, shared ids, independence of the axes, quiet accompaniment, a cappella, no vocals, diagnostics, report prompt, API 200/400/413/415/422/503, `/health`). Model- and data-dependent tests skip if the Git-ignored files are absent.
@@ -695,6 +735,6 @@ What still stands between these numbers and trust (details in `docs/consolidatio
 4. **The guard and the beat tracker** are heuristics with known blind spots (doubling accompaniment; drumless sections; tempo octave).
 5. **One real recording** has been run end to end.
 
-Recommended next steps, in order: decide on the chord-inference changes proposed in `docs/research/chord-inference/proposed_algorithm.md` (cosine + HMM marginals) and on the weighting operating point; listen-through review of the Paradise F♯ notes and low-evidence passages; real a cappella and quiet-accompaniment recordings for the guard; listener-verified chord labels for ~10 songs (`ml/experiments/axis1_real_chord_validation/ANNOTATING.md`) before recalibrating γ or the tiers; a small human-rated intonation set to replace the provisional index; beat fallback for drumless sections and mean-IBI extrapolation; a new held-out set before any further Axis 2 model selection.
+Recommended next steps, in order: decide on the bass-aware chord-inference change in `docs/research/bass-aware-chord-inference/proposed_final_algorithm.md` (cosine + bass + learned-transition HMM over interpretations; supersedes the 2026-11-29 cosine + HMM proposal) and its migration plan; listening review of Paradise's pedal/inversion passages under it; listen-through review of the Paradise F♯ notes and low-evidence passages; real a cappella and quiet-accompaniment recordings for the guard; listener-verified chord labels for ~10 songs (`ml/experiments/axis1_real_chord_validation/ANNOTATING.md`) before recalibrating γ or the tiers; a small human-rated intonation set to replace the provisional index; beat fallback for drumless sections and mean-IBI extrapolation; a new held-out set before any further Axis 2 model selection.
 
 Deliberately not being done: octave checking (reversed by decision), a learned note-set generator for Axis 1 (no label exists, part of the target is undetermined, and feeding the vocal in leaks the answer), a high-accuracy dry-vocal mode (deferred), and any fallback scorer when the Axis 2 model is missing.

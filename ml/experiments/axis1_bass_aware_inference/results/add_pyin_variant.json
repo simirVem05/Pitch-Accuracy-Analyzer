@@ -1,0 +1,200 @@
+{
+ "compat_mae": {
+  "cfg": {
+   "learned": true,
+   "tau": 0.03,
+   "p_stay": 0.95,
+   "bass": {
+    "extractor": "pyin",
+    "agg": "longest",
+    "thr": 0.1,
+    "q_mode": "agg"
+   },
+   "beta": 3.0,
+   "bass_table": "inversion",
+   "bass_kappa": 0.0
+  },
+  "dev": {
+   "bs_dev": {
+    "compat_mae": 0.0020237649072580043,
+    "compat_mse": 0.00042059097425388567,
+    "nll": 0.029934702221749942,
+    "nll_interp": 0.029934702221749942,
+    "exact": 0.9926364942528736,
+    "root": 0.995330459770115,
+    "root_interp": 0.9926364942528736,
+    "root_weight": 0.9902034722855727,
+    "exact_interp": 0.9926364942528736,
+    "family": 0.9926364942528736,
+    "top3": 1.0,
+    "max_w": 0.9905790077210507,
+    "entropy": 0.0062005778441994956,
+    "severe_err_share": 0.00025941890166028054,
+    "penalized_chord_tones": 0.0010376756066411222,
+    "rewarded_clashes": 0.0,
+    "compat_mae_chord_tone": 0.0017997862127484125,
+    "compat_mae_extension": 0.0018931420417847365,
+    "compat_mae_tension": 0.0023339915488436447,
+    "compat_mae_clash": 0.0019436000852980592,
+    "spearman": 0.9641308256516803,
+    "coverage": 1.0
+   },
+   "p2_dev": {
+    "compat_mae": 0.04646594416257573,
+    "compat_mse": 0.016617594768777524,
+    "nll": 1.8802009173667573,
+    "nll_interp": 1.8999755491186696,
+    "exact": 0.6856303484927256,
+    "root": 0.9323427264131162,
+    "root_interp": 0.9282714001600938,
+    "root_weight": 0.9227234076106912,
+    "exact_interp": 0.6841366903506383,
+    "family": 0.7868239491226547,
+    "top3": 0.9268932735870077,
+    "max_w": 0.9160014329810192,
+    "entropy": 0.04724120798155454,
+    "severe_err_share": 0.01433554218690257,
+    "penalized_chord_tones": 0.018220978882479633,
+    "rewarded_clashes": 0.0378620333005994,
+    "compat_mae_chord_tone": 0.03711805357937872,
+    "compat_mae_extension": 0.04323738554041431,
+    "compat_mae_tension": 0.05035575881585911,
+    "compat_mae_clash": 0.055666322046822724,
+    "spearman": 0.918777251466511,
+    "coverage": 0.9985288270429065
+   }
+  }
+ },
+ "compat_mse": {
+  "cfg": {
+   "learned": true,
+   "tau": 0.05,
+   "p_stay": 0.5,
+   "bass": {
+    "extractor": "pyin",
+    "agg": "longest",
+    "thr": 0.1,
+    "q_mode": "agg"
+   },
+   "beta": 2.0,
+   "bass_table": "inversion",
+   "bass_kappa": 0.0
+  },
+  "dev": {
+   "bs_dev": {
+    "compat_mae": 0.004687884451518617,
+    "compat_mse": 0.0006452489122088972,
+    "nll": 0.05056981875251268,
+    "nll_interp": 0.05056981875251268,
+    "exact": 0.9910799808429119,
+    "root": 0.9937739463601533,
+    "root_interp": 0.9910799808429119,
+    "root_weight": 0.9786090642752763,
+    "exact_interp": 0.9910799808429119,
+    "family": 0.9910799808429119,
+    "top3": 1.0,
+    "max_w": 0.9708533604103675,
+    "entropy": 0.021074750578285416,
+    "severe_err_share": 0.00025941890166028054,
+    "penalized_chord_tones": 0.0010376756066411222,
+    "rewarded_clashes": 0.0,
+    "compat_mae_chord_tone": 0.004222538705905508,
+    "compat_mae_extension": 0.004027107889076197,
+    "compat_mae_tension": 0.005390418521414335,
+    "compat_mae_clash": 0.004757894802937303,
+    "spearman": 0.9639271830086397,
+    "coverage": 1.0
+   },
+   "p2_dev": {
+    "compat_mae": 0.04669095859346095,
+    "compat_mse": 0.01473848228470718,
+    "nll": 1.221408552685552,
+    "nll_interp": 1.2400091206518045,
+    "exact": 0.7118312578912188,
+    "root": 0.9296201968693089,
+    "root_interp": 0.926398138291288,
+    "root_weight": 0.9143987320722731,
+    "exact_interp": 0.7120458165193639,
+    "family": 0.8002427955975129,
+    "top3": 0.9320344284075623,
+    "max_w": 0.8617422313683891,
+    "entropy": 0.08160126127210594,
+    "severe_err_share": 0.012502166216918771,
+    "penalized_chord_tones": 0.01540764763971755,
+    "rewarded_clashes": 0.03316237411872795,
+    "compat_mae_chord_tone": 0.03887043895119477,
+    "compat_mae_extension": 0.04266834027362649,
+    "compat_mae_tension": 0.04862666917361992,
+    "compat_mae_clash": 0.05780134338647411,
+    "spearman": 0.9214854523863663,
+    "coverage": 0.9985288270429065
+   }
+  }
+ },
+ "nll_interp": {
+  "cfg": {
+   "learned": true,
+   "tau": 0.08,
+   "p_stay": 0.5,
+   "bass": {
+    "extractor": "pyin",
+    "agg": "longest",
+    "thr": 0.1,
+    "q_mode": "sqrt"
+   },
+   "beta": 1.0,
+   "bass_table": "inversion",
+   "bass_kappa": 0.5
+  },
+  "dev": {
+   "bs_dev": {
+    "compat_mae": 0.007040837884906363,
+    "compat_mse": 0.0007987011189294808,
+    "nll": 0.06400816797962816,
+    "nll_interp": 0.06400816797962816,
+    "exact": 0.9914990421455937,
+    "root": 0.9937739463601531,
+    "root_interp": 0.9926364942528735,
+    "root_weight": 0.9747918022712327,
+    "exact_interp": 0.9926364942528735,
+    "family": 0.9914990421455937,
+    "top3": 1.0,
+    "max_w": 0.951359470075664,
+    "entropy": 0.03868980542346531,
+    "severe_err_share": 0.0001297094508301405,
+    "penalized_chord_tones": 0.000518837803320562,
+    "rewarded_clashes": 0.0,
+    "compat_mae_chord_tone": 0.006324432481014793,
+    "compat_mae_extension": 0.005874418160697938,
+    "compat_mae_tension": 0.0067193249530495495,
+    "compat_mae_clash": 0.008603379003350176,
+    "spearman": 0.9637548882732344,
+    "coverage": 1.0
+   },
+   "p2_dev": {
+    "compat_mae": 0.048384686527685614,
+    "compat_mse": 0.013576155360870508,
+    "nll": 0.9659607953655309,
+    "nll_interp": 0.9825134144317502,
+    "exact": 0.7390884559205804,
+    "root": 0.9227531544504016,
+    "root_interp": 0.9208031094496572,
+    "root_weight": 0.8943626002202996,
+    "exact_interp": 0.7386675909192189,
+    "family": 0.8259976316059401,
+    "top3": 0.931828122034346,
+    "max_w": 0.8108002617741874,
+    "entropy": 0.12080322962405851,
+    "severe_err_share": 0.011504331058461723,
+    "penalized_chord_tones": 0.013965566090934349,
+    "rewarded_clashes": 0.02877079912085978,
+    "compat_mae_chord_tone": 0.041589219681900345,
+    "compat_mae_extension": 0.043253980625347715,
+    "compat_mae_tension": 0.049022243996428835,
+    "compat_mae_clash": 0.061360565963503325,
+    "spearman": 0.9244571674601172,
+    "coverage": 0.9985288270429065
+   }
+  }
+ }
+}

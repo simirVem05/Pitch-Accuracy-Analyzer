@@ -1,0 +1,2861 @@
+{
+ "threshold_selected_on": "BS dev demucs, max voicing F1",
+ "thresholds": {
+  "combined_crepe_chroma": 0.02,
+  "combined_pyin_chroma": 0.3,
+  "combined_tinycrepe_chroma": 0.2,
+  "cqt_chroma": 0.02,
+  "cqt_chroma_narrow": 0.02,
+  "crepe_full": 0.1,
+  "crepe_tiny": 0.2,
+  "hsum": 0.02,
+  "pyin": 0.2,
+  "yin": 0.02
+ },
+ "tables": {
+  "suite": {
+   "combined_crepe_chroma|clean|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 67.12662737277707,
+    "voicing_f1": 0.9379374866129607,
+    "pc_acc_overall": 0.8779758872423482,
+    "onset_f1": 0.507422438570061,
+    "pc_accuracy_on_ref_voiced": 0.9757101704089235,
+    "pc_accuracy_when_both_voiced": 0.9760438964183619,
+    "f0_within_50c": 0.9786042650522093,
+    "octave_error_share": 0.0007105233075267193,
+    "median_abs_cents_when_pc_correct": 3.804607787929991,
+    "conf_auroc_pc_correct": 0.680847318246721,
+    "voicing_recall": 0.9974713446117927,
+    "voicing_precision": 0.9137300385755166
+   },
+   "combined_crepe_chroma|demucs|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 68.39247642828275,
+    "voicing_f1": 0.8962820014555563,
+    "pc_acc_overall": 0.783150675727735,
+    "onset_f1": 0.4283926495277626,
+    "pc_accuracy_on_ref_voiced": 0.9370193448106745,
+    "pc_accuracy_when_both_voiced": 0.9434087705642213,
+    "f0_within_50c": 0.9202707923213896,
+    "octave_error_share": 0.02831951764734066,
+    "median_abs_cents_when_pc_correct": 124.03365308766438,
+    "conf_auroc_pc_correct": 0.7610091266903062,
+    "voicing_recall": 0.9466070618613344,
+    "voicing_precision": 0.8382170207282282
+   },
+   "combined_pyin_chroma|clean|dev": {
+    "n": 20,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 12.874634426395335,
+    "voicing_f1": 0.9470993485978548,
+    "pc_acc_overall": 0.9032168405440311,
+    "onset_f1": 0.07125452898550724,
+    "pc_accuracy_on_ref_voiced": 0.9871859699146384,
+    "pc_accuracy_when_both_voiced": 0.9885891113431425,
+    "f0_within_50c": 0.9947536231884058,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 0.637058500630641,
+    "conf_auroc_pc_correct": 0.8534004811754659,
+    "voicing_recall": 0.9982523937033431,
+    "voicing_precision": 0.9132842950360012
+   },
+   "combined_pyin_chroma|clean|eval": {
+    "n": 20,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 14.018353702645294,
+    "voicing_f1": 0.9490633274510929,
+    "pc_acc_overall": 0.9019159912752516,
+    "onset_f1": 0.021739130434782608,
+    "pc_accuracy_on_ref_voiced": 0.9816375571236365,
+    "pc_accuracy_when_both_voiced": 0.9825035918743656,
+    "f0_within_50c": 0.9948121645796064,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.387058500630585,
+    "conf_auroc_pc_correct": 0.9580888893599412,
+    "voicing_recall": 0.9984913509621345,
+    "voicing_precision": 0.9140204090561846
+   },
+   "combined_pyin_chroma|demucs|dev": {
+    "n": 20,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 13.995805508278991,
+    "voicing_f1": 0.9231699474929197,
+    "pc_acc_overall": 0.8528715608237512,
+    "onset_f1": 0.11464715084048249,
+    "pc_accuracy_on_ref_voiced": 0.9504887895152944,
+    "pc_accuracy_when_both_voiced": 0.961195035533628,
+    "f0_within_50c": 0.944231085025973,
+    "octave_error_share": 0.05,
+    "median_abs_cents_when_pc_correct": 120.63705850063073,
+    "conf_auroc_pc_correct": 0.8087724235670124,
+    "voicing_recall": 0.9296007022595546,
+    "voicing_precision": 0.9154749134198745
+   },
+   "combined_pyin_chroma|demucs|eval": {
+    "n": 20,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 14.567060801434598,
+    "voicing_f1": 0.7941286134272166,
+    "pc_acc_overall": 0.6752964093880935,
+    "onset_f1": 0.09643501679617862,
+    "pc_accuracy_on_ref_voiced": 0.8238530681756211,
+    "pc_accuracy_when_both_voiced": 0.8963651775431121,
+    "f0_within_50c": 0.9900149476831092,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.6370585006306555,
+    "conf_auroc_pc_correct": 0.7847631756961161,
+    "voicing_recall": 0.691610220805207,
+    "voicing_precision": 0.8890878373852734
+   },
+   "combined_tinycrepe_chroma|clean|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 3.8452129624165328,
+    "voicing_f1": 0.9482559259575011,
+    "pc_acc_overall": 0.9003281847349923,
+    "onset_f1": 0.5307686319476634,
+    "pc_accuracy_on_ref_voiced": 0.9800915370617777,
+    "pc_accuracy_when_both_voiced": 0.9805790568898687,
+    "f0_within_50c": 0.9793184455019139,
+    "octave_error_share": 0.0017895908904806937,
+    "median_abs_cents_when_pc_correct": 2.6506998548690914,
+    "conf_auroc_pc_correct": 0.5947149814425321,
+    "voicing_recall": 0.9763281707724996,
+    "voicing_precision": 0.9183977126874877
+   },
+   "combined_tinycrepe_chroma|clean|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 4.01874110459851,
+    "voicing_f1": 0.9393292395953422,
+    "pc_acc_overall": 0.884609463857234,
+    "onset_f1": 0.49052291408467424,
+    "pc_accuracy_on_ref_voiced": 0.9776353781673356,
+    "pc_accuracy_when_both_voiced": 0.9786880488424703,
+    "f0_within_50c": 0.9771329471338266,
+    "octave_error_share": 0.002507327944243351,
+    "median_abs_cents_when_pc_correct": 3.2889614613878715,
+    "conf_auroc_pc_correct": 0.5444811175564682,
+    "voicing_recall": 0.9592116394124128,
+    "voicing_precision": 0.919921701904412
+   },
+   "combined_tinycrepe_chroma|demucs|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 4.234593017308393,
+    "voicing_f1": 0.9045497420037918,
+    "pc_acc_overall": 0.8128141280938369,
+    "onset_f1": 0.4714824752549637,
+    "pc_accuracy_on_ref_voiced": 0.9492445079868432,
+    "pc_accuracy_when_both_voiced": 0.9566413209189161,
+    "f0_within_50c": 0.9301517246137248,
+    "octave_error_share": 0.030446815712411406,
+    "median_abs_cents_when_pc_correct": 121.81375522950543,
+    "conf_auroc_pc_correct": 0.8216790919559479,
+    "voicing_recall": 0.9414028749544656,
+    "voicing_precision": 0.8579035502457757
+   },
+   "combined_tinycrepe_chroma|demucs|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 4.4413788680012765,
+    "voicing_f1": 0.8451621817235564,
+    "pc_acc_overall": 0.6609443563388343,
+    "onset_f1": 0.29493658065082184,
+    "pc_accuracy_on_ref_voiced": 0.8108753244954645,
+    "pc_accuracy_when_both_voiced": 0.8270900306872543,
+    "f0_within_50c": 0.6879541599132664,
+    "octave_error_share": 0.13166666020347792,
+    "median_abs_cents_when_pc_correct": 363.5389392814415,
+    "conf_auroc_pc_correct": 0.7326369385538196,
+    "voicing_recall": 0.7845686965123246,
+    "voicing_precision": 0.8555257421053402
+   },
+   "cqt_chroma|clean|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.10439736407132723,
+    "voicing_f1": 0.9396059781538939,
+    "pc_acc_overall": 0.8758106072835874,
+    "onset_f1": 0.0803508662465423,
+    "pc_accuracy_on_ref_voiced": 0.971925452945932,
+    "pc_accuracy_when_both_voiced": 0.9781257837972201,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5828880673871102,
+    "voicing_recall": 0.5318317177912157,
+    "voicing_precision": 0.8846975450786619
+   },
+   "cqt_chroma|clean|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.11979648100503103,
+    "voicing_f1": 0.8747063385972563,
+    "pc_acc_overall": 0.7610086729246619,
+    "onset_f1": 0.015277777777777776,
+    "pc_accuracy_on_ref_voiced": 0.9217569953104737,
+    "pc_accuracy_when_both_voiced": 0.9564395788862419,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.546971440486693,
+    "voicing_recall": 0.4026601132144362,
+    "voicing_precision": 0.836813043651266
+   },
+   "cqt_chroma|demucs|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.12247350582909178,
+    "voicing_f1": 0.92036943820667,
+    "pc_acc_overall": 0.8303604141136933,
+    "onset_f1": 0.0929311865610168,
+    "pc_accuracy_on_ref_voiced": 0.9364973746726137,
+    "pc_accuracy_when_both_voiced": 0.9491771574618888,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5847880529906744,
+    "voicing_recall": 0.5079576517718885,
+    "voicing_precision": 0.8830941196880495
+   },
+   "cqt_chroma|demucs|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.13080928266306896,
+    "voicing_f1": 0.8423130786015672,
+    "pc_acc_overall": 0.6467856015967244,
+    "onset_f1": 0.06503058919797486,
+    "pc_accuracy_on_ref_voiced": 0.8077476882508019,
+    "pc_accuracy_when_both_voiced": 0.8768001031232527,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6002890300734869,
+    "voicing_recall": 0.37991759671185116,
+    "voicing_precision": 0.8347693869593813
+   },
+   "cqt_chroma_narrow|clean|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.08456878804042028,
+    "voicing_f1": 0.9385422114725364,
+    "pc_acc_overall": 0.8729937091371378,
+    "onset_f1": 0.0818660177616938,
+    "pc_accuracy_on_ref_voiced": 0.9706860954950915,
+    "pc_accuracy_when_both_voiced": 0.9763938054241568,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.583077479086909,
+    "voicing_recall": 0.5336909644979765,
+    "voicing_precision": 0.8833734195266325
+   },
+   "cqt_chroma_narrow|clean|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.07882730560431761,
+    "voicing_f1": 0.8735062113954782,
+    "pc_acc_overall": 0.7579710488226358,
+    "onset_f1": 0.03311753366241201,
+    "pc_accuracy_on_ref_voiced": 0.9200688711079954,
+    "pc_accuracy_when_both_voiced": 0.9525623018857858,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.539409732610318,
+    "voicing_recall": 0.3994345154552005,
+    "voicing_precision": 0.8375043748822186
+   },
+   "cqt_chroma_narrow|demucs|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.0808661122519224,
+    "voicing_f1": 0.9196718260444706,
+    "pc_acc_overall": 0.8270081322140609,
+    "onset_f1": 0.09004581106694566,
+    "pc_accuracy_on_ref_voiced": 0.9297250451985217,
+    "pc_accuracy_when_both_voiced": 0.946111158185596,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.588544084628201,
+    "voicing_recall": 0.5205438558763595,
+    "voicing_precision": 0.8828533086983816
+   },
+   "cqt_chroma_narrow|demucs|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.08268465621506234,
+    "voicing_f1": 0.8418883029690916,
+    "pc_acc_overall": 0.6206897041180227,
+    "onset_f1": 0.06961197169550365,
+    "pc_accuracy_on_ref_voiced": 0.7677965816804602,
+    "pc_accuracy_when_both_voiced": 0.8658521853279328,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6158580279625209,
+    "voicing_recall": 0.3809796286895883,
+    "voicing_precision": 0.8360552108779521
+   },
+   "crepe_full|clean|dev": {
+    "n": 20,
+    "threshold": 0.1,
+    "seconds_per_audio_minute": 67.02223000870573,
+    "voicing_f1": 0.9520720492336963,
+    "pc_acc_overall": 0.9011601017031238,
+    "onset_f1": 0.8342331604689646,
+    "pc_accuracy_on_ref_voiced": 0.971919392794644,
+    "pc_accuracy_when_both_voiced": 0.9766358333446787,
+    "f0_within_50c": 0.9786042650522093,
+    "octave_error_share": 0.0007105233075267193,
+    "median_abs_cents_when_pc_correct": 3.804607787929991,
+    "conf_auroc_pc_correct": 0.7424736491780202,
+    "voicing_recall": 0.986967093728064,
+    "voicing_precision": 0.9384052136606525
+   },
+   "crepe_full|demucs|dev": {
+    "n": 20,
+    "threshold": 0.1,
+    "seconds_per_audio_minute": 68.27000292245366,
+    "voicing_f1": 0.8972997922894846,
+    "pc_acc_overall": 0.759811258062504,
+    "onset_f1": 0.6096004472982834,
+    "pc_accuracy_on_ref_voiced": 0.9048501317809107,
+    "pc_accuracy_when_both_voiced": 0.9442955377692636,
+    "f0_within_50c": 0.9202707923213896,
+    "octave_error_share": 0.02831951764734066,
+    "median_abs_cents_when_pc_correct": 124.03365308766438,
+    "conf_auroc_pc_correct": 0.8538051668781839,
+    "voicing_recall": 0.8895141283020364,
+    "voicing_precision": 0.8528765746476997
+   },
+   "crepe_tiny|clean|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 3.7408155983452054,
+    "voicing_f1": 0.9625981121429085,
+    "pc_acc_overall": 0.9244914018300691,
+    "onset_f1": 0.8572887676576005,
+    "pc_accuracy_on_ref_voiced": 0.971010113278529,
+    "pc_accuracy_when_both_voiced": 0.9811080363923947,
+    "f0_within_50c": 0.9793184455019139,
+    "octave_error_share": 0.0017895908904806937,
+    "median_abs_cents_when_pc_correct": 2.6506998548690914,
+    "conf_auroc_pc_correct": 0.6639389151940882,
+    "voicing_recall": 0.945644633496032,
+    "voicing_precision": 0.9460974139531331
+   },
+   "crepe_tiny|clean|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 3.8989446235934793,
+    "voicing_f1": 0.9674795024919616,
+    "pc_acc_overall": 0.9319436000777817,
+    "onset_f1": 0.8488299702691305,
+    "pc_accuracy_on_ref_voiced": 0.9706380882999319,
+    "pc_accuracy_when_both_voiced": 0.9796402750780698,
+    "f0_within_50c": 0.9771329471338266,
+    "octave_error_share": 0.002507327944243351,
+    "median_abs_cents_when_pc_correct": 3.2889614613878715,
+    "conf_auroc_pc_correct": 0.5802317367047952,
+    "voicing_recall": 0.9348069183128616,
+    "voicing_precision": 0.954056255501437
+   },
+   "crepe_tiny|demucs|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 4.112119511479301,
+    "voicing_f1": 0.8999429392527786,
+    "pc_acc_overall": 0.7902615613007139,
+    "onset_f1": 0.6912094510630812,
+    "pc_accuracy_on_ref_voiced": 0.9266868542539163,
+    "pc_accuracy_when_both_voiced": 0.9605990246934711,
+    "f0_within_50c": 0.9301517246137248,
+    "octave_error_share": 0.030446815712411406,
+    "median_abs_cents_when_pc_correct": 121.81375522950543,
+    "conf_auroc_pc_correct": 0.9096600323687021,
+    "voicing_recall": 0.8682906681944635,
+    "voicing_precision": 0.8766298893872234
+   },
+   "crepe_tiny|demucs|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 4.310569585338207,
+    "voicing_f1": 0.868271952226672,
+    "pc_acc_overall": 0.6290781388731939,
+    "onset_f1": 0.4582023845750456,
+    "pc_accuracy_on_ref_voiced": 0.7332027762896118,
+    "pc_accuracy_when_both_voiced": 0.8194728605965972,
+    "f0_within_50c": 0.6879541599132664,
+    "octave_error_share": 0.13166666020347792,
+    "median_abs_cents_when_pc_correct": 363.5389392814415,
+    "conf_auroc_pc_correct": 0.8209065758722902,
+    "voicing_recall": 0.6741069201076945,
+    "voicing_precision": 0.8800523625982484
+   },
+   "hsum|clean|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.2583113241952195,
+    "voicing_f1": 0.9227611943488838,
+    "pc_acc_overall": 0.8570124844987121,
+    "onset_f1": 0.13493824110671937,
+    "pc_accuracy_on_ref_voiced": 0.9283963938615658,
+    "pc_accuracy_when_both_voiced": 0.9880122937806359,
+    "f0_within_50c": 0.987682048718387,
+    "octave_error_share": 0.0003302450622487935,
+    "median_abs_cents_when_pc_correct": 1.5000000000000582,
+    "conf_auroc_pc_correct": 0.8489599516807068,
+    "voicing_recall": 0.519764886285407,
+    "voicing_precision": 0.9454151748302962
+   },
+   "hsum|clean|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.24965184968097914,
+    "voicing_f1": 0.8278424967484861,
+    "pc_acc_overall": 0.7270644642608179,
+    "onset_f1": 0.04434311224489797,
+    "pc_accuracy_on_ref_voiced": 0.7670105073307435,
+    "pc_accuracy_when_both_voiced": 0.9851478691950188,
+    "f0_within_50c": 0.9851478691950188,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.7500000000002642,
+    "conf_auroc_pc_correct": 0.7983363114127061,
+    "voicing_recall": 0.38314883813712164,
+    "voicing_precision": 0.9085863956548126
+   },
+   "hsum|demucs|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.26519927395766396,
+    "voicing_f1": 0.9006395572311675,
+    "pc_acc_overall": 0.8132119470901606,
+    "onset_f1": 0.15794518415474296,
+    "pc_accuracy_on_ref_voiced": 0.8741293103274967,
+    "pc_accuracy_when_both_voiced": 0.9690477124116047,
+    "f0_within_50c": 0.9476228989060489,
+    "octave_error_share": 0.021424813505555838,
+    "median_abs_cents_when_pc_correct": 61.50000000000008,
+    "conf_auroc_pc_correct": 0.7970749836269799,
+    "voicing_recall": 0.5052181527755797,
+    "voicing_precision": 0.9418189255033125
+   },
+   "hsum|demucs|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.21872265421574844,
+    "voicing_f1": 0.8124148878140052,
+    "pc_acc_overall": 0.6386826290184109,
+    "onset_f1": 0.10909555479465076,
+    "pc_accuracy_on_ref_voiced": 0.7034367817060241,
+    "pc_accuracy_when_both_voiced": 0.9242525682023978,
+    "f0_within_50c": 0.8628893850029369,
+    "octave_error_share": 0.061363183199460714,
+    "median_abs_cents_when_pc_correct": 63.41666666666695,
+    "conf_auroc_pc_correct": 0.7288919681939683,
+    "voicing_recall": 0.38784605777669057,
+    "voicing_precision": 0.8944049951658716
+   },
+   "pyin|clean|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 12.770237062324009,
+    "voicing_f1": 0.9657353145164003,
+    "pc_acc_overall": 0.9424038851363747,
+    "onset_f1": 0.9614291886109282,
+    "pc_accuracy_on_ref_voiced": 0.9839708538424345,
+    "pc_accuracy_when_both_voiced": 0.9947536231884058,
+    "f0_within_50c": 0.9947536231884058,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 0.637058500630641,
+    "conf_auroc_pc_correct": 0.9174614154869621,
+    "voicing_recall": 0.9444823110046222,
+    "voicing_precision": 0.9684452438291249
+   },
+   "pyin|clean|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 13.898557221640262,
+    "voicing_f1": 0.9660317377335662,
+    "pc_acc_overall": 0.9427948638454933,
+    "onset_f1": 0.9635416666666667,
+    "pc_accuracy_on_ref_voiced": 0.9813780328336474,
+    "pc_accuracy_when_both_voiced": 0.9948121645796064,
+    "f0_within_50c": 0.9948121645796064,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.387058500630585,
+    "conf_auroc_pc_correct": 0.9372175747561713,
+    "voicing_recall": 0.9367922815657632,
+    "voicing_precision": 0.9719256458360439
+   },
+   "pyin|demucs|dev": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 13.873332002449898,
+    "voicing_f1": 0.897487779568498,
+    "pc_acc_overall": 0.8758850547406423,
+    "onset_f1": 0.8563410019990902,
+    "pc_accuracy_on_ref_voiced": 0.9161918930292815,
+    "pc_accuracy_when_both_voiced": 0.9942651681888904,
+    "f0_within_50c": 0.944231085025973,
+    "octave_error_share": 0.05,
+    "median_abs_cents_when_pc_correct": 120.63705850063073,
+    "conf_auroc_pc_correct": 0.9132475576547868,
+    "voicing_recall": 0.8499921792950644,
+    "voicing_precision": 0.9719679059341854
+   },
+   "pyin|demucs|eval": {
+    "n": 20,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 14.436251518771531,
+    "voicing_f1": 0.63361600311257,
+    "pc_acc_overall": 0.6441417377218794,
+    "onset_f1": 0.8315614378991555,
+    "pc_accuracy_on_ref_voiced": 0.6814127369245199,
+    "pc_accuracy_when_both_voiced": 0.9900149476831092,
+    "f0_within_50c": 0.9900149476831092,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.6370585006306555,
+    "conf_auroc_pc_correct": 0.8029147476140613,
+    "voicing_recall": 0.5506479406265284,
+    "voicing_precision": 0.9757865329567059
+   },
+   "yin|clean|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.6030272776802232,
+    "voicing_f1": 0.9269513474285995,
+    "pc_acc_overall": 0.8737347509520909,
+    "onset_f1": 0.07836555857078245,
+    "pc_accuracy_on_ref_voiced": 0.9315373627407892,
+    "pc_accuracy_when_both_voiced": 0.980636467527065,
+    "f0_within_50c": 0.9785119979774987,
+    "octave_error_share": 0.002089699034962597,
+    "median_abs_cents_when_pc_correct": 1.5588087965986783,
+    "conf_auroc_pc_correct": 0.5262275636196136,
+    "voicing_recall": 0.4940842205368129,
+    "voicing_precision": 0.8996636499151979
+   },
+   "yin|clean|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.6201674176912418,
+    "voicing_f1": 0.790763212733143,
+    "pc_acc_overall": 0.7029630780421049,
+    "onset_f1": 0.04027777777777778,
+    "pc_accuracy_on_ref_voiced": 0.7222623790446564,
+    "pc_accuracy_when_both_voiced": 0.9713233825706272,
+    "f0_within_50c": 0.9712906982544297,
+    "octave_error_share": 0.00010330578512396694,
+    "median_abs_cents_when_pc_correct": 1.2027842126789285,
+    "conf_auroc_pc_correct": 0.5735592146714529,
+    "voicing_recall": 0.3440379861233219,
+    "voicing_precision": 0.8439636461868268
+   },
+   "yin|demucs|dev": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.6504413036570059,
+    "voicing_f1": 0.9046212569787937,
+    "pc_acc_overall": 0.8241346451947843,
+    "onset_f1": 0.14579351920678316,
+    "pc_accuracy_on_ref_voiced": 0.8712705114899683,
+    "pc_accuracy_when_both_voiced": 0.9552381145796142,
+    "f0_within_50c": 0.9316227612757766,
+    "octave_error_share": 0.023379663066820745,
+    "median_abs_cents_when_pc_correct": 62.53435537842601,
+    "conf_auroc_pc_correct": 0.5853853337466717,
+    "voicing_recall": 0.5123106245002392,
+    "voicing_precision": 0.9032993781423277
+   },
+   "yin|demucs|eval": {
+    "n": 20,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.5369408980627411,
+    "voicing_f1": 0.7823708729914169,
+    "pc_acc_overall": 0.5913943201997373,
+    "onset_f1": 0.1462398103810647,
+    "pc_accuracy_on_ref_voiced": 0.6406432047750095,
+    "pc_accuracy_when_both_voiced": 0.8561099574596842,
+    "f0_within_50c": 0.7636557948432745,
+    "octave_error_share": 0.09235221864454847,
+    "median_abs_cents_when_pc_correct": 360.2213170499112,
+    "conf_auroc_pc_correct": 0.5751764550805092,
+    "voicing_recall": 0.501784490906088,
+    "voicing_precision": 0.8412113662508016
+   }
+  },
+  "synth27": {
+   "combined_pyin_chroma|clean|followup": {
+    "n": 21,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 29.097937376426184,
+    "voicing_f1": 0.9418480646622976,
+    "pc_acc_overall": 0.8981347668806692,
+    "onset_f1": 0.0,
+    "pc_accuracy_on_ref_voiced": 0.9995149911816578,
+    "pc_accuracy_when_both_voiced": 0.9995136401821638,
+    "f0_within_50c": 1.0,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.1478148339039045,
+    "conf_auroc_pc_correct": 0.9469980440513649,
+    "voicing_recall": 0.9998677248677248,
+    "voicing_precision": 0.8990610604639623
+   },
+   "combined_pyin_chroma|demucs|followup": {
+    "n": 21,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 32.12507424142377,
+    "voicing_f1": 0.9183266181133463,
+    "pc_acc_overall": 0.8300706140416749,
+    "onset_f1": 0.03834169360232679,
+    "pc_accuracy_on_ref_voiced": 0.9493239271017048,
+    "pc_accuracy_when_both_voiced": 0.9638585742204571,
+    "f0_within_50c": 0.9991276899939621,
+    "octave_error_share": 0.00043187838304733383,
+    "median_abs_cents_when_pc_correct": 1.2015786584589807,
+    "conf_auroc_pc_correct": 0.7929246186452961,
+    "voicing_recall": 0.9282603370566334,
+    "voicing_precision": 0.8985685709665897
+   },
+   "combined_tinycrepe_chroma|clean|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 8.481189933587808,
+    "voicing_f1": 0.9423734272043572,
+    "pc_acc_overall": 0.8907728362775106,
+    "onset_f1": 0.4365780818848307,
+    "pc_accuracy_on_ref_voiced": 0.9887143814797025,
+    "pc_accuracy_when_both_voiced": 0.9900222543898155,
+    "f0_within_50c": 0.9888588734424107,
+    "octave_error_share": 0.001078103731886539,
+    "median_abs_cents_when_pc_correct": 3.15533403319506,
+    "conf_auroc_pc_correct": 0.6681024700844331,
+    "voicing_recall": 0.9503883139461939,
+    "voicing_precision": 0.8953738375530511
+   },
+   "combined_tinycrepe_chroma|demucs|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.238145180442048,
+    "voicing_f1": 0.9010633355512141,
+    "pc_acc_overall": 0.7971116009509687,
+    "onset_f1": 0.4688191329711706,
+    "pc_accuracy_on_ref_voiced": 0.9550620320198323,
+    "pc_accuracy_when_both_voiced": 0.9608392790291967,
+    "f0_within_50c": 0.8943920243532035,
+    "octave_error_share": 0.05826580795983363,
+    "median_abs_cents_when_pc_correct": 231.49347179064898,
+    "conf_auroc_pc_correct": 0.815584928060739,
+    "voicing_recall": 0.9236191605126853,
+    "voicing_precision": 0.8451956699284435
+   },
+   "cqt_chroma|clean|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.29254447735799066,
+    "voicing_f1": 0.9349972570261942,
+    "pc_acc_overall": 0.8784841221206402,
+    "onset_f1": 0.005291005291005291,
+    "pc_accuracy_on_ref_voiced": 0.9909164588073128,
+    "pc_accuracy_when_both_voiced": 0.9982888560507105,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6465972672889828,
+    "voicing_recall": 0.5222352168292733,
+    "voicing_precision": 0.8564678737256044
+   },
+   "cqt_chroma|demucs|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.21410846520334015,
+    "voicing_f1": 0.9146440672056655,
+    "pc_acc_overall": 0.8144413307698916,
+    "onset_f1": 0.021983888650555318,
+    "pc_accuracy_on_ref_voiced": 0.9424749006223424,
+    "pc_accuracy_when_both_voiced": 0.962227463341098,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6755859919976148,
+    "voicing_recall": 0.5239642777068292,
+    "voicing_precision": 0.8657861681422874
+   },
+   "cqt_chroma_narrow|clean|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.16659815214951285,
+    "voicing_f1": 0.9349118372763137,
+    "pc_acc_overall": 0.8782957437946738,
+    "onset_f1": 0.005291005291005291,
+    "pc_accuracy_on_ref_voiced": 0.9908505096672895,
+    "pc_accuracy_when_both_voiced": 0.9972926763297595,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6419359257290717,
+    "voicing_recall": 0.5373155257379201,
+    "voicing_precision": 0.8566111335571394
+   },
+   "cqt_chroma_narrow|demucs|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.14934870105369266,
+    "voicing_f1": 0.9145840900938682,
+    "pc_acc_overall": 0.8058538261786721,
+    "onset_f1": 0.019314822618657426,
+    "pc_accuracy_on_ref_voiced": 0.9331213340928499,
+    "pc_accuracy_when_both_voiced": 0.9537169832473934,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6750322786970119,
+    "voicing_recall": 0.5248103002453313,
+    "voicing_precision": 0.8629714237014665
+   },
+   "crepe_tiny|clean|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 8.188645456229816,
+    "voicing_f1": 0.9528065793793365,
+    "pc_acc_overall": 0.9089387518154088,
+    "onset_f1": 0.9272379703195872,
+    "pc_accuracy_on_ref_voiced": 0.9822911699247294,
+    "pc_accuracy_when_both_voiced": 0.9899649390343201,
+    "f0_within_50c": 0.9888588734424107,
+    "octave_error_share": 0.001078103731886539,
+    "median_abs_cents_when_pc_correct": 3.15533403319506,
+    "conf_auroc_pc_correct": 0.7294143828192678,
+    "voicing_recall": 0.9231730401264099,
+    "voicing_precision": 0.9225742286852279
+   },
+   "crepe_tiny|demucs|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.024036715238708,
+    "voicing_f1": 0.8902358201967614,
+    "pc_acc_overall": 0.7712553484083422,
+    "onset_f1": 0.7285892906658064,
+    "pc_accuracy_on_ref_voiced": 0.9102355742743965,
+    "pc_accuracy_when_both_voiced": 0.952692225542152,
+    "f0_within_50c": 0.8943920243532035,
+    "octave_error_share": 0.05826580795983363,
+    "median_abs_cents_when_pc_correct": 231.49347179064898,
+    "conf_auroc_pc_correct": 0.9078502703608458,
+    "voicing_recall": 0.8403826153498676,
+    "voicing_precision": 0.8607433290817219
+   },
+   "hsum|clean|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.44833807792407626,
+    "voicing_f1": 0.9412701807468162,
+    "pc_acc_overall": 0.863187795300383,
+    "onset_f1": 0.05832687543234722,
+    "pc_accuracy_on_ref_voiced": 0.9587487905709124,
+    "pc_accuracy_when_both_voiced": 0.9712081031307552,
+    "f0_within_50c": 0.952065245987898,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 12.857142857142854,
+    "conf_auroc_pc_correct": 0.8696104641239062,
+    "voicing_recall": 0.5285992270421047,
+    "voicing_precision": 0.9431978734900222
+   },
+   "hsum|demucs|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.4921278770898233,
+    "voicing_f1": 0.9169919470218801,
+    "pc_acc_overall": 0.820477693326567,
+    "onset_f1": 0.06729496568546046,
+    "pc_accuracy_on_ref_voiced": 0.9104423289444735,
+    "pc_accuracy_when_both_voiced": 0.9687080469589889,
+    "f0_within_50c": 0.9612629361046792,
+    "octave_error_share": 0.01385039035741523,
+    "median_abs_cents_when_pc_correct": 69.90476190476193,
+    "conf_auroc_pc_correct": 0.8624313710525948,
+    "voicing_recall": 0.5167712877185959,
+    "voicing_precision": 0.9393992783552468
+   },
+   "pyin|clean|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 28.805392899068192,
+    "voicing_f1": 0.9739988764860792,
+    "pc_acc_overall": 0.9562529584382005,
+    "onset_f1": 1.0,
+    "pc_accuracy_on_ref_voiced": 0.9994708994708994,
+    "pc_accuracy_when_both_voiced": 1.0,
+    "f0_within_50c": 1.0,
+    "octave_error_share": 0.0,
+    "median_abs_cents_when_pc_correct": 1.1478148339039045,
+    "conf_auroc_pc_correct": 0.9952013108614233,
+    "voicing_recall": 0.9544541709429724,
+    "voicing_precision": 0.9651882050558319
+   },
+   "pyin|demucs|followup": {
+    "n": 21,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 31.910965776220426,
+    "voicing_f1": 0.8609887061719519,
+    "pc_acc_overall": 0.8512136430753081,
+    "onset_f1": 0.9013892903598787,
+    "pc_accuracy_on_ref_voiced": 0.8858392122281011,
+    "pc_accuracy_when_both_voiced": 0.9996696762827572,
+    "f0_within_50c": 0.9991276899939621,
+    "octave_error_share": 0.00043187838304733383,
+    "median_abs_cents_when_pc_correct": 1.2015786584589807,
+    "conf_auroc_pc_correct": 0.763395731544186,
+    "voicing_recall": 0.8283368652384168,
+    "voicing_precision": 0.9648881725894983
+   },
+   "yin|clean|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.2715762599968203,
+    "voicing_f1": 0.9462160803710515,
+    "pc_acc_overall": 0.906255450014597,
+    "onset_f1": 0.006802721088435374,
+    "pc_accuracy_on_ref_voiced": 0.9996472663139331,
+    "pc_accuracy_when_both_voiced": 0.9996968694885362,
+    "f0_within_50c": 0.9995590828924162,
+    "octave_error_share": 0.00013778659611992945,
+    "median_abs_cents_when_pc_correct": 1.55544292160675,
+    "conf_auroc_pc_correct": 0.7702308893203735,
+    "voicing_recall": 0.47056880672004986,
+    "voicing_precision": 0.890832645170042
+   },
+   "yin|demucs|followup": {
+    "n": 21,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.2656265824768314,
+    "voicing_f1": 0.9216741270463173,
+    "pc_acc_overall": 0.8242498214233018,
+    "onset_f1": 0.09919448460233793,
+    "pc_accuracy_on_ref_voiced": 0.9058960415441897,
+    "pc_accuracy_when_both_voiced": 0.9449874522076238,
+    "f0_within_50c": 0.9200256053765046,
+    "octave_error_share": 0.024070323969315716,
+    "median_abs_cents_when_pc_correct": 62.01799228271437,
+    "conf_auroc_pc_correct": 0.6414387673139572,
+    "voicing_recall": 0.5283754354890765,
+    "voicing_precision": 0.9055875286921288
+   }
+  },
+  "guitarset": {
+   "combined_pyin_chroma|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 26.681857532259034,
+    "voicing_f1": 0.82313238972038,
+    "pc_acc_overall": 0.4527431108020643,
+    "onset_f1": 0.27011949446786565,
+    "pc_accuracy_on_ref_voiced": 0.5090197548894808,
+    "pc_accuracy_when_both_voiced": 0.5598446638747954,
+    "f0_within_50c": 0.3074889127536034,
+    "octave_error_share": 0.4598379688025612,
+    "median_abs_cents_when_pc_correct": 800.5673051928557,
+    "conf_auroc_pc_correct": 0.5590489466775661,
+    "voicing_recall": 0.49604332821167324,
+    "voicing_precision": 0.918235262761896
+   },
+   "combined_pyin_chroma|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 26.7752805309283,
+    "voicing_f1": 0.8473874367544428,
+    "pc_acc_overall": 0.49087238648895026,
+    "onset_f1": 0.26905887160101133,
+    "pc_accuracy_on_ref_voiced": 0.5400437487640466,
+    "pc_accuracy_when_both_voiced": 0.5916549247592092,
+    "f0_within_50c": 0.3499242545657037,
+    "octave_error_share": 0.4205170763619193,
+    "median_abs_cents_when_pc_correct": 705.7574960359342,
+    "conf_auroc_pc_correct": 0.5910235281225342,
+    "voicing_recall": 0.526873481159058,
+    "voicing_precision": 0.9216997913222508
+   },
+   "combined_tinycrepe_chroma|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.677185920791022,
+    "voicing_f1": 0.9067663271715518,
+    "pc_acc_overall": 0.4412913024032328,
+    "onset_f1": 0.40953835806829253,
+    "pc_accuracy_on_ref_voiced": 0.4656418917773643,
+    "pc_accuracy_when_both_voiced": 0.48125714187722185,
+    "f0_within_50c": 0.382000290231229,
+    "octave_error_share": 0.10601845577149815,
+    "median_abs_cents_when_pc_correct": 78.75120436803017,
+    "conf_auroc_pc_correct": 0.5789460447051464,
+    "voicing_recall": 0.7606159011866551,
+    "voicing_precision": 0.9011389849757884
+   },
+   "combined_tinycrepe_chroma|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 7.055113729743129,
+    "voicing_f1": 0.9130754152762546,
+    "pc_acc_overall": 0.48170608157619554,
+    "onset_f1": 0.4011900623004213,
+    "pc_accuracy_on_ref_voiced": 0.5222975231830242,
+    "pc_accuracy_when_both_voiced": 0.5412301479152535,
+    "f0_within_50c": 0.4290837738234962,
+    "octave_error_share": 0.13580028198609104,
+    "median_abs_cents_when_pc_correct": 147.05266467373258,
+    "conf_auroc_pc_correct": 0.6025005148388245,
+    "voicing_recall": 0.7961256839378412,
+    "voicing_precision": 0.899606741898481
+   },
+   "cqt_chroma|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.2429236900187433,
+    "voicing_f1": 0.9092466997521845,
+    "pc_acc_overall": 0.4385900800550735,
+    "onset_f1": 0.277709123027598,
+    "pc_accuracy_on_ref_voiced": 0.495481883388786,
+    "pc_accuracy_when_both_voiced": 0.5034668546451804,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5099064357059332,
+    "voicing_recall": 0.4183898280992792,
+    "voicing_precision": 0.9314465799307936
+   },
+   "cqt_chroma|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.26627648060674025,
+    "voicing_f1": 0.9091900564880485,
+    "pc_acc_overall": 0.44510053360978846,
+    "onset_f1": 0.2506284263427917,
+    "pc_accuracy_on_ref_voiced": 0.5176216243758754,
+    "pc_accuracy_when_both_voiced": 0.5194404374053379,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5168878964267374,
+    "voicing_recall": 0.42119839835985706,
+    "voicing_precision": 0.9378693847042827
+   },
+   "cqt_chroma_narrow|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.16919380998134567,
+    "voicing_f1": 0.9018678776637827,
+    "pc_acc_overall": 0.2807089020787756,
+    "onset_f1": 0.17425447502259878,
+    "pc_accuracy_on_ref_voiced": 0.31379882640842144,
+    "pc_accuracy_when_both_voiced": 0.485235823178847,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.6696322361580399,
+    "voicing_recall": 0.3273779052430898,
+    "voicing_precision": 0.8899922269795929
+   },
+   "cqt_chroma_narrow|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.1935361059128253,
+    "voicing_f1": 0.903196704018543,
+    "pc_acc_overall": 0.24059116280714737,
+    "onset_f1": 0.16826598493301614,
+    "pc_accuracy_on_ref_voiced": 0.2699422961792047,
+    "pc_accuracy_when_both_voiced": 0.5259770021669271,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.74183242950046,
+    "voicing_recall": 0.3065746566397335,
+    "voicing_precision": 0.9044349637138924
+   },
+   "crepe_tiny|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.434262230772278,
+    "voicing_f1": 0.8990318845225302,
+    "pc_acc_overall": 0.3994216107256174,
+    "onset_f1": 0.45498900187477903,
+    "pc_accuracy_on_ref_voiced": 0.4136557446335981,
+    "pc_accuracy_when_both_voiced": 0.4872543157639259,
+    "f0_within_50c": 0.382000290231229,
+    "octave_error_share": 0.10601845577149815,
+    "median_abs_cents_when_pc_correct": 78.75120436803017,
+    "conf_auroc_pc_correct": 0.6467960567912974,
+    "voicing_recall": 0.6094657286753846,
+    "voicing_precision": 0.9100553364187661
+   },
+   "crepe_tiny|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.788837249136388,
+    "voicing_f1": 0.9001801167347784,
+    "pc_acc_overall": 0.44201986374823515,
+    "onset_f1": 0.4457966722163317,
+    "pc_accuracy_on_ref_voiced": 0.48457096508759745,
+    "pc_accuracy_when_both_voiced": 0.5636910226353754,
+    "f0_within_50c": 0.4290837738234962,
+    "octave_error_share": 0.13580028198609104,
+    "median_abs_cents_when_pc_correct": 147.05266467373258,
+    "conf_auroc_pc_correct": 0.6706141297149254,
+    "voicing_recall": 0.6418495100162945,
+    "voicing_precision": 0.9019979549346923
+   },
+   "hsum|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.5223338848501926,
+    "voicing_f1": 0.9190545539289324,
+    "pc_acc_overall": 0.5523838372383406,
+    "onset_f1": 0.31285413305399035,
+    "pc_accuracy_on_ref_voiced": 0.6045077357240491,
+    "pc_accuracy_when_both_voiced": 0.671318166742816,
+    "f0_within_50c": 0.42678208564913633,
+    "octave_error_share": 0.2452159576955197,
+    "median_abs_cents_when_pc_correct": 292.057788585707,
+    "conf_auroc_pc_correct": 0.6115061377023185,
+    "voicing_recall": 0.44546689259004174,
+    "voicing_precision": 0.9671674238673342
+   },
+   "hsum|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.44137719726683866,
+    "voicing_f1": 0.9140067386614494,
+    "pc_acc_overall": 0.5657045399838269,
+    "onset_f1": 0.2853765924068791,
+    "pc_accuracy_on_ref_voiced": 0.6438166354610741,
+    "pc_accuracy_when_both_voiced": 0.7054054513824471,
+    "f0_within_50c": 0.41371106974965544,
+    "octave_error_share": 0.28887885499754384,
+    "median_abs_cents_when_pc_correct": 366.8060365360222,
+    "conf_auroc_pc_correct": 0.6189495820208086,
+    "voicing_recall": 0.4641947457076916,
+    "voicing_precision": 0.9716616011602272
+   },
+   "pyin|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 26.43893384224029,
+    "voicing_f1": 0.43389081350514364,
+    "pc_acc_overall": 0.34215144779363915,
+    "onset_f1": 0.11178466836298533,
+    "pc_accuracy_on_ref_voiced": 0.45393880926299274,
+    "pc_accuracy_when_both_voiced": 0.7711449465694982,
+    "f0_within_50c": 0.3074889127536034,
+    "octave_error_share": 0.4598379688025612,
+    "median_abs_cents_when_pc_correct": 800.5673051928557,
+    "conf_auroc_pc_correct": 0.6493246326149823,
+    "voicing_recall": 0.13813000417597102,
+    "voicing_precision": 0.8929973105940588
+   },
+   "pyin|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 26.509004050321558,
+    "voicing_f1": 0.4894304764357159,
+    "pc_acc_overall": 0.37346874872048386,
+    "onset_f1": 0.12732518343590382,
+    "pc_accuracy_on_ref_voiced": 0.5098915129257895,
+    "pc_accuracy_when_both_voiced": 0.7707918785761384,
+    "f0_within_50c": 0.3499242545657037,
+    "octave_error_share": 0.4205170763619193,
+    "median_abs_cents_when_pc_correct": 705.7574960359342,
+    "conf_auroc_pc_correct": 0.6582501263455552,
+    "voicing_recall": 0.1902947578652019,
+    "voicing_precision": 0.9303021893979904
+   },
+   "yin|guitar_mic|dev": {
+    "n": 43,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.2904353491221459,
+    "voicing_f1": 0.9191046926350519,
+    "pc_acc_overall": 0.49291007958647576,
+    "onset_f1": 0.23712880963110392,
+    "pc_accuracy_on_ref_voiced": 0.5259886128584398,
+    "pc_accuracy_when_both_voiced": 0.5274571894621836,
+    "f0_within_50c": 0.12166940545009662,
+    "octave_error_share": 0.40524400395262444,
+    "median_abs_cents_when_pc_correct": 1173.9899223949508,
+    "conf_auroc_pc_correct": 0.4999046110829642,
+    "voicing_recall": 0.5510126963052758,
+    "voicing_precision": 0.9279904551191239
+   },
+   "yin|guitar_mic|heldout": {
+    "n": 17,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.0801261702622684,
+    "voicing_f1": 0.9126800916246779,
+    "pc_acc_overall": 0.5119496077632919,
+    "onset_f1": 0.2317400113437511,
+    "pc_accuracy_on_ref_voiced": 0.5767772860146099,
+    "pc_accuracy_when_both_voiced": 0.5635281142245129,
+    "f0_within_50c": 0.11611844610590202,
+    "octave_error_share": 0.4446428795472552,
+    "median_abs_cents_when_pc_correct": 1200.0333981394838,
+    "conf_auroc_pc_correct": 0.4941730832352358,
+    "voicing_recall": 0.5372058215815771,
+    "voicing_precision": 0.9414842829066555
+   }
+  },
+  "p2": {
+   "combined_pyin_chroma|clean|dev": {
+    "n": 24,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 21.062515258690343,
+    "voicing_f1": 0.9439754080238072,
+    "pc_acc_overall": 0.8795998365657383,
+    "onset_f1": 0.4245443553864006,
+    "pc_accuracy_on_ref_voiced": 0.9785115230871564,
+    "pc_accuracy_when_both_voiced": 0.9792867847968673,
+    "f0_within_50c": 0.9997013107242744,
+    "octave_error_share": 5.194916735390792e-05,
+    "median_abs_cents_when_pc_correct": 0.6370585006306952,
+    "conf_auroc_pc_correct": 0.5584908476839109,
+    "voicing_recall": 0.9985910479797512,
+    "voicing_precision": 0.9008065198056855
+   },
+   "combined_pyin_chroma|clean|eval": {
+    "n": 24,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 22.883958455925647,
+    "voicing_f1": 0.9369548265883872,
+    "pc_acc_overall": 0.8684533607681756,
+    "onset_f1": 0.38265391019111833,
+    "pc_accuracy_on_ref_voiced": 0.9777698121242553,
+    "pc_accuracy_when_both_voiced": 0.9782536460803767,
+    "f0_within_50c": 0.999821041098619,
+    "octave_error_share": 6.473845663519381e-05,
+    "median_abs_cents_when_pc_correct": 0.6370585006307273,
+    "conf_auroc_pc_correct": 0.5496278838744458,
+    "voicing_recall": 0.999015279143766,
+    "voicing_precision": 0.8918115412584161
+   },
+   "combined_pyin_chroma|demucs|dev": {
+    "n": 24,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 20.82793719349232,
+    "voicing_f1": 0.9285825966085103,
+    "pc_acc_overall": 0.8461642358843591,
+    "onset_f1": 0.3693503389548887,
+    "pc_accuracy_on_ref_voiced": 0.9560667144891998,
+    "pc_accuracy_when_both_voiced": 0.9709366735498679,
+    "f0_within_50c": 0.9576676873215639,
+    "octave_error_share": 0.03908878218284143,
+    "median_abs_cents_when_pc_correct": 0.6370585006306952,
+    "conf_auroc_pc_correct": 0.6223219730839754,
+    "voicing_recall": 0.958856687974397,
+    "voicing_precision": 0.9031928780648154
+   },
+   "combined_pyin_chroma|demucs|eval": {
+    "n": 24,
+    "threshold": 0.3,
+    "seconds_per_audio_minute": 23.863283963518793,
+    "voicing_f1": 0.9144588247777415,
+    "pc_acc_overall": 0.825778463648834,
+    "onset_f1": 0.3312404398502978,
+    "pc_accuracy_on_ref_voiced": 0.9507723687201356,
+    "pc_accuracy_when_both_voiced": 0.9708481822242042,
+    "f0_within_50c": 0.9426685387894507,
+    "octave_error_share": 0.05473729770735806,
+    "median_abs_cents_when_pc_correct": 0.6370585006307273,
+    "conf_auroc_pc_correct": 0.6793989090039964,
+    "voicing_recall": 0.9451628236578976,
+    "voicing_precision": 0.8923746752875586
+   },
+   "combined_tinycrepe_chroma|clean|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.514407786841357,
+    "voicing_f1": 0.9401176567582515,
+    "pc_acc_overall": 0.8799040126048242,
+    "onset_f1": 0.708948940997218,
+    "pc_accuracy_on_ref_voiced": 0.9863535148523055,
+    "pc_accuracy_when_both_voiced": 0.987117333500422,
+    "f0_within_50c": 0.9912970586003093,
+    "octave_error_share": 0.0004399660485031205,
+    "median_abs_cents_when_pc_correct": 4.256624428238662,
+    "conf_auroc_pc_correct": 0.5186420460989236,
+    "voicing_recall": 0.9781594507715115,
+    "voicing_precision": 0.902281182519749
+   },
+   "combined_tinycrepe_chroma|clean|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 7.573606165061456,
+    "voicing_f1": 0.9335161206929256,
+    "pc_acc_overall": 0.8697427983539093,
+    "onset_f1": 0.6638245873096295,
+    "pc_accuracy_on_ref_voiced": 0.9844716626172118,
+    "pc_accuracy_when_both_voiced": 0.9861951385752784,
+    "f0_within_50c": 0.9906819457009357,
+    "octave_error_share": 0.000470635725155645,
+    "median_abs_cents_when_pc_correct": 4.211211313675602,
+    "conf_auroc_pc_correct": 0.5587981725885756,
+    "voicing_recall": 0.9815477128580404,
+    "voicing_precision": 0.894461433451042
+   },
+   "combined_tinycrepe_chroma|demucs|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 5.856401000432154,
+    "voicing_f1": 0.926473253010425,
+    "pc_acc_overall": 0.841644026011271,
+    "onset_f1": 0.6433455945835597,
+    "pc_accuracy_on_ref_voiced": 0.963832003546989,
+    "pc_accuracy_when_both_voiced": 0.9723582204934892,
+    "f0_within_50c": 0.9363059355218546,
+    "octave_error_share": 0.04116798863492931,
+    "median_abs_cents_when_pc_correct": 4.962135609858256,
+    "conf_auroc_pc_correct": 0.6928567358119354,
+    "voicing_recall": 0.9614373506742062,
+    "voicing_precision": 0.8873592064220569
+   },
+   "combined_tinycrepe_chroma|demucs|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 7.369039224115727,
+    "voicing_f1": 0.9137189389453475,
+    "pc_acc_overall": 0.8208641975308643,
+    "onset_f1": 0.5801329425903384,
+    "pc_accuracy_on_ref_voiced": 0.9570465823496832,
+    "pc_accuracy_when_both_voiced": 0.969325256288441,
+    "f0_within_50c": 0.9080097589982664,
+    "octave_error_share": 0.06658322533601985,
+    "median_abs_cents_when_pc_correct": 5.292471414780768,
+    "conf_auroc_pc_correct": 0.7326735516824678,
+    "voicing_recall": 0.9520194210251448,
+    "voicing_precision": 0.8773157609159776
+   },
+   "cqt_chroma|clean|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.1597595278008082,
+    "voicing_f1": 0.9316644644566464,
+    "pc_acc_overall": 0.8402891628917843,
+    "onset_f1": 0.4234893183674074,
+    "pc_accuracy_on_ref_voiced": 0.9551337117478867,
+    "pc_accuracy_when_both_voiced": 0.962938011431938,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.48318534222898674,
+    "voicing_recall": 0.6509415647529238,
+    "voicing_precision": 0.8791516809296943
+   },
+   "cqt_chroma|clean|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.16381640771596498,
+    "voicing_f1": 0.912662937969095,
+    "pc_acc_overall": 0.8078292181069958,
+    "onset_f1": 0.37770619555857704,
+    "pc_accuracy_on_ref_voiced": 0.9488127772355494,
+    "pc_accuracy_when_both_voiced": 0.9586562075417678,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.4788606549402368,
+    "voicing_recall": 0.6331150841493428,
+    "voicing_precision": 0.8690892007029619
+   },
+   "cqt_chroma|demucs|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.16293512055163284,
+    "voicing_f1": 0.9315190727167405,
+    "pc_acc_overall": 0.8297988082774443,
+    "onset_f1": 0.38911752231559343,
+    "pc_accuracy_on_ref_voiced": 0.9388604691163397,
+    "pc_accuracy_when_both_voiced": 0.9548951652827395,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5418511763623216,
+    "voicing_recall": 0.6169870397410565,
+    "voicing_precision": 0.8849362107154812
+   },
+   "cqt_chroma|demucs|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.17828789526767516,
+    "voicing_f1": 0.9167049397873389,
+    "pc_acc_overall": 0.8056755829903978,
+    "onset_f1": 0.3397493771090052,
+    "pc_accuracy_on_ref_voiced": 0.9332107302151842,
+    "pc_accuracy_when_both_voiced": 0.9508062110529328,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5692860477185423,
+    "voicing_recall": 0.5918119253085615,
+    "voicing_precision": 0.8770117615063567
+   },
+   "cqt_chroma_narrow|clean|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.12235879837346411,
+    "voicing_f1": 0.9319168945480522,
+    "pc_acc_overall": 0.838745745699053,
+    "onset_f1": 0.4182006305858246,
+    "pc_accuracy_on_ref_voiced": 0.9530286927946388,
+    "pc_accuracy_when_both_voiced": 0.9591010775168517,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.46276548292404357,
+    "voicing_recall": 0.6560125310000365,
+    "voicing_precision": 0.8781208102562229
+   },
+   "cqt_chroma_narrow|clean|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.11007436039089429,
+    "voicing_f1": 0.9131493910060593,
+    "pc_acc_overall": 0.8070301783264746,
+    "onset_f1": 0.36926205792426564,
+    "pc_accuracy_on_ref_voiced": 0.9471545400349708,
+    "pc_accuracy_when_both_voiced": 0.9549330355046343,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.4571720290560471,
+    "voicing_recall": 0.6383240949189596,
+    "voicing_precision": 0.867615015249568
+   },
+   "cqt_chroma_narrow|demucs|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.12279373801484657,
+    "voicing_f1": 0.9307827761490115,
+    "pc_acc_overall": 0.8284400925321255,
+    "onset_f1": 0.3721060229167193,
+    "pc_accuracy_on_ref_voiced": 0.9385035652843472,
+    "pc_accuracy_when_both_voiced": 0.9505922894138733,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5175201383935311,
+    "voicing_recall": 0.6130210235585569,
+    "voicing_precision": 0.8834719852610666
+   },
+   "cqt_chroma_narrow|demucs|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.13537494084342258,
+    "voicing_f1": 0.9156868680056447,
+    "pc_acc_overall": 0.8032030178326476,
+    "onset_f1": 0.3304140947572784,
+    "pc_accuracy_on_ref_voiced": 0.9311628550432354,
+    "pc_accuracy_when_both_voiced": 0.9459149686221889,
+    "f0_within_50c": null,
+    "octave_error_share": null,
+    "median_abs_cents_when_pc_correct": null,
+    "conf_auroc_pc_correct": 0.5497252795616069,
+    "voicing_recall": 0.5874711970645841,
+    "voicing_precision": 0.8733494285495967
+   },
+   "crepe_tiny|clean|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 6.354648259040549,
+    "voicing_f1": 0.9569528005098941,
+    "pc_acc_overall": 0.9097663719321524,
+    "onset_f1": 0.9358467406998979,
+    "pc_accuracy_on_ref_voiced": 0.9764842046950291,
+    "pc_accuracy_when_both_voiced": 0.9918245204789184,
+    "f0_within_50c": 0.9912970586003093,
+    "octave_error_share": 0.0004399660485031205,
+    "median_abs_cents_when_pc_correct": 4.256624428238662,
+    "conf_auroc_pc_correct": 0.8698849985085969,
+    "voicing_recall": 0.9302730980057308,
+    "voicing_precision": 0.9391212835840568
+   },
+   "crepe_tiny|clean|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 7.409789757345491,
+    "voicing_f1": 0.953063395026441,
+    "pc_acc_overall": 0.9045370370370373,
+    "onset_f1": 0.918903816662581,
+    "pc_accuracy_on_ref_voiced": 0.9742724692757488,
+    "pc_accuracy_when_both_voiced": 0.991222381274261,
+    "f0_within_50c": 0.9906819457009357,
+    "octave_error_share": 0.000470635725155645,
+    "median_abs_cents_when_pc_correct": 4.211211313675602,
+    "conf_auroc_pc_correct": 0.8768009346416701,
+    "voicing_recall": 0.9319274313400651,
+    "voicing_precision": 0.9334541394332629
+   },
+   "crepe_tiny|demucs|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 5.69346587988052,
+    "voicing_f1": 0.9334669967225553,
+    "pc_acc_overall": 0.8455720199161751,
+    "onset_f1": 0.7987405094698348,
+    "pc_accuracy_on_ref_voiced": 0.9501596755266757,
+    "pc_accuracy_when_both_voiced": 0.9774867553620984,
+    "f0_within_50c": 0.9363059355218546,
+    "octave_error_share": 0.04116798863492931,
+    "median_abs_cents_when_pc_correct": 4.962135609858256,
+    "conf_auroc_pc_correct": 0.8838024059517613,
+    "voicing_recall": 0.9009771896397414,
+    "voicing_precision": 0.9151914598432752
+   },
+   "crepe_tiny|demucs|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 7.190751328848052,
+    "voicing_f1": 0.9253340115763106,
+    "pc_acc_overall": 0.8298319615912207,
+    "onset_f1": 0.7567990710169402,
+    "pc_accuracy_on_ref_voiced": 0.9414835023190675,
+    "pc_accuracy_when_both_voiced": 0.9745108502380662,
+    "f0_within_50c": 0.9080097589982664,
+    "octave_error_share": 0.06658322533601985,
+    "median_abs_cents_when_pc_correct": 5.292471414780768,
+    "conf_auroc_pc_correct": 0.8777130555478516,
+    "voicing_recall": 0.8908477775853196,
+    "voicing_precision": 0.9055933139962337
+   },
+   "hsum|clean|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.3141357787684911,
+    "voicing_f1": 0.9231786641304396,
+    "pc_acc_overall": 0.8355138331726634,
+    "onset_f1": 0.4631647140549442,
+    "pc_accuracy_on_ref_voiced": 0.9275154910282791,
+    "pc_accuracy_when_both_voiced": 0.9829289339403644,
+    "f0_within_50c": 0.9796442256848508,
+    "octave_error_share": 0.0032847082555136175,
+    "median_abs_cents_when_pc_correct": 5.605996381676106e-14,
+    "conf_auroc_pc_correct": 0.7597131413525311,
+    "voicing_recall": 0.6540802511443252,
+    "voicing_precision": 0.928286084078859
+   },
+   "hsum|clean|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.3545363408848211,
+    "voicing_f1": 0.8989759067107205,
+    "pc_acc_overall": 0.7979423868312757,
+    "onset_f1": 0.41635282543025687,
+    "pc_accuracy_on_ref_voiced": 0.8974693948248508,
+    "pc_accuracy_when_both_voiced": 0.9768613560763016,
+    "f0_within_50c": 0.973917599519492,
+    "octave_error_share": 0.002943756556809788,
+    "median_abs_cents_when_pc_correct": 9.610279511444751e-14,
+    "conf_auroc_pc_correct": 0.7441965460014747,
+    "voicing_recall": 0.6421678809678127,
+    "voicing_precision": 0.9256393650622438
+   },
+   "hsum|demucs|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.326716833134019,
+    "voicing_f1": 0.9260192416608685,
+    "pc_acc_overall": 0.8335156333682315,
+    "onset_f1": 0.44559866688277383,
+    "pc_accuracy_on_ref_voiced": 0.9239373565880821,
+    "pc_accuracy_when_both_voiced": 0.9789580959876497,
+    "f0_within_50c": 0.9730159590312427,
+    "octave_error_share": 0.005942136956407056,
+    "median_abs_cents_when_pc_correct": 6.406853007629833e-14,
+    "conf_auroc_pc_correct": 0.7385919193634004,
+    "voicing_recall": 0.5976601351496414,
+    "voicing_precision": 0.9453707404559221
+   },
+   "hsum|demucs|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 0.36116713390973004,
+    "voicing_f1": 0.9071139151826036,
+    "pc_acc_overall": 0.8039231824417009,
+    "onset_f1": 0.39166893431445643,
+    "pc_accuracy_on_ref_voiced": 0.9030810505220739,
+    "pc_accuracy_when_both_voiced": 0.974350733239845,
+    "f0_within_50c": 0.9595313744814905,
+    "octave_error_share": 0.014819358758354391,
+    "median_abs_cents_when_pc_correct": 9.610279511444751e-14,
+    "conf_auroc_pc_correct": 0.7250680504162118,
+    "voicing_recall": 0.5825432071381415,
+    "voicing_precision": 0.9428523796333312
+   },
+   "pyin|clean|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 20.902755730889535,
+    "voicing_f1": 0.923995668276978,
+    "pc_acc_overall": 0.8718973232024823,
+    "onset_f1": 0.6612683481025186,
+    "pc_accuracy_on_ref_voiced": 0.9605375210939799,
+    "pc_accuracy_when_both_voiced": 0.9999253685871862,
+    "f0_within_50c": 0.9997013107242744,
+    "octave_error_share": 5.194916735390792e-05,
+    "median_abs_cents_when_pc_correct": 0.6370585006306952,
+    "conf_auroc_pc_correct": 0.9832870712216364,
+    "voicing_recall": 0.8320110335111823,
+    "voicing_precision": 0.9607185346804625
+   },
+   "pyin|clean|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 22.720142048209684,
+    "voicing_f1": 0.9196660778921958,
+    "pc_acc_overall": 0.8668244170096022,
+    "onset_f1": 0.6734666495357747,
+    "pc_accuracy_on_ref_voiced": 0.9586542441731126,
+    "pc_accuracy_when_both_voiced": 0.9999347082262563,
+    "f0_within_50c": 0.999821041098619,
+    "octave_error_share": 6.473845663519381e-05,
+    "median_abs_cents_when_pc_correct": 0.6370585006307273,
+    "conf_auroc_pc_correct": 0.9850723553027197,
+    "voicing_recall": 0.8252937499062337,
+    "voicing_precision": 0.9478548148141996
+   },
+   "pyin|demucs|dev": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 20.665002072940684,
+    "voicing_f1": 0.9108906719186892,
+    "pc_acc_overall": 0.8490505177721802,
+    "onset_f1": 0.6291266688655043,
+    "pc_accuracy_on_ref_voiced": 0.9402566038856871,
+    "pc_accuracy_when_both_voiced": 0.9969481623913508,
+    "f0_within_50c": 0.9576676873215639,
+    "octave_error_share": 0.03908878218284143,
+    "median_abs_cents_when_pc_correct": 0.6370585006306952,
+    "conf_auroc_pc_correct": 0.951772065693023,
+    "voicing_recall": 0.7953020105362499,
+    "voicing_precision": 0.9589343138053478
+   },
+   "pyin|demucs|eval": {
+    "n": 24,
+    "threshold": 0.2,
+    "seconds_per_audio_minute": 23.684996068251117,
+    "voicing_f1": 0.8983636907715494,
+    "pc_acc_overall": 0.8329115226337448,
+    "onset_f1": 0.6448422546564376,
+    "pc_accuracy_on_ref_voiced": 0.931719799679008,
+    "pc_accuracy_when_both_voiced": 0.9974678148839787,
+    "f0_within_50c": 0.9426685387894507,
+    "octave_error_share": 0.05473729770735806,
+    "median_abs_cents_when_pc_correct": 0.6370585006307273,
+    "conf_auroc_pc_correct": 0.9514335863041943,
+    "voicing_recall": 0.7779548508792287,
+    "voicing_precision": 0.942931879778083
+   },
+   "yin|clean|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.1537701846785582,
+    "voicing_f1": 0.9203466066511385,
+    "pc_acc_overall": 0.8365707051860145,
+    "onset_f1": 0.4383499262857639,
+    "pc_accuracy_on_ref_voiced": 0.9114249561155637,
+    "pc_accuracy_when_both_voiced": 0.9497107231518681,
+    "f0_within_50c": 0.9314840785444418,
+    "octave_error_share": 0.018193085538388484,
+    "median_abs_cents_when_pc_correct": 2.168324938876632,
+    "conf_auroc_pc_correct": 0.21403397402415672,
+    "voicing_recall": 0.602628787795502,
+    "voicing_precision": 0.8949851562983128
+   },
+   "yin|clean|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.286589548209747,
+    "voicing_f1": 0.8985077815664374,
+    "pc_acc_overall": 0.8051851851851852,
+    "onset_f1": 0.3683254864288182,
+    "pc_accuracy_on_ref_voiced": 0.8825383700063513,
+    "pc_accuracy_when_both_voiced": 0.9431506531255099,
+    "f0_within_50c": 0.9235389678343494,
+    "octave_error_share": 0.019666972618464087,
+    "median_abs_cents_when_pc_correct": 2.1566966994209458,
+    "conf_auroc_pc_correct": 0.211843338329345,
+    "voicing_recall": 0.5821824687408023,
+    "voicing_precision": 0.8885239670893204
+   },
+   "yin|demucs|dev": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.1432982719111688,
+    "voicing_f1": 0.9264096941749327,
+    "pc_acc_overall": 0.8408410126704745,
+    "onset_f1": 0.4562978650278331,
+    "pc_accuracy_on_ref_voiced": 0.9203968820555107,
+    "pc_accuracy_when_both_voiced": 0.9457446165329428,
+    "f0_within_50c": 0.9167071481050932,
+    "octave_error_share": 0.028944361645660343,
+    "median_abs_cents_when_pc_correct": 2.756942371373641,
+    "conf_auroc_pc_correct": 0.27465088417132694,
+    "voicing_recall": 0.5829682364183144,
+    "voicing_precision": 0.9035149132469069
+   },
+   "yin|demucs|eval": {
+    "n": 24,
+    "threshold": 0.02,
+    "seconds_per_audio_minute": 1.3639426036834004,
+    "voicing_f1": 0.9089867563763896,
+    "pc_acc_overall": 0.8145130315500686,
+    "onset_f1": 0.38507710193297484,
+    "pc_accuracy_on_ref_voiced": 0.8965040877800144,
+    "pc_accuracy_when_both_voiced": 0.9396514981676395,
+    "f0_within_50c": 0.9081906761690329,
+    "octave_error_share": 0.031381083180042485,
+    "median_abs_cents_when_pc_correct": 2.920975348612425,
+    "conf_auroc_pc_correct": 0.29983644373714924,
+    "voicing_recall": 0.5541911065764596,
+    "voicing_precision": 0.9002900276536412
+   }
+  }
+ },
+ "suite_demucs_by": {
+  "condition": {
+   "combined_crepe_chroma": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5759615384615384,
+     "pc_on_voiced": 0.8892543859649122,
+     "voicing_f1": 0.6501521077792264
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.7942307692307692,
+     "pc_on_voiced": 0.8560126582278481,
+     "voicing_f1": 0.9607296681023563
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8259615384615384,
+     "pc_on_voiced": 0.9628378378378378,
+     "voicing_f1": 0.9230769230769231
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.8389423076923077,
+     "pc_on_voiced": 0.9465811965811965,
+     "voicing_f1": 0.9399130657120941
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8144230769230769,
+     "pc_on_voiced": 0.9611486486486487,
+     "voicing_f1": 0.9166447541414673
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.8798076923076923,
+     "pc_on_voiced": 0.9912280701754386,
+     "voicing_f1": 0.9397217928902627
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8514423076923077,
+     "pc_on_voiced": 0.9943693693693694,
+     "voicing_f1": 0.9223578291352895
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8514423076923077,
+     "pc_on_voiced": 0.9943693693693694,
+     "voicing_f1": 0.9223578291352895
+    },
+    "modal": {
+     "pc_acc_overall": 0.8528846153846154,
+     "pc_on_voiced": 0.9960585585585585,
+     "voicing_f1": 0.9223578291352895
+    },
+    "pedal": {
+     "pc_acc_overall": 0.9081730769230769,
+     "pc_on_voiced": 0.9947033898305084,
+     "voicing_f1": 0.9542119908929927
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.4485576923076923,
+     "pc_on_voiced": 0.5253378378378378,
+     "voicing_f1": 0.921161825726141
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.8436516264428122,
+     "pc_on_voiced": 0.9987546699875467,
+     "voicing_f1": 0.9156214367160775
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.854326923076923,
+     "pc_on_voiced": 0.9966216216216216,
+     "voicing_f1": 0.9228371005455963
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8519230769230769,
+     "pc_on_voiced": 0.9887387387387387,
+     "voicing_f1": 0.9248826291079812
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.8793269230769231,
+     "pc_on_voiced": 0.993421052631579,
+     "voicing_f1": 0.9385129920246977
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.6596153846153846,
+     "pc_on_voiced": 0.787828947368421,
+     "voicing_f1": 0.8451276102088167
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.7826923076923077,
+     "pc_on_voiced": 0.9155405405405406,
+     "voicing_f1": 0.9216398546964193
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.85,
+     "pc_on_voiced": 0.9938063063063063,
+     "voicing_f1": 0.9218790552815987
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.4831730769230769,
+     "pc_on_voiced": 0.9593253968253969,
+     "voicing_f1": 0.6609836065573771
+    },
+    "walking": {
+     "pc_acc_overall": 0.8164772727272728,
+     "pc_on_voiced": 0.9944482997918113,
+     "voicing_f1": 0.9014701282452299
+    }
+   },
+   "combined_pyin_chroma": {
+    "absent_bass": {
+     "pc_acc_overall": 0.703125,
+     "pc_on_voiced": 0.7774122807017544,
+     "voicing_f1": 0.5306646194340865
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.6819711538461539,
+     "pc_on_voiced": 0.7518459915611815,
+     "voicing_f1": 0.9046249709909492
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8538461538461538,
+     "pc_on_voiced": 0.9991554054054055,
+     "voicing_f1": 0.9118631860648629
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7540865384615385,
+     "pc_on_voiced": 0.8846153846153846,
+     "voicing_f1": 0.8731907347683212
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8146634615384616,
+     "pc_on_voiced": 0.9929617117117118,
+     "voicing_f1": 0.8862324131778216
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6353365384615385,
+     "pc_on_voiced": 0.8048245614035088,
+     "voicing_f1": 0.6952336032513587
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.9197115384615384,
+     "pc_on_voiced": 0.9997184684684685,
+     "voicing_f1": 0.9552288718515791
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.9221153846153847,
+     "pc_on_voiced": 0.9997184684684685,
+     "voicing_f1": 0.9565104644818492
+    },
+    "modal": {
+     "pc_acc_overall": 0.6189903846153846,
+     "pc_on_voiced": 0.8457207207207207,
+     "voicing_f1": 0.7405169299076618
+    },
+    "pedal": {
+     "pc_acc_overall": 0.8048076923076923,
+     "pc_on_voiced": 0.8699682203389831,
+     "voicing_f1": 0.9247638326585695
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.39855769230769234,
+     "pc_on_voiced": 0.39893018018018017,
+     "voicing_f1": 0.9418808271211687
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.7914480587618049,
+     "pc_on_voiced": 0.8577210460772104,
+     "voicing_f1": 0.9497021733145448
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8165865384615385,
+     "pc_on_voiced": 0.959740990990991,
+     "voicing_f1": 0.8848624054664436
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.9199519230769231,
+     "pc_on_voiced": 0.9994369369369369,
+     "voicing_f1": 0.95516878449493
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.6858173076923076,
+     "pc_on_voiced": 0.8637609649122807,
+     "voicing_f1": 0.757562462920084
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.5814903846153846,
+     "pc_on_voiced": 0.7801535087719298,
+     "voicing_f1": 0.7036104932045631
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.9201923076923078,
+     "pc_on_voiced": 0.9997184684684685,
+     "voicing_f1": 0.9554870736851611
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.9134615384615384,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.9517687620891138
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.6887019230769231,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.7569314932239214
+    },
+    "walking": {
+     "pc_acc_overall": 0.8568181818181818,
+     "pc_on_voiced": 0.9580152671755725,
+     "voicing_f1": 0.9371815070943735
+    }
+   },
+   "combined_tinycrepe_chroma": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5454326923076923,
+     "pc_on_voiced": 0.7505482456140351,
+     "voicing_f1": 0.5780225365413061
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.6894230769230769,
+     "pc_on_voiced": 0.7689873417721519,
+     "voicing_f1": 0.9171976391875244
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8151442307692308,
+     "pc_on_voiced": 0.9907094594594594,
+     "voicing_f1": 0.9004302494417409
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7692307692307692,
+     "pc_on_voiced": 0.8846153846153846,
+     "voicing_f1": 0.8976737803568489
+    },
+    "contamination": {
+     "pc_acc_overall": 0.83125,
+     "pc_on_voiced": 0.9856418918918919,
+     "voicing_f1": 0.9077389356780865
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6295673076923077,
+     "pc_on_voiced": 0.7930372807017544,
+     "voicing_f1": 0.7934508962859843
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.859375,
+     "pc_on_voiced": 0.9991554054054054,
+     "voicing_f1": 0.9242779704682513
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8572115384615384,
+     "pc_on_voiced": 0.9966216216216217,
+     "voicing_f1": 0.9239387469776024
+    },
+    "modal": {
+     "pc_acc_overall": 0.6403846153846153,
+     "pc_on_voiced": 0.7840653153153153,
+     "voicing_f1": 0.8709921140860368
+    },
+    "pedal": {
+     "pc_acc_overall": 0.7588942307692308,
+     "pc_on_voiced": 0.7934322033898304,
+     "voicing_f1": 0.9706714799318401
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.4132211538461539,
+     "pc_on_voiced": 0.42623873873873874,
+     "voicing_f1": 0.9463035063115198
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.7426547743966422,
+     "pc_on_voiced": 0.8748443337484433,
+     "voicing_f1": 0.9172292284593565
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8557692307692308,
+     "pc_on_voiced": 0.9819819819819819,
+     "voicing_f1": 0.9211191108019801
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8807692307692307,
+     "pc_on_voiced": 0.9963400900900901,
+     "voicing_f1": 0.9364204249680564
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.6627403846153846,
+     "pc_on_voiced": 0.8415570175438596,
+     "voicing_f1": 0.8110912933748317
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.5956730769230769,
+     "pc_on_voiced": 0.759046052631579,
+     "voicing_f1": 0.7880832226479881
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8480769230769231,
+     "pc_on_voiced": 0.9960585585585586,
+     "voicing_f1": 0.9195231297674358
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.8983173076923077,
+     "pc_on_voiced": 0.9940878378378378,
+     "voicing_f1": 0.9464428457234213
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.6242788461538462,
+     "pc_on_voiced": 0.9890873015873016,
+     "voicing_f1": 0.72348827019922
+    },
+    "walking": {
+     "pc_acc_overall": 0.8201704545454546,
+     "pc_on_voiced": 0.9951422623178349,
+     "voicing_f1": 0.9030238560644513
+    }
+   },
+   "cqt_chroma": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5661057692307692,
+     "pc_on_voiced": 0.7779605263157895,
+     "voicing_f1": 0.7106537745479793
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.6480769230769231,
+     "pc_on_voiced": 0.7373417721518987,
+     "voicing_f1": 0.9158520421941223
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.833173076923077,
+     "pc_on_voiced": 0.990990990990991,
+     "voicing_f1": 0.9034802763601366
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7632211538461539,
+     "pc_on_voiced": 0.8715277777777778,
+     "voicing_f1": 0.9168361980916799
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8442307692307692,
+     "pc_on_voiced": 0.9676238738738738,
+     "voicing_f1": 0.9256422166219469
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6317307692307692,
+     "pc_on_voiced": 0.7927631578947368,
+     "voicing_f1": 0.7341891807416593
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8788461538461538,
+     "pc_on_voiced": 0.9631193693693694,
+     "voicing_f1": 0.9501198171875631
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8814903846153846,
+     "pc_on_voiced": 0.9605855855855856,
+     "voicing_f1": 0.95266194552153
+    },
+    "modal": {
+     "pc_acc_overall": 0.7560096153846154,
+     "pc_on_voiced": 0.8367117117117118,
+     "voicing_f1": 0.942353908464042
+    },
+    "pedal": {
+     "pc_acc_overall": 0.8187500000000001,
+     "pc_on_voiced": 0.8702330508474576,
+     "voicing_f1": 0.9664265662559465
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.3389423076923077,
+     "pc_on_voiced": 0.39695945945945943,
+     "voicing_f1": 0.921161825726141
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.7510493179433368,
+     "pc_on_voiced": 0.8608343711083437,
+     "voicing_f1": 0.9277052282374731
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8033653846153846,
+     "pc_on_voiced": 0.9358108108108107,
+     "voicing_f1": 0.9004360053365155
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8771634615384616,
+     "pc_on_voiced": 0.9614301801801802,
+     "voicing_f1": 0.9495799564819092
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.651201923076923,
+     "pc_on_voiced": 0.8388157894736842,
+     "voicing_f1": 0.7707977411273874
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.5603365384615384,
+     "pc_on_voiced": 0.7716557017543859,
+     "voicing_f1": 0.727846374226377
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8819711538461539,
+     "pc_on_voiced": 0.964527027027027,
+     "voicing_f1": 0.9511437722442384
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.8836538461538461,
+     "pc_on_voiced": 0.9935247747747749,
+     "voicing_f1": 0.9390651592723969
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.5663461538461538,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.690892281326809
+    },
+    "walking": {
+     "pc_acc_overall": 0.8357954545454546,
+     "pc_on_voiced": 0.9500346981263013,
+     "voicing_f1": 0.92998089811652
+    }
+   },
+   "cqt_chroma_narrow": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5235576923076923,
+     "pc_on_voiced": 0.6557017543859649,
+     "voicing_f1": 0.7117427023373806
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.6502403846153846,
+     "pc_on_voiced": 0.7296940928270041,
+     "voicing_f1": 0.9178244173363079
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8334134615384615,
+     "pc_on_voiced": 0.9893018018018018,
+     "voicing_f1": 0.9038189533239038
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7639423076923078,
+     "pc_on_voiced": 0.8688568376068376,
+     "voicing_f1": 0.9184766831473219
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8451923076923078,
+     "pc_on_voiced": 0.9670608108108107,
+     "voicing_f1": 0.9265357855480436
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6213942307692308,
+     "pc_on_voiced": 0.8075657894736842,
+     "voicing_f1": 0.7318833121800885
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.878125,
+     "pc_on_voiced": 0.9628378378378378,
+     "voicing_f1": 0.9498645145364046
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8814903846153846,
+     "pc_on_voiced": 0.9605855855855856,
+     "voicing_f1": 0.95266194552153
+    },
+    "modal": {
+     "pc_acc_overall": 0.7254807692307692,
+     "pc_on_voiced": 0.802927927927928,
+     "voicing_f1": 0.9414936451952491
+    },
+    "pedal": {
+     "pc_acc_overall": 0.6276442307692308,
+     "pc_on_voiced": 0.6596927966101696,
+     "voicing_f1": 0.9664314516129032
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.3877403846153846,
+     "pc_on_voiced": 0.45411036036036034,
+     "voicing_f1": 0.921161825726141
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.7206190975865687,
+     "pc_on_voiced": 0.8250311332503113,
+     "voicing_f1": 0.9275674783298926
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.7947115384615384,
+     "pc_on_voiced": 0.9124436936936937,
+     "voicing_f1": 0.8997986162049583
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8769230769230769,
+     "pc_on_voiced": 0.9614301801801802,
+     "voicing_f1": 0.9494518591002024
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.6451923076923077,
+     "pc_on_voiced": 0.7955043859649122,
+     "voicing_f1": 0.7642492339121553
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.5461538461538461,
+     "pc_on_voiced": 0.7288925438596492,
+     "voicing_f1": 0.7219216838253868
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8814903846153846,
+     "pc_on_voiced": 0.9642454954954955,
+     "voicing_f1": 0.9510155371419298
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.8836538461538461,
+     "pc_on_voiced": 0.9935247747747749,
+     "voicing_f1": 0.9390651592723969
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.5658653846153846,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.690655587766906
+    },
+    "walking": {
+     "pc_acc_overall": 0.8241477272727273,
+     "pc_on_voiced": 0.9358084663428174,
+     "voicing_f1": 0.92998089811652
+    }
+   },
+   "crepe_full": {
+    "absent_bass": {
+     "pc_acc_overall": 0.40240384615384617,
+     "pc_on_voiced": 0.7905701754385965,
+     "voicing_f1": 0.6151117417523945
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.7894230769230769,
+     "pc_on_voiced": 0.8586497890295358,
+     "voicing_f1": 0.9511698880976602
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.7826923076923077,
+     "pc_on_voiced": 0.8992117117117117,
+     "voicing_f1": 0.927187008905186
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.8427884615384615,
+     "pc_on_voiced": 0.9300213675213675,
+     "voicing_f1": 0.9466700688951263
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8149038461538461,
+     "pc_on_voiced": 0.9498873873873874,
+     "voicing_f1": 0.9201680672268907
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.8831730769230769,
+     "pc_on_voiced": 0.993421052631579,
+     "voicing_f1": 0.9401444788441693
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8528846153846154,
+     "pc_on_voiced": 0.9887387387387387,
+     "voicing_f1": 0.9244444444444444
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8567307692307692,
+     "pc_on_voiced": 0.9876126126126126,
+     "voicing_f1": 0.925615505500262
+    },
+    "modal": {
+     "pc_acc_overall": 0.8173076923076923,
+     "pc_on_voiced": 0.946509009009009,
+     "voicing_f1": 0.9242028227914271
+    },
+    "pedal": {
+     "pc_acc_overall": 0.9086538461538461,
+     "pc_on_voiced": 0.9909957627118644,
+     "voicing_f1": 0.9555724803249556
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.3153846153846154,
+     "pc_on_voiced": 0.36824324324324326,
+     "voicing_f1": 0.8672517827756445
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.8289611752360966,
+     "pc_on_voiced": 0.975093399750934,
+     "voicing_f1": 0.9154485525938665
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8298076923076924,
+     "pc_on_voiced": 0.9572072072072072,
+     "voicing_f1": 0.9256544502617801
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8480769230769231,
+     "pc_on_voiced": 0.9797297297297297,
+     "voicing_f1": 0.9249673202614379
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.8634615384615385,
+     "pc_on_voiced": 0.9742324561403509,
+     "voicing_f1": 0.9383861820056716
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.6677884615384615,
+     "pc_on_voiced": 0.7461622807017544,
+     "voicing_f1": 0.927505888510861
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.7860576923076923,
+     "pc_on_voiced": 0.9121621621621622,
+     "voicing_f1": 0.9241199478487614
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.85625,
+     "pc_on_voiced": 0.9864864864864865,
+     "voicing_f1": 0.9241306638566913
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.4966346153846154,
+     "pc_on_voiced": 0.9543650793650794,
+     "voicing_f1": 0.666444740346205
+    },
+    "walking": {
+     "pc_acc_overall": 0.7528409090909091,
+     "pc_on_voiced": 0.9077029840388618,
+     "voicing_f1": 0.9017998105462582
+    }
+   },
+   "crepe_tiny": {
+    "absent_bass": {
+     "pc_acc_overall": 0.39639423076923075,
+     "pc_on_voiced": 0.6304824561403508,
+     "voicing_f1": 0.6222183667224495
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.7213942307692308,
+     "pc_on_voiced": 0.7639767932489452,
+     "voicing_f1": 0.9394829538700252
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8293269230769231,
+     "pc_on_voiced": 0.9552364864864865,
+     "voicing_f1": 0.9165216506628229
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7526442307692307,
+     "pc_on_voiced": 0.8250534188034189,
+     "voicing_f1": 0.918130093841534
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8615384615384616,
+     "pc_on_voiced": 0.9715653153153153,
+     "voicing_f1": 0.9324563728500318
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6617788461538462,
+     "pc_on_voiced": 0.7283442982456141,
+     "voicing_f1": 0.9088547098954933
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8588942307692308,
+     "pc_on_voiced": 0.9856418918918919,
+     "voicing_f1": 0.9280829796399027
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8656250000000001,
+     "pc_on_voiced": 0.9932432432432432,
+     "voicing_f1": 0.9280488544501779
+    },
+    "modal": {
+     "pc_acc_overall": 0.5564903846153846,
+     "pc_on_voiced": 0.6492117117117118,
+     "voicing_f1": 0.8683426306140998
+    },
+    "pedal": {
+     "pc_acc_overall": 0.6180288461538461,
+     "pc_on_voiced": 0.653072033898305,
+     "voicing_f1": 0.9152597025441664
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.3036057692307692,
+     "pc_on_voiced": 0.34684684684684686,
+     "voicing_f1": 0.8373415790669718
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.6154249737670514,
+     "pc_on_voiced": 0.7328767123287672,
+     "voicing_f1": 0.8384066426152019
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8603365384615385,
+     "pc_on_voiced": 0.9814189189189189,
+     "voicing_f1": 0.9282059448586774
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8658653846153846,
+     "pc_on_voiced": 0.9901463963963963,
+     "voicing_f1": 0.9296630024428159
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.7050480769230769,
+     "pc_on_voiced": 0.7815241228070176,
+     "voicing_f1": 0.91880520338082
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.6137019230769231,
+     "pc_on_voiced": 0.6883223684210527,
+     "voicing_f1": 0.8995050049676907
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8572115384615384,
+     "pc_on_voiced": 0.9864864864864865,
+     "voicing_f1": 0.9264342387766729
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.8754807692307692,
+     "pc_on_voiced": 0.9867680180180181,
+     "voicing_f1": 0.9354360550318435
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.5584134615384615,
+     "pc_on_voiced": 0.9747023809523809,
+     "voicing_f1": 0.6867383691761337
+    },
+    "walking": {
+     "pc_acc_overall": 0.8161931818181818,
+     "pc_on_voiced": 0.9739764052741151,
+     "voicing_f1": 0.9042145593869731
+    }
+   },
+   "hsum": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5670673076923076,
+     "pc_on_voiced": 0.6255482456140351,
+     "voicing_f1": 0.6783502700079704
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.5985576923076923,
+     "pc_on_voiced": 0.5933544303797469,
+     "voicing_f1": 0.8603444615421767
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.828125,
+     "pc_on_voiced": 0.8823198198198199,
+     "voicing_f1": 0.90171691217387
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.7019230769230769,
+     "pc_on_voiced": 0.7104700854700854,
+     "voicing_f1": 0.8504570237859634
+    },
+    "contamination": {
+     "pc_acc_overall": 0.7579326923076923,
+     "pc_on_voiced": 0.7840653153153153,
+     "voicing_f1": 0.8607807800437244
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.5487980769230769,
+     "pc_on_voiced": 0.5271381578947368,
+     "voicing_f1": 0.6418831892601491
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8853365384615385,
+     "pc_on_voiced": 0.9566441441441442,
+     "voicing_f1": 0.951837155605349
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8829326923076923,
+     "pc_on_voiced": 0.951295045045045,
+     "voicing_f1": 0.9491009363030216
+    },
+    "modal": {
+     "pc_acc_overall": 0.8016826923076923,
+     "pc_on_voiced": 0.8696509009009008,
+     "voicing_f1": 0.9515288914353031
+    },
+    "pedal": {
+     "pc_acc_overall": 0.6944711538461539,
+     "pc_on_voiced": 0.7158368644067796,
+     "voicing_f1": 0.9435334566079133
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.5266826923076924,
+     "pc_on_voiced": 0.6162725225225225,
+     "voicing_f1": 0.9214008402112801
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.747376705141658,
+     "pc_on_voiced": 0.8502490660024906,
+     "voicing_f1": 0.9304772726357514
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.7586538461538461,
+     "pc_on_voiced": 0.8020833333333333,
+     "voicing_f1": 0.8598344161654231
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8766826923076924,
+     "pc_on_voiced": 0.9436936936936937,
+     "voicing_f1": 0.9458625581241384
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.5788461538461539,
+     "pc_on_voiced": 0.5707236842105263,
+     "voicing_f1": 0.6889078984887368
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.4920673076923077,
+     "pc_on_voiced": 0.47176535087719296,
+     "voicing_f1": 0.6310810793646762
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8754807692307692,
+     "pc_on_voiced": 0.9456644144144144,
+     "voicing_f1": 0.9524380285212084
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.8961538461538462,
+     "pc_on_voiced": 0.9977477477477477,
+     "voicing_f1": 0.9436772058568185
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.6427884615384616,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.7307019286248025
+    },
+    "walking": {
+     "pc_acc_overall": 0.8573863636363637,
+     "pc_on_voiced": 0.9611380985426787,
+     "voicing_f1": 0.9366301456934505
+    }
+   },
+   "pyin": {
+    "absent_bass": {
+     "pc_acc_overall": 0.6961538461538461,
+     "pc_on_voiced": 0.42708333333333337,
+     "voicing_f1": 0.3933333333333333
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.7043269230769231,
+     "pc_on_voiced": 0.7431434599156118,
+     "voicing_f1": 0.8770457371880769
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.9223557692307692,
+     "pc_on_voiced": 0.9864864864864865,
+     "voicing_f1": 0.9524903234885886
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.770673076923077,
+     "pc_on_voiced": 0.8605769230769231,
+     "voicing_f1": 0.8602140382857264
+    },
+    "contamination": {
+     "pc_acc_overall": 0.8983173076923077,
+     "pc_on_voiced": 0.9921171171171171,
+     "voicing_f1": 0.937754794394851
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.6735576923076922,
+     "pc_on_voiced": 0.7102521929824561,
+     "voicing_f1": 0.7172171527764462
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.9752403846153845,
+     "pc_on_voiced": 0.9994369369369369,
+     "voicing_f1": 0.9856753599175073
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.9740384615384615,
+     "pc_on_voiced": 0.9997184684684685,
+     "voicing_f1": 0.9849953281308321
+    },
+    "modal": {
+     "pc_acc_overall": 0.5586538461538462,
+     "pc_on_voiced": 0.5475788288288288,
+     "voicing_f1": 0.49169435215946844
+    },
+    "pedal": {
+     "pc_acc_overall": 0.5331730769230769,
+     "pc_on_voiced": 0.5135063559322034,
+     "voicing_f1": 0.4928038379530917
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.15552884615384616,
+     "pc_on_voiced": 0.24549549549549549,
+     "voicing_f1": 0.022539857064321055
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.5162644281217209,
+     "pc_on_voiced": 0.6155043586550436,
+     "voicing_f1": 0.4615135834411384
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.8822115384615384,
+     "pc_on_voiced": 0.9560810810810811,
+     "voicing_f1": 0.9235687726864671
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.9735576923076923,
+     "pc_on_voiced": 0.9966216216216216,
+     "voicing_f1": 0.9846433285183889
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.7199519230769231,
+     "pc_on_voiced": 0.7845394736842105,
+     "voicing_f1": 0.7756178890534988
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.6278846153846154,
+     "pc_on_voiced": 0.6521381578947368,
+     "voicing_f1": 0.7305577551971019
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.9699519230769231,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.9826707728227332
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.9516826923076923,
+     "pc_on_voiced": 0.9974662162162162,
+     "voicing_f1": 0.9713323964883269
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.8007211538461538,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.8295243649704969
+    },
+    "walking": {
+     "pc_acc_overall": 0.8960227272727272,
+     "pc_on_voiced": 0.9482997918112421,
+     "voicing_f1": 0.9358448489402859
+    }
+   },
+   "yin": {
+    "absent_bass": {
+     "pc_acc_overall": 0.5341346153846154,
+     "pc_on_voiced": 0.5926535087719298,
+     "voicing_f1": 0.6890751293065661
+    },
+    "anticipation": {
+     "pc_acc_overall": 0.6024038461538461,
+     "pc_on_voiced": 0.5899261603375527,
+     "voicing_f1": 0.8197890299040014
+    },
+    "bright_bass": {
+     "pc_acc_overall": 0.8480769230769232,
+     "pc_on_voiced": 0.9003378378378378,
+     "voicing_f1": 0.9076218365744502
+    },
+    "chromatic_passing": {
+     "pc_acc_overall": 0.6944711538461539,
+     "pc_on_voiced": 0.6949786324786325,
+     "voicing_f1": 0.8268880673323646
+    },
+    "contamination": {
+     "pc_acc_overall": 0.759375,
+     "pc_on_voiced": 0.7818130630630631,
+     "voicing_f1": 0.8480891936439192
+    },
+    "first_inversions": {
+     "pc_acc_overall": 0.5591346153846154,
+     "pc_on_voiced": 0.5285087719298246,
+     "voicing_f1": 0.6298261045367585
+    },
+    "loud_bass": {
+     "pc_acc_overall": 0.8478365384615385,
+     "pc_on_voiced": 0.9051238738738738,
+     "voicing_f1": 0.9078794203893854
+    },
+    "minor_progression": {
+     "pc_acc_overall": 0.8473557692307693,
+     "pc_on_voiced": 0.9045608108108107,
+     "voicing_f1": 0.9075405461485381
+    },
+    "modal": {
+     "pc_acc_overall": 0.6891826923076924,
+     "pc_on_voiced": 0.7646396396396397,
+     "voicing_f1": 0.9399331395837183
+    },
+    "pedal": {
+     "pc_acc_overall": 0.5485576923076922,
+     "pc_on_voiced": 0.5632944915254238,
+     "voicing_f1": 0.9117865277922177
+    },
+    "quiet_bass": {
+     "pc_acc_overall": 0.3992788461538462,
+     "pc_on_voiced": 0.4676238738738739,
+     "voicing_f1": 0.921161825726141
+    },
+    "rapid_changes": {
+     "pc_acc_overall": 0.7534102833158447,
+     "pc_on_voiced": 0.8502490660024906,
+     "voicing_f1": 0.9337057874717289
+    },
+    "root_sevenths": {
+     "pc_acc_overall": 0.7620192307692308,
+     "pc_on_voiced": 0.8001126126126126,
+     "voicing_f1": 0.8401099785874693
+    },
+    "root_triads": {
+     "pc_acc_overall": 0.8425480769230769,
+     "pc_on_voiced": 0.8958333333333333,
+     "voicing_f1": 0.9049361577962242
+    },
+    "second_inversions": {
+     "pc_acc_overall": 0.5800480769230769,
+     "pc_on_voiced": 0.5556469298245614,
+     "voicing_f1": 0.6632235444789063
+    },
+    "seventh_inversions": {
+     "pc_acc_overall": 0.49615384615384617,
+     "pc_on_voiced": 0.4588815789473684,
+     "voicing_f1": 0.6085154653373972
+    },
+    "shared_tuning": {
+     "pc_acc_overall": 0.8557692307692308,
+     "pc_on_voiced": 0.9144144144144144,
+     "voicing_f1": 0.9134411708988215
+    },
+    "sub_bass": {
+     "pc_acc_overall": 0.9209134615384615,
+     "pc_on_voiced": 0.9963400900900901,
+     "voicing_f1": 0.9574123989218328
+    },
+    "syncopated": {
+     "pc_acc_overall": 0.7524038461538463,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.7966933725052274
+    },
+    "walking": {
+     "pc_acc_overall": 0.8622159090909092,
+     "pc_on_voiced": 0.9541984732824428,
+     "voicing_f1": 0.9422926027664367
+    }
+   }
+  },
+  "timbre": {
+   "combined_crepe_chroma": {
+    "bright": {
+     "pc_acc_overall": 0.8259615384615384,
+     "pc_on_voiced": 0.9628378378378378,
+     "voicing_f1": 0.9230769230769231
+    },
+    "electric": {
+     "pc_acc_overall": 0.7770584431162867,
+     "pc_on_voiced": 0.9324301528927413,
+     "voicing_f1": 0.8933713361529225
+    },
+    "sub": {
+     "pc_acc_overall": 0.85,
+     "pc_on_voiced": 0.9938063063063063,
+     "voicing_f1": 0.9218790552815987
+    }
+   },
+   "combined_pyin_chroma": {
+    "bright": {
+     "pc_acc_overall": 0.8538461538461538,
+     "pc_on_voiced": 0.9991554054054055,
+     "voicing_f1": 0.9118631860648629
+    },
+    "electric": {
+     "pc_acc_overall": 0.8458188282657065,
+     "pc_on_voiced": 0.9449875439058827,
+     "voicing_f1": 0.91982155033821
+    },
+    "sub": {
+     "pc_acc_overall": 0.9134615384615384,
+     "pc_on_voiced": 1.0,
+     "voicing_f1": 0.9517687620891138
+    },
+    "upright": {
+     "pc_acc_overall": 0.6557780617132665,
+     "pc_on_voiced": 0.8043750307056452,
+     "voicing_f1": 0.7812177453337219
+    }
+   },
+   "combined_tinycrepe_chroma": {
+    "bright": {
+     "pc_acc_overall": 0.8151442307692308,
+     "pc_on_voiced": 0.9907094594594594,
+     "voicing_f1": 0.9004302494417409
+    },
+    "electric": {
+     "pc_acc_overall": 0.8054238175401607,
+     "pc_on_voiced": 0.9439803842496455,
+     "voicing_f1": 0.9010996009474908
+    },
+    "sub": {
+     "pc_acc_overall": 0.8983173076923077,
+     "pc_on_voiced": 0.9940878378378378,
+     "voicing_f1": 0.9464428457234213
+    },
+    "upright": {
+     "pc_acc_overall": 0.6417009942226364,
+     "pc_on_voiced": 0.791175285475441,
+     "voicing_f1": 0.8378166370645447
+    }
+   },
+   "cqt_chroma": {
+    "bright": {
+     "pc_acc_overall": 0.833173076923077,
+     "pc_on_voiced": 0.990990990990991,
+     "voicing_f1": 0.9034802763601366
+    },
+    "electric": {
+     "pc_acc_overall": 0.8229164857673515,
+     "pc_on_voiced": 0.9300671530396409,
+     "voicing_f1": 0.9175395637304126
+    },
+    "sub": {
+     "pc_acc_overall": 0.8836538461538461,
+     "pc_on_voiced": 0.9935247747747749,
+     "voicing_f1": 0.9390651592723969
+    },
+    "upright": {
+     "pc_acc_overall": 0.6275983180134543,
+     "pc_on_voiced": 0.7874811651235137,
+     "voicing_f1": 0.8362692954306807
+    }
+   },
+   "cqt_chroma_narrow": {
+    "bright": {
+     "pc_acc_overall": 0.8334134615384615,
+     "pc_on_voiced": 0.9893018018018018,
+     "voicing_f1": 0.9038189533239038
+    },
+    "electric": {
+     "pc_acc_overall": 0.8192184375028027,
+     "pc_on_voiced": 0.9225423425128719,
+     "voicing_f1": 0.9167785732814768
+    },
+    "sub": {
+     "pc_acc_overall": 0.8836538461538461,
+     "pc_on_voiced": 0.9935247747747749,
+     "voicing_f1": 0.9390651592723969
+    },
+    "upright": {
+     "pc_acc_overall": 0.5985494575670337,
+     "pc_on_voiced": 0.7432787343997105,
+     "voicing_f1": 0.8357455575562257
+    }
+   },
+   "crepe_full": {
+    "bright": {
+     "pc_acc_overall": 0.7826923076923077,
+     "pc_on_voiced": 0.8992117117117117,
+     "voicing_f1": 0.927187008905186
+    },
+    "electric": {
+     "pc_acc_overall": 0.7531823807532096,
+     "pc_on_voiced": 0.900628024301112,
+     "voicing_f1": 0.8941487873904342
+    },
+    "sub": {
+     "pc_acc_overall": 0.85625,
+     "pc_on_voiced": 0.9864864864864865,
+     "voicing_f1": 0.9241306638566913
+    }
+   },
+   "crepe_tiny": {
+    "bright": {
+     "pc_acc_overall": 0.8293269230769231,
+     "pc_on_voiced": 0.9552364864864865,
+     "voicing_f1": 0.9165216506628229
+    },
+    "electric": {
+     "pc_acc_overall": 0.7811132732401096,
+     "pc_on_voiced": 0.9199173255473946,
+     "voicing_f1": 0.8960783136483008
+    },
+    "sub": {
+     "pc_acc_overall": 0.8754807692307692,
+     "pc_on_voiced": 0.9867680180180181,
+     "voicing_f1": 0.9354360550318435
+    },
+    "upright": {
+     "pc_acc_overall": 0.6065077611411557,
+     "pc_on_voiced": 0.7086262078893585,
+     "voicing_f1": 0.8628318206961255
+    }
+   },
+   "hsum": {
+    "bright": {
+     "pc_acc_overall": 0.828125,
+     "pc_on_voiced": 0.8823198198198199,
+     "voicing_f1": 0.90171691217387
+    },
+    "electric": {
+     "pc_acc_overall": 0.8033284454847939,
+     "pc_on_voiced": 0.8610821165801016,
+     "voicing_f1": 0.8951953922481398
+    },
+    "sub": {
+     "pc_acc_overall": 0.8961538461538462,
+     "pc_on_voiced": 0.9977477477477477,
+     "voicing_f1": 0.9436772058568185
+    },
+    "upright": {
+     "pc_acc_overall": 0.6183012117298581,
+     "pc_on_voiced": 0.6828727003940808,
+     "voicing_f1": 0.8031546446875311
+    }
+   },
+   "pyin": {
+    "bright": {
+     "pc_acc_overall": 0.9223557692307692,
+     "pc_on_voiced": 0.9864864864864865,
+     "voicing_f1": 0.9524903234885886
+    },
+    "electric": {
+     "pc_acc_overall": 0.865726983899859,
+     "pc_on_voiced": 0.90697372498749,
+     "voicing_f1": 0.8882274367245845
+    },
+    "sub": {
+     "pc_acc_overall": 0.9516826923076923,
+     "pc_on_voiced": 0.9974662162162162,
+     "voicing_f1": 0.9713323964883269
+    },
+    "upright": {
+     "pc_acc_overall": 0.6149651786653361,
+     "pc_on_voiced": 0.6477033413275446,
+     "voicing_f1": 0.5992409084791672
+    }
+   },
+   "yin": {
+    "bright": {
+     "pc_acc_overall": 0.8480769230769232,
+     "pc_on_voiced": 0.9003378378378378,
+     "voicing_f1": 0.9076218365744502
+    },
+    "electric": {
+     "pc_acc_overall": 0.8130609305583073,
+     "pc_on_voiced": 0.8570610788326974,
+     "voicing_f1": 0.8987268854480579
+    },
+    "sub": {
+     "pc_acc_overall": 0.9209134615384615,
+     "pc_on_voiced": 0.9963400900900901,
+     "voicing_f1": 0.9574123989218328
+    },
+    "upright": {
+     "pc_acc_overall": 0.5631945438116739,
+     "pc_on_voiced": 0.6121010583586189,
+     "voicing_f1": 0.768482788352589
+    }
+   }
+  }
+ }
+}
