@@ -1,13 +1,14 @@
 """
 Harmonic reference from the separated accompaniment: tuning, chroma, beats, and whether the
-accompaniment can be trusted at all. Scoring lives in axis1_chord.py; this module only
-measures.
+accompaniment can be trusted at all. Chord inference lives in chord_hmm.py and scoring in
+axis1_chord.py; this module only measures.
 
 Accompaniment signal. Chroma is computed from the Demucs `other` stem alone, never
 other + bass: bass measures 2.8-4.6x louder than `other` in real mixes, so summing the
 waveforms lets root notes dominate the chromagram and obscure the chord quality (measured:
-margin over the best wrong key +0.043 -> +0.014). Bass may become a separate feature in
-future research; it is not used here.
+margin over the best wrong key +0.043 -> +0.014). The bass stem is used as a SEPARATE
+observation of the chord (pYIN pitch class per beat, bass.py -> chord_hmm.py), never summed into
+the chroma.
 
 Tuning units. librosa.estimate_tuning returns semitones (fractions of a 12-per-octave bin),
 while chroma_cens reads `tuning` in fractions of ITS CQT bin (bins_per_octave = 36). The

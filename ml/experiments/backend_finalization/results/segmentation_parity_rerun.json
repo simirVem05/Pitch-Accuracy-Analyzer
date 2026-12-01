@@ -1,0 +1,513 @@
+{
+ "songs": 63,
+ "all_match": true,
+ "all_bitwise_identical": true,
+ "total_notes": 31803,
+ "max_abs_diff_any_field": 0.0,
+ "per_song": [
+  {
+   "song": "adele_hello",
+   "notes": 523,
+   "stored_notes": 523,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "amy_winehouse_love_is_a_losing_game_audio",
+   "notes": 292,
+   "stored_notes": 292,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "ariana_grande_into_you_official_video",
+   "notes": 550,
+   "stored_notes": 550,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "at_last",
+   "notes": 278,
+   "stored_notes": 278,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "billiejean_mj_full_song",
+   "notes": 563,
+   "stored_notes": 563,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "black_beatles",
+   "notes": 752,
+   "stored_notes": 752,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "notes": 481,
+   "stored_notes": 481,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "notes": 595,
+   "stored_notes": 595,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "chris_stapleton_tennessee_whiskey_official_audio",
+   "notes": 552,
+   "stored_notes": 552,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "notes": 510,
+   "stored_notes": 510,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "ckay_love_nwantinti_official_audio",
+   "notes": 370,
+   "stored_notes": 370,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "dangerously_in_love",
+   "notes": 731,
+   "stored_notes": 731,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "demi_lovato_stone_cold_audio_only",
+   "notes": 486,
+   "stored_notes": 486,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "don_t",
+   "notes": 391,
+   "stored_notes": 391,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "ella_langley_choosin_texas_lyrics",
+   "notes": 479,
+   "stored_notes": 479,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "florence_the_machine_never_let_me_go",
+   "notes": 516,
+   "stored_notes": 516,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "floyymenor_gata_only_ft_cris_mj_letralyrics",
+   "notes": 547,
+   "stored_notes": 547,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "frank_ocean_pink_white",
+   "notes": 331,
+   "stored_notes": 331,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "giveon_heartbreak_anniversary_audio",
+   "notes": 476,
+   "stored_notes": 476,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "gotye_somebody_that_i_used_to_know_2015_remaster",
+   "notes": 387,
+   "stored_notes": 387,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "i_have_nothing",
+   "notes": 627,
+   "stored_notes": 627,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "if_i_ain_t_got_you_alicia_keys_hq_audio",
+   "notes": 607,
+   "stored_notes": 607,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "jazmine_sullivan_bust_your_windows_audio",
+   "notes": 754,
+   "stored_notes": 754,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "jeff_buckley_hallelujah",
+   "notes": 748,
+   "stored_notes": 748,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "jennifer_hudson_spotlight",
+   "notes": 739,
+   "stored_notes": 739,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "jessie_j_who_you_are_audio",
+   "notes": 512,
+   "stored_notes": 512,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "jingle_bells_with_lyrics_christmas_songs_hd_christmas_songs_and_carols",
+   "notes": 157,
+   "stored_notes": 157,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "john_legend_ordinary_people_hq",
+   "notes": 638,
+   "stored_notes": 638,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "justin_bieber_baby_ft_ludacris",
+   "notes": 525,
+   "stored_notes": 525,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "kacey_musgraves_rainbow_official_audio",
+   "notes": 393,
+   "stored_notes": 393,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "kelly_clarkson_because_of_you_audio",
+   "notes": 496,
+   "stored_notes": 496,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "lady_gaga_million_reasons_official_audio",
+   "notes": 372,
+   "stored_notes": 372,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "lately",
+   "notes": 493,
+   "stored_notes": 493,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "love_of_my_life",
+   "notes": 311,
+   "stored_notes": 311,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "luis_fonsi_despacito_lyrics_lyric_video_ft_daddy_yankee",
+   "notes": 537,
+   "stored_notes": 537,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "luis_miguel_hasta_que_me_olvides_video_con_letra",
+   "notes": 478,
+   "stored_notes": 478,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "luther_vandross_here_and_now",
+   "notes": 876,
+   "stored_notes": 876,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "marc_anthony_ahora_quien_cover_audio_video",
+   "notes": 531,
+   "stored_notes": 531,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "mariah_carey_all_i_want_for_christmas_is_you",
+   "notes": 647,
+   "stored_notes": 647,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "mark_ronson_uptown_funk_official_audio_ft_bruno_mars",
+   "notes": 449,
+   "stored_notes": 449,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "michael_jackson_chicago_official_audio",
+   "notes": 450,
+   "stored_notes": 450,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "midas_the_jagaban_party_with_a_jagaban_lyrics",
+   "notes": 536,
+   "stored_notes": 536,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "miguel_adorn_audio",
+   "notes": 539,
+   "stored_notes": 539,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "miley_cyrus_party_in_the_u_s_a_audio",
+   "notes": 393,
+   "stored_notes": 393,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "ne_yo_so_sick",
+   "notes": 579,
+   "stored_notes": 579,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "no_ordinary_love",
+   "notes": 542,
+   "stored_notes": 542,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "norah_jones_don_t_know_why",
+   "notes": 363,
+   "stored_notes": 363,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "one_dance_drake_full_song",
+   "notes": 426,
+   "stored_notes": 426,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "paramore_the_only_exception_audio",
+   "notes": 451,
+   "stored_notes": 451,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "post_malone_swae_lee_sunflower_spider_man_into_the_spider_verse",
+   "notes": 278,
+   "stored_notes": 278,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "prince_royce_corazon_sin_cara_audio",
+   "notes": 440,
+   "stored_notes": 440,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "romeo_santos_propuesta_indecente_audio",
+   "notes": 485,
+   "stored_notes": 485,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "sam_smith_lay_me_down_lyric_video",
+   "notes": 526,
+   "stored_notes": 526,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "sheila_ki_jawani_audio_song_tees_maar_khan_katrina_kaif_vishal_dadlani_sunidhi_chauhan",
+   "notes": 634,
+   "stored_notes": 634,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "tame_impala_let_it_happen_official_audio",
+   "notes": 398,
+   "stored_notes": 398,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "teri_ore_full_audio_singh_is_kinng_akshay_kkatrina_kpritamrahat_fateh_ali_khanshreya_ghoshal",
+   "notes": 761,
+   "stored_notes": 761,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "the_weeknd_starboy_audio_ft_daft_punk",
+   "notes": 347,
+   "stored_notes": 347,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "tum_hi_ho_lyrics_arijit_singhaashiqui_2_tseries",
+   "notes": 489,
+   "stored_notes": 489,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "usher_burn",
+   "notes": 667,
+   "stored_notes": 667,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "wild_thoughts",
+   "notes": 475,
+   "stored_notes": 475,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "work_rihanna_full_song",
+   "notes": 592,
+   "stored_notes": 592,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "you_make_me_feel_like_a_natural_woman",
+   "notes": 368,
+   "stored_notes": 368,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "song": "you_raise_me_up",
+   "notes": 364,
+   "stored_notes": 364,
+   "match": true,
+   "bitwise_identical": true,
+   "max_abs_diff": 0.0
+  }
+ ]
+}

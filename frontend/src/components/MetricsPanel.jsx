@@ -33,7 +33,8 @@ export default function MetricsPanel({ result }) {
 
   const total = Number(diag.notes_detected ?? 0) || 0;
   const scoredForFit = Number(a1.notes_scored ?? 0) || 0;
-  const chordShare = a1.evidence_distribution?.note_time_share_by_status?.CHORD;
+  const refShare = a1.harmonic_reference_coverage?.song_time_share_scored_segments;
+  const bassShare = a1.bass_evidence?.scored_segment_time_share_reliable;
   const tuning = Number(diag.tuning_offset_cents ?? 0);
   const tuningFromSong = diag.tuning_source === "accompaniment";
   const tempo = Number(diag.tempo_bpm ?? 0);
@@ -55,8 +56,8 @@ export default function MetricsPanel({ result }) {
           sub={
             hasFit
               ? `Do the chosen notes fit the chords · 0–1 index, not a % · ${scoredForFit} notes scored` +
-                (chordShare !== null && chordShare !== undefined
-                  ? ` · confident chords for ${toPct(chordShare, 0)} of note time`
+                (refShare !== null && refShare !== undefined
+                  ? ` · harmonic reference for ${toPct(refShare, 0)} of the song`
                   : "")
               : "Not measured — no trustworthy instrumental reference was found"
           }
@@ -89,6 +90,12 @@ export default function MetricsPanel({ result }) {
               <dt className="text-white/50">Tuning offset</dt>
               <dd className="text-white/75">
                 {tuningFromSong ? `${tuning >= 0 ? "+" : ""}${tuning.toFixed(1)}c` : "A440 (no instrumental reference)"}
+              </dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-white/50">Bass detected</dt>
+              <dd className="text-white/75">
+                {bassShare !== null && bassShare !== undefined ? `${toPct(bassShare, 0)} of scored beats` : "—"}
               </dd>
             </div>
             <div className="flex justify-between">

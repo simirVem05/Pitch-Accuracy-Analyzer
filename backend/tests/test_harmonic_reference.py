@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import axis1_chord as AX  # noqa: E402
+from bass import empty_track  # noqa: E402
 import harmony  # noqa: E402
 import synthetic as SYN  # noqa: E402
 
@@ -130,14 +131,14 @@ class TestAxis1LocalMask(unittest.TestCase):
         c[[0, 4, 7], :] = 1.0
         segs = [{"start": 1.0, "end": 1.5, "target_note": 64, "pitch_class": 4, "duration_s": 0.5},
                 {"start": 3.0, "end": 3.5, "target_note": 64, "pitch_class": 4, "duration_s": 0.5}]
-        out = AX.score_chord_v1(segs, c, t, np.arange(0.5, t[-1], 0.5), note_reference_mask=[False, True])
+        out = AX.score_harmonic_fit(segs, c, t, np.arange(0.5, t[-1], 0.5), empty_track(0.0), note_reference_mask=[False, True])
         json.dumps(out, allow_nan=False)
         n = {x["index"]: x for x in out["notes"]}
         self.assertFalse(n[0]["scored"])
         self.assertEqual(n[0]["reason_code"], "ABSTAIN_NO_LOCAL_HARMONIC_REFERENCE")
-        self.assertEqual(n[0]["evidence_status"], "NO_HARMONIC_REFERENCE")
+        self.assertEqual(n[0]["reference_status"], "NO_HARMONIC_REFERENCE")
         self.assertTrue(n[1]["scored"])
-        self.assertAlmostEqual(n[1]["harmonic_compatibility"], 1.0)
+        self.assertAlmostEqual(n[1]["harmonic_compatibility"], 1.0, places=2)
         self.assertEqual(n[1]["dominant_chord"]["chord"], "C")
         self.assertEqual(out["summary"]["notes_without_local_reference"], 1)
 

@@ -3,7 +3,7 @@ Synthetic stems and pitch tracks for backend tests (no copyrighted audio, no dat
 
 Only Demucs (`separate`) and CREPE (`detect_pitch`) are replaced (and the Gemini report
 stubbed). Everything after them -- tuning, CENS chroma, accompaniment guard, beat tracking,
-canonical segmentation, Axis 1, the frozen Axis 2 model, the response -- runs the real
+canonical segmentation, pYIN bass, Axis 1, the frozen Axis 2 model, the response -- runs the real
 production code on these signals.
 """
 
@@ -70,11 +70,26 @@ def vocal_audio(duration: float = 12.0, melody=MELODY) -> np.ndarray:
     return y.astype(np.float32)
 
 
-def make_stems(accompaniment: bool = True, duration: float = 12.0, chords=CHORDS, level_db: float = 0.0) -> Stems:
-    other = (chord_audio(duration, chords) * np.float32(10 ** (level_db / 20)) if accompaniment
+def bass_audio(duration: float = 12.0, chords=CHORDS, level: float = 0.25, root_offset: int = 0) -> np.ndarray:
+    """A sustained sawtooth-like bass on each chord's first listed pitch class (+ root_offset semitones), C2 octave."""
+    t = np.arange(int(duration * SR)) / SR
+    y = np.zeros_like(t)
+    for a, b, pcs in chords:
+        mk = (t >= a) & (t < b)
+        env = np.minimum(1.0, np.minimum(t[mk] - a, b - t[mk]) / 0.02)
+        f = midi_hz(36 + (pcs[0] + root_offset) % 12)
+        for k in range(1, 7):
+            y[mk] += level / k * env * np.sin(2 * np.pi * f * k * t[mk])
+    return y.astype(np.float32)
+
+
+def make_stems(accompaniment: bool = True, duration: float = 12.0, chords=CHORDS, level_db: float = 0.0,
+               bass: bool = False, bass_chords=None, other_silent: bool = False) -> Stems:
+    other = (chord_audio(duration, chords) * np.float32(10 ** (level_db / 20)) if accompaniment and not other_silent
              else (1e-5 * np.random.default_rng(2).standard_normal(int(duration * SR))).astype(np.float32))
     perc = click_track(duration) if accompaniment else np.zeros(int(duration * SR), dtype=np.float32)
-    return Stems(vocals=vocal_audio(duration), other=other, bass=np.zeros_like(other), percussive=perc, sample_rate=SR)
+    bs = bass_audio(duration, bass_chords or chords) if bass else np.zeros_like(other)
+    return Stems(vocals=vocal_audio(duration), other=other, bass=bs, percussive=perc, sample_rate=SR)
 
 
 def make_pitch_track(duration: float = 12.0, melody=MELODY, cents: float = 0.0) -> PitchTrack:
@@ -88,11 +103,15 @@ def make_pitch_track(duration: float = 12.0, melody=MELODY, cents: float = 0.0) 
 
 
 def patch_backend(main_module, accompaniment: bool = True, report: str = "REPORT", *, chords=CHORDS, level_db: float = 0.0,
-                  melody=MELODY, cents: float = 0.0) -> List:
-    """Replace separate / detect_pitch / generate_report on the given `main` module. Returns undo list."""
-    saved = [(main_module, n, getattr(main_module, n)) for n in ("separate", "detect_pitch", "generate_report")]
-    main_module.separate = lambda path: make_stems(accompaniment, chords=chords, level_db=level_db)
-    main_module.detect_pitch = lambda y, sr: make_pitch_track(melody=melody, cents=cents)
+                  melody=MELODY, cents: float = 0.0, bass: bool = False, bass_chords=None, other_silent: bool = False,
+                  duration: float = 12.0) -> List:
+    """Replace separate / detect_pitch / generate_report / probe_audio on the given `main` module. Returns undo list."""
+    from audio_input import AudioInfo
+    saved = [(main_module, n, getattr(main_module, n)) for n in ("separate", "detect_pitch", "generate_report", "probe_audio")]
+    main_module.separate = lambda path: make_stems(accompaniment, duration=duration, chords=chords, level_db=level_db, bass=bass,
+                                                   bass_chords=bass_chords, other_silent=other_silent)
+    main_module.probe_audio = lambda path: AudioInfo(False, None, None, None, None)
+    main_module.detect_pitch = lambda y, sr: make_pitch_track(duration=duration, melody=melody, cents=cents)
     main_module.generate_report = lambda result: report
     return saved
 

@@ -1,0 +1,71 @@
+{
+ "transitions": {
+  "bitwise_equal": true,
+  "max_abs_diff": 0.0,
+  "info": {
+   "version": "1.0.0",
+   "counts_sha256": "ad38861566ec62582fabae21289a7e69fa0e4a515a5db1db031e0424874901f6",
+   "smoothing": 1.0,
+   "source": "McGill Billboard (Chordino NNLS features + annotations), beat-level references",
+   "n_changes": 39192
+  }
+ },
+ "inference": {
+  "fixtures": 176,
+  "max_abs_diff": {
+   "b": 0.0,
+   "q": 0.0,
+   "A": 0.0,
+   "B": 5.551115123125785e-16,
+   "g": 1.7763568394002505e-15,
+   "Wi": 1.4988010832439613e-15,
+   "Ws": 1.4988010832439613e-15,
+   "H": 1.4432899320127035e-15
+  },
+  "all_within_1e-12": true,
+  "abstention_changes": [
+   {
+    "fixture": "p2__448__clean",
+    "segments": 1,
+    "bass_q": [
+     0.0
+    ]
+   }
+  ],
+  "note": "g compared after masking: production sets all-zero-chroma rows to the flat emission"
+ },
+ "paradise": {
+  "production": {
+   "harmonic_fit_index": 0.7549577615487739,
+   "context_adjusted_index": 0.770841472482423,
+   "notes_scored": 269,
+   "F5_share": 0.0,
+   "F_rooted_share": 0.7394930675909877,
+   "Bb_rooted_share": 0.22952772963604887
+  },
+  "research": {
+   "harmonic_fit_index": 0.7549577615487739,
+   "context_adjusted_index": 0.770841472482423,
+   "notes_scored": 269,
+   "F5_share": 0.0,
+   "F_family_share": 0.7394930675909877,
+   "Bb_family_share": 0.22952772963604887,
+   "one_beat_flips": 6,
+   "top_chord_changes": 82
+  },
+  "per_note_H_max_abs_diff": 7.771561172376096e-16,
+  "bass_q_max_abs_diff": 0.0,
+  "weights_max_abs_diff": 8.881784197001252e-16,
+  "H_segments_max_abs_diff": 1.1102230246251565e-15,
+  "edges_equal": true,
+  "bass_pyin_seconds": 25.055588916999113,
+  "with_silent_segment_correction": {
+   "harmonic_fit_index": 0.7549577907897483,
+   "context_adjusted_index": 0.7708416280590517,
+   "notes_scored": 269,
+   "silent_segments": 8,
+   "segments": 362
+  }
+ },
+ "seconds": 27.385374069213867
+}

@@ -1,0 +1,174 @@
+{
+ "test_songs_opened": 0,
+ "model_dir": "/Users/simirvempali/Desktop/personal-projects/Pitch-Accuracy-Analyzer/data/models/axis2_v3",
+ "versions": {
+  "scikit_learn": "1.7.1",
+  "torch": "2.13.0"
+ },
+ "A_stored_examples_validation": {
+  "examples": 18700,
+  "feature_names_identical": true,
+  "rf_features_max_abs_diff": 0.0,
+  "rf_features_bitwise_identical": true,
+  "natural_features_max_abs_diff": 0.0,
+  "natural_features_bitwise_identical": true,
+  "context_features_bitwise_identical": true,
+  "observed_core_bitwise_identical": true,
+  "gate_inputs_max_abs_diff": 0.0,
+  "vs_frozen_formula_max_abs_diff": {
+   "rf": 0.0,
+   "natural": 0.0,
+   "gate_weight_rf": 0.0,
+   "final": 0.0
+  },
+  "vs_archived_csv_max_abs_diff": {
+   "rf": 4.999733365096404e-07,
+   "natural": 4.999454183973739e-07,
+   "predicted": 4.999911045189265e-07,
+   "gate_weight_rf": 4.999921492387926e-07
+  },
+  "archived_csv_rounding": 5e-07,
+  "validation_mae": 12.970283420292777,
+  "validation_rmse": 16.790947367334056,
+  "stored_validation_mae": 12.970283420292777,
+  "stored_validation_rmse": 16.790947367334056,
+  "mae_abs_diff": 0.0,
+  "clean_note_mean_abs_prediction": 10.43783956681274,
+  "clean_note_median_abs_prediction": 8.367869454361156
+ },
+ "B_live_path": [
+  {
+   "song": "bruno_mars_when_i_was_your_man_audio",
+   "split": "validation",
+   "notes_live": 481,
+   "clean_examples": 481,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "christina_aguilera_hurt_audio",
+   "split": "validation",
+   "notes_live": 510,
+   "clean_examples": 510,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "if_i_ain_t_got_you_alicia_keys_hq_audio",
+   "split": "validation",
+   "notes_live": 607,
+   "clean_examples": 607,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "lady_gaga_million_reasons_official_audio",
+   "split": "validation",
+   "notes_live": 372,
+   "clean_examples": 372,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "luther_vandross_here_and_now",
+   "split": "validation",
+   "notes_live": 876,
+   "clean_examples": 876,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "marc_anthony_ahora_quien_cover_audio_video",
+   "split": "validation",
+   "notes_live": 531,
+   "clean_examples": 531,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "norah_jones_don_t_know_why",
+   "split": "validation",
+   "notes_live": 363,
+   "clean_examples": 363,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "amy_winehouse_love_is_a_losing_game_audio",
+   "split": "train",
+   "notes_live": 292,
+   "clean_examples": 292,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "at_last",
+   "split": "train",
+   "notes_live": 278,
+   "clean_examples": 278,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "celine_dion_because_you_loved_me_theme_from_up_close_and_personal_audio",
+   "split": "train",
+   "notes_live": 595,
+   "clean_examples": 595,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "ckay_love_nwantinti_official_audio",
+   "split": "train",
+   "notes_live": 370,
+   "clean_examples": 370,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  },
+  {
+   "song": "dangerously_in_love",
+   "split": "train",
+   "notes_live": 731,
+   "clean_examples": 731,
+   "all_live_notes_valid": true,
+   "rf_features_bitwise_identical": true,
+   "natural_features_bitwise_identical": true,
+   "rf_max_abs_diff": 0.0,
+   "natural_max_abs_diff": 0.0
+  }
+ ],
+ "passed": true
+}

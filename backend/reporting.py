@@ -27,19 +27,21 @@ def _axis1_section(a1: Dict[str, Any]) -> str:
         return """1. HARMONIC FIT - NOT MEASURED. There was no trustworthy harmonic reference (no accompaniment,
    only separation residue, or uninformative chroma). Say plainly that note choice could not be
    assessed and that this says nothing about how well the notes were chosen. Do not guess at it."""
-    ev = a1.get("evidence_distribution", {}).get("note_time_share_by_status") or {}
-    chord_share = ev.get("CHORD")
-    low_share = ev.get("LOW_EVIDENCE")
     band = a1.get("rule_uncertainty_band") or [None, None]
+    cov = (a1.get("harmonic_reference_coverage") or {}).get("song_time_share_scored_segments")
+    root_w = a1.get("mean_dominant_root_weight")
+    bass = a1.get("bass_evidence") or {}
     return f"""1. HARMONIC FIT (index {a1['harmonic_fit_index']:.2f} on a 0-1 ordinal scale; NOT a percentage) - whether the
-   chosen notes are compatible with the chords estimated from the instrumental at the moment they were
-   sung. Each note is placed in a music-theory tier (1 chord tone, 0.67 stable extension, 0.33 tension,
+   chosen notes are compatible with the chords estimated from the instrumental and bass at the moment they
+   were sung. Each note is placed in a music-theory tier (1 chord tone, 0.67 stable extension, 0.33 tension,
    0 clash) and tiers are averaged by duration. Rule-uncertainty range {_num(band[0], '.2f')}-{_num(band[1], '.2f')};
    with melodic context (passing/neighbour tones) {_num(a1.get('context_adjusted_index'), '.2f')}.
-   Chord evidence: {_num(chord_share, '.0%')} of note time had a confidently identified chord and
-   {_num(low_share, '.0%')} only a weak estimate. The scale is theory-derived and not validated against
-   listeners. A low tier is not by itself a mistake: tensions and chromatic notes can be deliberate.
-   If weak evidence dominates, say the harmonic reading is tentative."""
+   Harmonic reference available for {_num(cov, '.0%')} of the song. Average relative weight of the estimated
+   chord root {_num(root_w, '.2f')} (a plausibility weight, not a probability; values well below 1 mean the chord
+   reading is uncertain). Bass reliably detected on {_num(bass.get('scored_segment_time_share_reliable'), '.0%')}
+   of scored beats. The scale is theory-derived and not validated against listeners. A low tier is not by
+   itself a mistake: tensions and chromatic notes can be deliberate. If the chord reading is uncertain, say
+   the harmonic reading is tentative."""
 
 
 def _axis2_section(a2: Dict[str, Any]) -> str:

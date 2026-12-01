@@ -1,3 +1,7 @@
+> **Superseded for Axis 1 on 2026-12-01.** This is the record of the 2026-11-29 consolidated backend (Axis 1
+> `chord_v1`, response schema 2.0). The current architecture, schema 3.0 and Axis 1 `chord_v2` are documented in
+> `docs/research/backend-finalization/architecture.md`. Axis 2, segmentation and the guard are unchanged.
+
 # Backend architecture after consolidation (2026-11-29)
 
 One canonical pipeline. No method switches, no harmonic profiles, no legacy fields.

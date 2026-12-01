@@ -1,0 +1,935 @@
+{
+ "beats_scored": 353,
+ "beats_root_changed_by_bass": 93,
+ "time_share_root_changed_by_bass": 0.26447454664627457,
+ "root_change_runs": [
+  {
+   "start_s": 5.29,
+   "end_s": 5.9,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.328
+  },
+  {
+   "start_s": 10.12,
+   "end_s": 10.73,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.328
+  },
+  {
+   "start_s": 14.93,
+   "end_s": 15.53,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 19.74,
+   "end_s": 20.36,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.302
+  },
+  {
+   "start_s": 24.57,
+   "end_s": 25.17,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 29.37,
+   "end_s": 30.0,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.317
+  },
+  {
+   "start_s": 34.2,
+   "end_s": 34.81,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 39.01,
+   "end_s": 39.64,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.302
+  },
+  {
+   "start_s": 42.03,
+   "end_s": 42.63,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.5
+  },
+  {
+   "start_s": 43.24,
+   "end_s": 44.44,
+   "beats": 2,
+   "with_bass": [
+    "Fmaj7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.322
+  },
+  {
+   "start_s": 46.23,
+   "end_s": 48.65,
+   "beats": 4,
+   "with_bass": [
+    "Fmaj7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.315
+  },
+  {
+   "start_s": 54.06,
+   "end_s": 54.66,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.475
+  },
+  {
+   "start_s": 55.26,
+   "end_s": 59.49,
+   "beats": 7,
+   "with_bass": [
+    "F7",
+    "Fmaj7"
+   ],
+   "without_bass": [
+    "Dm7",
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.339
+  },
+  {
+   "start_s": 60.7,
+   "end_s": 61.3,
+   "beats": 1,
+   "with_bass": [
+    "Fmaj7"
+   ],
+   "without_bass": [
+    "Dm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.3
+  },
+  {
+   "start_s": 63.09,
+   "end_s": 63.72,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 67.92,
+   "end_s": 75.74,
+   "beats": 13,
+   "with_bass": [
+    "A#",
+    "F",
+    "F7",
+    "Fsus2"
+   ],
+   "without_bass": [
+    "Cm7",
+    "Dm7",
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.325
+  },
+  {
+   "start_s": 80.55,
+   "end_s": 81.15,
+   "beats": 1,
+   "with_bass": [
+    "Fsus2"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.517
+  },
+  {
+   "start_s": 81.76,
+   "end_s": 82.96,
+   "beats": 2,
+   "with_bass": [
+    "Fm7",
+    "Fsus2"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.297
+  },
+  {
+   "start_s": 91.39,
+   "end_s": 92.6,
+   "beats": 2,
+   "with_bass": [
+    "A#7",
+    "Fm7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.297
+  },
+  {
+   "start_s": 99.82,
+   "end_s": 101.03,
+   "beats": 2,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.346
+  },
+  {
+   "start_s": 101.63,
+   "end_s": 102.24,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 111.25,
+   "end_s": 111.87,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.317
+  },
+  {
+   "start_s": 116.08,
+   "end_s": 116.68,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 118.49,
+   "end_s": 121.51,
+   "beats": 5,
+   "with_bass": [
+    "A#",
+    "F7",
+    "Fm7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.337
+  },
+  {
+   "start_s": 125.71,
+   "end_s": 126.32,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.344
+  },
+  {
+   "start_s": 133.54,
+   "end_s": 135.95,
+   "beats": 4,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#",
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.319
+  },
+  {
+   "start_s": 138.34,
+   "end_s": 140.76,
+   "beats": 4,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#",
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "D#",
+    "F"
+   ],
+   "mean_bass_reliability": 0.338
+  },
+  {
+   "start_s": 143.17,
+   "end_s": 144.96,
+   "beats": 3,
+   "with_bass": [
+    "F7",
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.337
+  },
+  {
+   "start_s": 154.6,
+   "end_s": 155.2,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.311
+  },
+  {
+   "start_s": 157.62,
+   "end_s": 159.43,
+   "beats": 3,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.351
+  },
+  {
+   "start_s": 164.23,
+   "end_s": 164.84,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.328
+  },
+  {
+   "start_s": 167.25,
+   "end_s": 168.46,
+   "beats": 2,
+   "with_bass": [
+    "Fmaj7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.365
+  },
+  {
+   "start_s": 172.06,
+   "end_s": 172.66,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.383
+  },
+  {
+   "start_s": 173.27,
+   "end_s": 173.87,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.317
+  },
+  {
+   "start_s": 176.89,
+   "end_s": 178.68,
+   "beats": 3,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#",
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.346
+  },
+  {
+   "start_s": 183.51,
+   "end_s": 184.11,
+   "beats": 1,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.333
+  },
+  {
+   "start_s": 185.92,
+   "end_s": 186.53,
+   "beats": 1,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.35
+  },
+  {
+   "start_s": 191.33,
+   "end_s": 193.14,
+   "beats": 3,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.362
+  },
+  {
+   "start_s": 196.14,
+   "end_s": 197.37,
+   "beats": 2,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "D#",
+    "F"
+   ],
+   "mean_bass_reliability": 0.338
+  },
+  {
+   "start_s": 200.97,
+   "end_s": 203.38,
+   "beats": 4,
+   "with_bass": [
+    "Fm7"
+   ],
+   "without_bass": [
+    "A#7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.318
+  },
+  {
+   "start_s": 205.8,
+   "end_s": 207.61,
+   "beats": 3,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "A#maj7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.356
+  },
+  {
+   "start_s": 210.02,
+   "end_s": 211.23,
+   "beats": 2,
+   "with_bass": [
+    "F7"
+   ],
+   "without_bass": [
+    "Gm7"
+   ],
+   "bass_pitch_classes": [
+    "F"
+   ],
+   "mean_bass_reliability": 0.421
+  }
+ ],
+ "notes_compared": 269,
+ "notes_moved_gt_0.1": 112,
+ "notes_moved_full_tier": 31,
+ "mean_abs_delta": 0.13695539033457246,
+ "largest_moves": [
+  {
+   "id": 235,
+   "start_s": 169.26,
+   "end_s": 169.5,
+   "pitch": "F#3",
+   "chord_v1": 1.0,
+   "chord_v2": 0.038,
+   "delta": -0.962,
+   "chord_v1_dominant": "D",
+   "chord_v2_dominant": "Fmaj7"
+  },
+  {
+   "id": 97,
+   "start_s": 73.12,
+   "end_s": 73.28,
+   "pitch": "F#3",
+   "chord_v1": 1.0,
+   "chord_v2": 0.041,
+   "delta": -0.959,
+   "chord_v1_dominant": "Gmaj7",
+   "chord_v2_dominant": "Fsus2"
+  },
+  {
+   "id": 240,
+   "start_s": 173.28,
+   "end_s": 173.36,
+   "pitch": "G#3",
+   "chord_v1": 0.0,
+   "chord_v2": 0.935,
+   "delta": 0.935,
+   "chord_v1_dominant": "A#maj7",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 241,
+   "start_s": 173.38,
+   "end_s": 173.6,
+   "pitch": "A3",
+   "chord_v1": 1.0,
+   "chord_v2": 0.083,
+   "delta": -0.917,
+   "chord_v1_dominant": "A#maj7",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 238,
+   "start_s": 173.0,
+   "end_s": 173.06,
+   "pitch": "G#3",
+   "chord_v1": 0.0,
+   "chord_v2": 0.91,
+   "delta": 0.91,
+   "chord_v1_dominant": "A#maj7",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 239,
+   "start_s": 173.12,
+   "end_s": 173.26,
+   "pitch": "A3",
+   "chord_v1": 1.0,
+   "chord_v2": 0.1,
+   "delta": -0.9,
+   "chord_v1_dominant": "A#maj7",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 114,
+   "start_s": 85.46,
+   "end_s": 85.62,
+   "pitch": "G#4",
+   "chord_v1": 0.008,
+   "chord_v2": 0.828,
+   "delta": 0.82,
+   "chord_v1_dominant": "Gm7",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 15,
+   "start_s": 23.5,
+   "end_s": 23.6,
+   "pitch": "A3",
+   "chord_v1": 0.919,
+   "chord_v2": 0.11,
+   "delta": -0.809,
+   "chord_v1_dominant": "Dm",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 220,
+   "start_s": 155.38,
+   "end_s": 155.74,
+   "pitch": "D#4",
+   "chord_v1": 0.331,
+   "chord_v2": 0.992,
+   "delta": 0.662,
+   "chord_v1_dominant": "Dm7b5",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 203,
+   "start_s": 140.94,
+   "end_s": 141.24,
+   "pitch": "D#4",
+   "chord_v1": 0.34,
+   "chord_v2": 0.998,
+   "delta": 0.658,
+   "chord_v1_dominant": "Dm7b5",
+   "chord_v2_dominant": "F7"
+  },
+  {
+   "id": 264,
+   "start_s": 192.22,
+   "end_s": 192.3,
+   "pitch": "G#3",
+   "chord_v1": 0.196,
+   "chord_v2": 0.797,
+   "delta": 0.601,
+   "chord_v1_dominant": "A#maj7",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 43,
+   "start_s": 35.76,
+   "end_s": 35.82,
+   "pitch": "A3",
+   "chord_v1": 0.667,
+   "chord_v2": 0.126,
+   "delta": -0.541,
+   "chord_v1_dominant": "F5",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 85,
+   "start_s": 58.78,
+   "end_s": 59.62,
+   "pitch": "G#3",
+   "chord_v1": 0.828,
+   "chord_v2": 0.352,
+   "delta": -0.476,
+   "chord_v1_dominant": "Fm",
+   "chord_v2_dominant": "Fmaj7"
+  },
+  {
+   "id": 16,
+   "start_s": 23.62,
+   "end_s": 23.88,
+   "pitch": "A#3",
+   "chord_v1": 0.517,
+   "chord_v2": 0.992,
+   "delta": 0.475,
+   "chord_v1_dominant": "Dm",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 128,
+   "start_s": 96.58,
+   "end_s": 96.76,
+   "pitch": "G#4",
+   "chord_v1": 0.197,
+   "chord_v2": 0.662,
+   "delta": 0.465,
+   "chord_v1_dominant": "Dm7",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 95,
+   "start_s": 72.4,
+   "end_s": 72.88,
+   "pitch": "B3",
+   "chord_v1": 0.753,
+   "chord_v2": 0.293,
+   "delta": -0.46,
+   "chord_v1_dominant": "Dm7",
+   "chord_v2_dominant": "F"
+  },
+  {
+   "id": 84,
+   "start_s": 58.72,
+   "end_s": 58.76,
+   "pitch": "G3",
+   "chord_v1": 0.223,
+   "chord_v2": 0.678,
+   "delta": 0.455,
+   "chord_v1_dominant": "F#maj7",
+   "chord_v2_dominant": "Fmaj7"
+  },
+  {
+   "id": 231,
+   "start_s": 165.32,
+   "end_s": 165.38,
+   "pitch": "G#3",
+   "chord_v1": 1.0,
+   "chord_v2": 0.559,
+   "delta": -0.441,
+   "chord_v1_dominant": "Fm7",
+   "chord_v2_dominant": "F7"
+  },
+  {
+   "id": 205,
+   "start_s": 144.64,
+   "end_s": 145.38,
+   "pitch": "F#4",
+   "chord_v1": 0.532,
+   "chord_v2": 0.101,
+   "delta": -0.431,
+   "chord_v1_dominant": "Cdim",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 28,
+   "start_s": 29.2,
+   "end_s": 29.42,
+   "pitch": "G#4",
+   "chord_v1": 0.468,
+   "chord_v2": 0.891,
+   "delta": 0.423,
+   "chord_v1_dominant": "A#",
+   "chord_v2_dominant": "A#7"
+  },
+  {
+   "id": 159,
+   "start_s": 111.86,
+   "end_s": 111.98,
+   "pitch": "A#3",
+   "chord_v1": 0.793,
+   "chord_v2": 0.384,
+   "delta": -0.409,
+   "chord_v1_dominant": "Fm7",
+   "chord_v2_dominant": "F7"
+  },
+  {
+   "id": 260,
+   "start_s": 188.32,
+   "end_s": 188.48,
+   "pitch": "D#4",
+   "chord_v1": 0.264,
+   "chord_v2": 0.667,
+   "delta": 0.403,
+   "chord_v1_dominant": "F",
+   "chord_v2_dominant": "F7"
+  },
+  {
+   "id": 161,
+   "start_s": 112.08,
+   "end_s": 112.58,
+   "pitch": "A#3",
+   "chord_v1": 0.759,
+   "chord_v2": 0.36,
+   "delta": -0.4,
+   "chord_v1_dominant": "Fm7",
+   "chord_v2_dominant": "F7"
+  },
+  {
+   "id": 110,
+   "start_s": 83.08,
+   "end_s": 83.44,
+   "pitch": "G#4",
+   "chord_v1": 0.372,
+   "chord_v2": 0.768,
+   "delta": 0.396,
+   "chord_v1_dominant": "Fsus2/Csus4",
+   "chord_v2_dominant": "Fm7"
+  },
+  {
+   "id": 65,
+   "start_s": 47.0,
+   "end_s": 47.38,
+   "pitch": "G#3",
+   "chord_v1": 0.009,
+   "chord_v2": 0.383,
+   "delta": 0.374,
+   "chord_v1_dominant": "Gm7",
+   "chord_v2_dominant": "Fmaj7"
+  }
+ ]
+}

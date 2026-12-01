@@ -1,32 +1,27 @@
 """
-Axis 1 -- harmonic fit. The only Axis 1 algorithm in the backend; method id "chord_v1".
+Axis 1 -- harmonic fit. The only Axis 1 algorithm in the backend; method id "chord_v2".
 
-Are the notes the singer chose harmonically compatible with the accompaniment at the time
-they are sung? A self-contained numpy port of the configuration selected offline in
-ml/experiments/axis1_* (records: ml/experiments/axis1_backend_integration/):
+Are the notes the singer chose harmonically compatible with the accompaniment at the time they are sung?
 
-  chord evidence  experiment 4 "M1" (= experiment 3 Dchord_Bfb), no context prior
-  tier table      experiment 6 Table B (= experiment 2's table + six corrections)
-  uncertainty     experiment 6 model C (rule band + chord-identity spread, reported
-                  separately, never folded into one confidence number)
-  context         experiment 6/7 final rules D: PASSING, exact-return NEIGHBOR
-                  (+ optional prepared SUSPENSION, same-pitch ANTICIPATION), 0.35 s
+  chord inference  chord_hmm.py: cosine fit of the beat-segment CENS of `other` to 132 root-and-quality
+                   interpretations + pYIN bass evidence from the bass stem (bass.py) + forward-backward
+                   marginals with learned rotation-invariant transitions (configuration F_pyin at the
+                   intermediate operating point, docs/research/bass-aware-chord-inference/)
+  compatibility    each interpretation's own Table B row (chord_vocabulary.py); per segment
+                   H_t(n) = sum_i w_t(i) compat(n, chord_i), computed WITHOUT looking at any vocal note
+  notes            overlap-weighted mean of H over the segments a note spans, read at its pitch class
+  context          experiment 6/7 rules D: PASSING, exact-return NEIGHBOR, prepared SUSPENSION, same-pitch
+                   ANTICIPATION (0.35 s limit), reported separately as the context-adjusted value
+  uncertainty      model C rule band (sum_i w_i band_i, contains the point value by construction) and the
+                   chord-identity spread over interpretations with weight >= 0.1, never folded into one number
 
-Nothing here imports from ml/ or reads data/: production must not depend on experiment
-scripts or Git-ignored files. Bit-for-bit parity with the experiment code was checked by
-ml/experiments/axis1_backend_integration/parity_check.py (at the commit recorded there), and
-parity of this file with that version by ml/experiments/backend_consolidation/axis1_parity.py.
+The note score is the *expected ordinal tier* of the sung pitch class (T1 chord tone 1, T2 stable extension
+2/3, T3 tension 1/3, T4 clash 0). It is a theory-derived ordinal index, NOT a validated percentage and NOT a
+perceptual judgement. Chord identity is estimated from the accompaniment only; the vocal pitch never decides
+which chord is present, so the score cannot search for a chord that makes the sung note fit.
 
-What the output is, and is not
-------------------------------
-The note score is the *expected ordinal tier* of the sung pitch class under the estimated
-chord distribution of the accompaniment (T1 chord tone 1, T2 stable extension 2/3, T3
-tension 1/3, T4 clash 0). It is a theory-derived ordinal index, NOT a validated percentage
-and NOT a perceptual judgement: no listener data has been collected. It is not key
-compliance, not a test of whether the note is literally present in the accompaniment, and
-not a comparison with the original melody. Chord identity is estimated from the
-accompaniment chroma only; the vocal pitch is never used to decide which chord is present,
-so the score cannot search for a chord that makes the sung note fit.
+Replaced on 2026-12-01: chord_v1 (Pearson excess-fit weights over 112 sets, gamma gate, tau = 0.02
+low-evidence softmax); recoverable at revision dcdc67e8. Nothing here imports from ml/ or reads data/.
 """
 
 from __future__ import annotations
@@ -36,101 +31,30 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+import chord_hmm as CH
+from bass import (BASS_FMAX_HZ, BASS_FMIN_HZ, BASS_FRAME, BASS_HOP, BASS_SR, BASS_VOICED_PROB_MIN, BassTrack,
+                  aggregate_longest)
+from chord_evidence import GAMMA, KAPPA, beat_segments, excess_fit, segment_mean_chroma
+from chord_vocabulary import (INTERP_NAMES, INTERPRETATIONS, NI, PC_NAMES, QUALITIES, ROOT, SETS, TIER_VALUES)
 
-METHOD_ID = "chord_v1"
-METHOD_VERSION = "1.0.0-provisional"
+METHOD_ID = "chord_v2"
+METHOD_VERSION = "2.0.0-provisional"
 
-PC_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+STATUS_SCORED = "SCORED"
+STATUS_INSUFF = "INSUFFICIENT"                 # every overlapped segment has uninformative chroma
+STATUS_NO_REFERENCE = "NO_HARMONIC_REFERENCE"  # no trusted accompaniment, or no local reference around the note
 
-# ---------------------------------------------------------------- vocabulary
-#
-# Order matters: the merged-set vocabulary is built by iterating quality in this
-# order, then root 0..11, keeping the first occurrence of each pitch set. That
-# reproduces experiment 2's 112 sets and their member order exactly.
-QUALITIES: Dict[str, Tuple[int, ...]] = {
-    "maj": (0, 4, 7), "min": (0, 3, 7), "dim": (0, 3, 6), "aug": (0, 4, 8),
-    "sus2": (0, 2, 7), "sus4": (0, 5, 7), "power": (0, 7),
-    "dom7": (0, 4, 7, 10), "maj7": (0, 4, 7, 11), "min7": (0, 3, 7, 10), "hdim7": (0, 3, 6, 10),
-}
-QUALITY_SUFFIX = {"maj": "", "min": "m", "dim": "dim", "aug": "+", "sus2": "sus2", "sus4": "sus4", "power": "5",
-                  "dom7": "7", "maj7": "maj7", "min7": "m7", "hdim7": "m7b5"}
-
-# Tier value per tier index: T1 chord tone, T2 stable extension, T3 tension usable
-# with context, T4 clash without stylistic licence. Linear ordinal spacing; the
-# spacing is a modelling choice that has not been calibrated against listeners.
-TIER_VALUES = np.array([1.0, 2.0 / 3.0, 1.0 / 3.0, 0.0])
-TIER_NAMES = ("T1", "T2", "T3", "T4")
-
-# Table B: tier index for each interval 0..11 above the root (experiment 6,
-# compat_rules.B_IDX). It equals experiment 2's table A except six cells moved to
-# the nearest bound of their chord-scale-theory range:
-#   b5/#11 over maj, sus2, sus4, power  T4 -> T3   (experiment 7 supports maj on
-#                                                   POP909; the others are untested)
-#   11 and b13 over dim                  T3 -> T2   (thin evidence)
-# Experiment 7's four mechanically-passing tier changes were rejected and are NOT here.
-TABLE_B: Dict[str, Tuple[int, ...]] = {
-    "maj":   (0, 3, 1, 2, 0, 2, 2, 0, 3, 1, 2, 1),
-    "min":   (0, 3, 1, 0, 3, 1, 2, 0, 2, 2, 1, 2),
-    "dim":   (0, 3, 2, 0, 3, 1, 0, 3, 1, 1, 1, 3),
-    "aug":   (0, 3, 1, 3, 0, 3, 1, 3, 0, 3, 1, 2),
-    "sus2":  (0, 3, 0, 2, 1, 1, 2, 0, 3, 1, 1, 2),
-    "sus4":  (0, 3, 1, 2, 2, 0, 2, 0, 3, 1, 1, 2),
-    "power": (0, 3, 1, 1, 1, 1, 2, 0, 2, 2, 1, 2),
-    "dom7":  (0, 2, 1, 2, 0, 2, 2, 0, 2, 1, 0, 3),
-    "maj7":  (0, 3, 1, 2, 0, 2, 1, 0, 3, 1, 3, 0),
-    "min7":  (0, 3, 1, 0, 3, 1, 2, 0, 2, 1, 0, 3),
-    "hdim7": (0, 2, 1, 0, 3, 1, 0, 3, 1, 3, 0, 3),
-}
-
-# Model C rule band: (most generous, harshest) tier index per interval over every
-# chord-scale reading of the quality (experiment 6, compat_rules.BAND). A wide
-# band marks a cell whose tier depends on harmonic function, mode or style, which
-# a static table cannot know.
-RULE_BAND: Dict[str, Tuple[Tuple[int, ...], Tuple[int, ...]]] = {
-    "maj":   ((0, 2, 1, 2, 0, 2, 1, 0, 2, 1, 1, 1), (0, 3, 3, 2, 0, 3, 2, 0, 3, 3, 2, 3)),
-    "min":   ((0, 2, 1, 0, 3, 1, 2, 0, 2, 1, 1, 1), (0, 3, 3, 0, 3, 1, 2, 0, 3, 3, 3, 3)),
-    "dim":   ((0, 2, 1, 0, 3, 1, 0, 3, 1, 1, 1, 1), (0, 3, 3, 0, 3, 1, 0, 3, 1, 3, 3, 3)),
-    "aug":   ((0, 2, 1, 1, 0, 2, 1, 3, 0, 2, 1, 1), (0, 3, 3, 3, 0, 3, 3, 3, 0, 3, 3, 3)),
-    "sus2":  ((0, 3, 0, 2, 1, 1, 1, 0, 2, 1, 1, 1), (0, 3, 0, 2, 3, 3, 2, 0, 3, 3, 2, 3)),
-    "sus4":  ((0, 2, 1, 1, 2, 0, 2, 0, 2, 1, 1, 1), (0, 3, 3, 2, 3, 0, 2, 0, 3, 3, 2, 3)),
-    "power": ((0, 2, 1, 1, 1, 1, 1, 0, 2, 1, 1, 1), (0, 3, 3, 2, 3, 3, 2, 0, 3, 3, 2, 3)),
-    "dom7":  ((0, 2, 1, 2, 0, 2, 1, 0, 2, 1, 0, 3), (0, 3, 3, 2, 0, 3, 2, 0, 3, 3, 0, 3)),
-    "maj7":  ((0, 3, 1, 2, 0, 2, 1, 0, 3, 1, 3, 0), (0, 3, 1, 2, 0, 3, 2, 0, 3, 1, 3, 0)),
-    "min7":  ((0, 2, 1, 0, 3, 1, 2, 0, 2, 1, 0, 3), (0, 3, 3, 0, 3, 1, 2, 0, 3, 3, 0, 3)),
-    "hdim7": ((0, 2, 1, 0, 3, 1, 0, 3, 1, 3, 0, 3), (0, 3, 3, 0, 3, 1, 0, 3, 1, 3, 0, 3)),
-}
-
-for _q, _iv in QUALITIES.items():
-    assert all(TABLE_B[_q][i] == 0 for i in _iv), f"chord tones of {_q} must be T1"
-    assert sum(1 for t in TABLE_B[_q] if t == 0) == len(_iv), f"only chord tones of {_q} may be T1"
-    _best, _worst = RULE_BAND[_q]
-    assert all(b <= p <= w for b, p, w in zip(_best, TABLE_B[_q], _worst)), f"Table B outside its band for {_q}"
-
-# ---------------------------------------------------------------- evidence constants
-#
-# Excess fit c = r - m, where r is the Pearson correlation of a segment's chroma
-# with a binary chord template and m is the median, over 200 fixed pitch-class
-# permutations of the same chroma, of the best fit any template achieves. Raw
-# correlation and softmax posteriors are confident on noise; excess fit is not
-# (experiment 3), and it is the only calibrated-looking confidence signal measured
-# against real labels (experiment 5: AUROC 0.79; softmax posterior 0.61).
-N_PERM = 200
-PERM_SEED_BASE = 20261128          # permutation i uses default_rng(PERM_SEED_BASE + i)
-GAMMA = 0.10                       # excess fit needed for a chord to be eligible
-KAPPA = 0.013909029140657012       # chroma informativeness below which the segment abstains
-TAU = 0.02                         # softmax temperature over Pearson fit in LOW_EVIDENCE segments
-EVIDENCE_CHUNK = 400               # rows per evidence matmul (kept for bitwise parity)
-NO_BEATS_GRID_S = 0.5              # segment length when fewer than 2 beats are tracked
-
-# A hypothesis enters the chord-identity spread when its weight is at least this.
-IDENTITY_MIN_WEIGHT = 0.1
-# If none reaches it (a diffuse LOW_EVIDENCE distribution), the spread is taken over
-# the top-N hypotheses instead and the segment is flagged `identity_diffuse`. This
-# fallback is a backend decision, not an experimental result.
-IDENTITY_DIFFUSE_TOP_N = 5
-
-STATUS_CHORD, STATUS_LOW, STATUS_INSUFF = "CHORD", "LOW_EVIDENCE", "INSUFFICIENT"
-STATUS_NO_REFERENCE = "NO_HARMONIC_REFERENCE"
+# Reporting threshold for "reliable bass" shares in summaries and the chord timeline (the bass enters the
+# model continuously through q; this threshold is only for describing it).
+BASS_RELIABLE_Q = 0.5
+# Integration correction (2026-12-01; docs/research/backend-finalization/implementation_summary.md): CENS of a
+# digitally silent or near-silent `other` stem is not flat (normalization of near-zero frames), so silent
+# stretches looked informative and received spurious chords. A segment whose mean 60-4000 Hz accompaniment
+# band amplitude is below this fraction of the song's median frame amplitude (-40 dB, the same ratio as
+# accompaniment.LEVEL_ABSENT) has no harmonic reference and abstains.
+SILENT_SEGMENT_LEVEL = 0.01
+# Number of interpretations listed per segment in the diagnostic chord timeline.
+TIMELINE_TOP_N = 5
 
 # ---------------------------------------------------------------- context constants (experiment 6/7 rules D)
 CTX_CANDIDATE_BELOW = 0.5          # only notes with instantaneous H below this can be lifted
@@ -150,199 +74,6 @@ TEMPO_TYPICAL_BPM = (70.0, 170.0)  # outside -> possible tempo-octave error
 TUNING_NEAR_QUARTER_TONE_CENTS = 40.0
 CORE_DEVIATION_AMBIGUOUS_CENTS = 40.0
 
-
-# ================================================================ vocabulary
-
-
-@dataclass(frozen=True)
-class ChordVocabulary:
-    names: List[str]
-    members: List[List[Tuple[str, int]]]      # (quality, root) interpretations of each pitch set
-    binary: np.ndarray                         # (K, 12) unit-norm binary templates
-    tiers: np.ndarray                          # (K, 12) Table B values, mean over interpretations
-    band_lo: np.ndarray                        # (K, 12) harshest band value (min over interpretations)
-    band_hi: np.ndarray                        # (K, 12) most generous band value (max over interpretations)
-    interp_points: List[np.ndarray]            # per set: (n_interp, 12) Table B values per interpretation
-
-    @property
-    def K(self) -> int:
-        return len(self.names)
-
-
-def _rotate(values_by_interval: np.ndarray, root: int) -> np.ndarray:
-    v = np.zeros(12)
-    v[(root + np.arange(12)) % 12] = values_by_interval
-    return v
-
-
-def build_vocabulary() -> ChordVocabulary:
-    by_set: Dict[frozenset, List[Tuple[str, int]]] = {}
-    order: List[frozenset] = []
-    for q, ivs in QUALITIES.items():
-        for r in range(12):
-            s = frozenset((r + i) % 12 for i in ivs)
-            if s not in by_set:
-                by_set[s] = []
-                order.append(s)
-            by_set[s].append((q, r))
-    names, members, B, T, LO, HI, pts_all = [], [], [], [], [], [], []
-    for s in order:
-        m = by_set[s]
-        names.append("/".join(f"{PC_NAMES[r]}{QUALITY_SUFFIX[q]}" for q, r in m))
-        members.append(m)
-        b = np.zeros(12)
-        b[list(s)] = 1.0
-        B.append(b / np.linalg.norm(b))
-        pts = np.array([_rotate(TIER_VALUES[np.array(TABLE_B[q])], r) for q, r in m])
-        lo = np.array([_rotate(TIER_VALUES[np.array(RULE_BAND[q][1])], r) for q, r in m])
-        hi = np.array([_rotate(TIER_VALUES[np.array(RULE_BAND[q][0])], r) for q, r in m])
-        T.append(pts.mean(axis=0))
-        LO.append(lo.min(axis=0))
-        HI.append(hi.max(axis=0))
-        pts_all.append(pts)
-    return ChordVocabulary(names, members, np.array(B), np.array(T), np.array(LO), np.array(HI), pts_all)
-
-
-VOCAB = build_vocabulary()
-K = VOCAB.K
-assert K == 112, K
-
-PERMS = np.array([np.random.default_rng(PERM_SEED_BASE + i).permutation(12) for i in range(N_PERM)])
-_Tc = VOCAB.binary - VOCAB.binary.mean(axis=1, keepdims=True)
-_Tn = np.linalg.norm(_Tc, axis=1)
-# r(pi(v), T) == r(v, pi^-1(T)): permute the templates once rather than every segment.
-_inv = np.argsort(PERMS, axis=1)
-_TcP = _Tc[:, _inv].transpose(1, 0, 2)               # (P, K, 12)
-_FLAT = _TcP.reshape(-1, 12).T                       # (12, P*K)
-_DENOM = np.tile(_Tn, N_PERM)
-
-
-# ================================================================ beat segments
-
-
-def beat_segments(frame_times: np.ndarray, beat_times: np.ndarray) -> np.ndarray:
-    """
-    Segment edges (seconds) covering the whole chromagram.
-
-    Tracked beats are used where they exist; outside the tracked span the grid is
-    extrapolated at the median inter-beat interval. With fewer than two beats a
-    fixed 0.5 s grid is used. Extrapolated segments are reported in diagnostics,
-    never presented as tracked.
-    """
-    t0, t1 = float(frame_times[0]), float(frame_times[-1]) + 1e-6
-    b = np.asarray(beat_times, dtype=float)
-    b = b[(b > t0) & (b < t1)]
-    if b.size < 2:
-        return np.arange(t0, t1 + NO_BEATS_GRID_S, NO_BEATS_GRID_S)
-    med = float(np.median(np.diff(b)))
-    pre = np.arange(b[0] - med, t0 - med, -med)[::-1]
-    post = np.arange(b[-1] + med, t1 + med, med)
-    edges = np.concatenate([pre, b, post])
-    edges = np.concatenate([[t0], edges[(edges > t0) & (edges < t1)], [t1]])
-    return np.unique(edges)
-
-
-def segment_mean_chroma(chroma: np.ndarray, frame_times: np.ndarray, edges: np.ndarray) -> np.ndarray:
-    """chroma (12, n_frames) -> (n_segments, 12) mean over frames inside each segment."""
-    idx = np.searchsorted(edges, frame_times, side="right") - 1
-    idx = np.clip(idx, 0, len(edges) - 2)
-    n = len(edges) - 1
-    sums = np.zeros((n, 12))
-    np.add.at(sums, idx, chroma.T)
-    cnt = np.bincount(idx, minlength=n).astype(float)
-    out = np.zeros((n, 12))
-    ok = cnt > 0
-    out[ok] = sums[ok] / cnt[ok, None]
-    for j in np.flatnonzero(~ok):                    # segment shorter than a hop: nearest frame
-        c = 0.5 * (edges[j] + edges[j + 1])
-        out[j] = chroma[:, int(np.clip(np.searchsorted(frame_times, c), 0, chroma.shape[1] - 1))]
-    return out
-
-
-# ================================================================ evidence and chord weights
-
-
-@dataclass
-class SegmentState:
-    v: np.ndarray            # (n, 12) segment chroma
-    r: np.ndarray            # (n, K) Pearson fit
-    m: np.ndarray            # (n,) permutation-null median best fit
-    c: np.ndarray            # (n, K) excess fit r - m
-    Ic: np.ndarray           # (n,) chroma informativeness, 1 - normalized entropy
-    S: np.ndarray            # (n, K) eligible (c >= GAMMA)
-    status: np.ndarray       # (n,) object array of status strings
-    weights: np.ndarray      # (n, K) chord weights; NaN rows where INSUFFICIENT
-    margin: np.ndarray       # (n,) best minus second-best Pearson fit
-
-
-def informativeness(v: np.ndarray) -> np.ndarray:
-    p = v / np.clip(v.sum(axis=1, keepdims=True), 1e-300, None)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        h = -np.where(p > 0, p * np.log(p), 0.0).sum(axis=1)
-    return 1.0 - h / np.log(12.0)
-
-
-def chord_evidence(v: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(n, 12) segment chroma -> (Pearson fit r (n, K), null median m (n,), informativeness Ic (n,))."""
-    v = np.asarray(v, dtype=float)
-    n = v.shape[0]
-    vc = v - v.mean(axis=1, keepdims=True)
-    vn = np.linalg.norm(vc, axis=1)
-    with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
-        r = np.nan_to_num((vc @ _Tc.T) / (vn[:, None] * _Tn[None, :]))
-    m = np.empty(n)
-    for a in range(0, n, EVIDENCE_CHUNK):
-        b = min(n, a + EVIDENCE_CHUNK)
-        with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
-            rn = np.nan_to_num((vc[a:b] @ _FLAT) / (vn[a:b, None] * _DENOM[None, :]))
-        rmax = rn.reshape(b - a, N_PERM, K).max(axis=2)
-        rmax.sort(axis=1)
-        m[a:b] = np.median(rmax, axis=1)
-    return r, m, informativeness(v)
-
-
-def segment_state(v: np.ndarray) -> SegmentState:
-    r, m, Ic = chord_evidence(v)
-    c = r - m[:, None]
-    S = c >= GAMMA
-    has = S.any(axis=1)
-    status = np.where(has, STATUS_CHORD, np.where(Ic >= KAPPA, STATUS_LOW, STATUS_INSUFF)).astype(object)
-    n = r.shape[0]
-    W = np.full((n, K), np.nan)
-    ch = has
-    if ch.any():
-        x = np.where(S[ch], np.maximum(c[ch], 0.0), 0.0)
-        W[ch] = x / np.clip(x.sum(axis=1, keepdims=True), 1e-300, None)
-    lo = (~has) & (Ic >= KAPPA)
-    if lo.any():
-        z = r[lo] / TAU
-        z -= z.max(axis=1, keepdims=True)
-        e = np.exp(z)
-        W[lo] = e / e.sum(axis=1, keepdims=True)
-    rs = np.sort(r, axis=1)
-    return SegmentState(np.asarray(v, float), r, m, c, Ic, S, status, W, rs[:, -1] - rs[:, -2])
-
-
-def segment_compatibility(st: SegmentState) -> Dict[str, np.ndarray]:
-    """Per-segment (n, 12) point H, rule band lo/hi and chord-identity spread. NaN rows abstain."""
-    W = st.weights
-    valid = ~np.isnan(W[:, 0])
-    Wz = np.nan_to_num(W)
-    H = Wz @ VOCAB.tiers
-    lo = Wz @ VOCAB.band_lo
-    hi = Wz @ VOCAB.band_hi
-    spread = np.zeros_like(H)
-    diffuse = np.zeros(W.shape[0], dtype=bool)
-    for j in np.flatnonzero(valid):
-        strong = np.flatnonzero(W[j] >= IDENTITY_MIN_WEIGHT)
-        if strong.size == 0:
-            strong = np.argsort(-W[j], kind="stable")[:IDENTITY_DIFFUSE_TOP_N]
-            diffuse[j] = True
-        pts = np.concatenate([VOCAB.interp_points[k] for k in strong], axis=0)
-        spread[j] = pts.max(axis=0) - pts.min(axis=0)
-    for a in (H, lo, hi, spread):
-        a[~valid] = np.nan
-    return {"H": H, "lo": lo, "hi": hi, "spread": spread, "diffuse": diffuse, "valid": valid}
 
 
 # ================================================================ note aggregation
@@ -537,15 +268,9 @@ def beat_diagnostics(frame_times: np.ndarray, beat_times: np.ndarray, tempo_bpm:
 def tuning_diagnostics(tuning_cents: float, core_cents: Optional[np.ndarray], durations: np.ndarray) -> Dict[str, Any]:
     """
     Pitch-class assignment is ambiguous when the reference grid sits near a
-    quarter tone (+-50 c) from A440 or when the sung notes sit near +-50 c from
+    quarter tone (+-50 c) from A440 (the estimate can wrap, relabelling chroma, bass
+    and vocal together by a semitone) or when the sung notes sit near +-50 c from
     the tuning-corrected grid.
-
-    Known production issue (ml/experiments/axis1_synthetic_audio_validation/
-    repro_tuning_units.py): harmony.build_harmonic_context passes the semitone-unit
-    estimate to chroma_cens, whose 36-bin CQT reads it in 1/3-semitone units, so the
-    chroma receives only 1/3 of the correction while note segmentation receives all
-    of it. Large |offset| therefore also means chroma leakage into neighbouring
-    pitch classes; `near_quarter_tone` flags that case too.
     """
     out: Dict[str, Any] = {"tuning_offset_cents": float(tuning_cents),
                            "near_quarter_tone": bool(abs(tuning_cents) >= TUNING_NEAR_QUARTER_TONE_CENTS)}
@@ -585,43 +310,6 @@ def _tier_reason(h: float) -> str:
     return "T4_CLASH"
 
 
-def _dominant_chord(state: "SegmentState", j: int) -> Optional[Dict[str, Any]]:
-    """Top chord hypothesis of the beat segment covering most of the note (reporting only)."""
-    if j < 0 or not np.isfinite(state.weights[j][0]):
-        return None
-    k = int(np.argsort(-state.weights[j], kind="stable")[0])
-    return {"chord": VOCAB.names[k], "weight": _f(state.weights[j][k]), "segment_status": str(state.status[j])}
-
-
-def chord_timeline(salience: np.ndarray, frame_times: np.ndarray, beat_times: np.ndarray, top_n: int = 3) -> List[Dict[str, Any]]:
-    """
-    Per beat segment: span, tracked or extrapolated beat grid, evidence status and the top
-    chord hypotheses with their weights. Diagnostic output; derived from the accompaniment
-    chroma only, exactly as score_chord_v1 sees it.
-    """
-    salience = np.asarray(salience, dtype=float)
-    frame_times = np.asarray(frame_times, dtype=float)
-    beat_times = np.asarray(beat_times, dtype=float)
-    if salience.ndim != 2 or salience.shape[1] == 0 or not np.all(np.isfinite(salience)):
-        return []
-    edges = beat_segments(frame_times, beat_times)
-    st = segment_state(segment_mean_chroma(salience, frame_times, edges))
-    out: List[Dict[str, Any]] = []
-    for j in range(len(edges) - 1):
-        W = st.weights[j]
-        top = []
-        if np.isfinite(W[0]):
-            for k in np.argsort(-W, kind="stable")[:top_n]:
-                top.append({"chord": VOCAB.names[k], "weight": _f(W[k]), "pearson_fit": _f(st.r[j, k]),
-                            "excess_fit": _f(st.c[j, k]), "eligible": bool(st.S[j, k])})
-        tracked = bool(beat_times.size >= 2 and edges[j] >= beat_times[0] - 1e-9 and edges[j + 1] <= beat_times[-1] + 1e-9)
-        out.append({"start_s": _f(edges[j]), "end_s": _f(edges[j + 1]), "beat_grid": "tracked" if tracked else "extrapolated",
-                    "status": str(st.status[j]), "fit_margin": _f(st.margin[j]), "top": top,
-                    "weight_kind": ("excess-fit share" if st.status[j] == STATUS_CHORD else
-                                    "softmax(fit/0.02) weight, NOT a probability" if st.status[j] == STATUS_LOW else None)})
-    return out
-
-
 def _wmean(v: np.ndarray, w: np.ndarray) -> Optional[float]:
     ok = np.isfinite(v) & np.isfinite(w)
     if not ok.any() or w[ok].sum() <= 0:
@@ -629,19 +317,126 @@ def _wmean(v: np.ndarray, w: np.ndarray) -> Optional[float]:
     return float(np.sum(v[ok] * w[ok]) / np.sum(w[ok]))
 
 
+def _interp(i: int) -> Dict[str, Any]:
+    q, r = INTERPRETATIONS[i]
+    return {"chord": INTERP_NAMES[i], "root": PC_NAMES[r], "quality": q}
+
+
+def _segment_chord(ci: "CH.ChordInference", j: int) -> Optional[Dict[str, Any]]:
+    """Top interpretation of segment j with its relative weight and the weight of its root (reporting only)."""
+    if j < 0 or ci.abstained[j]:
+        return None
+    i = int(np.argsort(-ci.weights[j], kind="stable")[0])
+    q = float(ci.bass_q[j])
+    return {**_interp(i), "weight": _f(ci.weights[j, i]), "root_weight": _f(ci.root_weights[j, ROOT[i]]),
+            "bass_pitch_class": PC_NAMES[int(np.argmax(ci.bass_b[j]))] if q > 0 else None, "bass_reliability": q}
+
+
+def _bass_role(ci: "CH.ChordInference", j: int) -> Optional[str]:
+    """Relation of a reliable segment bass to the segment's top interpretation: root / chord_tone / non_chord."""
+    if ci.abstained[j] or ci.bass_q[j] < BASS_RELIABLE_Q:
+        return None
+    i = int(np.argsort(-ci.weights[j], kind="stable")[0])
+    q, r = INTERPRETATIONS[i]
+    iv = (int(np.argmax(ci.bass_b[j])) - r) % 12
+    return "root" if iv == 0 else "chord_tone" if iv in QUALITIES[q] else "non_chord"
+
+
+def chord_timeline(ci: "CH.ChordInference", edges: np.ndarray, beat_times: np.ndarray, detail: bool = False,
+                   evidence: Optional[Tuple[np.ndarray, np.ndarray]] = None) -> List[Dict[str, Any]]:
+    """
+    Per beat segment: span, tracked or extrapolated grid, whether it is scored, the top interpretation and its
+    root weight, and the bass reading. `detail` adds the top interpretations with their acoustic cosine and
+    bass log-likelihood, the chroma informativeness and the excess-fit evidence diagnostic. Weights are
+    relative harmonic plausibilities, not probabilities.
+    """
+    out: List[Dict[str, Any]] = []
+    b_in = beat_times[(beat_times > edges[0]) & (beat_times < edges[-1])] if beat_times.size else beat_times
+    for j in range(len(edges) - 1):
+        tracked = bool(b_in.size >= 2 and edges[j] >= b_in[0] - 1e-9 and edges[j + 1] <= b_in[-1] + 1e-9)
+        q = float(ci.bass_q[j])
+        top = _segment_chord(ci, j)
+        rec: Dict[str, Any] = {
+            "start_s": _f(edges[j]), "end_s": _f(edges[j + 1]), "beat_grid": "tracked" if tracked else "extrapolated",
+            "scored": bool(not ci.abstained[j]),
+            "top": None if top is None else {k: top[k] for k in ("chord", "root", "quality", "weight", "root_weight")},
+            "bass": {"pitch_class": PC_NAMES[int(np.argmax(ci.bass_b[j]))] if q > 0 else None, "reliability": q},
+        }
+        if detail:
+            rec["informativeness"] = _f(ci.informativeness[j])
+            if not ci.abstained[j]:
+                rec["top_interpretations"] = [
+                    {**_interp(int(i)), "weight": _f(ci.weights[j, i]), "cosine": _f(ci.cosine[j, i]),
+                     "bass_loglik": _f(ci.bass_ll[j, i])}
+                    for i in np.argsort(-ci.weights[j], kind="stable")[:TIMELINE_TOP_N]]
+                rw = ci.root_weights[j]
+                rec["top_roots"] = [{"root": PC_NAMES[int(r)], "weight": _f(rw[r])} for r in np.argsort(-rw, kind="stable")[:3]]
+            if evidence is not None:
+                c = evidence[0][j]
+                kbest = int(np.argmax(c))
+                rec["excess_fit_best"] = {"set": SETS.names[kbest], "excess_fit": _f(c[kbest]), "pearson_fit": _f(evidence[1][j, kbest]),
+                                          "passes_gamma": bool(c[kbest] >= GAMMA)}
+        out.append(rec)
+    return out
+
+
 INTERPRETATION = (
     "Ordinal index in [0, 1]: duration-weighted expected tier of each sung pitch class under the "
-    "chords estimated from the accompaniment (1 chord tone, 2/3 stable extension, 1/3 tension, "
+    "chords estimated from the accompaniment and bass (1 chord tone, 2/3 stable extension, 1/3 tension, "
     "0 clash). Theory-derived and not listener-validated; not a percentage; a low value is not by "
     "itself evidence of a mistake; never combine with intonation."
 )
 
 
-def score_chord_v1(
+def silent_segments(band_energy: Optional[np.ndarray], frame_times: np.ndarray, edges: np.ndarray) -> np.ndarray:
+    """(n_segments,) True where the accompaniment band amplitude is below SILENT_SEGMENT_LEVEL of the song median."""
+    n = len(edges) - 1
+    if band_energy is None or np.size(band_energy) == 0:
+        return np.zeros(n, dtype=bool)
+    e = np.asarray(band_energy, dtype=float)
+    k = min(e.size, frame_times.size)
+    e, t = e[:k], frame_times[:k]
+    ref = float(np.median(e[e > 0])) if np.any(e > 0) else 0.0
+    if ref <= 0:
+        return np.ones(n, dtype=bool)
+    idx = np.clip(np.searchsorted(edges, t, side="right") - 1, 0, n - 1)
+    sums = np.bincount(idx, weights=e, minlength=n)
+    cnt = np.bincount(idx, minlength=n)
+    mean = np.where(cnt > 0, sums / np.maximum(cnt, 1), np.nan)
+    with np.errstate(invalid="ignore"):
+        level = np.sqrt(mean / ref)
+    return np.where(np.isfinite(level), level < SILENT_SEGMENT_LEVEL, False)
+
+
+def _config() -> Dict[str, Any]:
+    return {
+        "method": METHOD_ID, "version": METHOD_VERSION,
+        "chord_inference": "cosine(beat CENS of `other`, 132 interpretations)/tau + beta * bass log-likelihood; "
+                           "forward-backward marginals with learned rotation-invariant transitions",
+        "cosine_tau": CH.COSINE_TAU, "bass_beta": CH.BASS_BETA, "bass_root_p": CH.BASS_ROOT_P,
+        "bass_nonchord_p": CH.BASS_NONCHORD_P, "p_stay": CH.P_STAY, "kappa": KAPPA,
+        "silent_segment_level": SILENT_SEGMENT_LEVEL,
+        "interpretations": NI, "qualities": list(QUALITIES), "tier_table": "B (experiment 6)", "tier_values": TIER_VALUES.tolist(),
+        "transitions": CH.transitions_info(),
+        "bass_extractor": {"method": "librosa.pyin", "sample_rate": BASS_SR, "fmin_hz": BASS_FMIN_HZ, "fmax_hz": BASS_FMAX_HZ,
+                           "frame_length": BASS_FRAME, "hop_length": BASS_HOP, "voiced_prob_min": BASS_VOICED_PROB_MIN,
+                           "aggregation": "longest contiguous same-pitch-class run per beat segment; q = run share"},
+        "identity_spread_min_weight": CH.IDENTITY_MIN_WEIGHT, "identity_diffuse_top_n": CH.IDENTITY_DIFFUSE_TOP_N,
+        "research_configuration": "F_pyin @ intermediate (MSE) operating point, "
+                                  "ml/experiments/axis1_bass_aware_inference/results/frozen_audio.json",
+        "excluded_by_design": ["key prior", "chord-quality frequency prior", "repetition prior (M3r)",
+                               "bass-informed transitions", "sharp operating point", "Viterbi decoding",
+                               "Pearson / excess-fit chord weighting (retired chord_v1)", "D_key",
+                               "STEP_RESOLUTION", "CROSSES_CHANGE", "ESCAPE", "APPOGGIATURA"],
+    }
+
+
+def score_harmonic_fit(
     segments: Sequence[Dict[str, Any]],
     salience: np.ndarray,
     frame_times: np.ndarray,
     beat_times: np.ndarray,
+    bass_track: BassTrack,
     *,
     tempo_bpm: float = 0.0,
     tuning_cents: float = 0.0,
@@ -651,13 +446,16 @@ def score_chord_v1(
     reference_reason: Optional[str] = None,
     chroma_version: Optional[str] = None,
     note_reference_mask: Optional[Sequence[bool]] = None,
+    accompaniment_band_energy: Optional[np.ndarray] = None,
+    return_arrays: bool = False,
 ) -> Dict[str, Any]:
     """
-    Score production note segments (list of dicts with start, end, pitch_class,
-    target_note, duration_s; core_median_cents optional) against CENS chroma.
+    Score note segments (dicts with start, end, pitch_class, target_note, duration_s; core_median_cents
+    optional) against the accompaniment. `bass_track` is the pYIN track of the bass stem on the same tuning.
 
-    Does NOT mutate `segments`. Returns a JSON-safe dict with `summary`, `notes`,
-    `diagnostics`, `config`. Every float is finite or None.
+    Does NOT mutate `segments`. Returns a JSON-safe dict with `summary`, `notes`, `chord_timeline`,
+    `diagnostics`, `config` (every float finite or None); with `return_arrays`, also `arrays` (numpy, for
+    parity checks only -- strip before serializing).
     """
     n = len(segments)
     order = np.argsort(np.array([float(s["start"]) for s in segments]), kind="stable") if n else np.zeros(0, int)
@@ -669,26 +467,13 @@ def score_chord_v1(
     if n and not np.array_equal(midi % 12, pc):
         raise ValueError("segment pitch_class disagrees with target_note % 12")
     dur = np.clip(en - st, 0.0, None)
-    core = np.array([float(s.get("core_median_cents", np.nan)) for s in segs], dtype=float) if n else np.zeros(0)
+    core = np.array([np.nan if s.get("core_median_cents") is None else float(s["core_median_cents"]) for s in segs], dtype=float) if n else np.zeros(0)
 
     salience = np.asarray(salience, dtype=float)
     frame_times = np.asarray(frame_times, dtype=float)
     beat_times = np.asarray(beat_times, dtype=float)
     finite_chroma = salience.ndim == 2 and salience.shape[0] == 12 and salience.shape[1] > 0 and np.all(np.isfinite(salience))
-
-    cfg_out = {
-        "method": METHOD_ID, "version": METHOD_VERSION,
-        "chord_evidence": "excess fit over a 200-permutation null (experiment 4 M1 / Dchord_Bfb), no context prior",
-        "gamma": GAMMA, "kappa": KAPPA, "low_evidence_softmax_tau": TAU, "n_permutations": N_PERM,
-        "permutation_seed_base": PERM_SEED_BASE, "vocabulary_sets": K, "qualities": list(QUALITIES),
-        "tier_table": "B (experiment 6)", "tier_values": TIER_VALUES.tolist(),
-        "identity_spread_min_weight": IDENTITY_MIN_WEIGHT, "identity_diffuse_top_n": IDENTITY_DIFFUSE_TOP_N,
-        "context": context.as_dict(),
-        "chroma_version": chroma_version,
-        "excluded_by_design": ["repetition prior (M3r)", "key prior", "D_key", "chroma blend", "experiment 2 posterior scoring",
-                               "STEP_RESOLUTION", "CROSSES_CHANGE", "old SUSPENSION/ANTICIPATION", "ESCAPE", "APPOGGIATURA"],
-    }
-
+    cfg_out = dict(_config(), context=context.as_dict(), chroma_version=chroma_version)
     tdiag = tuning_diagnostics(tuning_cents, core, dur)
 
     if not has_accompaniment or not finite_chroma or n == 0:
@@ -696,29 +481,30 @@ def score_chord_v1(
                   else "no usable chroma" if not finite_chroma else "no notes")
         notes_out = [{"index": int(order[i]), "start_s": _f(st[i]), "end_s": _f(en[i]), "duration_s": _f(dur[i]),
                       "pitch_class": int(pc[i]), "pitch_name": PC_NAMES[pc[i]], "scored": False,
-                      "evidence_status": STATUS_NO_REFERENCE, "harmonic_compatibility": None, "reason_code": "UNSCORED_NO_HARMONIC_REFERENCE",
-                      "rule_band": None, "chord_identity_spread": None, "context": None, "beat_extrapolated_share": None}
-                     for i in range(n)]
+                      "reference_status": STATUS_NO_REFERENCE, "harmonic_compatibility": None,
+                      "reason_code": "UNSCORED_NO_HARMONIC_REFERENCE", "rule_band": None, "chord_identity_spread": None,
+                      "context": None, "beat_extrapolated_share": None, "dominant_chord": None} for i in range(n)]
         return {"summary": {"status": STATUS_NO_REFERENCE, "unscored_reason": reason, "harmonic_compatibility_index": None,
                             "context_adjusted_index": None, "context_enabled": context.enabled,
                             "notes_total": n, "notes_scored": 0, "scored_note_time_share": 0.0 if n else None,
-                            "interpretation": INTERPRETATION},
-                "notes": notes_out, "diagnostics": {"tuning": tdiag, "beats": None}, "config": cfg_out}
+                            "harmonic_reference_coverage": None, "bass": None, "interpretation": INTERPRETATION},
+                "notes": notes_out, "chord_timeline": [], "diagnostics": {"tuning": tdiag, "beats": None}, "config": cfg_out}
 
     edges = beat_segments(frame_times, beat_times)
     v = segment_mean_chroma(salience, frame_times, edges)
-    state = segment_state(v)
-    comp = segment_compatibility(state)
+    b, q = aggregate_longest(bass_track, edges)
+    silent = silent_segments(accompaniment_band_energy, frame_times, edges)
+    ci = CH.infer(v, b, q, silent=silent)
 
     coo = note_overlaps(edges, st, en)
-    H = aggregate(comp["H"], coo, n)                       # (n, 12)
-    LO = aggregate(comp["lo"], coo, n)
-    HI = aggregate(comp["hi"], coo, n)
-    SP = aggregate(comp["spread"], coo, n)
+    H = aggregate(ci.H, coo, n)                       # (n, 12)
+    LO = aggregate(ci.band_lo, coo, n)
+    HI = aggregate(ci.band_hi, coo, n)
+    SP = aggregate(ci.spread, coo, n)
     dom = dominant_segment(coo, n)
-    H_after = aggregate(comp["H"], note_overlaps(edges, en, en + CTX_AFTER_WINDOW_S), n)
-    # Notes with no local harmonic reference (unaccompanied passage; computed upstream from the
-    # stems, not from chord evidence) are unscored, and cannot support a neighbour's context.
+    H_after = aggregate(ci.H, note_overlaps(edges, en, en + CTX_AFTER_WINDOW_S), n)
+    # Notes with no local harmonic reference (unaccompanied passage; computed upstream from the stems, not
+    # from chord evidence) are unscored, and cannot support a neighbour's context.
     no_ref = np.zeros(n, dtype=bool)
     if note_reference_mask is not None:
         no_ref = ~np.asarray(note_reference_mask, dtype=bool)[order] if n else no_ref
@@ -728,15 +514,9 @@ def score_chord_v1(
     prev, nxt = melodic_neighbours(st, en)
     codes = context_codes(midi, dur, prev, nxt, H, H_after, context)
 
-    # evidence time shares per note and extrapolation share
     ni, si, ov = coo
-    seg_status = state.status
-    share = {s_: np.zeros(n) for s_ in (STATUS_CHORD, STATUS_LOW, STATUS_INSUFF)}
     tot = np.zeros(n)
     np.add.at(tot, ni, ov)
-    for s_ in share:
-        mk = seg_status[si] == s_
-        np.add.at(share[s_], ni[mk], ov[mk])
     b_in = beat_times[(beat_times > edges[0]) & (beat_times < edges[-1])]
     tracked = (edges[:-1] >= b_in[0] - 1e-9) & (edges[1:] <= b_in[-1] + 1e-9) if b_in.size >= 2 else np.zeros(len(edges) - 1, bool)
     extra = np.zeros(n)
@@ -747,20 +527,22 @@ def score_chord_v1(
     sungH = H[idx, pc]
     scored = np.isfinite(sungH)
     ctxH = np.where(codes[idx, pc] > 0, np.maximum(sungH, CTX_LIFT_TO), sungH)
+    evidence = None
+    if include_debug:
+        r_fit, _, c_fit = excess_fit(v)
+        evidence = (c_fit, r_fit)
 
     notes_out: List[Dict[str, Any]] = []
+    dom_root_w = np.full(n, np.nan)
     for i in range(n):
-        sh = {k: (float(share[k][i] / tot[i]) if tot[i] > 0 else None) for k in share}
-        if no_ref[i]:
-            status_i = STATUS_NO_REFERENCE
-        elif not scored[i]:
-            status_i = STATUS_INSUFF
-        else:
-            status_i = STATUS_CHORD if share[STATUS_CHORD][i] >= share[STATUS_LOW][i] else STATUS_LOW
+        status_i = STATUS_NO_REFERENCE if no_ref[i] else STATUS_SCORED if scored[i] else STATUS_INSUFF
+        dc = _segment_chord(ci, int(dom[i])) if scored[i] else None
+        if dc is not None:
+            dom_root_w[i] = dc["root_weight"]
         rec: Dict[str, Any] = {
             "index": int(order[i]), "start_s": _f(st[i]), "end_s": _f(en[i]), "duration_s": _f(dur[i]),
             "pitch_class": int(pc[i]), "pitch_name": PC_NAMES[pc[i]], "scored": bool(scored[i]),
-            "evidence_status": status_i, "evidence_time_share": sh,
+            "reference_status": status_i,
             "harmonic_compatibility": _f(sungH[i]),
             "reason_code": (_tier_reason(float(sungH[i])) if scored[i] else
                             "ABSTAIN_NO_LOCAL_HARMONIC_REFERENCE" if no_ref[i] else "ABSTAIN_UNINFORMATIVE_CHROMA"),
@@ -769,23 +551,21 @@ def score_chord_v1(
             "context": ({"rule": CONTEXT_RULE_NAMES[int(codes[i, pc[i]])], "adjusted": _f(ctxH[i])}
                         if context.enabled and scored[i] else None),
             "beat_extrapolated_share": float(extra[i] / tot[i]) if tot[i] > 0 else None,
-            "dominant_chord": _dominant_chord(state, int(dom[i])) if scored[i] else None,
+            "dominant_chord": dc,
         }
         if include_debug:
             j = int(dom[i])
-            Wj = state.weights[j]
             top: List[Dict[str, Any]] = []
-            if j >= 0 and np.isfinite(Wj[0]):
-                for k in np.argsort(-Wj, kind="stable")[:3]:
-                    top.append({"chord": VOCAB.names[k], "weight": _f(Wj[k]), "pearson_fit": _f(state.r[j, k]),
-                                "excess_fit": _f(state.c[j, k]), "eligible": bool(state.S[j, k])})
+            if j >= 0 and not ci.abstained[j]:
+                for k in np.argsort(-ci.weights[j], kind="stable")[:3]:
+                    top.append({**_interp(int(k)), "weight": _f(ci.weights[j, k]), "cosine": _f(ci.cosine[j, k]),
+                                "bass_loglik": _f(ci.bass_ll[j, k])})
             rec["debug"] = {
                 "dominant_segment": j, "segment_s": [_f(edges[j]), _f(edges[j + 1])] if j >= 0 else None,
-                "segment_status": str(seg_status[j]) if j >= 0 else None,
-                "weight_kind": ("excess-fit share" if j >= 0 and seg_status[j] == STATUS_CHORD else
-                                "softmax(fit/0.02) weight, NOT a probability" if j >= 0 and seg_status[j] == STATUS_LOW else None),
-                "top_hypotheses": top, "fit_margin": _f(state.margin[j]) if j >= 0 else None,
-                "identity_diffuse": bool(comp["diffuse"][j]) if j >= 0 else None,
+                "segment_scored": bool(j >= 0 and not ci.abstained[j]),
+                "weight_kind": "relative harmonic plausibility (forward-backward marginal), NOT a calibrated probability",
+                "top_interpretations": top,
+                "identity_diffuse": bool(ci.diffuse[j]) if j >= 0 else None,
                 "H_all_pitch_classes": [_f(x) for x in H[i]],
             }
         notes_out.append(rec)
@@ -800,14 +580,24 @@ def score_chord_v1(
         bins = {"T1_CHORD_TONE": sH >= 5 / 6, "T2_STABLE_EXTENSION": (sH >= 0.5) & (sH < 5 / 6),
                 "T3_TENSION": (sH >= 1 / 6) & (sH < 0.5), "T4_CLASH": sH < 1 / 6}
         dist = {
-            "note_time_share_by_nearest_tier": {k: float(sw[mk].sum() / sw.sum()) for k, mk in bins.items()},
+            "note_time_share_by_nearest_tier": {k: float(sw[mk_].sum() / sw.sum()) for k, mk_ in bins.items()},
             "percentiles_unweighted": {f"p{p}": float(np.percentile(sH, p)) for p in (10, 25, 50, 75, 90)},
         }
-    lo_s = LO[idx, pc][scored]
-    hi_s = HI[idx, pc][scored]
-    sp_s = SP[idx, pc][scored]
+    lo_s, hi_s, sp_s = LO[idx, pc][scored], HI[idx, pc][scored], SP[idx, pc][scored]
+    rel = (~ci.abstained) & (ci.bass_q >= BASS_RELIABLE_Q)
+    roles = [_bass_role(ci, j) for j in range(len(seg_len))]
+    rel_len = float(seg_len[rel].sum())
+    bass_summary = {
+        "voiced_frame_share": bass_track.voiced_share,
+        "scored_segment_time_share_reliable": (rel_len / float(seg_len[~ci.abstained].sum())) if (~ci.abstained).any() else None,
+        "median_reliability_scored_segments": float(np.median(ci.bass_q[~ci.abstained])) if (~ci.abstained).any() else None,
+        "reliable_bass_relation_to_top_chord": ({k: float(seg_len[[r == k for r in roles]].sum() / rel_len)
+                                                 for k in ("root", "chord_tone", "non_chord")} if rel_len > 0 else None),
+        "reliability_threshold_for_these_shares": BASS_RELIABLE_Q,
+        "extraction_seconds": bass_track.seconds,
+    }
     summary = {
-        "status": "SCORED" if scored.any() else STATUS_INSUFF,
+        "status": STATUS_SCORED if scored.any() else STATUS_INSUFF,
         "harmonic_compatibility_index": _wmean(sH, sw),
         "rule_band_index": [_wmean(lo_s, sw), _wmean(hi_s, sw)],
         "mean_chord_identity_spread": _wmean(sp_s, sw),
@@ -820,15 +610,35 @@ def score_chord_v1(
         "notes_total": n,
         "notes_scored": int(scored.sum()),
         "notes_without_local_reference": int(no_ref.sum()),
+        "notes_uninformative_chroma": int(np.sum(~scored & ~no_ref)),
         "scored_note_time_share": float(sw.sum() / total_w) if total_w > 0 else None,
-        "note_time_share_by_status": {k: (float(share[k].sum() / tot.sum()) if tot.sum() > 0 else None) for k in share},
-        "song_time_share_by_status": {k: float(seg_len[state.status == k].sum() / seg_len.sum()) for k in share},
+        "harmonic_reference_coverage": {
+            "song_time_share_scored_segments": float(seg_len[~ci.abstained].sum() / seg_len.sum()) if seg_len.sum() > 0 else None,
+            "note_time_share_scored": float(sw.sum() / total_w) if total_w > 0 else None,
+        },
+        "mean_dominant_root_weight": _wmean(dom_root_w[scored], sw),
+        "bass": bass_summary,
         "score_distribution": dist,
         "interpretation": INTERPRETATION,
     }
     diagnostics = {
         "beats": beat_diagnostics(frame_times, beat_times, tempo_bpm, edges, st, en),
         "tuning": tdiag,
-        "segments": {"n": int(len(edges) - 1), "identity_diffuse_segments": int(comp["diffuse"].sum())},
+        "segments": {"n": int(len(edges) - 1), "abstained": int(ci.abstained.sum()),
+                     "abstained_silent_accompaniment": int(silent.sum()),
+                     "identity_diffuse_segments": int(ci.diffuse.sum())},
     }
-    return {"summary": summary, "notes": notes_out, "diagnostics": diagnostics, "config": cfg_out}
+    if include_debug:
+        diagnostics["chord_distributions"] = {
+            "interpretations": INTERP_NAMES,
+            "weight_kind": "relative harmonic plausibility, NOT a calibrated probability",
+            "segment_edges_s": [_f(e) for e in edges],
+            "weights": [None if ci.abstained[j] else [round(float(x), 6) for x in ci.weights[j]] for j in range(len(edges) - 1)],
+        }
+    out = {"summary": summary, "notes": notes_out,
+           "chord_timeline": chord_timeline(ci, edges, beat_times, detail=include_debug, evidence=evidence),
+           "diagnostics": diagnostics, "config": cfg_out}
+    if return_arrays:
+        out["arrays"] = {"edges": edges, "V": v, "weights": ci.weights, "H": ci.H, "bass_b": b, "bass_q": q,
+                         "abstained": ci.abstained, "note_H": sungH}
+    return out

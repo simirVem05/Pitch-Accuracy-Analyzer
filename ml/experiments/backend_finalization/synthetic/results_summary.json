@@ -1,0 +1,940 @@
+{
+ "aggregate": {
+  "final_clean": {
+   "cases_executed": 27,
+   "beat_f_70ms": {
+    "n": 27,
+    "mean": 0.7647609166923887,
+    "min": 0.0,
+    "max": 0.9894736842105264
+   },
+   "note_recall": {
+    "n": 27,
+    "mean": 0.9298004504976183,
+    "min": 0.7272727272727273,
+    "max": 1.0
+   },
+   "note_precision": {
+    "n": 27,
+    "mean": 0.9599829355948517,
+    "min": 0.8666666666666667,
+    "max": 1.0
+   },
+   "pc_accuracy": {
+    "n": 27,
+    "mean": 0.9629629629629629,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "chord_root_accuracy": {
+    "n": 21,
+    "mean": 0.9523809523809523,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "chord_exact": {
+    "n": 21,
+    "mean": 0.9523809523809523,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "chord_jaccard": {
+    "n": 21,
+    "mean": 0.9523809523809523,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "chord_exact_true_beats": {
+    "n": 21,
+    "mean": 0.9523809523809523,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "compat_mae_vs_oracle": {
+    "n": 20,
+    "mean": 0.003135611484839563,
+    "min": 3.497640636848533e-05,
+    "max": 0.02651818444743861
+   },
+   "compat_share_err_gt_0.1": {
+    "n": 20,
+    "mean": 0.00754985754985755,
+    "min": 0.0,
+    "max": 0.07407407407407407
+   },
+   "tuning_abs_err_cents": {
+    "values": [
+     1.0000000000000009,
+     3.0000000000000027,
+     2.0000000000000018,
+     1.0000000000000009,
+     1.0000000000000009,
+     1.0000000000000009,
+     3.0000000000000027,
+     2.0000000000000018,
+     2.0000000000000018,
+     2.0000000000000018,
+     2.000000000000007,
+     1.0,
+     0.0,
+     1.0000000000000009,
+     2.0000000000000018,
+     1.0000000000000009,
+     0.0,
+     2.0000000000000018,
+     1.0000000000000009,
+     0.0,
+     0.0,
+     40.0,
+     0.0,
+     1.0,
+     2.0,
+     99.0,
+     3.0
+    ]
+   },
+   "axis2_mean_abs_predicted_cents": {
+    "n": 27,
+    "mean": 4.806414037375936,
+    "min": 2.4690033877647677,
+    "max": 29.51270979427297
+   },
+   "axis2_raw_median_abs_cents": {
+    "n": 27,
+    "mean": 5.670094958448273,
+    "min": 2.9869167692250267,
+    "max": 32.71379845722394
+   },
+   "note_span_total_s": {
+    "n": 27,
+    "mean": 19.716296296296292,
+    "min": 16.139999999999993,
+    "max": 28.279999999999998
+   },
+   "voiced_note_total_s": {
+    "n": 27,
+    "mean": 19.325185185184775,
+    "min": 14.97999999999968,
+    "max": 28.919999999999384
+   },
+   "attribution_counts": {
+    "beat_tracking": 4,
+    "guard_abstention_no_harmonic_reference": 21,
+    "note_segmentation": 28,
+    "vocal_pitch_tracking": 24
+   },
+   "pooled_by_category": {
+    "chord_tone": {
+     "n": 435,
+     "mean_H": 0.9947210430511175,
+     "mean_expected": 1.0,
+     "mean_H_ctx": 0.9947210430511175
+    },
+    "extension": {
+     "n": 13,
+     "mean_H": 0.6677430065723554,
+     "mean_expected": 0.6666666666666666,
+     "mean_H_ctx": 0.6677430065723554
+    },
+    "clash": {
+     "n": 6,
+     "mean_H": 0.0003559013264507539,
+     "mean_expected": 0.0,
+     "mean_H_ctx": 0.0003559013264507539
+    },
+    "tension": {
+     "n": 11,
+     "mean_H": 0.41656721212832415,
+     "mean_expected": 0.33333333333333337,
+     "mean_H_ctx": 0.5377724674031007
+    },
+    "spans_chords": {
+     "n": 6,
+     "mean_H": 0.7187544196586823,
+     "mean_expected": 0.7557970781654988,
+     "mean_H_ctx": 0.7187544196586823
+    }
+   },
+   "reference_decisions": {
+    "01_major": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7914212346076965,
+     "chord_share": 0.9047619047619048
+    },
+    "02_minor": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7687800526618958,
+     "chord_share": 0.9545454545454546
+    },
+    "03_extensions": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7627190947532654,
+     "chord_share": 0.9545454545454546
+    },
+    "04_conflicts": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7610772252082825,
+     "chord_share": 0.8863636363636364
+    },
+    "05_passing_neighbor": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7572343945503235,
+     "chord_share": 0.9152542372881356
+    },
+    "06_chord_changes": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.9126049876213074,
+     "chord_share": 0.926829268292683
+    },
+    "07_drumless_sections": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7493095397949219,
+     "chord_share": 0.96875
+    },
+    "08_tempo_70": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7490445375442505,
+     "chord_share": 0.98
+    },
+    "08_tempo_120": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7619521617889404,
+     "chord_share": 1.0
+    },
+    "08_tempo_180": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7829381823539734,
+     "chord_share": 0.88
+    },
+    "09_tuning_plus40": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7926129102706909,
+     "chord_share": 0.9285714285714286
+    },
+    "09_tuning_minus40": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7878512144088745,
+     "chord_share": 0.9523809523809523
+    },
+    "10a_a_cappella": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0,
+     "chord_share": null
+    },
+    "10b_weak_accompaniment": {
+     "expectation": "quiet",
+     "status": "PRESENT_QUIET",
+     "trusted": true,
+     "matches": true,
+     "level": 0.02493305131793022,
+     "chord_share": 0.9523809523809523
+    },
+    "11a_vocal_heavy_m12": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.1987009197473526,
+     "chord_share": 0.9047619047619048
+    },
+    "11b_vocal_heavy_m20": {
+     "expectation": "quiet",
+     "status": "PRESENT_QUIET",
+     "trusted": true,
+     "matches": true,
+     "level": 0.0789569690823555,
+     "chord_share": 0.9047619047619048
+    },
+    "11c_near_silent_m45": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.004443169105798006,
+     "chord_share": null
+    },
+    "11d_partial_accompaniment": {
+     "expectation": "partial",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.5837040543556213,
+     "chord_share": 0.5238095238095238
+    },
+    "11e_melody_doubling": {
+     "expectation": "ambiguous",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": null,
+     "level": 0.7892217040061951,
+     "chord_share": 0.7142857142857143
+    },
+    "12a_a_cappella_minor": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0,
+     "chord_share": null
+    },
+    "12b_a_cappella_passing": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0,
+     "chord_share": null
+    },
+    "12d_a_cappella_plus40": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0,
+     "chord_share": null
+    },
+    "12c_a_cappella_fast": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0,
+     "chord_share": null
+    },
+    "13a_tuning_plus45": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7904868721961975,
+     "chord_share": 0.9047619047619048
+    },
+    "13b_tuning_minus45": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7890112996101379,
+     "chord_share": 0.9285714285714286
+    },
+    "13c_tuning_plus49": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7889421582221985,
+     "chord_share": 0.9285714285714286
+    },
+    "13d_tuning_minus49": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7873373627662659,
+     "chord_share": 0.9285714285714286
+    }
+   },
+   "reference_decision_errors": [],
+   "notes_scored_without_sounded_harmony": 20
+  },
+  "final_full": {
+   "cases_executed": 27,
+   "beat_f_70ms": {
+    "n": 27,
+    "mean": 0.9257028589122124,
+    "min": 0.5945945945945945,
+    "max": 1.0
+   },
+   "note_recall": {
+    "n": 27,
+    "mean": 0.8118662721930696,
+    "min": 0.45454545454545453,
+    "max": 1.0
+   },
+   "note_precision": {
+    "n": 27,
+    "mean": 0.8690385876553006,
+    "min": 0.6818181818181818,
+    "max": 1.0
+   },
+   "pc_accuracy": {
+    "n": 27,
+    "mean": 0.9530849403645204,
+    "min": 0.7142857142857143,
+    "max": 1.0
+   },
+   "chord_root_accuracy": {
+    "n": 21,
+    "mean": 0.968288685663709,
+    "min": 0.33406239893789047,
+    "max": 1.0
+   },
+   "chord_exact": {
+    "n": 21,
+    "mean": 0.9401125752774812,
+    "min": 0.10856836479379083,
+    "max": 1.0
+   },
+   "chord_jaccard": {
+    "n": 21,
+    "mean": 0.9612956864523736,
+    "min": 0.3000136167895014,
+    "max": 1.0
+   },
+   "chord_exact_true_beats": {
+    "n": 21,
+    "mean": 0.9417989417989416,
+    "min": 0.08333333333333329,
+    "max": 1.0
+   },
+   "compat_mae_vs_oracle": {
+    "n": 20,
+    "mean": 0.005934726310616642,
+    "min": 3.725539160312794e-06,
+    "max": 0.04101441095702327
+   },
+   "compat_share_err_gt_0.1": {
+    "n": 20,
+    "mean": 0.017247668997668997,
+    "min": 0.0,
+    "max": 0.13636363636363635
+   },
+   "tuning_abs_err_cents": {
+    "values": [
+     2.0000000000000018,
+     2.0000000000000018,
+     2.0000000000000018,
+     1.0000000000000009,
+     1.0000000000000009,
+     1.0000000000000009,
+     2.0000000000000018,
+     2.0000000000000018,
+     1.0000000000000009,
+     2.0000000000000018,
+     2.000000000000007,
+     2.0,
+     0.0,
+     2.0000000000000018,
+     2.0000000000000018,
+     1.0000000000000009,
+     0.0,
+     1.0000000000000009,
+     5.000000000000004,
+     0.0,
+     0.0,
+     40.0,
+     0.0,
+     1.0,
+     2.0,
+     1.0,
+     3.0
+    ]
+   },
+   "axis2_mean_abs_predicted_cents": {
+    "n": 27,
+    "mean": 5.140374549139607,
+    "min": 2.266921259977141,
+    "max": 28.57448554019381
+   },
+   "axis2_raw_median_abs_cents": {
+    "n": 27,
+    "mean": 6.600204406766396,
+    "min": 3.3563527246520373,
+    "max": 32.260958277138805
+   },
+   "note_span_total_s": {
+    "n": 27,
+    "mean": 17.967407407407407,
+    "min": 9.740000000000004,
+    "max": 28.160000000000004
+   },
+   "voiced_note_total_s": {
+    "n": 27,
+    "mean": 17.628148148147773,
+    "min": 8.739999999999814,
+    "max": 28.799999999999386
+   },
+   "attribution_counts": {
+    "guard_abstention_no_harmonic_reference": 21,
+    "note_segmentation": 15,
+    "stem_separation_accompaniment": 1,
+    "stem_separation_vocal": 98,
+    "vocal_pitch_tracking": 28
+   },
+   "pooled_by_category": {
+    "chord_tone": {
+     "n": 348,
+     "mean_H": 0.9908839101842815,
+     "mean_expected": 1.0,
+     "mean_H_ctx": 0.9908839101842815
+    },
+    "clash": {
+     "n": 5,
+     "mean_H": 0.0013616188929252006,
+     "mean_expected": 0.0,
+     "mean_H_ctx": 0.0013616188929252006
+    },
+    "tension": {
+     "n": 10,
+     "mean_H": 0.3771187664746138,
+     "mean_expected": 0.33333333333333337,
+     "mean_H_ctx": 0.47709493873878656
+    },
+    "extension": {
+     "n": 12,
+     "mean_H": 0.6976439593276799,
+     "mean_expected": 0.6666666666666666,
+     "mean_H_ctx": 0.6976439593276799
+    },
+    "spans_chords": {
+     "n": 6,
+     "mean_H": 0.7235964349693763,
+     "mean_expected": 0.7557970781654988,
+     "mean_H_ctx": 0.7235964349693763
+    }
+   },
+   "reference_decisions": {
+    "01_major": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.8286662101745605,
+     "chord_share": 0.9047619047619048
+    },
+    "02_minor": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 1.4418948888778687,
+     "chord_share": 0.8837209302325582
+    },
+    "03_extensions": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.8390540480613708,
+     "chord_share": 0.9318181818181818
+    },
+    "04_conflicts": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 1.1773637533187866,
+     "chord_share": 0.925
+    },
+    "05_passing_neighbor": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.8165419101715088,
+     "chord_share": 0.8983050847457628
+    },
+    "06_chord_changes": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.923041045665741,
+     "chord_share": 0.9512195121951219
+    },
+    "07_drumless_sections": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7920321226119995,
+     "chord_share": 0.9375
+    },
+    "08_tempo_70": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.814655065536499,
+     "chord_share": 0.94
+    },
+    "08_tempo_120": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 1.4681984186172485,
+     "chord_share": 0.96
+    },
+    "08_tempo_180": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 1.1623283624649048,
+     "chord_share": 0.9111111111111111
+    },
+    "09_tuning_plus40": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.6827698945999146,
+     "chord_share": 0.7857142857142857
+    },
+    "09_tuning_minus40": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 1.0801464319229126,
+     "chord_share": 0.925
+    },
+    "10a_a_cappella": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0048957508988678455,
+     "chord_share": null
+    },
+    "10b_weak_accompaniment": {
+     "expectation": "quiet",
+     "status": "PRESENT_QUIET",
+     "trusted": true,
+     "matches": true,
+     "level": 0.02450190670788288,
+     "chord_share": 0.8333333333333334
+    },
+    "11a_vocal_heavy_m12": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.19535645842552185,
+     "chord_share": 0.8571428571428571
+    },
+    "11b_vocal_heavy_m20": {
+     "expectation": "quiet",
+     "status": "PRESENT_QUIET",
+     "trusted": true,
+     "matches": true,
+     "level": 0.08747732639312744,
+     "chord_share": 0.8809523809523809
+    },
+    "11c_near_silent_m45": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.004468850791454315,
+     "chord_share": null
+    },
+    "11d_partial_accompaniment": {
+     "expectation": "partial",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.6077221632003784,
+     "chord_share": 0.6666666666666666
+    },
+    "11e_melody_doubling": {
+     "expectation": "ambiguous",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": null,
+     "level": 0.7169145941734314,
+     "chord_share": 0.6190476190476191
+    },
+    "12a_a_cappella_minor": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.00427499134093523,
+     "chord_share": null
+    },
+    "12b_a_cappella_passing": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.00482965586706996,
+     "chord_share": null
+    },
+    "12d_a_cappella_plus40": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.0047857197932899,
+     "chord_share": null
+    },
+    "12c_a_cappella_fast": {
+     "expectation": "absent",
+     "status": "ABSENT",
+     "trusted": false,
+     "matches": true,
+     "level": 0.005224738270044327,
+     "chord_share": null
+    },
+    "13a_tuning_plus45": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.5904869437217712,
+     "chord_share": 0.7619047619047619
+    },
+    "13b_tuning_minus45": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.7467791438102722,
+     "chord_share": 0.8809523809523809
+    },
+    "13c_tuning_plus49": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.5934378504753113,
+     "chord_share": 0.8571428571428571
+    },
+    "13d_tuning_minus49": {
+     "expectation": "present",
+     "status": "PRESENT",
+     "trusted": true,
+     "matches": true,
+     "level": 0.8199853897094727,
+     "chord_share": 0.8571428571428571
+    }
+   },
+   "reference_decision_errors": [],
+   "notes_scored_without_sounded_harmony": 21
+  }
+ },
+ "comparison_with_previous": {
+  "previous_source": "ml/experiments/backend_consolidation/synthetic/results_summary.json",
+  "clean": {
+   "note_recall": {
+    "previous_chord_v1": 0.9298004504976183,
+    "final_chord_v2": 0.9298004504976183
+   },
+   "note_precision": {
+    "previous_chord_v1": 0.9599829355948517,
+    "final_chord_v2": 0.9599829355948517
+   },
+   "pc_accuracy": {
+    "previous_chord_v1": 0.9629629629629629,
+    "final_chord_v2": 0.9629629629629629
+   },
+   "beat_f_70ms": {
+    "previous_chord_v1": 0.7647609166923887,
+    "final_chord_v2": 0.7647609166923887
+   },
+   "chord_root_accuracy": {
+    "previous_chord_v1": 0.9496781092695243,
+    "final_chord_v2": 0.9523809523809523
+   },
+   "chord_exact": {
+    "previous_chord_v1": 0.9364417792518859,
+    "final_chord_v2": 0.9523809523809523
+   },
+   "chord_jaccard": {
+    "previous_chord_v1": 0.9465503118651425,
+    "final_chord_v2": 0.9523809523809523
+   },
+   "compat_mae_vs_oracle": {
+    "previous_chord_v1": 0.006158819362446771,
+    "final_chord_v2": 0.003135611484839563
+   },
+   "compat_share_err_gt_0.1": {
+    "previous_chord_v1": 0.025518554114301168,
+    "final_chord_v2": 0.00754985754985755
+   },
+   "pooled_by_category": {
+    "chord_tone": {
+     "previous_mean_H": 0.993172355697342,
+     "final_mean_H": 0.9947210430511175,
+     "previous_n": 435,
+     "final_n": 435
+    },
+    "extension": {
+     "previous_mean_H": 0.6677683219036603,
+     "final_mean_H": 0.6677430065723554,
+     "previous_n": 13,
+     "final_n": 13
+    },
+    "clash": {
+     "previous_mean_H": 0.04621266729650403,
+     "final_mean_H": 0.0003559013264507539,
+     "previous_n": 6,
+     "final_n": 6
+    },
+    "tension": {
+     "previous_mean_H": 0.4206835753328461,
+     "final_mean_H": 0.41656721212832415,
+     "previous_n": 11,
+     "final_n": 11
+    },
+    "spans_chords": {
+     "previous_mean_H": 0.7192976291222183,
+     "final_mean_H": 0.7187544196586823,
+     "previous_n": 6,
+     "final_n": 6
+    }
+   },
+   "reference_decision_errors": {
+    "previous": [],
+    "final": []
+   },
+   "attribution_counts": {
+    "previous": {
+     "guard_abstention_no_harmonic_reference": 21,
+     "note_segmentation": 28,
+     "vocal_pitch_tracking": 24
+    },
+    "final": {
+     "beat_tracking": 4,
+     "guard_abstention_no_harmonic_reference": 21,
+     "note_segmentation": 28,
+     "vocal_pitch_tracking": 24
+    }
+   }
+  },
+  "full": {
+   "note_recall": {
+    "previous_chord_v1": 0.8118662721930696,
+    "final_chord_v2": 0.8118662721930696
+   },
+   "note_precision": {
+    "previous_chord_v1": 0.8690385876553006,
+    "final_chord_v2": 0.8690385876553006
+   },
+   "pc_accuracy": {
+    "previous_chord_v1": 0.9530849403645204,
+    "final_chord_v2": 0.9530849403645204
+   },
+   "beat_f_70ms": {
+    "previous_chord_v1": 0.9257028589122124,
+    "final_chord_v2": 0.9257028589122124
+   },
+   "chord_root_accuracy": {
+    "previous_chord_v1": 0.9868565560383571,
+    "final_chord_v2": 0.968288685663709
+   },
+   "chord_exact": {
+    "previous_chord_v1": 0.8705904323996392,
+    "final_chord_v2": 0.9401125752774812
+   },
+   "chord_jaccard": {
+    "previous_chord_v1": 0.9505054200247843,
+    "final_chord_v2": 0.9612956864523736
+   },
+   "compat_mae_vs_oracle": {
+    "previous_chord_v1": 0.020645861836059754,
+    "final_chord_v2": 0.005934726310616642
+   },
+   "compat_share_err_gt_0.1": {
+    "previous_chord_v1": 0.0795269911248172,
+    "final_chord_v2": 0.017247668997668997
+   },
+   "pooled_by_category": {
+    "chord_tone": {
+     "previous_mean_H": 0.972491684678345,
+     "final_mean_H": 0.9908839101842815,
+     "previous_n": 348,
+     "final_n": 348
+    },
+    "clash": {
+     "previous_mean_H": 0.005832885170919778,
+     "final_mean_H": 0.0013616188929252006,
+     "previous_n": 5,
+     "final_n": 5
+    },
+    "tension": {
+     "previous_mean_H": 0.38175787193251404,
+     "final_mean_H": 0.3771187664746138,
+     "previous_n": 10,
+     "final_n": 10
+    },
+    "extension": {
+     "previous_mean_H": 0.6976800147077902,
+     "final_mean_H": 0.6976439593276799,
+     "previous_n": 12,
+     "final_n": 12
+    },
+    "spans_chords": {
+     "previous_mean_H": 0.7065085564314546,
+     "final_mean_H": 0.7235964349693763,
+     "previous_n": 6,
+     "final_n": 6
+    }
+   },
+   "reference_decision_errors": {
+    "previous": [],
+    "final": []
+   },
+   "attribution_counts": {
+    "previous": {
+     "beat_tracking": 1,
+     "chord_recognition": 1,
+     "guard_abstention_no_harmonic_reference": 21,
+     "note_segmentation": 15,
+     "stem_separation_accompaniment": 8,
+     "stem_separation_vocal": 98,
+     "vocal_pitch_tracking": 28
+    },
+    "final": {
+     "guard_abstention_no_harmonic_reference": 21,
+     "note_segmentation": 15,
+     "stem_separation_accompaniment": 1,
+     "stem_separation_vocal": 98,
+     "vocal_pitch_tracking": 28
+    }
+   }
+  }
+ },
+ "full_results": "data/experiment_archives/backend_finalization/synthetic/results.json"
+}

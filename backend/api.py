@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from axis2_model import MODEL_VERSION, Axis2ModelUnavailable, load_model
+from chord_hmm import TRANSITIONS_VERSION, Axis1ModelUnavailable, load_transitions
 from main import SCHEMA_VERSION, run_analysis
 
 log = logging.getLogger(__name__)
@@ -32,20 +33,28 @@ class AnalyzeResponse(BaseModel):
 
 
 _model_error: Optional[str] = None
+_axis1_error: Optional[str] = None
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Load and hash-verify the Axis 2 model once at startup, so the first request does not pay
-    # for it and a missing model is visible on /health immediately. A failure is recorded,
-    # not fatal: /analyze then answers 503 with the reason rather than scoring without it.
-    global _model_error
+    # Load and hash-verify the frozen artifacts (Axis 2 model, Axis 1 chord transitions) once at
+    # startup, so the first request does not pay for them and a missing artifact is visible on /health
+    # immediately. A failure is recorded, not fatal: /analyze then answers 503 rather than scoring
+    # without it (there is no fallback scorer for either axis).
+    global _model_error, _axis1_error
     try:
         load_model()
         _model_error = None
     except Axis2ModelUnavailable as e:
         _model_error = str(e)
         log.error("Axis 2 model unavailable: %s", e)
+    try:
+        load_transitions()
+        _axis1_error = None
+    except Axis1ModelUnavailable as e:
+        _axis1_error = str(e)
+        log.error("Axis 1 chord transitions unavailable: %s", e)
     yield
 
 
@@ -62,8 +71,10 @@ app.add_middleware(
 
 @app.get("/health")
 def health() -> Dict[str, Any]:
-    return {"status": "ok" if _model_error is None else "degraded", "schema_version": SCHEMA_VERSION,
-            "axis2_model": MODEL_VERSION if _model_error is None else None, "axis2_model_error": _model_error}
+    ok = _model_error is None and _axis1_error is None
+    return {"status": "ok" if ok else "degraded", "schema_version": SCHEMA_VERSION,
+            "axis2_model": MODEL_VERSION if _model_error is None else None, "axis2_model_error": _model_error,
+            "axis1_transitions": TRANSITIONS_VERSION if _axis1_error is None else None, "axis1_transitions_error": _axis1_error}
 
 
 # Deliberately sync: separation and pitch tracking are minutes of blocking CPU work, so this
@@ -71,7 +82,7 @@ def health() -> Dict[str, Any]:
 @app.post("/analyze", response_model=AnalyzeResponse, response_model_exclude_none=False)
 def analyze(
     file: UploadFile = File(...),
-    # Optional: include chord hypotheses, the chord timeline and Axis 2 feature vectors.
+    # Optional: include chord hypotheses, full chord distributions and Axis 2 feature vectors.
     diagnostics: bool = Form(False),
 ) -> AnalyzeResponse:
     if not file.filename:
@@ -106,6 +117,9 @@ def analyze(
     except Axis2ModelUnavailable as e:
         log.error("Axis 2 model unavailable: %s", e)
         raise HTTPException(status_code=503, detail="The intonation model is not available on this server.")
+    except Axis1ModelUnavailable as e:
+        log.error("Axis 1 chord transitions unavailable: %s", e)
+        raise HTTPException(status_code=503, detail="The harmonic-fit model is not available on this server.")
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception:

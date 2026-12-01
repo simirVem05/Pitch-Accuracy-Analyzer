@@ -1,5 +1,5 @@
 """
-Synthetic-audio end-to-end validation of the canonical backend (Axis 1 chord_v1, Axis 2 model).
+Synthetic-audio end-to-end validation of the canonical backend (Axis 1 chord_v2, Axis 2 model).
 
   python scripts/run_synthetic_axis1_validation.py generate [--force]
   python scripts/run_synthetic_axis1_validation.py validate
@@ -9,17 +9,17 @@ Synthetic-audio end-to-end validation of the canonical backend (Axis 1 chord_v1,
   python scripts/run_synthetic_axis1_validation.py all      [--force]
 
 Data: data/synthetic_axis1_validation/<case>/ (WAVs, ground_truth.json, runs/, demucs/).
-Results: ml/experiments/backend_consolidation/synthetic/results_summary.json (aggregates + comparison
-with the pre-consolidation post-fix results in ml/experiments/axis1_tuning_and_accompaniment_fix/);
-per-note detail in data/experiment_archives/backend_consolidation/synthetic/results.json (Git-ignored).
+Results: ml/experiments/backend_finalization/synthetic/results_summary.json (aggregates + comparison
+with the 2026-11-29 consolidated chord_v1 results in ml/experiments/backend_consolidation/synthetic/);
+per-note detail in data/experiment_archives/backend_finalization/synthetic/results.json (Git-ignored).
 
-Modes (run directories runs/consolidated_clean and runs/consolidated_full; the earlier
-runs/clean, runs/full, runs/*_v1_historical are historical records and are not rewritten)
+Modes (run directories runs/final_clean and runs/final_full; the earlier runs/consolidated_*, runs/clean,
+runs/full, runs/*_v1_historical are historical records and are not rewritten)
   clean : the generated clean stems are handed to the backend in place of Demucs
           (main.separate replaced by a loader). Everything downstream -- tuning, CENS,
           guard, beat tracking, CREPE, canonical segmentation, both axes -- is production code.
   full  : full_mix.wav through the unmodified main.run_analysis: Demucs -> harmony -> CREPE ->
-          segmentation -> Axis 1 -> Axis 2. Nothing is mocked. The functions are only wrapped
+          segmentation -> pYIN bass -> Axis 1 -> Axis 2. Nothing is mocked. The functions are only wrapped
           to *record* their outputs; python/numpy/torch RNGs are seeded so the Demucs random
           time shift is reproducible. The report is disabled, so no data leaves the machine.
 """
@@ -45,10 +45,11 @@ import synthetic_axis1_audio as S  # noqa: E402
 from synthetic_axis1_audio import Case, Chord, Note  # noqa: E402
 
 DATA = REPO / "data" / "synthetic_axis1_validation"
-OUT = REPO / "ml" / "experiments" / "backend_consolidation" / "synthetic"
-ARCHIVE = REPO / "data" / "experiment_archives" / "backend_consolidation" / "synthetic"
-PREVIOUS_RESULTS = REPO / "ml" / "experiments" / "axis1_tuning_and_accompaniment_fix" / "results_summary.json"
-RUNS = {"clean": "consolidated_clean", "full": "consolidated_full"}
+OUT = REPO / "ml" / "experiments" / "backend_finalization" / "synthetic"
+ARCHIVE = REPO / "data" / "experiment_archives" / "backend_finalization" / "synthetic"
+PREVIOUS_RESULTS = REPO / "ml" / "experiments" / "backend_consolidation" / "synthetic" / "results_summary.json"
+PREVIOUS_RUNS = {"clean": "consolidated_clean", "full": "consolidated_full"}     # keys of the previous aggregate
+RUNS = {"clean": "final_clean", "full": "final_full"}
 STEM_FILES = ("full_mix", "vocals", "other", "bass", "drums")
 C, Cs, D, Ds, E, F, Fs, G, Gs, A, As, B = range(12)
 TIER_CATEGORY = {0: "chord_tone", 1: "extension", 2: "tension", 3: "clash"}
@@ -220,15 +221,15 @@ def cases() -> List[Case]:
 
 
 def tier_vector(root: int, quality: str) -> np.ndarray:
-    import axis1_chord as AX
+    import chord_vocabulary as CV
     v = np.zeros(12)
-    v[(root + np.arange(12)) % 12] = AX.TIER_VALUES[np.array(AX.TABLE_B[quality])]
+    v[(root + np.arange(12)) % 12] = CV.TIER_VALUES[np.array(CV.TABLE_B[quality])]
     return v
 
 
 def tier_index(root: int, quality: str, pc: int) -> int:
-    import axis1_chord as AX
-    return int(AX.TABLE_B[quality][(pc - root) % 12])
+    import chord_vocabulary as CV
+    return int(CV.TABLE_B[quality][(pc - root) % 12])
 
 
 def oracle_vec(chords: List[Dict], a: float, b: float) -> np.ndarray:
@@ -323,7 +324,6 @@ def cmd_generate(args) -> None:
 
 
 def cmd_validate(args) -> Dict:
-    import axis1_chord as AX  # noqa: F401
     out = {}
     for c in selected(args):
         d = DATA / c.case_id
@@ -407,7 +407,7 @@ def _legacy_shaped(result: Dict) -> Dict:
     a1, ad = result["axis1"], result["audio_diagnostics"]
     hyps = (result.get("diagnostics") or {}).get("axis1_note_hypotheses") or [None] * len(result["notes"])
     notes = [{"index": n["id"], "start_s": n["start_s"], "end_s": n["end_s"], "pitch_class": n["pitch_class"],
-              "harmonic_compatibility": n["axis1"]["harmonic_fit"], "evidence_status": n["axis1"]["evidence_status"],
+              "harmonic_compatibility": n["axis1"]["harmonic_fit"], "reference_status": n["axis1"]["reference_status"],
               "context": None if n["axis1"]["context_rule"] is None and n["axis1"]["context_adjusted"] is None
               else {"rule": n["axis1"]["context_rule"], "adjusted": n["axis1"]["context_adjusted"]},
               "beat_extrapolated_share": n["axis1"]["beat_extrapolated_share"], "debug": h or {}}
@@ -416,7 +416,7 @@ def _legacy_shaped(result: Dict) -> Dict:
                "context_adjusted_index": a1["context_adjusted_index"], "rule_band_index": a1["rule_uncertainty_band"],
                "mean_chord_identity_spread": (a1.get("chord_identity_uncertainty") or {}).get("mean_spread"),
                "notes_scored": a1["notes_scored"], "notes_total": a1["notes_total"], "scored_note_time_share": a1["scored_note_coverage"],
-               "note_time_share_by_status": (a1.get("evidence_distribution") or {}).get("note_time_share_by_status"),
+               "harmonic_reference_coverage": a1.get("harmonic_reference_coverage"),
                "notes_context_lifted": a1.get("notes_context_lifted")}
     return {"axis1": {"summary": summary, "notes": notes, "diagnostics": {"beats": ad.get("beats")}}, "axis2": result["axis2"],
             "voiced_coverage": ad["voiced_coverage"]}
@@ -432,7 +432,7 @@ def run_case(c: Case, mode: str, force: bool) -> Dict:
     import main
     from separation import Stems
     rec: Dict[str, Any] = {}
-    orig = {k: getattr(main, k) for k in ("separate", "build_harmonic_context", "detect_pitch", "segment_notes")}
+    orig = {k: getattr(main, k) for k in ("separate", "build_harmonic_context", "detect_pitch", "segment_notes", "extract_bass_track")}
 
     def rec_sep(path):
         s_ = orig["separate"](path)
@@ -457,8 +457,13 @@ def run_case(c: Case, mode: str, force: bool) -> Dict:
         rec["segments"] = orig["segment_notes"](*a, **k)
         return rec["segments"]
 
+    def rec_bass(*a, **k):
+        rec["bass"] = orig["extract_bass_track"](*a, **k)
+        return rec["bass"]
+
     main.separate = clean_sep if mode == "clean" else rec_sep
     main.build_harmonic_context, main.detect_pitch, main.segment_notes = rec_ctx, rec_pitch, rec_seg
+    main.extract_bass_track = rec_bass
     run: Dict[str, Any] = {"case_id": c.case_id, "mode": mode, "input": str((d / "full_mix.wav").relative_to(REPO))}
     try:
         _seed_all(0)
@@ -484,9 +489,14 @@ def run_case(c: Case, mode: str, force: bool) -> Dict:
                                      "chord_evidence_share": acc.get("chord_evidence_share"), "local_low_level_share": acc.get("local_low_level_share"),
                                      "tuning_source": ctx.tuning_source, "tuning_estimate_cents": float(ctx.tuning_estimate_semitones * 100.0),
                                      "tuning_used_cents": float(ctx.tuning_cents)}
+        from bass import empty_track
+        bt = rec.get("bass") or empty_track(ctx.tuning_semitones)
+        band = ctx.accompaniment_band_energy if ctx.accompaniment_band_energy is not None else np.zeros(0)
         np.savez_compressed(rd / "context_and_pitch.npz", salience=ctx.salience, frame_times=ctx.frame_times, beat_times=ctx.beat_times,
                             tempo=np.float64(ctx.tempo_bpm), tuning=np.float64(ctx.tuning_semitones), has_acc=np.bool_(ctx.has_accompaniment),
-                            pitch_time=track.time, pitch_f0=track.frequency, pitch_conf=track.confidence, coverage=np.float64(track.coverage))
+                            pitch_time=track.time, pitch_f0=track.frequency, pitch_conf=track.confidence, coverage=np.float64(track.coverage),
+                            bass_time=bt.time, bass_f0=bt.f0_hz, bass_prob=bt.voiced_prob, bass_pc=bt.pitch_class,
+                            band_energy=np.asarray(band, float))
         if mode == "full":
             dd = d / "demucs"
             run["demucs_stems_identical_to_recorded"] = None
@@ -551,7 +561,6 @@ def match_notes(gt_notes: List[Dict], det: List[Dict]) -> Dict:
 
 
 def beat_eval(gt: Dict, ctx: Dict) -> Dict:
-    import axis1_chord as AX
     gb = np.array(gt["beat_times_s"])
     tb = np.asarray(ctx["beat_times"], float)
     tol = 0.07
@@ -572,7 +581,8 @@ def beat_eval(gt: Dict, ctx: Dict) -> Dict:
         out["tempo_class"] = "correct" if abs(r - 1) < 0.04 else "half_time" if abs(r - 0.5) < 0.03 else "double_time" if abs(r - 2) < 0.08 else \
             "two_thirds" if abs(r - 2 / 3) < 0.03 else "three_halves" if abs(r - 1.5) < 0.05 else "other"
         # extrapolated grid (beat_segments) against true beats outside the tracked span
-        edges = AX.beat_segments(np.asarray(ctx["frame_times"]), tb)
+        from chord_evidence import beat_segments
+        edges = beat_segments(np.asarray(ctx["frame_times"]), tb)
         inner = edges[1:-1]
         ext = inner[(inner < tb[0] - 1e-6) | (inner > tb[-1] + 1e-6)]
         ext = ext[(ext >= gb[0] - 0.3) & (ext <= gb[-1] + 0.3)]
@@ -586,48 +596,65 @@ def beat_eval(gt: Dict, ctx: Dict) -> Dict:
     return out
 
 
+def _bass(ctx: Dict):
+    from bass import BassTrack
+    if "bass_time" not in ctx:
+        from bass import empty_track
+        return empty_track(float(ctx["tuning"]))
+    return BassTrack(np.asarray(ctx["bass_time"], float), np.asarray(ctx["bass_f0"], float), np.asarray(ctx["bass_prob"], float),
+                     np.asarray(ctx["bass_pc"]).astype(int), float(ctx["tuning"]))
+
+
 def chord_eval(gt: Dict, ctx: Dict, beat_times: np.ndarray) -> Dict:
-    """Top chord per beat segment vs the generated chord (segment-time weighted, music span only)."""
+    """Top interpretation per beat segment vs the generated chord (segment-time weighted, music span only)."""
     import axis1_chord as AX
+    import chord_hmm as CH
+    from bass import aggregate_longest
+    from chord_evidence import beat_segments, segment_mean_chroma
+    from chord_vocabulary import INTERP_NAMES, INTERPRETATIONS, QUALITIES
     t = np.asarray(ctx["frame_times"], float)
-    edges = AX.beat_segments(t, beat_times)
-    v = AX.segment_mean_chroma(np.asarray(ctx["salience"], float), t, edges)
-    st = AX.segment_state(v)
-    res = {"time": 0.0, "root": 0.0, "exact": 0.0, "jacc": 0.0, "status": {"CHORD": 0.0, "LOW_EVIDENCE": 0.0, "INSUFFICIENT": 0.0},
-           "exact_given_CHORD": [0.0, 0.0], "exact_given_LOW": [0.0, 0.0], "confusions": {}}
+    edges = beat_segments(t, beat_times)
+    v = segment_mean_chroma(np.asarray(ctx["salience"], float), t, edges)
+    b, q = aggregate_longest(_bass(ctx), edges)
+    band = ctx.get("band_energy")
+    ci = CH.infer(v, b, q, silent=AX.silent_segments(band if band is not None and np.size(band) else None, t, edges))
+    res = {"time": 0.0, "root": 0.0, "exact": 0.0, "jacc": 0.0, "status": {"SCORED": 0.0, "ABSTAINED": 0.0},
+           "exact_reliable_bass": [0.0, 0.0], "exact_no_reliable_bass": [0.0, 0.0], "confusions": {}}
     for j in range(len(edges) - 1):
-        a, b = edges[j], edges[j + 1]
+        a, bb = edges[j], edges[j + 1]
         best, bo = None, 0.0
         for ch in gt["chords"]:
-            o = min(b, ch["end_s"]) - max(a, ch["start_s"])
+            o = min(bb, ch["end_s"]) - max(a, ch["start_s"])
             if o > bo:
                 best, bo = ch, o
         if best is None:
             continue
         w = bo
         res["time"] += w
-        res["status"][st.status[j]] += w
-        if st.status[j] == AX.STATUS_INSUFF:
+        if ci.abstained[j]:
+            res["status"]["ABSTAINED"] += w
             continue
-        k = int(np.argmax(st.weights[j]))
-        pset = set(np.flatnonzero(AX.VOCAB.binary[k] > 0).tolist())
+        res["status"]["SCORED"] += w
+        i = int(np.argmax(ci.weights[j]))
+        qq, rr = INTERPRETATIONS[i]
+        pset = {(rr + iv) % 12 for iv in QUALITIES[qq]}
         gset = set(best["pitch_classes"])
-        roots = {r for _, r in AX.VOCAB.members[k]}
         ex = pset == gset
-        res["root"] += w * (best["root"] in roots)
+        res["root"] += w * (best["root"] == rr)
         res["exact"] += w * ex
         res["jacc"] += w * len(pset & gset) / len(pset | gset)
-        key = "exact_given_CHORD" if st.status[j] == AX.STATUS_CHORD else "exact_given_LOW"
+        key = "exact_reliable_bass" if ci.bass_q[j] >= AX.BASS_RELIABLE_Q else "exact_no_reliable_bass"
         res[key][0] += w * ex
         res[key][1] += w
         if not ex:
-            cn = f"{best['name']} -> {AX.VOCAB.names[k]}"
+            cn = f"{best['name']} -> {INTERP_NAMES[i]}"
             res["confusions"][cn] = res["confusions"].get(cn, 0.0) + w
     T = res["time"]
     return {"music_time_s": T, "root_accuracy": res["root"] / T if T else None, "exact_set_agreement": res["exact"] / T if T else None,
             "jaccard": res["jacc"] / T if T else None, "status_time_share": {k: v / T for k, v in res["status"].items()} if T else None,
-            "exact_in_CHORD_segments": res["exact_given_CHORD"][0] / res["exact_given_CHORD"][1] if res["exact_given_CHORD"][1] else None,
-            "exact_in_LOW_segments": res["exact_given_LOW"][0] / res["exact_given_LOW"][1] if res["exact_given_LOW"][1] else None,
+            "exact_with_reliable_bass": res["exact_reliable_bass"][0] / res["exact_reliable_bass"][1] if res["exact_reliable_bass"][1] else None,
+            "exact_without_reliable_bass": res["exact_no_reliable_bass"][0] / res["exact_no_reliable_bass"][1] if res["exact_no_reliable_bass"][1] else None,
+            "time_share_reliable_bass": res["exact_reliable_bass"][1] / max(res["status"]["SCORED"], 1e-9) if T else None,
             "top_confusions_s": dict(sorted(res["confusions"].items(), key=lambda kv: -kv[1])[:6])}
 
 
@@ -697,10 +724,10 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
         gt_or = sgt
     m = run["metrics"]
     cv = m["axis1"]
-    ev["chord_v1_summary"] = {k: cv["summary"].get(k) for k in ("status", "harmonic_compatibility_index", "context_adjusted_index", "rule_band_index",
-                                                            "mean_chord_identity_spread", "notes_scored", "notes_total", "scored_note_time_share",
-                                                            "note_time_share_by_status", "notes_context_lifted")}
-    ev["chord_v1_diag_beats"] = cv["diagnostics"].get("beats")
+    ev["axis1_summary"] = {k: cv["summary"].get(k) for k in ("status", "harmonic_compatibility_index", "context_adjusted_index", "rule_band_index",
+                                                         "mean_chord_identity_spread", "notes_scored", "notes_total", "scored_note_time_share",
+                                                         "harmonic_reference_coverage", "notes_context_lifted")}
+    ev["axis1_diag_beats"] = cv["diagnostics"].get("beats")
     a2 = m["axis2"]
     ev["axis2"] = {k: a2.get(k) for k in ("status", "notes_scored", "mean_absolute_predicted_deviation_cents",
                                           "median_absolute_predicted_deviation_cents", "mean_signed_predicted_deviation_cents",
@@ -759,9 +786,9 @@ def evaluate_run(c: Case, gt: Dict, run: Dict, run_dir: Optional[str] = None) ->
             row.update({"det_pitch_class_correct": r["pc_correct"], "det_midi": seg["target_note"], "H": x["harmonic_compatibility"],
                         "oracle_H_det": None if not np.isfinite(Osung[k]) else float(Osung[k]),
                         "context_rule": (x["context"] or {}).get("rule"), "H_ctx": (x["context"] or {}).get("adjusted"),
-                        "status": x["evidence_status"],
+                        "status": x["reference_status"],
                         "det_start_s": round(seg["start"], 3), "det_end_s": round(seg["end"], 3),
-                        "top_chord": (x.get("debug", {}).get("top_hypotheses") or [{}])[0].get("chord"),
+                        "top_chord": (x.get("debug", {}).get("top_interpretations") or [{}])[0].get("chord"),
                         "beat_extrapolated_share": x["beat_extrapolated_share"]})
         per.append(row)
     ev["per_gt_note"] = per
@@ -855,7 +882,8 @@ def beat_cause(ev: Dict, rows: List[Dict], gt: Dict, ctx: Dict, run: Dict) -> No
     if not rows or run["metrics"] is None:
         return
     segs = run["segments"]
-    out = AX.score_chord_v1(segs, ctx["salience"], ctx["frame_times"], np.array(gt["beat_times_s"]), has_accompaniment=bool(ctx["has_acc"]))
+    out = AX.score_harmonic_fit(segs, ctx["salience"], ctx["frame_times"], np.array(gt["beat_times_s"]), _bass(ctx),
+                                has_accompaniment=bool(ctx["has_acc"]), accompaniment_band_energy=ctx.get("band_energy"))
     byidx = {x["index"]: x for x in out["notes"]}
     det = sorted(segs, key=lambda s: s["start"])
     for r in rows:
@@ -906,23 +934,24 @@ def separation_eval(c: Case, gt: Dict) -> Optional[Dict]:
 
 
 def compare_with_previous(agg: Dict) -> Dict:
-    """Side by side with the last recorded pre-consolidation results (v2 harmonic profile, v1 segmentation)."""
+    """Side by side with the 2026-11-29 consolidated results (chord_v1 weights, same segmentation and Axis 2)."""
     if not PREVIOUS_RESULTS.exists():
         return {"available": False}
     prev = json.loads(PREVIOUS_RESULTS.read_text())["aggregate"]
     keys = ("note_recall", "note_precision", "pc_accuracy", "beat_f_70ms", "chord_root_accuracy", "chord_exact", "chord_jaccard",
             "compat_mae_vs_oracle", "compat_share_err_gt_0.1")
     out = {"previous_source": str(PREVIOUS_RESULTS.relative_to(REPO))}
-    for old_mode, new_mode in (("clean", RUNS["clean"]), ("full", RUNS["full"])):
+    for mode in ("clean", "full"):
+        old_mode, new_mode = PREVIOUS_RUNS[mode], RUNS[mode]
         if old_mode not in prev or new_mode not in agg:
             continue
         p, n = prev[old_mode], agg[new_mode]
-        out[old_mode] = {k: {"previous": (p.get(k) or {}).get("mean"), "consolidated": (n.get(k) or {}).get("mean")} for k in keys}
-        out[old_mode]["pooled_by_category"] = {k: {"previous_mean_H": v["mean_H"], "consolidated_mean_H": n["pooled_by_category"].get(k, {}).get("mean_H"),
-                                                   "previous_n": v["n"], "consolidated_n": n["pooled_by_category"].get(k, {}).get("n")}
-                                               for k, v in p.get("pooled_by_category", {}).items()}
-        out[old_mode]["reference_decision_errors"] = {"previous": p.get("reference_decision_errors"), "consolidated": n.get("reference_decision_errors")}
-        out[old_mode]["attribution_counts"] = {"previous": p.get("attribution_counts"), "consolidated": n.get("attribution_counts")}
+        out[mode] = {k: {"previous_chord_v1": (p.get(k) or {}).get("mean"), "final_chord_v2": (n.get(k) or {}).get("mean")} for k in keys}
+        out[mode]["pooled_by_category"] = {k: {"previous_mean_H": v["mean_H"], "final_mean_H": n["pooled_by_category"].get(k, {}).get("mean_H"),
+                                               "previous_n": v["n"], "final_n": n["pooled_by_category"].get(k, {}).get("n")}
+                                           for k, v in p.get("pooled_by_category", {}).items()}
+        out[mode]["reference_decision_errors"] = {"previous": p.get("reference_decision_errors"), "final": n.get("reference_decision_errors")}
+        out[mode]["attribution_counts"] = {"previous": p.get("attribution_counts"), "final": n.get("attribution_counts")}
     return out
 
 

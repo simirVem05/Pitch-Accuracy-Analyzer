@@ -1,0 +1,1866 @@
+{
+ "summary_mean_over_recordings": {
+  "clean|with_bass": {
+   "compat_mae": 0.001748392690641258,
+   "root_accuracy": 0.9992058871252543,
+   "exact_interpretation": 0.9992058871252543
+  },
+  "clean|bass_reliability_zero": {
+   "compat_mae": 0.002711712373057684,
+   "root_accuracy": 0.993819876656811,
+   "exact_interpretation": 0.993819876656811
+  },
+  "demucs|with_bass": {
+   "compat_mae": 0.0046516083637512876,
+   "root_accuracy": 0.9919925365289604,
+   "exact_interpretation": 0.9908178282350469
+  },
+  "demucs|bass_reliability_zero": {
+   "compat_mae": 0.004108407032294743,
+   "root_accuracy": 0.99532683446885,
+   "exact_interpretation": 0.9933674678712144
+  }
+ },
+ "per_recording": {
+  "absent_bass_v1__clean": {
+   "condition": "absent_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0009008968933404166,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005689244467462802,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.45714285714285713,
+   "pyin_seconds": 3.69038758300303
+  },
+  "absent_bass_v1__demucs": {
+   "condition": "absent_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0010152805567518056,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0011517669200403263,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.34285714285714286,
+   "pyin_seconds": 2.732345875003375
+  },
+  "absent_bass_v2__clean": {
+   "condition": "absent_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0004695741023787163,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00047361079784973985,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliable_share": 0.45714285714285713,
+   "pyin_seconds": 3.9939489999960642
+  },
+  "absent_bass_v2__demucs": {
+   "condition": "absent_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0018279019346114673,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.997830719685024,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0018279019346114673,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.997830719685024,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 3.5845434590009972
+  },
+  "anticipation_v1__clean": {
+   "condition": "anticipation",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.004412598673517744,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007593226335879436,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9428571428571428,
+   "pyin_seconds": 2.6154937500032247
+  },
+  "anticipation_v1__demucs": {
+   "condition": "anticipation",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.006880891008120552,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0015494471124833738,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9428571428571428,
+   "pyin_seconds": 2.643694999998843
+  },
+  "anticipation_v2__clean": {
+   "condition": "anticipation",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.004468116426722777,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006994427866953983,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliable_share": 0.9428571428571428,
+   "pyin_seconds": 2.699283916997956
+  },
+  "anticipation_v2__demucs": {
+   "condition": "anticipation",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.007620458111173041,
+    "root_accuracy": 0.9702703477537914,
+    "exact_interpretation": 0.9681010674388159,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0023525009115202104,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.8,
+   "pyin_seconds": 2.8793003329992644
+  },
+  "bright_bass_v1__clean": {
+   "condition": "bright_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 4.0824675162295084e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0003018264026469882,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.892850708005426
+  },
+  "bright_bass_v1__demucs": {
+   "condition": "bright_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 9.230404951057763e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0004322551571591782,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.264235334005207
+  },
+  "bright_bass_v2__clean": {
+   "condition": "bright_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 3.921471988816097e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0004044375184808219,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.6592017080038204
+  },
+  "bright_bass_v2__demucs": {
+   "condition": "bright_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0002123816845822945,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00096049493807048,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.8,
+   "pyin_seconds": 3.0728226249993895
+  },
+  "chromatic_passing_v1__clean": {
+   "condition": "chromatic_passing",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0003381486749213744,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006639479648134599,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.8571428571428571,
+   "pyin_seconds": 4.052725249996001
+  },
+  "chromatic_passing_v1__demucs": {
+   "condition": "chromatic_passing",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.001101706176629367,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0013906329509179444,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.8571428571428571,
+   "pyin_seconds": 3.1278429579979274
+  },
+  "chromatic_passing_v2__clean": {
+   "condition": "chromatic_passing",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0004951487456371041,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007113052215047067,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.7142857142857143,
+   "pyin_seconds": 2.6615018750017043
+  },
+  "chromatic_passing_v2__demucs": {
+   "condition": "chromatic_passing",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.002697974416656443,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0028988669196470655,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.45714285714285713,
+   "pyin_seconds": 3.398404915998981
+  },
+  "contamination_v1__clean": {
+   "condition": "contamination",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00045966906877690253,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00080068383064203,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.060512916999869
+  },
+  "contamination_v1__demucs": {
+   "condition": "contamination",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0009796891748704714,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0021965034039462244,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.8,
+   "pyin_seconds": 2.9561506250029197
+  },
+  "contamination_v2__clean": {
+   "condition": "contamination",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00044412810443940955,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007092896929567651,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.734125041999505
+  },
+  "contamination_v2__demucs": {
+   "condition": "contamination",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0018809414601781876,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850242,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.002365573917453272,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850242,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.8285714285714286,
+   "pyin_seconds": 3.565166375003173
+  },
+  "first_inversions_v1__clean": {
+   "condition": "first_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.009690346777063694,
+    "root_accuracy": 0.9682354850101649,
+    "exact_interpretation": 0.9682354850101649,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0008163405913373579,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.036210208992998
+  },
+  "first_inversions_v1__demucs": {
+   "condition": "first_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.021605512690958388,
+    "root_accuracy": 0.9363932608965722,
+    "exact_interpretation": 0.9363932608965722,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.006127831921311838,
+    "root_accuracy": 0.9681966304482862,
+    "exact_interpretation": 0.9681966304482862,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.710792208003113
+  },
+  "first_inversions_v2__clean": {
+   "condition": "first_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.007128812668175731,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005805975027540182,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.6765651250025257
+  },
+  "first_inversions_v2__demucs": {
+   "condition": "first_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.01305481292647947,
+    "root_accuracy": 0.9045898913448585,
+    "exact_interpretation": 0.9045898913448585,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0033882107269146014,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.22857142857142856,
+   "pyin_seconds": 3.60354712499975
+  },
+  "loud_bass_v1__clean": {
+   "condition": "loud_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00016693514903358596,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005953121782214985,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.076075874996604
+  },
+  "loud_bass_v1__demucs": {
+   "condition": "loud_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00021349534142794835,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006799168701411247,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.511267957997916
+  },
+  "loud_bass_v2__clean": {
+   "condition": "loud_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.000282906866188955,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005879073229087073,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.623054957999557
+  },
+  "loud_bass_v2__demucs": {
+   "condition": "loud_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00021830454279199573,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.94167800453514
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005616734541241098,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.94167800453514
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.79287666700111
+  },
+  "minor_progression_v1__clean": {
+   "condition": "minor_progression",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00011420307959925737,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0008310335028928312,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.992980000002717
+  },
+  "minor_progression_v1__demucs": {
+   "condition": "minor_progression",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0002479483593792147,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.001034957187477877,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.7395076249958947
+  },
+  "minor_progression_v2__clean": {
+   "condition": "minor_progression",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00011472681218147057,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006159900107243675,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.660926125005062
+  },
+  "minor_progression_v2__demucs": {
+   "condition": "minor_progression",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00029051579184564887,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0009123570029689059,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.8800166660003015
+  },
+  "modal_v1__clean": {
+   "condition": "modal",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0005959061311430589,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.01133786848072
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.000970118260805309,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.01133786848072
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.0299794579987065
+  },
+  "modal_v1__demucs": {
+   "condition": "modal",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.000976743345754217,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00138838739288184,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.136317041993607
+  },
+  "modal_v2__clean": {
+   "condition": "modal",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00046330620062612614,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005649281090929579,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.233307666996552
+  },
+  "modal_v2__demucs": {
+   "condition": "modal",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.001189398513169843,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.001189398513169843,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 2.7892052500028512
+  },
+  "pedal_v1__clean": {
+   "condition": "pedal",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0027602126266244777,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006150740578502109,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.7105710840041866
+  },
+  "pedal_v1__demucs": {
+   "condition": "pedal",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.014770813575746089,
+    "root_accuracy": 0.9681966304482862,
+    "exact_interpretation": 0.9681966304482862,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0015681455028931201,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.030032084003324
+  },
+  "pedal_v2__clean": {
+   "condition": "pedal",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.012175315275374028,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006796613690992555,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.9000269579992164
+  },
+  "pedal_v2__demucs": {
+   "condition": "pedal",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.01127973674031213,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9660273501333104,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.01127973674031213,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9660273501333104,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 2.7717044170058216
+  },
+  "quiet_bass_v1__clean": {
+   "condition": "quiet_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00022030190030051565,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006644205693911702,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.7476749169945833
+  },
+  "quiet_bass_v1__demucs": {
+   "condition": "quiet_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0008431857823245964,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0008612605967508618,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 4.095300582994241
+  },
+  "quiet_bass_v2__clean": {
+   "condition": "quiet_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0004943407049125008,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0009761769863771257,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.067160291997425
+  },
+  "quiet_bass_v2__demucs": {
+   "condition": "quiet_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.002155949477931586,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.002155949477931586,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 2.7996376669980236
+  },
+  "rapid_changes_v1__clean": {
+   "condition": "rapid_changes",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0074611876058174546,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": 0.0074611876058174546,
+    "scored_time_s": 16.576145124716533
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.04439988789304178,
+    "root_accuracy": 0.8762873879753584,
+    "exact_interpretation": 0.8762873879753584,
+    "one_beat_compat_mae": 0.04439988789304178,
+    "scored_time_s": 16.576145124716533
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 2.5140903330029687
+  },
+  "rapid_changes_v1__demucs": {
+   "condition": "rapid_changes",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.007983823989655163,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": 0.007983823989655163,
+    "scored_time_s": 16.628934240362785
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.04622700223813064,
+    "root_accuracy": 0.8766801178574226,
+    "exact_interpretation": 0.8452937857085477,
+    "one_beat_compat_mae": 0.04622700223813064,
+    "scored_time_s": 16.628934240362785
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 3.4431492910007364
+  },
+  "rapid_changes_v2__clean": {
+   "condition": "rapid_changes",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.005523857097889331,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": 0.005523857097889331,
+    "scored_time_s": 16.605714285714267
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.038875646939206414,
+    "root_accuracy": 0.8765076782970794,
+    "exact_interpretation": 0.8765076782970794,
+    "one_beat_compat_mae": 0.038875646939206414,
+    "scored_time_s": 16.605714285714267
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 3.816084541998862
+  },
+  "rapid_changes_v2__demucs": {
+   "condition": "rapid_changes",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.042305033063616305,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": 0.042305033063616305,
+    "scored_time_s": 16.628934240362785
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.042305033063616305,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": 0.042305033063616305,
+    "scored_time_s": 16.628934240362785
+   },
+   "bass_reliable_share": 0.0,
+   "pyin_seconds": 2.971613832996809
+  },
+  "root_sevenths_v1__clean": {
+   "condition": "root_sevenths",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 4.9868435599159076e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00034127883967718307,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.988117913832195
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.692684375004319
+  },
+  "root_sevenths_v1__demucs": {
+   "condition": "root_sevenths",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 6.327072647402171e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00041177150241346365,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.301984458004881
+  },
+  "root_sevenths_v2__clean": {
+   "condition": "root_sevenths",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 3.322469103474838e-05,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0004295066375676198,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.217626874997222
+  },
+  "root_sevenths_v2__demucs": {
+   "condition": "root_sevenths",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00010661493720209324,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.94167800453514
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007751280991997077,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.94167800453514
+   },
+   "bass_reliable_share": 0.6857142857142857,
+   "pyin_seconds": 3.0450002090001362
+  },
+  "root_triads_v1__clean": {
+   "condition": "root_triads",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00012626970024742166,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005350947375793308,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.6843285840004683
+  },
+  "root_triads_v1__demucs": {
+   "condition": "root_triads",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00029700129353943226,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007632629393151438,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.8857142857142857,
+   "pyin_seconds": 3.57668095799454
+  },
+  "root_triads_v2__clean": {
+   "condition": "root_triads",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00043423691245040306,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0008016866348483969,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.210212124999089
+  },
+  "root_triads_v2__demucs": {
+   "condition": "root_triads",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.002603683726834934,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0027167844582052913,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.8651132919985685
+  },
+  "second_inversions_v1__clean": {
+   "condition": "second_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.003003039557421347,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0012092907676988533,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.7129396250020363
+  },
+  "second_inversions_v1__demucs": {
+   "condition": "second_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0163437430631252,
+    "root_accuracy": 0.9342239805815966,
+    "exact_interpretation": 0.9342239805815966,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.005287108259345697,
+    "root_accuracy": 0.9681966304482862,
+    "exact_interpretation": 0.9681966304482862,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.7643612920001033
+  },
+  "second_inversions_v2__clean": {
+   "condition": "second_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0009852525950839095,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006480604977819789,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.021209292004642
+  },
+  "second_inversions_v2__demucs": {
+   "condition": "second_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.002567639166507626,
+    "root_accuracy": 0.9978307196850245,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.001537271339017156,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.34285714285714286,
+   "pyin_seconds": 2.8635777919989778
+  },
+  "seventh_inversions_v1__clean": {
+   "condition": "seventh_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0012599453029103148,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00040542682746211013,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.174759540997911
+  },
+  "seventh_inversions_v1__demucs": {
+   "condition": "seventh_inversions",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0032244017522122742,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0012058307311389948,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.6285714285714286,
+   "pyin_seconds": 3.747355332998268
+  },
+  "seventh_inversions_v2__clean": {
+   "condition": "seventh_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0019324919279321325,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.00036122275369497125,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.7811293749982724
+  },
+  "seventh_inversions_v2__demucs": {
+   "condition": "seventh_inversions",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.010822205982096754,
+    "root_accuracy": 0.9681966304482862,
+    "exact_interpretation": 0.9681966304482862,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0009924869772048779,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.4,
+   "pyin_seconds": 2.8615787910021027
+  },
+  "shared_tuning_v1__clean": {
+   "condition": "shared_tuning",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00021283534769073802,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0010503961671681804,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.029297052154188
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.124504708001041
+  },
+  "shared_tuning_v1__demucs": {
+   "condition": "shared_tuning",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00058723011526368,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0017909592713507372,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.6212853750039358
+  },
+  "shared_tuning_v2__clean": {
+   "condition": "shared_tuning",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.000444028812906205,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.000737700457172302,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.6718802920004237
+  },
+  "shared_tuning_v2__demucs": {
+   "condition": "shared_tuning",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.002086484347557104,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0029962392481142686,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9428571428571428,
+   "pyin_seconds": 3.0888709999999264
+  },
+  "sub_bass_v1__clean": {
+   "condition": "sub_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0001805566140755255,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0007434534760836968,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 4.034302416999708
+  },
+  "sub_bass_v1__demucs": {
+   "condition": "sub_bass",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.000326468471064606,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0012385036828196632,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.98285714285714
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.4281782079997356
+  },
+  "sub_bass_v2__clean": {
+   "condition": "sub_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0005314748430462146,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.001025156021742328,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 2.864699917001417
+  },
+  "sub_bass_v2__demucs": {
+   "condition": "sub_bass",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0020272078138325023,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.002835456352381371,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 0.9978307196850245,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.9142857142857143,
+   "pyin_seconds": 3.14823054199951
+  },
+  "syncopated_v1__clean": {
+   "condition": "syncopated",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00023491557765400247,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.000692027183710093,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.6857142857142857,
+   "pyin_seconds": 4.171423207997577
+  },
+  "syncopated_v1__demucs": {
+   "condition": "syncopated",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.00040386484038843574,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0012297517548330993,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.6857142857142857,
+   "pyin_seconds": 3.2890426669982844
+  },
+  "syncopated_v2__clean": {
+   "condition": "syncopated",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0003416350785440543,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0006254805109383473,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 19.006077097505663
+   },
+   "bass_reliable_share": 0.6857142857142857,
+   "pyin_seconds": 3.566353292000713
+  },
+  "syncopated_v2__demucs": {
+   "condition": "syncopated",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0009134109703251239,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0013427297295387434,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 18.982857142857135
+   },
+   "bass_reliable_share": 0.6857142857142857,
+   "pyin_seconds": 4.151043207995826
+  },
+  "walking_v1__clean": {
+   "condition": "walking",
+   "variant": 1,
+   "split": "dev",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0004680027620491025,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.780136054421765
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0005266694028846352,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.780136054421765
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 2.4452985000025365
+  },
+  "walking_v1__demucs": {
+   "condition": "walking",
+   "variant": 1,
+   "split": "dev",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0006396745202592339,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.798095238095236
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.000786903625891238,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.798095238095236
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 2.38428825000301
+  },
+  "walking_v2__clean": {
+   "condition": "walking",
+   "variant": 2,
+   "split": "eval",
+   "cond": "clean",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0004372504872899632,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.803356009070292
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.0004701574166701823,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.803356009070292
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 2.793353290995583
+  },
+  "walking_v2__demucs": {
+   "condition": "walking",
+   "variant": 2,
+   "split": "eval",
+   "cond": "demucs",
+   "trusted": true,
+   "with_bass": {
+    "compat_mae": 0.0016066301088916702,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.798095238095236
+   },
+   "bass_reliability_zero": {
+    "compat_mae": 0.001620288466545917,
+    "root_accuracy": 1.0,
+    "exact_interpretation": 1.0,
+    "one_beat_compat_mae": null,
+    "scored_time_s": 15.798095238095236
+   },
+   "bass_reliable_share": 0.8888888888888888,
+   "pyin_seconds": 3.5686140000034356
+  }
+ }
+}

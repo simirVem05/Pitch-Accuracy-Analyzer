@@ -6,19 +6,21 @@ a recording you place in data/real_audio_validation/ (Git-ignored).
                                        [--stems-dir DIR] [--with-report]
 
 Pipeline (nothing mocked): Demucs -> tuning / CENS chroma / accompaniment guard / beats -> CREPE ->
-canonical note segmentation -> Axis 1 (chord_v1) -> frozen Axis 2 V3 model. `separate` is wrapped
+canonical note segmentation -> pYIN bass -> Axis 1 (chord_v2) -> frozen Axis 2 V3 model. `separate` is wrapped
 only to *record* the stems. Python/numpy/torch RNGs are seeded so Demucs' random time shift is
 reproducible. With --stems-dir, previously saved stems (vocals/other/bass/drums.wav) are used
 instead of running Demucs, and the run is labelled as such. The Gemini report is off unless
 --with-report is given (that sends the numeric results to Google's API).
 
-Outputs (default: data/real_audio_validation/<file stem>_consolidated/):
+Outputs (default: data/real_audio_validation/<file stem>_final/; earlier runs in *_consolidated/ are records):
   metrics.json          the response without per-note lists: axis1, axis2, audio_diagnostics
   notes.json            per-note records shared by both axes (same ids)
-  chord_timeline.json   per beat segment: span, tracked/extrapolated, evidence status, top-3 chords
+  chord_timeline.json   per beat segment: span, tracked/extrapolated, scored, top interpretations with cosine and
+                        bass log-likelihood, root weights, bass pitch class and reliability, excess-fit diagnostic
   graph_points.json     visualizations (intonation and harmonic-fit timelines)
   axis2_features.json   per note: the 24 RF and 71 natural-offset features, expert predictions, gate weight
-  axis1_hypotheses.json per note: dominant segment and its top chord hypotheses
+  axis1_hypotheses.json per note: dominant segment and its top chord interpretations
+  chord_distributions.json  all 132 interpretation weights per beat segment (relative plausibilities)
   summary.txt           the printed summary
   stems/*.wav           Demucs stems (only with --save-stems)
 """
@@ -65,22 +67,27 @@ def summary_lines(r, audio_name: str, runtime: float, stems_source: str):
     a1, a2, ad = r["axis1"], r["axis2"], r["audio_diagnostics"]
     f = lambda x, d=3: "n/a" if x is None else f"{x:.{d}f}"  # noqa: E731
     band = a1.get("rule_uncertainty_band") or [None, None]
-    ev = (a1.get("evidence_distribution") or {}).get("note_time_share_by_status") or {}
-    sev = (a1.get("evidence_distribution") or {}).get("song_time_share_by_status") or {}
+    cov = a1.get("harmonic_reference_coverage") or {}
+    bass = ad.get("bass") or {}
+    pt = ad.get("processing_seconds") or {}
     acc, bd, tg = ad["accompaniment"], ad.get("beats") or {}, ad.get("tuning_grid") or {}
     dd = (a2.get("deviation_distribution") or {})
     raw = a2.get("raw_target_deviation") or {}
     wc = a1.get("weighting_check") or {}
     L = [f"file                      {audio_name}", f"runtime                   {runtime:.0f} s   stems: {stems_source}",
-         "--- Axis 1 harmonic fit (chord_v1; ordinal 0-1, NOT a percentage, not listener-validated)",
+         "--- Axis 1 harmonic fit (chord_v2; ordinal 0-1, NOT a percentage, not listener-validated)",
          f"status                    {a1['status']}" + (f"  ({a1['unscored_reason']})" if a1.get("unscored_reason") else ""),
          f"harmonic fit index        {f(a1['harmonic_fit_index'])}",
          f"rule uncertainty band     [{f(band[0])}, {f(band[1])}]",
          f"mean identity spread      {f((a1.get('chord_identity_uncertainty') or {}).get('mean_spread'))}",
          f"context-adjusted index    {f(a1.get('context_adjusted_index'))}  (rules: {', '.join(a1.get('context_rules') or [])}; lifted {a1.get('notes_context_lifted')})",
          f"notes scored              {a1['notes_scored']} / {a1['notes_total']}  (scored note time {f(a1['scored_note_coverage'])})",
-         f"note time by evidence     {json.dumps({k: (round(v, 3) if v is not None else None) for k, v in ev.items()})}",
-         f"song time by evidence     {json.dumps({k: (round(v, 3) if v is not None else None) for k, v in sev.items()})}",
+         f"harmonic reference        song time with scored segments {f(cov.get('song_time_share_scored_segments'))}; "
+         f"scored note time {f(cov.get('note_time_share_scored'))}",
+         f"mean dominant root weight {f(a1.get('mean_dominant_root_weight'))}  (relative plausibility, not a probability)",
+         f"bass                      extracted {bass.get('extracted')}; voiced frames {f(bass.get('voiced_frame_share'))}; "
+         f"reliable (q>=0.5) on {f(bass.get('scored_segment_time_share_reliable'))} of scored beats; median q {f(bass.get('median_reliability_scored_segments'))}",
+         f"reliable bass vs top chord {json.dumps({k: round(v, 3) for k, v in (bass.get('reliable_bass_relation_to_top_chord') or {}).items()})}",
          f"voiced-time weighted idx  {f(wc.get('index_voiced_duration_weighted'))}  (span-weighted {f(wc.get('index_note_span_weighted'))}; "
          f"scored span {f(wc.get('scored_note_span_s'), 1)} s vs voiced {f(wc.get('scored_voiced_s'), 1)} s)",
          "--- Axis 2 intonation (frozen V3 model; predicted pitch-center deviation)",
@@ -107,11 +114,13 @@ def summary_lines(r, audio_name: str, runtime: float, stems_source: str):
               f"extrapolated note time    {f(bd.get('extrapolated_note_time_share'))}",
               f"tempo reported / mean-IBI {f(bd.get('tempo_bpm_reported'), 1)} / {f(bd.get('tempo_bpm_from_mean_ibi'), 1)} BPM  outside 70-170: {bd.get('tempo_outside_typical_range')}"]
     L += [f"tuning grid               near quarter tone: {tg.get('near_quarter_tone')}  note time >40 c off-grid: {f(tg.get('note_time_share_near_half_semitone'))}",
-          "--- chord timeline (top chord per run of beats; see chord_timeline.json)"]
+          "--- processing time (s)",
+          "  " + "  ".join(f"{k[:-2] if k.endswith('_s') else k} {v:.1f}" for k, v in pt.items()),
+          "--- chord timeline (top interpretation per run of beats; see chord_timeline.json)"]
     run = None
-    for seg in r["diagnostics"]["chord_timeline"]:
-        name = seg["top"][0]["chord"] if seg["top"] else "-"
-        key = (name, seg["status"])
+    for seg in r["visualizations"]["chord_timeline"]:
+        name = seg["top"]["chord"] if seg["top"] else "-"
+        key = (name, "scored" if seg["scored"] else "abstained")
         if run and run[0] == key:
             run[2] = seg["end_s"]
         else:
@@ -135,7 +144,7 @@ def main() -> int:
     if not audio.is_file():
         print(f"Audio file not found: {audio}\nPlace a recording in data/real_audio_validation/ first.", file=sys.stderr)
         return 2
-    out = Path(args.out) if args.out else REPO / "data" / "real_audio_validation" / f"{audio.stem}_consolidated"
+    out = Path(args.out) if args.out else REPO / "data" / "real_audio_validation" / f"{audio.stem}_final"
     out.mkdir(parents=True, exist_ok=True)
 
     import main as M
@@ -164,7 +173,8 @@ def main() -> int:
     dump = lambda name, obj: (out / name).write_text(json.dumps(obj, indent=1, allow_nan=False))  # noqa: E731
     dump("metrics.json", metrics)
     dump("notes.json", r["notes"])
-    dump("chord_timeline.json", d["chord_timeline"])
+    dump("chord_timeline.json", r["visualizations"]["chord_timeline"])
+    dump("chord_distributions.json", d["chord_distributions"])
     dump("graph_points.json", r["visualizations"])
     dump("axis2_features.json", d["axis2"])
     dump("axis1_hypotheses.json", {"config": d["axis1_config"], "segments": d["axis1_segments"], "per_note": d["axis1_note_hypotheses"]})

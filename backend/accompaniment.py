@@ -14,8 +14,10 @@ Two properties, measured on the stems the backend already has, decide instead:
   level   band-limited (60-4000 Hz) accompaniment-to-vocal amplitude ratio. Restricting to
           the pitched band removes the fricative / breath / reverb residue that dominated
           the full-band ratio (a cappella residue: 0.093 full band -> 0.0049 in band).
-  chord   share of vocal-active time in which the accompaniment chroma passes chord_v1's
-          own frozen excess-fit gate (CHORD status, fixed 0.5 s grid, beat-independent).
+  chord   share of vocal-active time in which the accompaniment chroma passes the frozen
+          excess-fit gate (some set with excess fit >= GAMMA on a fixed 0.5 s grid,
+          beat-independent; chord_evidence.py). Same definition as when chord_v1 weighted
+          chords with it; it no longer weights chords.
           Separation residue of a voice is mostly uninformative or single-note chroma
           (a cappella residue: 0.13); genuine accompaniment had 0.77-0.96 on every
           synthetic case.
@@ -43,6 +45,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, Optional
 
 import numpy as np
+
+from chord_evidence import chord_evidence_share
 
 BAND_HZ = (60.0, 4000.0)
 STFT_N_FFT = 2048
@@ -112,26 +116,6 @@ def _thresholds() -> Dict[str, float]:
 def _make(status: str, **kw) -> AccompanimentAssessment:
     return AccompanimentAssessment(status=status, trusted=status in TRUSTED_STATUSES, reason=REASONS[status],
                                    thresholds=_thresholds(), **kw)
-
-
-def chord_evidence_share(salience: np.ndarray, frame_times: np.ndarray, active_mask: Optional[np.ndarray]) -> Optional[float]:
-    """Share of (vocal-active) time whose 0.5 s grid segment has CHORD status under chord_v1's frozen gate."""
-    import axis1_chord as AX
-    if salience.ndim != 2 or salience.shape[1] == 0 or not np.all(np.isfinite(salience)):
-        return None
-    edges = AX.beat_segments(frame_times, np.zeros(0))        # < 2 beats -> fixed 0.5 s grid
-    v = AX.segment_mean_chroma(salience, frame_times, edges)
-    st = AX.segment_state(v)
-    seg = np.diff(edges)
-    if active_mask is not None and active_mask.size == frame_times.size and active_mask.any():
-        idx = np.clip(np.searchsorted(edges, frame_times, side="right") - 1, 0, len(seg) - 1)
-        active_seg = np.bincount(idx[active_mask], minlength=len(seg)) > 0
-    else:
-        active_seg = np.ones(len(seg), dtype=bool)
-    tot = float(seg[active_seg].sum())
-    if tot <= 0:
-        return None
-    return float(seg[active_seg & (st.status == AX.STATUS_CHORD)].sum() / tot)
 
 
 def band_energies(other: np.ndarray, vocals: np.ndarray, sr: int):
