@@ -56,6 +56,44 @@ Demucs 4-stem separation → vocals / other / bass / drums
 
 `CLAUDE.md` has the internals; `docs/research/backend-finalization/` documents the current backend and its validation (start with `summary.md`); `docs/research/bass-aware-chord-inference/` is the research behind Axis 1; `docs/research/v2-Research.md` is the evidence base.
 
+## The dashboard
+
+The React frontend presents the two axes under user-facing names, with one presentation layer between the
+backend's scientific outputs and everything on screen (`frontend/src/lib/metrics.js`). The backend values are never
+changed; the mappings below are **provisional V2 product-design choices, not validated perceptual scales**, and were
+not fitted to any recording or evaluation set. Real-world listening tests and possible recalibration are future work.
+
+**Note Choice** — *How well do the notes in your vocals fit the instrumental?* An integer 0–10 from the Axis 1
+expected-tier compatibility H (context-adjusted where available), piecewise linear through the tier anchors and
+rounded half up:
+
+| H | 0 (clash) | ⅓ (tension) | ⅔ (stable extension) | 1 (chord tone) |
+|---|---|---|---|---|
+| score | 0 | 5 | 8 | 10 |
+
+`S = 15H` for H ≤ ⅓, `5 + 9(H − ⅓)` for H ≤ ⅔, `8 + 6(H − ⅔)` above. The song score transforms the backend's
+duration-weighted context-adjusted index (never an average of rounded note scores). Bands: 0–2 strong harmonic
+conflict, 3–4 considerable tension, 5 tension, 6–7 increasing compatibility, 8–9 strong, 10 very strong. A missing
+harmonic reference is shown as *not measured*, never as 0.
+
+**Pitch Precision** — *How precisely do you sing the notes you choose?* A 0–1 value per note from the frozen model's
+predicted deviation d (cents), through a normalized decreasing logistic, midpoint 25 ¢, scale 6 ¢:
+`L(d) = 1/(1 + e^((|d| − 25)/6))`, `S = clamp((L(d) − L(50)) / (L(0) − L(50)), 0, 1)`, so 0 ¢ → 1, 25 ¢ → 0.5, ≥ 50 ¢ → 0;
+gentler than linear below 25 ¢ and steeper above. The song score is the note-span-weighted mean of the per-note
+scores (the sigmoid is not applied to the mean deviation). No correction is subtracted from the model's
+predictions; the average estimated deviation in cents is shown alongside.
+
+The two are never combined. The dashboard has:
+- the two primary cards;
+- a coverage panel;
+- an audio player (original recording, plus isolated vocals and instrumental when requested);
+- a synchronized timeline: waveform navigator, estimated chords, Note Choice, Pitch Precision and signed
+  sharp/flat per note on one time axis, with click-to-seek, drag-to-select, zoom/pan and a shared playhead;
+- a note inspector with harmony context and advanced details;
+- a sortable note list;
+- "worth a listen" phrase suggestions. These use provisional thresholds: phrase Note Choice ≤ 5 or Pitch
+  Precision < 0.70, phrases split at rests ≥ 1 s, at least 3 scored notes and 1 s of scored singing.
+
 ## Setup
 
 ```bash
@@ -77,12 +115,19 @@ The intonation model is **not in Git**. Provision the three frozen files (`selec
 ## Running
 
 ```bash
-# API
+# 1. API (from the repo root, with the venv active)
 cd backend && uvicorn api:app --port 8000
 
-# UI, in another shell
-cd frontend && npm run dev
+# 2. UI, in another shell
+cd frontend && npm install && npm run dev      # http://localhost:5173
 ```
+
+Production build of the UI: `cd frontend && npm run build` (static files in `frontend/dist/`; serve them from any
+static host and set `VITE_API_BASE` at build time to the API URL). `npm run preview` serves the build locally.
+
+Frontend development without a backend: `npm run dev`, then open `http://localhost:5173/?fixture=accompanied`
+(also `acappella`, `short`, `long`; add `&diagnostics`). These are **synthetic** responses from
+`frontend/src/dev/fixtures.js` with a generated tone track; they exist only in dev builds and never in the upload flow.
 
 CLI, for a single file:
 
@@ -102,8 +147,13 @@ python scripts/analyze_real_audio.py data/real_audio_validation/song.mp3 --save-
 
 ### API
 
-`POST /analyze` — multipart `file` (mp3, wav, flac, m4a, aac, ogg, opus, aiff; ≤ 60 MB), optional `diagnostics=true`.
-Returns `schema_version` ("3.0"), `axis1`, `axis2`, `audio_diagnostics`, `notes` (one record per note, shared ids across both axes), `visualizations` (vocal pitch, intonation, harmonic-fit and context-adjusted harmonic-fit timelines, and a per-beat chord timeline with the bass reading), `report`, and `diagnostics` (only when requested). `GET /health` reports whether both frozen artifacts loaded. Errors: 400 / 413 / 415 for bad uploads, 422 for undecodable, too short (< 2 s), too long (> 20 min) or silent audio and for no sung notes, 503 if a frozen artifact is unavailable.
+`POST /analyze` — multipart `file` (mp3, wav, flac, m4a, aac, ogg, opus, aiff; ≤ 60 MB), optional `diagnostics=true`,
+optional `stems=true` (keep temporary vocal/instrumental playback copies of the stems this analysis already separated;
+the response then carries `playback.stems_id`), optional `report=false` (skip the external-LLM report; the dashboard
+always sends this).
+Returns `schema_version` ("3.0"), `axis1`, `axis2`, `audio_diagnostics`, `notes` (one record per note, shared ids across both axes), `visualizations` (vocal pitch, intonation, harmonic-fit and context-adjusted harmonic-fit timelines, and a per-beat chord timeline with the bass reading), `report`, and `diagnostics` (only when requested). `GET /health` reports whether both frozen artifacts loaded. `GET /playback/{stems_id}/{vocals|instrumental}` serves a
+16-bit WAV stem; `DELETE /playback/{stems_id}` removes it. Stems are deleted on request, after 1 hour, or when more
+than 4 sets are stored; every response carries `playback` (`null` unless `stems=true`). Errors: 400 / 413 / 415 for bad uploads, 422 for undecodable, too short (< 2 s), too long (> 20 min) or silent audio and for no sung notes, 503 if a frozen artifact is unavailable.
 
 ### Environment variables
 
@@ -113,12 +163,14 @@ Returns `schema_version` ("3.0"), `axis1`, `axis2`, `audio_diagnostics`, `notes`
 | `GEMINI_API_KEY` | — | Enables the written report |
 | `DEMUCS_MODEL` | `htdemucs` | Set `htdemucs_ft` for slightly better stems at ~4× the runtime |
 | `DEMUCS_DEVICE` | auto | Forces `cuda` / `mps` / `cpu` |
-| `VITE_API_BASE` | `http://127.0.0.1:8000` | Frontend → backend URL |
+| `PLAYBACK_STEMS_DIR` | system temp dir `/pitch-accuracy-analyzer-playback` | Where temporary playback stems are written |
+| `VITE_API_BASE` | `http://127.0.0.1:8000` | Frontend → backend URL (build time) |
 
 ## Tests
 
 ```bash
-python -m unittest discover -s backend/tests      # 124 tests; pytest is not installed
+python -m unittest discover -s backend/tests      # 132 tests; pytest is not installed
+cd frontend && npm test && npm run lint && npm run build   # 32 metric/view-model tests (node --test), ESLint, Vite build
 python ml/experiments/backend_finalization/axis1_parity.py             # Axis 1 vs the frozen research implementation
 python ml/experiments/backend_finalization/rerun_segmentation_parity.py  # canonical segmentation vs the 63-song store
 python ml/experiments/backend_finalization/rerun_axis2_parity.py         # Axis 2 vs the frozen research code (validation split only)
@@ -133,7 +185,7 @@ Vocal CREPE, bass pYIN and separation dominate. On Apple silicon (MPS), measured
 
 ## Known limitations
 
-- **No listener validation of either index.** Harmonic fit is a music-theory ordinal; the intonation index is a provisional linear map of the model's output. Neither is a percentage of correct notes.
+- **No listener validation of either index.** Harmonic fit is a music-theory ordinal; the backend's intonation index is a provisional linear map of the model's output. The dashboard's Note Choice (0–10) and Pitch Precision (sigmoid 0–1) are provisional presentation mappings of those outputs. None of them is a percentage of correct notes.
 - **Chord recognition is the weakest link of Axis 1.** The bass-aware model gets the root right on 92% of beat time on rendered POP909 pieces and 81% on Billboard real mixes (with Billboard's own bass chroma), but exact chords far less often. A reliable bass is not always the chord root: genuine inversions lose root accuracy, a sustained pedal bass pulls chords toward its pitch class, and Demucs can lose quiet, upright or sparse bass lines (then the bass is simply neutral).
 - **The intonation model has a floor and shrinks.** Unmodified professional vocals read about 10 ¢ on average, and large deviations are under-predicted (slope ≈ 0.6). It was trained only on symbolic shifts of released vocals, never on real off-pitch singing.
 - **The accompaniment guard is a heuristic** tuned on synthetic recordings. An accompaniment that only doubles the melody passes; a quiet sparse one may be left unscored.
@@ -143,4 +195,4 @@ Vocal CREPE, bass pYIN and separation dominate. On Apple silicon (MPS), measured
 
 ## Tech stack
 
-Python · Demucs (PyTorch) · CREPE (TensorFlow) · librosa · SciPy · NumPy · scikit-learn · PyTorch · FastAPI · React · Vite · Tailwind · Recharts · Gemini
+Python · Demucs (PyTorch) · CREPE (TensorFlow) · librosa · SciPy · NumPy · scikit-learn · PyTorch · FastAPI · React 19 · Vite · Tailwind (charts are hand-built SVG) · Gemini (optional report, not used by the dashboard)

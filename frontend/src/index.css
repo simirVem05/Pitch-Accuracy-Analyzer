@@ -6,10 +6,64 @@
   color-scheme: dark;
 }
 
-html, body, #root {
-  height: 100%;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-screen bg-ink-950 font-sans text-fg antialiased;
+    background-image:
+      radial-gradient(900px 420px at 15% -8%, rgba(124, 58, 237, 0.16), transparent 70%),
+      radial-gradient(700px 380px at 95% 0%, rgba(167, 139, 250, 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.85);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: rgba(139, 92, 246, 0.45);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2638 transparent;
+  }
 }
 
-body {
-  @apply bg-black text-white antialiased;
+@layer components {
+  /* Range inputs (scrubber, volume): violet fill up to --pct. */
+  .pa-range {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(to right, #a78bfa 0, #8b5cf6 var(--pct, 0%), rgba(255, 255, 255, 0.1) var(--pct, 0%));
+  }
+  .pa-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 999px;
+    background: #f3f1f9;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.35);
+  }
+  .pa-range::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #f3f1f9;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

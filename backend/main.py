@@ -25,7 +25,7 @@ import json
 import math
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -283,12 +283,17 @@ def load_frozen_models(model: Optional[Axis2Model] = None) -> Axis2Model:
 
 
 def run_analysis(audio_path: str, *, with_report: bool = True, include_diagnostics: bool = False,
-                 model: Optional[Axis2Model] = None) -> Dict[str, Any]:
+                 model: Optional[Axis2Model] = None,
+                 on_stems: Optional[Callable[[Stems], None]] = None) -> Dict[str, Any]:
     """
     Full analysis of one uploaded recording. The frozen artifacts are loaded (and hash-verified) BEFORE
     separation so a missing model fails in seconds rather than after minutes of Demucs. Raises ValueError
     for user-facing conditions (undecodable, too short / long, silent, no sung notes),
     axis2_model.Axis2ModelUnavailable and chord_hmm.Axis1ModelUnavailable for missing frozen artifacts.
+
+    `on_stems`, if given, receives the separated stems once they pass `check_stems` (the API uses it to keep
+    playback copies, so Demucs never runs twice). It cannot change the analysis: it gets the frozen `Stems`
+    and its return value is ignored.
     """
     model = load_frozen_models(model)
     info = probe_audio(audio_path)
@@ -296,6 +301,8 @@ def run_analysis(audio_path: str, *, with_report: bool = True, include_diagnosti
     stems = separate(audio_path)
     timing = {"separation_s": time.perf_counter() - t0}
     info = check_stems(stems, info)
+    if on_stems is not None:
+        on_stems(stems)
     result = analyze_stems(stems, model, include_diagnostics=include_diagnostics, timing=timing, audio_info=info)
     if with_report:
         result["report"] = generate_report(result)

@@ -295,8 +295,9 @@ class TestAPI(unittest.TestCase):
         r = self.post()
         self.assertEqual(r.status_code, 200, r.text)
         body = json.loads(r.text)                          # strict JSON
-        self.assertEqual(set(body), TOP_KEYS | {"diagnostics"})
+        self.assertEqual(set(body), TOP_KEYS | {"diagnostics", "playback"})   # playback: API-only, null unless requested
         self.assertIsNone(body["diagnostics"])
+        self.assertIsNone(body["playback"])
         self.assertEqual(body["report"], "REPORT")
         r2 = self.post(diagnostics="true")
         self.assertIsNotNone(r2.json()["diagnostics"])

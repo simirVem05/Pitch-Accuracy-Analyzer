@@ -6,10 +6,12 @@ import tempfile
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+import playback
 from axis2_model import MODEL_VERSION, Axis2ModelUnavailable, load_model
 from chord_hmm import TRANSITIONS_VERSION, Axis1ModelUnavailable, load_transitions
 from main import SCHEMA_VERSION, run_analysis
@@ -30,6 +32,8 @@ class AnalyzeResponse(BaseModel):
     visualizations: Dict[str, Any]
     report: Optional[str] = None
     diagnostics: Optional[Dict[str, Any]] = None
+    # API-only (not part of the analysis schema): temporary playback stems, present only when requested.
+    playback: Optional[Dict[str, Any]] = None
 
 
 _model_error: Optional[str] = None
@@ -55,6 +59,10 @@ async def lifespan(_app: FastAPI):
     except Axis1ModelUnavailable as e:
         _axis1_error = str(e)
         log.error("Axis 1 chord transitions unavailable: %s", e)
+    try:
+        playback.sweep()                     # stems left over from a previous process
+    except OSError as e:
+        log.warning("Playback stem sweep failed: %s", e)
     yield
 
 
@@ -84,6 +92,12 @@ def analyze(
     file: UploadFile = File(...),
     # Optional: include chord hypotheses, full chord distributions and Axis 2 feature vectors.
     diagnostics: bool = Form(False),
+    # Optional: keep temporary vocal / instrumental playback copies of the stems this analysis separated
+    # (see playback.py). Off by default, so the default behaviour still persists nothing.
+    stems: bool = Form(False),
+    # Optional: the external-LLM written report. On by default (unchanged behaviour); the dashboard turns it
+    # off because it presents its own metric layer and must not wait on an external service.
+    report: bool = Form(True),
 ) -> AnalyzeResponse:
     if not file.filename:
         raise HTTPException(status_code=400, detail="Missing filename.")
@@ -96,6 +110,7 @@ def analyze(
         )
 
     tmp_path = None
+    stored: Dict[str, Any] = {}
     try:
         size = 0
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
@@ -109,23 +124,49 @@ def analyze(
         if size == 0:
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
-        result = run_analysis(tmp_path, include_diagnostics=diagnostics)
-        return AnalyzeResponse(**result)
+        on_stems = (lambda st: stored.update(playback.write_stems(st))) if stems else None
+        result = run_analysis(tmp_path, include_diagnostics=diagnostics, with_report=report, on_stems=on_stems)
+        return AnalyzeResponse(**result, playback=stored or None)
 
     except HTTPException:
+        _discard(stored)
         raise
     except Axis2ModelUnavailable as e:
+        _discard(stored)
         log.error("Axis 2 model unavailable: %s", e)
         raise HTTPException(status_code=503, detail="The intonation model is not available on this server.")
     except Axis1ModelUnavailable as e:
+        _discard(stored)
         log.error("Axis 1 chord transitions unavailable: %s", e)
         raise HTTPException(status_code=503, detail="The harmonic-fit model is not available on this server.")
     except ValueError as e:
+        _discard(stored)
         raise HTTPException(status_code=422, detail=str(e))
     except Exception:
+        _discard(stored)
         log.exception("Analysis failed")
         raise HTTPException(status_code=500, detail="Analysis failed. See server logs for details.")
     finally:
         file.file.close()
         if tmp_path and os.path.exists(tmp_path):
             os.remove(tmp_path)
+
+
+def _discard(stored: Dict[str, Any]) -> None:
+    """A failed analysis keeps no playback stems."""
+    if stored.get("stems_id"):
+        playback.delete(stored["stems_id"])
+
+
+@app.get("/playback/{stems_id}/{stem}")
+def get_stem(stems_id: str, stem: str) -> FileResponse:
+    path = playback.stem_path(stems_id, stem)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Playback stem not found or expired.")
+    return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+
+
+@app.delete("/playback/{stems_id}", status_code=204)
+def delete_stems(stems_id: str) -> Response:
+    playback.delete(stems_id)                # idempotent: unknown or expired ids are already gone
+    return Response(status_code=204)

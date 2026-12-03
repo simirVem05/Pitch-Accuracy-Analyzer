@@ -22,7 +22,9 @@ A third number, **coverage**, is load-bearing rather than cosmetic. The `vocals`
 ```
 backend/           the canonical pipeline + tests/
   main.py            run_analysis / analyze_stems: the pipeline, response schema, json_safe, CLI
-  api.py             FastAPI: POST /analyze (file, diagnostics), GET /health; loads both frozen artifacts at startup
+  api.py             FastAPI: POST /analyze (file, diagnostics, stems, report), GET /health, GET/DELETE /playback/...;
+                     loads both frozen artifacts at startup
+  playback.py        temporary vocal / instrumental playback stems (opt-in, TTL 1 h, max 4 sets); never re-runs Demucs
   audio_input.py     header probe (duration 2 s - 20 min, rate, channels) and decoded-stem / silence checks
   separation.py      Demucs -> Stems(vocals, other, bass, percussive)
   harmony.py         tuning, tuning-corrected CENS of `other`, accompaniment trust + A440 fallback, beats,
@@ -40,8 +42,14 @@ backend/           the canonical pipeline + tests/
   axis2_model.py     hash-verified cached model loading, frozen inference, Axis 2 aggregation, provisional index
   axis2_model_config.json  artifact hashes, versions, frozen hyperparameters, training ranges, index definition
   reporting.py       numeric-only Gemini prompt for the two-axis system
-  tests/             124 unittest tests (synthetic stems; Demucs and CREPE replaced; pYIN runs)
-frontend/          React 19 + Vite + Tailwind + Recharts SPA
+  tests/             132 unittest tests (synthetic stems; Demucs and CREPE replaced; pYIN runs)
+frontend/          React 19 + Vite + Tailwind SPA (V2 dashboard, hand-built SVG charts); see "Frontend (V2 dashboard)"
+  src/lib/metrics.js   the user-facing metric layer: Note Choice 0-10, Pitch Precision sigmoid, aggregation, review rules
+  src/lib/             analysisModel (response -> view model), reviewSections, api, timeScale, format, uploadRules,
+                       store, waveform; *.test.js run with `node --test`
+  src/state/           DashboardContext (view window, selection, selected note, hover), usePlayback (audio element)
+  src/components/      upload/, dashboard/, metrics/, player/, timeline/, notes/, insights/, ui/
+  src/dev/fixtures.js  SYNTHETIC responses for tests and the dev-only `?fixture=` preview (excluded from builds)
 scripts/
   analyze_real_audio.py      canonical pipeline on one real recording, every intermediate written out
   run_synthetic_axis1_validation.py  generate / validate / clean / full / compare (synthetic end-to-end)
@@ -86,7 +94,7 @@ Every consumer calls the same primitives: `main.py` (CLI), `api.py`, `scripts/an
 
 2. **Notes are plain dicts, and scorers never mutate them.** `segment_notes` returns dicts with scalar fields plus numpy per-frame contours (`frame_indices`, `frame_times`, `f0_hz`, `cents`, `confidence`). Axis 1 returns new records keyed by note index; Axis 2 returns a parallel list. `note_id` is the time-order position and is the id shared by both axes and the response.
 
-3. **`None` means unmeasured, never zero.** Untrusted accompaniment → `HarmonicContext.has_accompaniment = False` → Axis 1 status `NO_HARMONIC_REFERENCE`, every note `harmonic_fit = None`, `harmonic_fit_index = None` → response `null` (`json_safe` also maps NaN/Inf to `null`) → `MetricsPanel.jsx` renders "—" → the report prompt says "NOT MEASURED". A zero would read as "every note was wrong."
+3. **`None` means unmeasured, never zero.** Untrusted accompaniment → `HarmonicContext.has_accompaniment = False` → Axis 1 status `NO_HARMONIC_REFERENCE`, every note `harmonic_fit = None`, `harmonic_fit_index = None` → response `null` (`json_safe` also maps NaN/Inf to `null`) → the dashboard shows "—" / "Not measured" (Note Choice null, hatched "not scored" timeline blocks) → the report prompt says "NOT MEASURED". A zero would read as "every note was wrong."
 
 4. **The axes share exactly one input: the tuning reference** (plus the note boundaries/ids). It is estimated from the accompaniment and sets the chroma bins, the bass pitch classes and the note targets, so it shifts every cents value and therefore Axis 2's inputs. Nothing else crosses: Axis 1 never reads cents or Axis 2 output, Axis 2 never reads chroma, chords or bass, and the chord weights never read the vocal. `test_axes_are_independent` and `TestPipelineBassAndInputs` pin the tuning and check that a chord or bass change leaves Axis 2 bit-identical and a vocal shift leaves the chord distributions bit-identical.
 
@@ -196,11 +204,112 @@ Pieces under 3 voiced frames are dropped. The target is the rounded median of th
 
 ## Response schema, API and frontend
 
-`POST /analyze` takes a multipart `file` and an optional `diagnostics` flag. Validation: filename present (400), extension in a 9-item allowlist (415), non-empty (400), ≤ 60 MB enforced **while streaming** (413). `ValueError` (undecodable, < 2 s, > 20 min or silent audio, no sung notes) → 422; `Axis2ModelUnavailable` / `Axis1ModelUnavailable` → 503; anything else → generic 500 with detail kept server-side. The upload is deleted in a `finally` block and nothing is persisted. The endpoint is intentionally `def`, **not** `async def`: separation is minutes of blocking CPU work, so a sync handler runs on Starlette's threadpool. There is no job queue. The old `axis1_method` field no longer exists and is ignored if sent.
+`POST /analyze` takes a multipart `file` and optional `diagnostics`, `stems` (default false) and `report` (default true) flags. Validation: filename present (400), extension in a 9-item allowlist (415), non-empty (400), ≤ 60 MB enforced **while streaming** (413). `ValueError` (undecodable, < 2 s, > 20 min or silent audio, no sung notes) → 422; `Axis2ModelUnavailable` / `Axis1ModelUnavailable` → 503; anything else → generic 500 with detail kept server-side. The upload is deleted in a `finally` block. By default nothing is persisted; with `stems=true` the API writes the stems this analysis already separated (`run_analysis(on_stems=...)`, called once after `check_stems`; it cannot change the analysis) as 16-bit WAV `vocals` and `instrumental` (other + bass + drums) under `PLAYBACK_STEMS_DIR` (default: system temp `/pitch-accuracy-analyzer-playback`), in a directory named by a random 32-character id, and returns `playback = {stems_id, stems, sample_rate, format, expires_in_s}`. `GET /playback/{id}/{vocals|instrumental}` serves them, `DELETE /playback/{id}` removes them (idempotent, 204). Lifecycle (`playback.py`): staged then renamed into place; deleted on DELETE, when older than 1 h, or beyond the 4 newest sets; swept at startup, before each write and on each read; a failed analysis discards its stems. A 3.6-minute song is about 37 MB. `playback` is an API-transport field (`null` unless requested), not part of the analysis schema, so `schema_version` stays "3.0". `report=false` skips the Gemini call; the dashboard always sends it, because its own metric layer replaces the report (whose prompt describes the backend's 0–1 indices) and the core dashboard must not depend on an external service. The endpoint is intentionally `def`, **not** `async def`: separation is minutes of blocking CPU work, so a sync handler runs on Starlette's threadpool. There is no job queue. The old `axis1_method` field no longer exists and is ignored if sent.
 
 Response (`schema_version` "3.0"): `axis1` (index, context-adjusted index, rule band, identity spread, `harmonic_reference_coverage`, `mean_dominant_root_weight`, `bass_evidence`), `axis2`, `audio_diagnostics` (incl. `bass`, `input`, `processing_seconds` per stage), `notes` (one record per note with `axis1` — `reference_status` SCORED / INSUFFICIENT / NO_HARMONIC_REFERENCE, `dominant_chord` with root weight and bass — and `axis2` sub-records sharing the note `id`; plus `sung_pitch_midi`, `crepe_confidence_mean`), `visualizations` (`vocal_pitch_timeline`, `intonation_timeline`, `harmonic_fit_timeline`, `context_adjusted_harmonic_fit_timeline`, per-beat `chord_timeline` with top interpretation and bass), `report`, and `diagnostics` (only on request: Axis 1 config, per-note top-3 interpretations with cosine and bass log-likelihood, all 132 weights per beat, the detailed chord timeline with excess-fit evidence, Axis 2 expert predictions, gate weights and all 95 features per note). Full field list: `docs/research/backend-finalization/architecture.md`. The chart and the headline now read the same per-note values (the old smoothed-chart vs unsmoothed-metric inconsistency is gone).
 
-The frontend is a thin presenter: one `fetch`, a four-state machine, no client-side scoring. `MetricsPanel.jsx` shows harmonic fit as a 0–1 index (never "%") with the harmonic-reference coverage, intonation as mean predicted deviation in cents with the provisional index secondary, the bass-detected share, and "—" for unmeasured values. `PerformanceChart.jsx` plots the intonation timeline in cents. CORS is `allow_origins=["*"]` with `allow_credentials=False`. The `/api` proxy in `vite.config.js` is dead config.
+CORS is `allow_origins=["*"]` with `allow_credentials=False`.
+
+## Frontend (V2 dashboard)
+
+Three layers, kept separate:
+1. **Scientific analysis** — the backend response, unchanged.
+2. **Metric interpretation** — `frontend/src/lib/metrics.js`, the only place user-facing formulas live. View building
+   is in `analysisModel.js` and `reviewSections.js`.
+3. **Visualization** — components.
+
+No component re-derives a score. Every scientific value (H raw / context-adjusted, predicted signed / absolute
+deviation, chord weights, coverage) is kept alongside the display value and shown in the advanced views.
+
+**Note Choice** (Axis 1, user-facing): integer 0–10 = round-half-up of a piecewise-linear map of H.
+- Anchors: 0 → 0, ⅓ → 5, ⅔ → 8, 1 → 10. That is `15H` on [0, ⅓], `5 + 9(H − ⅓)` on (⅓, ⅔], `8 + 6(H − ⅔)` on (⅔, 1].
+- Clamped. A 1e-9 guard makes exact halves such as 0.1 → 1.5 round up despite float error.
+- Per note: reads `context_adjusted`, falling back to `harmonic_fit` only if context is absent.
+- Song: transforms `axis1.context_adjusted_index`, the backend's span-weighted mean H. It is never an average of
+  rounded note scores.
+- Bands: 0–2 strong conflict, 3–4 considerable tension, 5 tension, 6–7 increasing compatibility, 8–9 strong,
+  10 very strong.
+- Missing stays `null` ("not measured" / hatched).
+
+**Pitch Precision** (Axis 2, user-facing):
+- Per note: `S(d) = clamp((L(|d|) − L(50)) / (L(0) − L(50)), 0, 1)`, with `L(d) = 1/(1 + e^((d − 25)/6))`. So
+  S(0) = 1, S(25) = 0.5, S(≥ 50) = 0, above the old linear map below 25 ¢ and below it above.
+- Song: note-span-weighted (`duration_s`) mean of per-note S over scored notes. This is the same convention as the
+  backend. Recomputing the backend's linear `intonation_index` this way reproduces it exactly on Paradise
+  (difference 0).
+- **No correction** is subtracted from the model's predictions. The 2026-12-02 bias analysis of the saved
+  validation/test predictions found magnitude over-estimation only for clean and < 10 ¢ notes, which is folded
+  random error, and under-estimation (shrinkage, slope 0.61–0.69) above that. A constant subtraction would worsen
+  large-error under-estimation.
+- Shown with two decimals, the average estimated deviation in cents beside it.
+
+Both mappings are **provisional V2 design choices, not validated perceptual scales**, and were not fitted to any
+recording or to a consumed evaluation set. The backend's `intonation_index` and Axis 1 indices are untouched and are
+shown in the advanced note details.
+
+**Review sections** (`reviewSections.js`, provisional, chosen a priori):
+- Phrases split at rests ≥ 1.0 s; phrases over 15 s are split at their largest rest.
+- A phrase is judged on an axis only with ≥ 3 scored notes and ≥ 1.0 s of scored time.
+- Section Note Choice transforms the span-weighted mean H; section Pitch Precision is the span-weighted mean S.
+- A phrase is flagged when Note Choice ≤ 5 or Pitch Precision < 0.70.
+- Quadrants: both high / fits but pitch worth a listen / precise but tense ("may be intentional") / both. With Note
+  Choice unmeasured, precision-only wording is used.
+- Up to 6 suggestions, picked by duration × shortfall, shown in time order.
+
+**Dashboard**:
+- Header: file, duration, About, Export JSON of the raw response, Analyze another.
+- Note Choice card: 10-segment gauge, band, harmonic-reference coverage, time share per band.
+- Pitch Precision card: continuous arc, average estimated deviation and lean, the backend's deviation shares.
+- "What was analysed": notes, vocal coverage, harmonic reference, average deviation, tempo, tuning, notices.
+- Sticky audio player.
+- Timeline: waveform navigator; chord lane, with blocks merged over equal top readings and "~" / dashed when the
+  mean top weight is < 0.5 (display only); Note Choice, Pitch Precision and signed sharp/flat lanes; time axis.
+- Insights (song quadrant + "worth a listen").
+- Note inspector: scores, harmony context, advanced details incl. top-3 readings and expert outputs when diagnostics
+  were requested.
+- Note list: all / in selection / in view, sortable.
+
+**Timeline**: every lane shares one view window and identical gutters (`timeScale.js`), so x is the same time in
+every chart. Notes are drawn as blocks over their real start–end. Nothing is interpolated across rests or unscored
+notes, and unscored notes are hatched, never drawn as 0.
+- Click: seek, or select the note and seek to its start.
+- Drag: shared selection, which also filters the note list.
+- Zoom: Ctrl/⌘-wheel or pinch zooms at the pointer; there are also zoom buttons.
+- Pan: Shift-wheel or a sideways swipe, or drag the overview window.
+- Keys: ← → step notes, + − zoom, 0 fit, Esc clear, Space play/pause.
+- "Follow playhead" pages the window during playback.
+- Only visible notes render. The playhead and hover live in tiny external stores (`lib/store.js`), so only the cursor
+  components re-render per frame.
+- On a 20-minute synthetic fixture (1,416 notes) a zoom step takes about 90 ms. Phones open on the first 30 s.
+
+**Playback** (`state/usePlayback.js`): one `HTMLAudioElement`.
+- Sources:
+  - Original: an object URL of the user's own file, never uploaded twice.
+  - Vocals / Instrumental: fetched on first use from `/playback/...` into Blob object URLs (seekable without range
+    support).
+- Switching keeps the position and the play state. `playRange` plays a note (0.4 s lead-in) or a section and stops
+  at its end.
+- Waveform peaks are decoded in the browser from the user's file (OfflineAudioContext at 8 kHz, falling back to
+  22.05 / 44.1 kHz).
+- Object URLs are revoked on unmount. The server stems are released on "Analyze another" and on `pagehide`
+  (`fetch` keepalive DELETE), with the 1 h TTL as the backstop.
+
+**API use** (`lib/api.js`, the only module with URLs):
+- `POST /analyze` with `diagnostics=true` (toggle), `stems=true` (toggle) and `report=false`.
+- Status mapping: 400 / 413 / 415 / 422 use the server detail; 503 → models unavailable; anything else → a generic
+  message (server detail never shown); a network failure → "can't reach" with retry.
+- Loading is an indeterminate animation with real elapsed time and a description of the steps, because the API
+  exposes no progress.
+- Client checks mirror the backend's 9 extensions and 60 MB. Duration limits are enforced by the backend only.
+
+**Tooling**:
+- Tests: `npm test` (`node --test`; 32 tests: transforms, aggregation order, a cappella, missing references, rests,
+  missing diagnostics, short / long, chord merging, phrases, view math, error mapping, upload rules).
+- Also `npm run lint` and `npm run build`.
+- Dev preview without a backend: `npm run dev` → `/?fixture=accompanied|acappella|short|long[&diagnostics]`. These are
+  synthetic responses plus a generated tone WAV, imported only under `import.meta.env.DEV`.
+- Dependencies: React, React DOM, Tailwind. Recharts was removed. Design tokens: `src/theme/tokens.js`, read by both
+  `tailwind.config.js` and the SVG charts.
 
 `reporting.build_report_prompt` interpolates **only numeric fields and fixed status codes** through format specs, never a filename or any user string, so the prompt-injection surface is closed by construction. It describes the axes separately, states that neither index is a validated percentage, reports harmonic-reference coverage, mean root weight (as a plausibility, not a probability) and bass reliability, distinguishes weak evidence from poor performance, does not attribute mistakes to low harmonic-fit scores, keeps the model estimate and the raw deviation apart, and forbids vibrato/expression judgements. SDK failures return a generic message (details are logged, not returned). Every diagnostic script runs with the report off.
 
@@ -727,7 +836,7 @@ Findings:
 
 ## Working in this repo
 
-**Tests (124)**: `python -m unittest discover -s backend/tests` (pytest is not installed). Demucs and CREPE are replaced by synthetic stems (`tests/synthetic.py`, which can add a synthetic bass stem); everything else, including pYIN and the real frozen model, runs. Files: `test_axis1_chord.py` (132 interpretations and rows, known chords, weighted sums, sus root ambiguity, bass resolving it, abstention incl. all-zero and silent accompaniment, one-beat changes, chord change across silence, timing, context, diagnostics), `test_bass.py` (pYIN on low notes and octaves, harmonics, silence, empty, noise, quiet, shared tuning, stereo, sample rate; longest-run aggregation and boundaries; bass table, root vs chord tone vs non-chord, exact q = 0 neutrality, inversion and pedal characterization), `test_chord_hmm.py` (forward–backward vs brute force and a hand case, empty/single/5000-segment inputs, extreme emissions, transition normalization and rotation invariance, artifact tampering/missing/version), `test_harmonic_reference.py` (tuning units, every guard status, A440 fallback, local reference, Axis 1 abstention), `test_note_segmentation.py`, `test_axis2.py` (index, features, loading integrity, tampering, missing files, env override, research parity sample), `test_integration.py` (schema, shared ids, independence incl. bass and vocal, bass-only and missing bass, short and silent audio, header probe, a cappella, diagnostics, report prompt, API 200/400/413/415/422/503 for both artifacts, `/health`). Model- and data-dependent tests skip if the Git-ignored files are absent.
+**Tests (132 backend + 32 frontend)**: `python -m unittest discover -s backend/tests` (pytest is not installed); `cd frontend && npm test`. Demucs and CREPE are replaced by synthetic stems (`tests/synthetic.py`, which can add a synthetic bass stem); everything else, including pYIN and the real frozen model, runs. Files: `test_axis1_chord.py` (132 interpretations and rows, known chords, weighted sums, sus root ambiguity, bass resolving it, abstention incl. all-zero and silent accompaniment, one-beat changes, chord change across silence, timing, context, diagnostics), `test_bass.py` (pYIN on low notes and octaves, harmonics, silence, empty, noise, quiet, shared tuning, stereo, sample rate; longest-run aggregation and boundaries; bass table, root vs chord tone vs non-chord, exact q = 0 neutrality, inversion and pedal characterization), `test_chord_hmm.py` (forward–backward vs brute force and a hand case, empty/single/5000-segment inputs, extreme emissions, transition normalization and rotation invariance, artifact tampering/missing/version), `test_harmonic_reference.py` (tuning units, every guard status, A440 fallback, local reference, Axis 1 abstention), `test_note_segmentation.py`, `test_axis2.py` (index, features, loading integrity, tampering, missing files, env override, research parity sample), `test_integration.py` (schema, shared ids, independence incl. bass and vocal, bass-only and missing bass, short and silent audio, header probe, a cappella, diagnostics, report prompt, API 200/400/413/415/422/503 for both artifacts, `/health`), `test_playback.py` (stem write/read/delete, id and name validation, TTL and capacity sweep, failed write, API round trip, `report=false`, analysis unchanged by `stems`, failed analysis discards stems). Model- and data-dependent tests skip if the Git-ignored files are absent.
 
 Parity and offline checks: `ml/experiments/backend_finalization/axis1_parity.py` (needs the research references, `research_reference.py` run from revision `dcdc67e8`), `build_axis1_transitions.py --verify`, `rerun_axis2_parity.py`, `rerun_segmentation_parity.py`, `abstention_changes.py`, `bass_suite_regression.py`, `scripts/resegment_main_dataset.py validate`, `build_main_dataset.py --validate-only`, `build_axis2_ml_dataset.py --reproduce-check`, `ml/artifact_paths.py verify`. Real audio: `scripts/analyze_real_audio.py <file> [--save-stems] [--stems-dir DIR]` (default output `<stem>_final/`). Synthetic end-to-end: `scripts/run_synthetic_axis1_validation.py clean|full|compare` (runs `final_*`). There is no CI, no Docker, and `requirements.txt` is a single flat freeze covering production and ML. **Historical Axis 1 scripts under `ml/` import retired chord_v1 internals; run them from a checkout of `dcdc67e8`** (`docs/research/backend-finalization/legacy_code_removal.md`).
 
@@ -741,6 +850,21 @@ Conventions the code follows:
 ## Current state
 
 Production (finalized 2026-12-01): audio probe → Demucs → corrected CENS + guard + A440 fallback + beats → CREPE → canonical segmentation → pYIN bass → chord_v2 Axis 1 (cosine + bass + learned-transition HMM over 132 interpretations) → frozen V3 Axis 2. Parity: Axis 1 matches the frozen research implementation to ≤ 1.8e-15 (transitions bitwise, pYIN exact); Axis 2 parity output identical to the 2026-11-29 record (validation MAE 12.970283420292777); segmentation bitwise on 31,803 notes. Paradise end to end: harmonic fit 0.755, context-adjusted 0.771, Axis 2 unchanged (`docs/research/backend-finalization/real_audio_validation.md`).
+
+**Run-to-run variation (observed 2026-12-02, not investigated).** Three end-to-end runs of Paradise on this machine
+(Demucs on MPS) disagree:
+
+| run | notes | Note Choice / context-adjusted index | Pitch Precision |
+|---|---|---|---|
+| this session, pipeline | 288 | 0.7672 → 9 | 0.835 |
+| this session, dashboard | 299 | → 9 | 0.82 |
+| record above | 278 | 0.7708 | — |
+
+So the backend is not deterministic across runs or devices, plausibly in separation (MPS) or CREPE. Pin
+`DEMUCS_DEVICE=cpu` and compare two runs before relying on run-to-run comparisons.
+
+The frontend V2 dashboard (2026-12-02) is described under "Frontend (V2 dashboard)". Its mappings are
+provisional presentation choices.
 
 What still stands between these numbers and trust (details in `docs/research/backend-finalization/limitations.md`):
 1. **No listener data for either axis.** The Axis 1 tiers and the Axis 2 index are theory/structure-derived.
