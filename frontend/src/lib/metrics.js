@@ -122,82 +122,6 @@ export function aggregatePitchPrecision(notes) {
 }
 
 /**
- * Section-level Note Choice from per-note H: duration-weighted mean of H first, then the display transform
- * (mirrors how the song-level score is derived from the backend's duration-weighted index; never an average of
- * already-rounded note scores). `notes` items need { h, duration }.
- */
-export function aggregateNoteChoice(notes) {
-  const h = weightedMean(notes, (n) => n.h, (n) => n.duration);
-  return { h, score: noteChoiceScore(h) };
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// Review heuristics (provisional product thresholds, used only to suggest sections worth listening to again;
-// they are not musical facts and were not fitted to any data).
-// ---------------------------------------------------------------------------------------------------------------
-
-export const REVIEW_THRESHOLDS = Object.freeze({
-  // A section's Note Choice at or below "tension" (5) is flagged for a listen; it may well be intentional.
-  noteChoiceLowMax: 5,
-  // A section's Pitch Precision below 0.70 (on this curve, typical estimated deviations above ~20 cents).
-  pitchPrecisionLowBelow: 0.7,
-});
-
-export function isNoteChoiceLow(score) {
-  return isNum(score) ? score <= REVIEW_THRESHOLDS.noteChoiceLowMax : null;
-}
-
-export function isPitchPrecisionLow(score) {
-  return isNum(score) ? score < REVIEW_THRESHOLDS.pitchPrecisionLowBelow : null;
-}
-
-/** The four Note Choice x Pitch Precision relationships, worded as observations rather than verdicts. */
-export const QUADRANTS = {
-  both_high: {
-    key: "both_high",
-    title: "Fits the harmony, sung precisely",
-    text: "The chosen notes appear harmonically compatible and are estimated to be sung precisely.",
-  },
-  choice_high_precision_low: {
-    key: "choice_high_precision_low",
-    title: "Fits the harmony, pitch worth a listen",
-    text: "The chosen notes appear to fit the instrumental, but this may benefit from reviewing pitch control.",
-  },
-  choice_low_precision_high: {
-    key: "choice_low_precision_high",
-    title: "Precise, with harmonic tension",
-    text: "The notes appear to be sung precisely but create harmonic tension with the accompaniment. This may be intentional.",
-  },
-  both_low: {
-    key: "both_low",
-    title: "Tension and pitch both worth a listen",
-    text: "This may benefit from reviewing both the melodic choices and the pitch execution.",
-  },
-  precision_low_only: {
-    key: "precision_low_only",
-    title: "Pitch worth a listen",
-    text: "Note Choice was not measured here; the estimated pitch deviation is larger than in the rest of the analysis.",
-  },
-  precision_high_only: {
-    key: "precision_high_only",
-    title: "Estimated to be sung precisely",
-    text: "Note Choice was not measured here; the notes are estimated to be sung precisely.",
-  },
-};
-
-/** Quadrant key for a pair of displayed scores; Note Choice may be null (unmeasured). */
-export function quadrantFor(noteChoice, pitchPrecision) {
-  const pLow = isPitchPrecisionLow(pitchPrecision);
-  if (pLow === null) return null;
-  const cLow = isNoteChoiceLow(noteChoice);
-  if (cLow === null) return pLow ? "precision_low_only" : "precision_high_only";
-  if (!cLow && !pLow) return "both_high";
-  if (!cLow && pLow) return "choice_high_precision_low";
-  if (cLow && !pLow) return "choice_low_precision_high";
-  return "both_low";
-}
-
-/**
  * Share of scored note time in each Note Choice interpretation band (from the displayed per-note scores,
  * duration-weighted). Descriptive only; the song score is NOT derived from these shares.
  * `notes` items need { ncScore, duration }. Returns null when no note is scored.
@@ -210,4 +134,31 @@ export function noteChoiceBandShares(notes) {
     ...b,
     share: scored.filter((n) => n.ncScore >= b.min && n.ncScore <= b.max).reduce((s, n) => s + n.duration, 0) / total,
   }));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Estimated-deviation categories for the Pitch Precision distribution. The shares come from the backend
+// (axis2.deviation_distribution.note_time_share_abs: |prediction| <= 10, (10, 25], (25, 50], > 50 cents, weighted by
+// note span over scored notes), so the bins do not overlap and are not recomputed here.
+// ---------------------------------------------------------------------------------------------------------------
+
+export const DEVIATION_BANDS = [
+  { key: "le_10_cents", label: "≤ 10 ¢", description: "Up to 10 cents" },
+  { key: "10_to_25_cents", label: "> 10–25 ¢", description: "More than 10, up to 25 cents" },
+  { key: "25_to_50_cents", label: "> 25–50 ¢", description: "More than 25, up to 50 cents" },
+  { key: "gt_50_cents", label: "> 50 ¢", description: "More than 50 cents" },
+];
+
+/** The backend's deviation shares in DEVIATION_BANDS order; null when the backend reported none. */
+export function deviationBandShares(shares) {
+  if (!shares || typeof shares !== "object") return null;
+  const out = DEVIATION_BANDS.map((b) => ({ ...b, share: isNum(shares[b.key]) ? shares[b.key] : null }));
+  return out.some((b) => b.share !== null) ? out : null;
+}
+
+/** Direction of a signed lean in cents, with the 1-cent dead zone the dashboard has always used for the words. */
+export function leanDirection(signedCents) {
+  if (!isNum(signedCents)) return null;
+  if (Math.abs(signedCents) < 1) return "none";
+  return signedCents > 0 ? "sharp" : "flat";
 }

@@ -2,14 +2,12 @@ import { useMemo, useState } from "react";
 import { buildAnalysisModel } from "../../lib/analysisModel.js";
 import { formatBytes, formatTime } from "../../lib/format.js";
 import { DashboardProvider } from "../../state/DashboardContext.jsx";
-import { InsightsPanel } from "../insights/InsightsPanel.jsx";
-import { NoteChoiceCard, PitchPrecisionCard } from "../metrics/MetricCards.jsx";
-import { SnapshotPanel } from "../metrics/SnapshotPanel.jsx";
-import { NoteInspector } from "../notes/NoteInspector.jsx";
-import { NoteList } from "../notes/NoteList.jsx";
+import { DeviationChart, NoteChoiceChart, PitchPrecisionChart } from "../charts/ScoreCharts.jsx";
+import { AverageNoteChoiceCard, AveragePitchPrecisionCard } from "../metrics/MetricCards.jsx";
+import { SupportingMetrics } from "../metrics/SupportingMetrics.jsx";
+import { NotesPanel } from "../notes/NoteList.jsx";
 import { AudioPlayer } from "../player/AudioPlayer.jsx";
-import { TimelinePanel } from "../timeline/TimelinePanel.jsx";
-import { ArrowLeftIcon, BrandMark, DownloadIcon, InfoIcon, MusicIcon } from "../ui/Icons.jsx";
+import { AlertIcon, ArrowLeftIcon, BrandMark, DownloadIcon, InfoIcon, MusicIcon } from "../ui/Icons.jsx";
 import { Button } from "../ui/primitives.jsx";
 import { AboutResults } from "./AboutResults.jsx";
 
@@ -47,28 +45,47 @@ function Header({ file, duration, result, onReset, onAbout }) {
   );
 }
 
+/** Notices that do not belong to a single metric (e.g. an unexpected response version). */
+function Banner({ notices }) {
+  if (!notices.length) return null;
+  return (
+    <ul className="space-y-2" aria-label="Analysis notes">
+      {notices.map((n) => (
+        <li key={n.id} className="flex gap-2.5 rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-3.5 py-2.5 text-[13px]">
+          <AlertIcon size={15} className="mt-px shrink-0 text-amber-200" />
+          <span><span className="font-medium text-fg">{n.title}.</span> <span className="text-fg-muted">{n.text}</span></span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Layout (desktop, xl): row 1 the two averages and the supporting metrics; row 2 Note Choice over time, Pitch Precision
+// over time and the notes list, equally wide and equally tall; row 3 the audio player; row 4 sharp / flat over time.
+// md: two columns (the third panel of each row spans both); below md everything stacks.
 export function Dashboard({ result, file, onReset }) {
   const model = useMemo(() => buildAnalysisModel(result), [result]);
   const [about, setAbout] = useState(false);
   return (
     <DashboardProvider model={model} file={file}>
       <Header file={file} duration={model.duration} result={result} onReset={onReset} onAbout={() => setAbout(true)} />
-      <main className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 md:px-6 md:py-6">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-12">
-          <div className="animate-fade-up xl:col-span-4"><NoteChoiceCard nc={model.noteChoice} /></div>
-          <div className="animate-fade-up [animation-delay:60ms] xl:col-span-4"><PitchPrecisionCard pp={model.pitchPrecision} /></div>
-          <div className="animate-fade-up [animation-delay:120ms] md:col-span-2 xl:col-span-4"><SnapshotPanel model={model} /></div>
+      <main className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 md:px-6">
+        <Banner notices={model.notices.filter((n) => n.card === null)} />
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="animate-fade-up"><AverageNoteChoiceCard nc={model.noteChoice} /></div>
+          <div className="animate-fade-up [animation-delay:60ms]"><AveragePitchPrecisionCard pp={model.pitchPrecision} /></div>
+          <div className="animate-fade-up [animation-delay:120ms] md:col-span-2 xl:col-span-1"><SupportingMetrics model={model} /></div>
         </div>
-        <div className="sticky top-[57px] z-30"><AudioPlayer /></div>
-        <TimelinePanel />
-        <div className="grid gap-4 xl:grid-cols-12">
-          <div className="xl:col-span-5"><InsightsPanel /></div>
-          <div className="xl:col-span-7"><NoteInspector /></div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <NoteChoiceChart className="h-[300px] xl:h-[380px]" />
+          <PitchPrecisionChart className="h-[300px] xl:h-[380px]" />
+          <NotesPanel className="h-[380px] md:col-span-2 xl:col-span-1" />
         </div>
-        <NoteList />
-        <footer className="px-1 pb-6 pt-2 text-[12px] leading-relaxed text-fg-faint">
-          Note Choice and Pitch Precision are provisional presentations of the analysis (V2), not validated perceptual scales.
-          They describe different things and are never combined. <button type="button" className="text-violet-300 underline-offset-2 hover:underline" onClick={() => setAbout(true)}>How the results are calculated and their limitations</button>
+        <AudioPlayer />
+        <DeviationChart className="h-[280px] md:h-[240px]" />
+        <footer className="px-1 pb-6 pt-1 text-[12.5px] leading-relaxed text-fg-faint">
+          Note Choice and Pitch Precision describe different things and are never combined.{" "}
+          <button type="button" className="text-violet-300 underline-offset-2 hover:underline" onClick={() => setAbout(true)}>How the results are calculated and their limitations</button>
         </footer>
       </main>
       <AboutResults open={about} onClose={() => setAbout(false)} />

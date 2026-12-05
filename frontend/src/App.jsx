@@ -8,27 +8,29 @@ import { UploadView } from "./components/upload/UploadView.jsx";
 // scoring beyond the presentation mappings in lib/metrics.js.
 
 export default function App() {
-  const [state, setState] = useState({ phase: "idle", file: null, options: null, result: null, error: null });
+  const [state, setState] = useState({ phase: "idle", file: null, result: null, error: null });
   const abort = useRef(null);
   const stemsId = state.result?.playback?.stems_id;
 
-  const analyze = useCallback(async (file, options) => {
+  // Every analysis requests the isolated playback stems and the detailed diagnostics (api.js defaults): playback is a
+  // core feature and the diagnostics are kept in the exported JSON, so there is nothing for the user to configure.
+  const analyze = useCallback(async (file) => {
     abort.current?.abort();
     const ctrl = new AbortController();
     abort.current = ctrl;
-    setState({ phase: "loading", file, options, result: null, error: null });
+    setState({ phase: "loading", file, result: null, error: null });
     try {
-      const result = await analyzeRecording(file, { ...options, signal: ctrl.signal });
-      setState({ phase: "done", file, options, result, error: null });
+      const result = await analyzeRecording(file, { signal: ctrl.signal });
+      setState({ phase: "done", file, result, error: null });
     } catch (e) {
-      if (e?.kind === "cancelled") setState({ phase: "idle", file, options, result: null, error: null });
-      else setState({ phase: "error", file, options, result: null, error: e });
+      if (e?.kind === "cancelled") setState({ phase: "idle", file, result: null, error: null });
+      else setState({ phase: "error", file, result: null, error: e });
     }
   }, []);
 
   const reset = useCallback(() => {
     releaseStems(stemsId);
-    setState({ phase: "idle", file: null, options: null, result: null, error: null });
+    setState({ phase: "idle", file: null, result: null, error: null });
   }, [stemsId]);
 
   // Ask the server to drop temporary stems when the page goes away (its 1 h TTL is the backstop).
@@ -53,14 +55,14 @@ export default function App() {
     import("./dev/fixtures.js").then(({ makeFixture, fixtureAudioBlob }) => {
       const result = makeFixture(kind, { diagnostics: q.has("diagnostics") });
       const file = new File([fixtureAudioBlob(result)], `synthetic-${kind}-fixture.wav`, { type: "audio/wav" });
-      setState({ phase: "done", file, options: null, result, error: null });
+      setState({ phase: "done", file, result, error: null });
     });
   }, []);
 
   if (state.phase === "loading") return <LoadingView file={state.file} onCancel={() => abort.current?.abort()} />;
   if (state.phase === "error") {
-    return <ErrorView error={state.error} file={state.file} onRetry={() => analyze(state.file, state.options)}
-      onBack={() => setState({ phase: "idle", file: null, options: null, result: null, error: null })} />;
+    return <ErrorView error={state.error} file={state.file} onRetry={() => analyze(state.file)}
+      onBack={() => setState({ phase: "idle", file: null, result: null, error: null })} />;
   }
   if (state.phase === "done") return <Dashboard key={stemsId || state.file?.name} result={state.result} file={state.file} onReset={reset} />;
   return <UploadView initialFile={state.file} onAnalyze={analyze} />;

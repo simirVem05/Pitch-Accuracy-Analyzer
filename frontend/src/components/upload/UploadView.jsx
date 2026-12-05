@@ -18,8 +18,6 @@ export function UploadView({ initialFile, initialError, onAnalyze }) {
   const [file, setFile] = useState(initialFile ?? null);
   const [error, setError] = useState(initialError ?? null);
   const [over, setOver] = useState(false);
-  const [stems, setStems] = useState(true);
-  const [diagnostics, setDiagnostics] = useState(true);
   const input = useRef(null);
 
   const choose = (f) => {
@@ -43,7 +41,7 @@ export function UploadView({ initialFile, initialError, onAnalyze }) {
           </h1>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-fg-muted">
             Upload a full song. The instrumental is separated from your vocal and used as the harmonic reference, so you get
-            two independent readings for every note, a timeline you can listen through, and the passages worth a second listen.
+            two independent readings for every note, and charts you can follow while you listen.
           </p>
           <div className="mt-7 grid max-w-xl gap-3 sm:grid-cols-2">
             <Axis title="Note Choice" question="How well do the notes fit the instrumental?">
@@ -88,22 +86,10 @@ export function UploadView({ initialFile, initialError, onAnalyze }) {
             </div>
           ) : null}
 
-          <fieldset className="mt-4 space-y-2 text-[12.5px] text-fg-muted">
-            <legend className="sr-only">Analysis options</legend>
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <input type="checkbox" checked={stems} onChange={(e) => setStems(e.target.checked)} className="mt-0.5 h-4 w-4 accent-violet-500" />
-              <span>Prepare isolated vocal and instrumental playback <span className="text-fg-faint">(kept on the server for up to an hour, then deleted)</span></span>
-            </label>
-            <label className="flex cursor-pointer items-start gap-2.5">
-              <input type="checkbox" checked={diagnostics} onChange={(e) => setDiagnostics(e.target.checked)} className="mt-0.5 h-4 w-4 accent-violet-500" />
-              <span>Include detailed chord and model diagnostics <span className="text-fg-faint">(larger response; powers the advanced note details)</span></span>
-            </label>
-          </fieldset>
-
-          <Button variant="primary" size="lg" className="mt-5 w-full" disabled={!file} onClick={() => onAnalyze(file, { stems, diagnostics })}>
+          <Button variant="primary" size="lg" className="mt-5 w-full" disabled={!file} onClick={() => onAnalyze(file)}>
             Analyze recording
           </Button>
-          <p className="mt-3 text-center text-[12px] text-fg-faint">Analysis takes a few minutes. The upload is deleted after analysis; optional playback stems within an hour.</p>
+          <p className="mt-3 text-center text-[12px] leading-relaxed text-fg-faint">Analysis takes a few minutes. Your upload is deleted once it is analysed; the separated vocal and instrumental tracks used for playback are deleted within an hour.</p>
         </Panel>
       </div>
     </div>

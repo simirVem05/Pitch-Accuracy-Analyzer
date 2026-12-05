@@ -1,4 +1,4 @@
-import { NOTE_CHOICE_ANCHORS, PITCH_PRECISION_PARAMS, REVIEW_THRESHOLDS } from "../../lib/metrics.js";
+import { NOTE_CHOICE_ANCHORS, PITCH_PRECISION_PARAMS } from "../../lib/metrics.js";
 import { Modal } from "../ui/primitives.jsx";
 
 function H({ children }) {
@@ -48,11 +48,19 @@ export function AboutResults({ open, onClose }) {
         rest on. An a cappella recording gets Pitch Precision (against standard A440 tuning) but no Note Choice.
       </p>
 
+      <H>Charts</H>
+      <p>
+        Both scores are given per note, not continuously. The charts draw each note at its own value over the time it was
+        sung and join consecutive notes with straight lines inside a vocal passage, only as a visual aid; the line breaks
+        at rests and at notes that could not be scored, which are shown hatched rather than as 0. The sharp / flat chart
+        shows the model's signed estimate per note without any limit.
+      </p>
+
       <H>Provisional scales</H>
       <p>
-        Both 0–10 and 0–1 presentations, and the review thresholds (Note Choice ≤ {REVIEW_THRESHOLDS.noteChoiceLowMax}, Pitch Precision &lt; {REVIEW_THRESHOLDS.pitchPrecisionLowBelow.toFixed(2)}), are
-        provisional design choices for this version. They are not validated perceptual scales, probabilities or percentages,
-        and they will be revisited after listening studies.
+        The 0–10 Note Choice and 0–1 Pitch Precision presentations are provisional design choices for this version. They
+        are not validated perceptual scales, probabilities or percentages, and they will be revisited after listening
+        studies.
       </p>
 
       <H>Known limitations</H>

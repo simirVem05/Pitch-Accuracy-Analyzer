@@ -33,15 +33,15 @@ export function errorFromResponse(status, detail) {
 }
 
 /**
- * POST /analyze. `stems` asks the backend to keep temporary vocal/instrumental playback copies; `diagnostics`
- * adds chord hypotheses and per-note details. The external-LLM report is always switched off: the dashboard
- * presents its own metric layer and must not depend on an external service.
+ * POST /analyze. Every analysis asks for the temporary vocal / instrumental playback stems (`stems=true`) and the
+ * detailed chord and model diagnostics (`diagnostics=true`, kept in the exported JSON). The external-LLM report is
+ * always switched off: the dashboard presents its own metric layer and must not depend on an external service.
  */
-export async function analyzeRecording(file, { diagnostics = true, stems = true, signal } = {}) {
+export async function analyzeRecording(file, { signal } = {}) {
   const form = new FormData();
   form.append("file", file);
-  form.append("diagnostics", diagnostics ? "true" : "false");
-  form.append("stems", stems ? "true" : "false");
+  form.append("diagnostics", "true");
+  form.append("stems", "true");
   form.append("report", "false");
   let res;
   try {

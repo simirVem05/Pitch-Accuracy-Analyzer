@@ -15,12 +15,6 @@ export function formatTime(seconds, decimals = 0) {
   return h ? `${sign}${h}:${String(m).padStart(2, "0")}:${ss}` : `${sign}${m}:${ss}`;
 }
 
-export function formatDuration(seconds) {
-  if (!isNum(seconds)) return "—";
-  if (seconds < 10) return `${seconds.toFixed(1)} s`;
-  return formatTime(seconds);
-}
-
 /** Signed cents with an explicit sign and the cent symbol: "+12.3 ¢", "−4.0 ¢". */
 export function formatSignedCents(c, decimals = 1) {
   if (!isNum(c)) return "—";
@@ -58,15 +52,6 @@ export function prettyChord(name) {
 export function prettyPitch(name) {
   if (!name) return "—";
   return String(name).replace(/#/g, "♯");
-}
-
-const QUALITY_NAMES = {
-  maj: "major", min: "minor", dom7: "dominant 7th", maj7: "major 7th", min7: "minor 7th", dim: "diminished",
-  aug: "augmented", sus2: "suspended 2nd", sus4: "suspended 4th", power: "power chord (no third)", hdim7: "half-diminished 7th",
-};
-
-export function qualityName(q) {
-  return QUALITY_NAMES[q] || q || "—";
 }
 
 /** Nice tick step (seconds) so that roughly `target` ticks fit a span. */

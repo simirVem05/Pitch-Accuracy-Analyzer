@@ -131,6 +131,15 @@ export function makeFixture(kind = "accompanied", { diagnostics = false, stems =
       mean_absolute_predicted_deviation_cents: wmean(a2, (n) => Math.abs(n.axis2.predicted_deviation_cents)),
       median_absolute_predicted_deviation_cents: 9,
       mean_signed_predicted_deviation_cents: wmean(a2, (n) => n.axis2.predicted_deviation_cents),
+      // as backend/axis2_model.py: shares of scored note span by |prediction| <= 10, (10, 25], (25, 50], > 50 cents
+      deviation_distribution: span(a2) > 0 ? {
+        note_time_share_abs: {
+          le_10_cents: span((n) => a2(n) && Math.abs(n.axis2.predicted_deviation_cents) <= 10) / span(a2),
+          "10_to_25_cents": span((n) => a2(n) && Math.abs(n.axis2.predicted_deviation_cents) > 10 && Math.abs(n.axis2.predicted_deviation_cents) <= 25) / span(a2),
+          "25_to_50_cents": span((n) => a2(n) && Math.abs(n.axis2.predicted_deviation_cents) > 25 && Math.abs(n.axis2.predicted_deviation_cents) <= 50) / span(a2),
+          gt_50_cents: span((n) => a2(n) && Math.abs(n.axis2.predicted_deviation_cents) > 50) / span(a2),
+        },
+      } : null,
       intonation_index: wmean(a2, (n) => n.axis2.intonation_index),
       intonation_index_status: "PROVISIONAL_UNCALIBRATED",
       model_reference: { validation_clean_note_mae_cents: 10.44 },

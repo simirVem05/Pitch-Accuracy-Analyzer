@@ -6,7 +6,7 @@ import { HeadphonesIcon, MuteIcon, PauseIcon, PlayIcon, VolumeIcon } from "../ui
 import { Panel, Segmented } from "../ui/primitives.jsx";
 
 function Scrubber({ duration }) {
-  const { playback } = useDashboard();
+  const { playback, seekTo } = useDashboard();
   const t = useStore(playback.timeStore);
   const pct = duration ? Math.min(100, (t / duration) * 100) : 0;
   return (
@@ -14,7 +14,7 @@ function Scrubber({ duration }) {
       <span className="w-[52px] text-right text-[12.5px] tabular-nums text-fg">{formatTime(t)}</span>
       <input type="range" min={0} max={duration || 0} step={0.05} value={Math.min(t, duration || 0)} aria-label="Playback position"
         aria-valuetext={`${formatTime(t)} of ${formatTime(duration)}`}
-        onChange={(e) => playback.seek(Number(e.target.value))}
+        onChange={(e) => seekTo(Number(e.target.value))}
         className="pa-range h-1.5 min-w-0 flex-1" style={{ "--pct": `${pct}%` }} />
       <span className="w-[52px] text-[12.5px] tabular-nums text-fg-faint">{formatTime(duration)}</span>
     </div>
@@ -45,7 +45,7 @@ export function AudioPlayer() {
   });
   const sourceMsg = Object.entries(playback.sourceState).find(([, v]) => v.status === "expired" || v.status === "error")?.[1]?.message;
   return (
-    <Panel className="!bg-ink-850 px-4 py-3 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] md:px-5">
+    <Panel className="!bg-ink-850 px-4 py-3 md:px-5" aria-label="Audio playback">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <button type="button" onClick={playback.toggle} aria-label={playback.playing ? "Pause" : "Play"}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-violet-600 text-white shadow-glow transition hover:bg-violet-500 focus-visible:ring-2 focus-visible:ring-violet-300">

@@ -23,3 +23,9 @@ export function createStore(initial) {
 export function useStore(store) {
   return useSyncExternalStore(store.subscribe, store.get, store.get);
 }
+
+/** Subscribe to a derived primitive (e.g. "is this row the active note?"): re-renders only when it changes. */
+export function useStoreSelector(store, selector) {
+  const get = () => selector(store.get());
+  return useSyncExternalStore(store.subscribe, get, get);
+}

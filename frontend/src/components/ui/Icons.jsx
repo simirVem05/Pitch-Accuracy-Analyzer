@@ -23,13 +23,8 @@ export const UploadIcon = (p) => <Svg {...p}><path d="M12 15.5V4.5M7.5 9 12 4.5 
 export const MusicIcon = (p) => <Svg {...p}><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></Svg>;
 export const DownloadIcon = (p) => <Svg {...p}><path d="M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5" /><path d="M4.5 19.5h15" /></Svg>;
 export const ArrowLeftIcon = (p) => <Svg {...p}><path d="M19 12H5M11 6l-6 6 6 6" /></Svg>;
-export const ChevronLeftIcon = (p) => <Svg {...p}><path d="m14.5 6-6 6 6 6" /></Svg>;
-export const ChevronRightIcon = (p) => <Svg {...p}><path d="m9.5 6 6 6-6 6" /></Svg>;
-export const ChevronDownIcon = (p) => <Svg {...p}><path d="m6 9.5 6 6 6-6" /></Svg>;
 export const AlertIcon = (p) => <Svg {...p}><path d="M12 4 2.8 19.5h18.4z" /><path d="M12 10v4.5M12 17.2v.2" /></Svg>;
-export const SparkIcon = (p) => <Svg {...p}><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z" /></Svg>;
 export const HeadphonesIcon = (p) => <Svg {...p}><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3.5" y="14" width="4" height="6" rx="1.5" /><rect x="16.5" y="14" width="4" height="6" rx="1.5" /></Svg>;
-export const FocusIcon = (p) => <Svg {...p}><path d="M8 5H6a1 1 0 0 0-1 1v2M16 5h2a1 1 0 0 1 1 1v2M8 19H6a1 1 0 0 1-1-1v-2M16 19h2a1 1 0 0 0 1-1v-2" /><rect x="9" y="9" width="6" height="6" rx="1" /></Svg>;
 
 export function BrandMark({ size = 28 }) {
   return (

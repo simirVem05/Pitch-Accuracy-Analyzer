@@ -17,8 +17,10 @@ export const colors = {
   },
   text: {
     DEFAULT: "#F3F1F9",
-    muted: "#A7A2BA",
-    faint: "#726D86",
+    muted: "#B1ACC4",
+    // Secondary text. Raised from #726D86 (about 3.8:1 on the card colour) to about 5.3:1, so captions, hints and
+    // axis labels stay legible on the dark panels.
+    faint: "#8A85A0",
   },
   violet: {
     200: "#DDD6FE",
@@ -54,6 +56,20 @@ export const pitchPrecisionRamp = [
 ];
 
 export const deviationColors = { sharp: colors.violet[300], flat: colors.sky[300] };
+
+// Distribution colours, ordered as the categories in lib/metrics.js. Both run from pink (lower compatibility, larger
+// estimated deviation) to saturated purple (higher compatibility, smaller deviation).
+export const noteChoiceBandColors = ["#F0679A", "#E68CC4", "#C7A6F2", "#B394F7", "#9F7AFA", "#7C4DFF"]; // 0-2 ... 10
+export const deviationBandColors = ["#7C4DFF", "#A78BFA", "#E68CC4", "#F0679A"]; // <= 10 c ... > 50 c
+
+// Line colours of the time charts.
+export const chartColors = {
+  noteChoice: colors.violet[400],
+  pitchPrecision: colors.violet[300],
+  grid: "rgba(255,255,255,0.06)",
+  axisText: colors.text.faint,
+  cursor: colors.text.DEFAULT,
+};
 
 export const fonts = {
   sans: ['"Inter var"', "Inter", "ui-sans-serif", "system-ui", "-apple-system", '"SF Pro Text"', '"Segoe UI"', "Roboto", "sans-serif"],

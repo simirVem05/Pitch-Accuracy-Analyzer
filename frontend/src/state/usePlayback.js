@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchStem } from "../lib/api.js";
 import { createStore } from "../lib/store.js";
 
-// Playback controller: one HTMLAudioElement, three possible sources.
+// Playback controller: ONE HTMLAudioElement for the whole dashboard, three possible sources.
 //   original      object URL of the user's own file (always available, nothing uploaded twice)
 //   vocals        temporary stem from the backend, fetched on first use into a Blob object URL
 //   instrumental  idem (other + bass + drums)
-// The playhead lives in an external store (timeStore) updated every animation frame while playing, so only the
-// cursor components re-render at 60 fps.
+// The media element's currentTime is the clock. It is copied into an external store (timeStore) on every animation
+// frame while playing and on every seek, so only the small cursor components re-render at 60 fps.
 
 export const SOURCES = [
   { key: "original", label: "Original" },
@@ -30,8 +30,10 @@ export function usePlayback(file, playbackMeta) {
   }));
   const [error, setError] = useState(null);
   const urls = useRef({});
-  const stopAt = useRef(null);
   const raf = useRef(0);
+  // While a new source loads, the element briefly reports time 0. Those readings are ignored so the cursors, the
+  // active note and the chart views do not jump to the start and back.
+  const switching = useRef(false);
 
   // original recording -> object URL (revoked on unmount / file change)
   useEffect(() => {
@@ -50,17 +52,13 @@ export function usePlayback(file, playbackMeta) {
 
   const tick = useCallback(() => {
     if (!audio) return;
-    const t = audio.currentTime;
-    if (stopAt.current !== null && t >= stopAt.current) {
-      stopAt.current = null;
-      audio.pause();
-    }
-    timeStore.set(t);
+    if (!switching.current) timeStore.set(audio.currentTime);
     if (!audio.paused) raf.current = requestAnimationFrame(tick);
   }, [audio, timeStore]);
 
   useEffect(() => {
     if (!audio) return undefined;
+    const sync = () => !switching.current && timeStore.set(audio.currentTime);
     const onPlay = () => {
       setPlaying(true);
       cancelAnimationFrame(raf.current);
@@ -69,15 +67,18 @@ export function usePlayback(file, playbackMeta) {
     const onPause = () => {
       setPlaying(false);
       cancelAnimationFrame(raf.current);
-      timeStore.set(audio.currentTime);
+      sync();
     };
-    const onTime = () => audio.paused && timeStore.set(audio.currentTime);
+    const onTime = () => audio.paused && sync();
     const onMeta = () => setDuration(Number.isFinite(audio.duration) ? audio.duration : null);
     const onVol = () => {
       setVolumeState(audio.volume);
       setMuted(audio.muted);
     };
-    const onErr = () => setError("This browser couldn't play the audio source.");
+    const onErr = () => {
+      switching.current = false;
+      setError("This browser couldn't play the audio source.");
+    };
     const handlers = {
       play: onPlay, pause: onPause, ended: onPause, seeked: onTime, timeupdate: onTime,
       loadedmetadata: onMeta, volumechange: onVol, error: onErr,
@@ -98,29 +99,23 @@ export function usePlayback(file, playbackMeta) {
 
   const pause = useCallback(() => audio?.pause(), [audio]);
 
+  /** Move the playhead. The store is updated at once, so every cursor follows without waiting for the element. */
   const seek = useCallback(
     (t) => {
       if (!audio || !Number.isFinite(t)) return;
-      stopAt.current = null;
       const max = Number.isFinite(audio.duration) ? audio.duration : t;
-      audio.currentTime = Math.max(0, Math.min(t, max));
-      timeStore.set(audio.currentTime);
+      const target = Math.max(0, Math.min(t, max));
+      if (switching.current) {
+        timeStore.set(target); // applied when the new source has loaded (see switchTo)
+        return;
+      }
+      audio.currentTime = target;
+      timeStore.set(target);
     },
     [audio, timeStore],
   );
 
   const toggle = useCallback(() => (audio && audio.paused ? play() : pause()), [audio, play, pause]);
-
-  /** Play [start, end] and stop at the end (note and section previews). */
-  const playRange = useCallback(
-    (start, end) => {
-      if (!audio) return;
-      seek(start);
-      stopAt.current = end;
-      play();
-    },
-    [audio, seek, play],
-  );
 
   const setVolume = useCallback(
     (v) => {
@@ -135,23 +130,25 @@ export function usePlayback(file, playbackMeta) {
     if (audio) audio.muted = !audio.muted;
   }, [audio]);
 
+  /** Swap the element's source keeping the position and the play/pause state (all sources share one timeline). */
   const switchTo = useCallback(
     (key, url) => {
       if (!audio) return;
-      const t = audio.currentTime;
       const wasPlaying = !audio.paused;
-      const end = stopAt.current;
+      timeStore.set(audio.currentTime);
+      switching.current = true;
       audio.pause();
       audio.src = url;
       const restore = () => {
-        audio.currentTime = t;
-        stopAt.current = end;
+        audio.currentTime = timeStore.get(); // a seek made while loading wins over the old position
+        switching.current = false;
+        timeStore.set(audio.currentTime);
         if (wasPlaying) play();
       };
       audio.addEventListener("loadedmetadata", restore, { once: true });
       setSourceKey(key);
     },
-    [audio, play],
+    [audio, play, timeStore],
   );
 
   const setSource = useCallback(
@@ -174,7 +171,7 @@ export function usePlayback(file, playbackMeta) {
   );
 
   return useMemo(
-    () => ({ timeStore, playing, duration, volume, muted, source, sourceState, error, play, pause, toggle, seek, playRange, setVolume, toggleMute, setSource }),
-    [timeStore, playing, duration, volume, muted, source, sourceState, error, play, pause, toggle, seek, playRange, setVolume, toggleMute, setSource],
+    () => ({ timeStore, playing, duration, volume, muted, source, sourceState, error, play, pause, toggle, seek, setVolume, toggleMute, setSource }),
+    [timeStore, playing, duration, volume, muted, source, sourceState, error, play, pause, toggle, seek, setVolume, toggleMute, setSource],
   );
 }

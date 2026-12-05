@@ -1,22 +1,23 @@
-// View-window math shared by every timeline lane. Pure.
+// View-window math shared by every time chart. Pure.
 //
-// A view is { start, end } in seconds within [0, duration]. Every lane maps time to x with the same gutters, so a
-// given timestamp sits at the same horizontal position in every chart.
+// A view is { start, end } in seconds within [0, duration]. Every chart maps time to x through the same functions and
+// gutters, so equally wide charts put a given timestamp at the same horizontal position.
 
-export const GUTTER_LEFT = 56;
-export const GUTTER_RIGHT = 14;
+export const GUTTER_LEFT = 44;
+export const GUTTER_RIGHT = 12;
+export const DEFAULT_GUTTERS = Object.freeze({ left: GUTTER_LEFT, right: GUTTER_RIGHT });
 export const MIN_SPAN_S = 1.5;
 
-export function plotWidth(width) {
-  return Math.max(1, width - GUTTER_LEFT - GUTTER_RIGHT);
+export function plotWidth(width, g = DEFAULT_GUTTERS) {
+  return Math.max(1, width - g.left - g.right);
 }
 
-export function timeToX(t, view, width) {
-  return GUTTER_LEFT + ((t - view.start) / (view.end - view.start)) * plotWidth(width);
+export function timeToX(t, view, width, g = DEFAULT_GUTTERS) {
+  return g.left + ((t - view.start) / (view.end - view.start)) * plotWidth(width, g);
 }
 
-export function xToTime(x, view, width) {
-  return view.start + ((x - GUTTER_LEFT) / plotWidth(width)) * (view.end - view.start);
+export function xToTime(x, view, width, g = DEFAULT_GUTTERS) {
+  return view.start + ((x - g.left) / plotWidth(width, g)) * (view.end - view.start);
 }
 
 /** Clamp a view into [0, duration], keeping at least MIN_SPAN_S (or the whole song if it is shorter). */
@@ -42,7 +43,7 @@ export function panView(view, deltaSeconds, duration) {
   return clampView({ start: view.start + deltaSeconds, end: view.end + deltaSeconds }, duration);
 }
 
-/** Page the view so that time t is visible (used when the playhead leaves the window during playback). */
+/** The same view if t is visible; otherwise the view paged so that t sits 10% in from the left edge. */
 export function followView(view, t, duration) {
   if (t >= view.start && t <= view.end) return view;
   const span = view.end - view.start;
@@ -85,4 +86,23 @@ export function itemAt(items, t, tolerance = 0) {
     }
   }
   return best;
+}
+
+/**
+ * Index of the note being sung at time t: start <= t < end, with no tolerance, so a rest between notes returns -1
+ * (nothing is falsely highlighted as sounding). `items` must be start-sorted and non-overlapping.
+ */
+export function indexAtTime(items, t) {
+  if (!Number.isFinite(t)) return -1;
+  let lo = 0;
+  let hi = items.length - 1;
+  let idx = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (items[mid].start <= t) {
+      idx = mid;
+      lo = mid + 1;
+    } else hi = mid - 1;
+  }
+  return idx >= 0 && t < items[idx].end ? idx : -1;
 }

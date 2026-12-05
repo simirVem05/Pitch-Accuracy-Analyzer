@@ -84,15 +84,12 @@ scores (the sigmoid is not applied to the mean deviation). No correction is subt
 predictions; the average estimated deviation in cents is shown alongside.
 
 The two are never combined. The dashboard has:
-- the two primary cards;
-- a coverage panel;
-- an audio player (original recording, plus isolated vocals and instrumental when requested);
-- a synchronized timeline: waveform navigator, estimated chords, Note Choice, Pitch Precision and signed
-  sharp/flat per note on one time axis, with click-to-seek, drag-to-select, zoom/pan and a shared playhead;
-- a note inspector with harmony context and advanced details;
-- a sortable note list;
-- "worth a listen" phrase suggestions. These use provisional thresholds: phrase Note Choice ≤ 5 or Pitch
-  Precision < 0.70, phrases split at rests ≥ 1 s, at least 3 scored notes and 1 s of scored singing.
+- the two averages, each with a donut of scored vocal time by score band or estimated deviation;
+- a panel of supporting metrics (double-click or use the info icon for details);
+- Note Choice over time, Pitch Precision over time and a notes list side by side, then the audio player
+  (original recording, isolated vocals, instrumental) and estimated sharp / flat over time;
+- one shared playback position: playing, the slider, clicking or dragging any chart and clicking a note all move
+  the same playhead, and the notes list highlights and follows the note being sung.
 
 ## Setup
 
@@ -170,7 +167,7 @@ than 4 sets are stored; every response carries `playback` (`null` unless `stems=
 
 ```bash
 python -m unittest discover -s backend/tests      # 132 tests; pytest is not installed
-cd frontend && npm test && npm run lint && npm run build   # 32 metric/view-model tests (node --test), ESLint, Vite build
+cd frontend && npm test && npm run lint && npm run build   # 35 metric/view-model tests (node --test), ESLint, Vite build
 python ml/experiments/backend_finalization/axis1_parity.py             # Axis 1 vs the frozen research implementation
 python ml/experiments/backend_finalization/rerun_segmentation_parity.py  # canonical segmentation vs the 63-song store
 python ml/experiments/backend_finalization/rerun_axis2_parity.py         # Axis 2 vs the frozen research code (validation split only)

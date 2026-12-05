@@ -1,14 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  aggregateNoteChoice,
   aggregatePitchPrecision,
+  DEVIATION_BANDS,
+  deviationBandShares,
+  leanDirection,
   linearIntonationIndex,
+  noteChoiceBandShares,
   noteChoiceContinuous,
   noteChoiceLabel,
   noteChoiceScore,
   pitchPrecisionScore,
-  quadrantFor,
 } from "./metrics.js";
 
 const close = (a, b, eps = 1e-12) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
@@ -135,30 +137,32 @@ test("Pitch Precision: song level = weighted mean of transformed notes, not tran
   assert.equal(aggregatePitchPrecision([]), null);
 });
 
-test("Note Choice: section level transforms the weighted mean H, not mean of rounded scores", () => {
-  // Rounded-then-averaged would give (2 + 8) / 2 = 5; the weighted H = 0.4 maps to 5.6 -> 6.
-  const r = aggregateNoteChoice([{ h: 0.1, duration: 1 }, { h: 0.7, duration: 1 }, { h: null, duration: 3 }]);
-  close(r.h, 0.4);
-  assert.equal(r.score, 6);
-  assert.deepEqual(aggregateNoteChoice([{ h: null, duration: 1 }]), { h: null, score: null });
-});
-
-test("Quadrants use the provisional review thresholds and respect unmeasured Note Choice", () => {
-  assert.equal(quadrantFor(9, 0.9), "both_high");
-  assert.equal(quadrantFor(9, 0.5), "choice_high_precision_low");
-  assert.equal(quadrantFor(5, 0.9), "choice_low_precision_high");
-  assert.equal(quadrantFor(2, 0.2), "both_low");
-  assert.equal(quadrantFor(null, 0.2), "precision_low_only");
-  assert.equal(quadrantFor(null, 0.95), "precision_high_only");
-  assert.equal(quadrantFor(9, null), null);
-});
-
-test("Note Choice band shares are duration-weighted over scored notes and sum to 1", async () => {
-  const { noteChoiceBandShares } = await import("./metrics.js");
+test("Note Choice band shares are duration-weighted over scored notes and sum to 1", () => {
   const shares = noteChoiceBandShares([{ ncScore: 10, duration: 3 }, { ncScore: 5, duration: 1 }, { ncScore: null, duration: 9 }]);
   assert.equal(shares.length, 6);
   close(shares.reduce((s, b) => s + b.share, 0), 1);
   close(shares.find((b) => b.min === 10).share, 0.75);
   close(shares.find((b) => b.min === 5).share, 0.25);
   assert.equal(noteChoiceBandShares([{ ncScore: null, duration: 1 }]), null);
+});
+
+test("Note Choice band shares: unscored notes are excluded, never counted as 0", () => {
+  const shares = noteChoiceBandShares([{ ncScore: 0, duration: 1 }, { ncScore: null, duration: 100 }, { ncScore: 9, duration: 1 }]);
+  close(shares.find((b) => b.min === 0).share, 0.5);
+  close(shares.find((b) => b.min === 8).share, 0.5);
+});
+
+test("deviation bands keep the backend's non-overlapping shares in order", () => {
+  assert.deepEqual(DEVIATION_BANDS.map((b) => b.key), ["le_10_cents", "10_to_25_cents", "25_to_50_cents", "gt_50_cents"]);
+  const b = deviationBandShares({ le_10_cents: 0.5, "10_to_25_cents": 0.3, "25_to_50_cents": 0.15, gt_50_cents: 0.05 });
+  assert.deepEqual(b.map((x) => x.share), [0.5, 0.3, 0.15, 0.05]);
+  assert.equal(deviationBandShares(null), null);
+  assert.equal(deviationBandShares({}), null);
+});
+
+test("lean direction keeps the 1-cent dead zone", () => {
+  assert.equal(leanDirection(5.3), "sharp");
+  assert.equal(leanDirection(-2), "flat");
+  assert.equal(leanDirection(0.4), "none");
+  assert.equal(leanDirection(null), null);
 });
